@@ -15,38 +15,38 @@
     <h1>LaTeX AI Rewrite Benchmark</h1>
     <p class="lead">Can frontier AI models verify and rewrite a notoriously dense research paper into a clean, self-contained monograph&mdash;and what happens when a second model rewrites the first?</p>
     <div class="cta-row">
-      <a class="button" href="pdfs/astra-by-astra.pdf">Here is the version you want to read (PDF, 47 pp.)</a>
+      <a class="button" href="pdfs/astra-by-astra.pdf">Here is the version you want to read (PDF)</a>
       <a class="button secondary" href="rankings.html">View All Rankings</a>
     </div>
   </div>
   <aside class="card">
     <div class="label">Benchmark Paper &nbsp;/&nbsp; <span>Shelah [Sh:922], 13 pp.</span></div>
     <p><strong>Diamonds</strong> (<a href="https://arxiv.org/abs/0711.3030">arXiv:0711.3030</a>, <a href="https://doi.org/10.1090/S0002-9939-10-10254-8"><em>Proc. AMS</em> 2010</a>)</p>
-    <div class="math-display">&lambda; = &chi;<sup>+</sup> = 2<sup>&chi;</sup> &gt; &aleph;<sub>1</sub> &nbsp;&rArr;&nbsp; &diamondsuit;<sub>&lambda;</sub></div>
+    <div class="math-display">&lambda; = &chi;<sup>+</sup> = 2<sup>&chi;</sup> &gt; &aleph;<sub>1</sub> &nbsp;&rArr;&nbsp; &#x2662;<sub>&lambda;</sub></div>
     <p>Every AI rewrite independently found <strong>genuine published errata</strong>&mdash;including Observation 3.4(f) contradicting Claim 2.3(1) of the same paper&mdash;and the deepest versions supplied five new forcing proofs.</p>
   </aside>
 </section>
 
 <div class="facts">
-  <span><a href="manuscripts.html">8 AI rewrites</a></span><span class="sep">&middot;</span>
-  <span>5 frontier models</span><span class="sep">&middot;</span>
-  <span><a href="reviews.html">10 blind reviews</a></span><span class="sep">&middot;</span>
-  <span><a href="errata.html">4 published errata found</a></span><span class="sep">&middot;</span>
-  <span><a href="https://sarielhp.github.io/latex-proof-edit-bench/">Earlier proof-edit benchmark &#8599;</a></span>
+  <span class="fact"><a href="manuscripts.html">8 AI rewrites</a></span>
+  <span class="fact">5 frontier models</span>
+  <span class="fact"><a href="reviews.html">10 blind reviews</a></span>
+  <span class="fact"><a href="errata.html">4 published errata found</a></span>
+  <span class="fact"><a href="https://sarielhp.github.io/latex-proof-edit-bench/">Earlier proof-edit benchmark &#8599;</a></span>
 </div>
 
 <article>
   <div class="winner-box">
-    <p><strong>Here is the version you want to read:</strong> <a href="pdfs/astra-by-astra.pdf"><strong>Astra &rarr; Astra (47 pp., PDF)</strong></a> (<a href="https://github.com/sarielhp/latex-ai-rewrite-bench/tree/main/manuscripts/stage2_astra/astra-by-astra">LaTeX</a>) &mdash; <strong>#1</strong> in the final 4-way blind control (<strong>9.10/10</strong>; Correctness <strong>9.5</strong>, Depth <strong>9.5</strong>, GCH-free, zero new forcing bugs, fixes the false forcing-restriction rule inherited by other rewrites).</p>
-    <p><strong>Most readable companion:</strong> <a href="pdfs/astra-by-opus.pdf"><strong>Astra &rarr; Opus (68 pp., PDF)</strong></a> (<a href="https://github.com/sarielhp/latex-ai-rewrite-bench/tree/main/manuscripts/stage2_astra/astra-by-opus">LaTeX</a>) &mdash; <strong>#1 unanimous</strong> in the 3-judge panel (<strong>9.13/10</strong>; Readability <strong>9.5</strong>, 9 diagrams, <em>Idea</em> boxes, and the only version to catch Rinot Thm.&nbsp;1.12&rsquo;s &chi;-distributivity nuance).</p>
+    <p><strong>Here is the version you want to read:</strong> <a href="pdfs/astra-by-astra.pdf"><strong>Astra &rarr; Astra (47 pp., PDF)</strong></a> (<a href="https://github.com/sarielhp/latex-ai-rewrite-bench/tree/main/manuscripts/stage2_astra/astra-by-astra">LaTeX</a>) &mdash; <strong>#1</strong> in the Round&nbsp;4 4-way blind control (<strong>9.10/10</strong>; Correctness <strong>9.5</strong>, Depth <strong>9.5</strong>, GCH-free, zero new forcing bugs, fixes the false forcing-restriction rule inherited by other rewrites).</p>
+    <p><strong>Most readable companion:</strong> <a href="pdfs/astra-by-opus.pdf"><strong>Astra &rarr; Opus (68 pp., PDF)</strong></a> (<a href="https://github.com/sarielhp/latex-ai-rewrite-bench/tree/main/manuscripts/stage2_astra/astra-by-opus">LaTeX</a>) &mdash; <strong>#1 unanimous</strong> in the Round&nbsp;3 3-judge panel (<strong>9.13/10</strong>; Readability <strong>8.83</strong>, Grad Rec <strong>9.33</strong>) and <strong>9.5</strong> Readability in Round&nbsp;4, with 9 diagrams, <em>Idea</em> boxes, and the only catch of Rinot Thm.&nbsp;1.12&rsquo;s &chi;-distributivity nuance.</p>
   </div>
 
   <h2>Lessons Learned</h2>
   <ul>
-    <li><strong>A second pass beats switching models&mdash;mostly.</strong> In the Round 4 control arm, self-rewriting (<code>Astra &rarr; Astra</code>, 47 pp.) jumped <strong>+2.00 points</strong> over original <code>Astra</code> (7.10 &rarr; 9.10), outscoring both <code>Astra &rarr; Opus</code> (8.80) and <code>Astra &rarr; Neon</code> (8.00). Most of the gain came from a fresh-context audit pass rather than model handoff alone.</li>
-    <li><strong><code>&ldquo;Anything else?&rdquo;</code> flips shipping mode into referee mode.</strong> Turn&nbsp;1 ships a compiling draft (Opus 29 pp., <code>Astra &rarr; Astra</code> 42 pp.). Two <code>&ldquo;anything else?&rdquo;</code> follow-ups triggered deep proof audits that added approachability and (D&#x2113;)<sub>S</sub> &hArr; &diamondsuit;<sub>S</sub> (Opus, #1 in Round&nbsp;2), caught a nice-name error, and strengthened the Extraction Lemma (<code>Astra &rarr; Astra</code>). One-pass Neon trailed at #5 (7.80).</li>
-    <li><strong>Depth hurts readability&mdash;until modularized.</strong> Original <code>Astra</code> hit 9.83&ndash;10.0 Depth in 33 dense pages but scored 7.00&ndash;7.50 Readability; <code>Carbon</code> bloated to 52 pp. (7.50). Unpacking to 47 pp. (<code>Astra &rarr; Astra</code>) or 68 pp. (<code>Astra &rarr; Opus</code>, 9.5 Readability) unlocked all five forcing proofs without sacrificing rigor.</li>
-    <li><strong>Failure modes are asymmetric, so cross-family checks still matter.</strong> <code>Astra &rarr; Astra</code> alone caught original Astra&rsquo;s false forcing-restriction rule (which <code>Astra &rarr; Opus</code> formally &ldquo;proved&rdquo; in Lemma&nbsp;10.4(d)). Conversely, <code>Astra &rarr; Opus</code> alone caught Rinot Thm.&nbsp;1.12&rsquo;s &chi;-distributivity nuance and Shelah&rsquo;s &beth;<sub>&omega;</sub> attribution, while smoother rewriters occasionally weakened theorems (unnecessary GCH) or introduced false side remarks.</li>
+    <li><strong>A second pass beats switching models&mdash;mostly.</strong> In the Round&nbsp;4 control arm, self-rewriting (Astra &rarr; Astra, 47 pp.) jumped <strong>+2.00 points</strong> over original Astra (7.10 &rarr; 9.10), outscoring both Astra &rarr; Opus (8.80) and Astra &rarr; Neon (8.00). Most of the gain came from a fresh-context audit pass rather than model handoff alone.</li>
+    <li><strong><code>&ldquo;Anything else?&rdquo;</code> flips shipping mode into referee mode.</strong> Turn&nbsp;1 ships a compiling draft (Opus 29 pp., Astra &rarr; Astra 42 pp.). Two <code>&ldquo;anything else?&rdquo;</code> follow-ups triggered deep proof audits that added approachability and (D&#x2113;)<sub>S</sub> &hArr; &#x2662;<sub>S</sub> (Opus, #1 in Round&nbsp;2), caught a nice-name error, and strengthened the Extraction Lemma (Astra &rarr; Astra). One-pass Neon trailed at #5 (7.80).</li>
+    <li><strong>Depth hurts readability&mdash;until modularized.</strong> Original Astra hit 9.67&ndash;10.0 Depth in 33 dense pages but scored 7.00&ndash;7.50 Readability; Carbon bloated to 52 pp. (7.50). Unpacking to 47 pp. (Astra &rarr; Astra) or 68 pp. (Astra &rarr; Opus: 8.83 Readability in Round&nbsp;3, 9.5 in Round&nbsp;4) unlocked all five forcing proofs without sacrificing rigor.</li>
+    <li><strong>Failure modes are asymmetric, so cross-family checks still matter.</strong> Astra &rarr; Astra alone caught original Astra&rsquo;s false forcing-restriction rule (which Astra &rarr; Opus formally &ldquo;proved&rdquo; in Lemma&nbsp;10.4(d)). Conversely, Astra &rarr; Opus alone caught Rinot Thm.&nbsp;1.12&rsquo;s &chi;-distributivity nuance and Shelah&rsquo;s &beth;<sub>&omega;</sub> attribution, while smoother rewriters occasionally weakened theorems (unnecessary GCH) or introduced false side remarks.</li>
     <li><strong>Blind panels need multiple families.</strong> Even blinded, Astra showed <strong>+1.10 to +1.20</strong> self-preference; Opus had ~0 mean delta yet ranked Claude siblings #1/#2 in Round&nbsp;2; Neon ranged from &minus;0.30 to +0.45.</li>
     <li><strong>Practical recipe:</strong> Run a 3-pass rewrite with your deepest reasoning model, run a fresh-context second pass to audit and modularize, then use a second family specifically for citation audits, notation hygiene, and diagrams.</li>
   </ul>

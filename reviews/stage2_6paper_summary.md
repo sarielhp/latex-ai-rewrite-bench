@@ -5,7 +5,7 @@
 Six manuscripts in `docs/pdfs/`—Shelah's original paper plus five independent rewrites—were evaluated blindly by the same three judges:
 
 - **Judges:**
-  1. **Claude Opus 5.5 (High)** (`claude --model opus --effort high`, advisor disabled)
+  1. **Claude Opus 5.5 (High)** (`claude --model opus --effort high`; note: inline `--settings` advisor override was ignored by CLI validation)
   2. **GPT-6.3 Astra (High)** (`codex exec -m gpt-6.3-astra`, `model_reasoning_effort=high`)
   3. **Gemini 4 Neon (High)** (isolated read-only subagent)
 - **Fresh Blind Mapping:**
@@ -17,9 +17,9 @@ Six manuscripts in `docs/pdfs/`—Shelah's original paper plus five independent 
   - `Paper 6` $\leftrightarrow$ [`neon.pdf`](../docs/pdfs/neon.pdf) (34 pp., 1-pass `gemini-4-neon-high`)
 
 Raw blind review transcripts:
-- [review_opus.md]((raw blind review in reviews/raw/))
-- [review_astra.md]((raw blind review in reviews/raw/))
-- [review_neon.md]((raw blind review in reviews/raw/))
+- [stage2_opus.md](raw/stage2_opus.md)
+- [stage2_astra.md](raw/stage2_astra.md)
+- [stage2_neon.md](raw/stage2_neon.md)
 
 ---
 

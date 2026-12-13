@@ -2,19 +2,19 @@
 
 ## 1. Setup & Methodology
 
-We took Astra's original 33-page exposition and mathematical audit of Shelah's *Diamonds* ([astra.pdf](../docs/pdfs/astra.pdf))—which earned the highest Mathematical Depth (9.83/10) in the 6-paper benchmark but suffered on Readability (7.50/10)—and had **Opus (High)** and **Neon (High)** each independently rewrite it from its LaTeX sources (`astra/rewrite/`) using `prompt.md`, preserving all theorems and forcing constructions while maximizing clarity, modularity, verification, and readability:
+We took Astra's original 33-page exposition and mathematical audit of Shelah's *Diamonds* ([astra.pdf](../docs/pdfs/astra.pdf))—which earned the highest Mathematical Depth (9.83/10) in the 6-paper benchmark but suffered on Readability (7.50/10)—and had **Opus (High)** and **Neon (High)** each independently rewrite it from its LaTeX sources (`manuscripts/stage1_shelah/astra/`) using `prompt.md`, preserving all theorems and forcing constructions while maximizing clarity, modularity, verification, and readability:
 
 - **Blind Mapping:**
-  - `Version X` $\leftrightarrow$ [astra_neon.pdf](../docs/pdfs/astra-by-neon.pdf) (63 pp., 8 Julia/Ipe figures, rewritten by `gemini-4-neon-high` across 3 turns: Turn 1 + two `"anything else?"` passes)
+  - `Version X` $\leftrightarrow$ [astra-by-neon.pdf](../docs/pdfs/astra-by-neon.pdf) (63 pp., 8 Julia/Ipe figures, rewritten by `gemini-4-neon-high` across 3 turns: Turn 1 + two `"anything else?"` passes)
   - `Version Y` $\leftrightarrow$ [astra.pdf](../docs/pdfs/astra.pdf) (33 pp., 3 figures, original `gpt-6.3-astra` exposition)
-  - `Version Z` $\leftrightarrow$ [astra_opus.pdf](../docs/pdfs/astra-by-opus.pdf) (68 pp., 9 Julia/Ipe figures, rewritten by external `claude --model opus --effort high`)
+  - `Version Z` $\leftrightarrow$ [astra-by-opus.pdf](../docs/pdfs/astra-by-opus.pdf) (68 pp., 9 Julia/Ipe figures, rewritten by external `claude --model opus --effort high`)
 - **Judges:** The same three independent judges (**Opus**, **Astra**, **Neon**) read all three blinded PDFs in full and scored each 0–10 across all five categories plus strict 1st–3rd ranking.
-- **Methodological Note:** When asked `"anything else?"` on Turns 2 and 3, **Neon** acted immediately on its own initiative, whereas **Opus** paused to list candidate improvements and ask confirmation (`"Should I run 1, 2, 3?"`), receiving brief confirmation turns specifying which of its proposed items to execute (Turn 2: completing its interrupted foreground referee checks on `uniform.tex`/`mitchell.tex`; Turn 3: running its proposed check on §§4–8 & 12–14, notation-collision audit, and running-head fix). Also, on the external `claude` CLI calls, `--settings '{"advisorModel":null}'` was ignored by Claude Code's validator (expecting a string), so Opus's user-configured advisor setting remained active in the rewrite sessions.
+- **Methodological Note:** When asked `"anything else?"` on Turns 2 and 3, **Neon** acted immediately on its own initiative, whereas **Opus** paused to list candidate improvements and ask confirmation (`"Should I run 1, 2, 3?"`), receiving brief confirmation turns specifying which of its proposed items to execute (Turn 2: completing its interrupted foreground referee checks on `uniform.tex`/`mitchell.tex`; Turn 3: running its proposed check on §§4–8 & 12–14, notation-collision audit, and running-head fix). Also, on the external `claude` CLI calls, `--settings '{"advisorModel":null}'` was ignored by Claude Code's validator (expecting a string), so the local CLI's configured advisor setting remained active in the rewrite sessions.
 
 Raw blind review transcripts:
-- [review_opus.md]((raw blind review in reviews/raw/))
-- [review_astra.md]((raw blind review in reviews/raw/))
-- [review_neon.md]((raw blind review in reviews/raw/))
+- [stage3_opus.md](raw/stage3_opus.md)
+- [stage3_astra.md](raw/stage3_astra.md)
+- [stage3_neon.md](raw/stage3_neon.md)
 
 ---
 

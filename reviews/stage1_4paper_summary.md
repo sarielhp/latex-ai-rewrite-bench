@@ -16,9 +16,9 @@ Four manuscripts in `docs/pdfs/` were evaluated independently by three distinct 
 - **Scoring Rubric:** Each reviewer read all four manuscripts in full and independently scored each paper on a **0–10** scale across five categories—**Readability**, **Mathematical Clarity**, **Correctness**, **Mathematical Depth**, and **Grad Student Recommendation**—plus produced a strict **1st–4th overall ranking** and a single graduate-student recommendation.
 
 Raw blind review transcripts are preserved at:
-- [review_opus.md]((raw blind review in reviews/raw/))
-- [review_astra.md]((raw blind review in reviews/raw/))
-- [review_neon.md]((raw blind review in reviews/raw/))
+- [stage1_opus.md](raw/stage1_opus.md)
+- [stage1_astra.md](raw/stage1_astra.md)
+- [stage1_neon.md](raw/stage1_neon.md)
 
 ---
 

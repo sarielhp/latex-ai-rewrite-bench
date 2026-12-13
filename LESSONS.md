@@ -1,6 +1,6 @@
-# Lessons Learned Across Five Stages of AI Mathematical Rewriting
+# Lessons Learned Across Two Rewrite Stages and Four Blind Evaluation Rounds
 
-Rewriting Saharon Shelah's notoriously terse 13-page *"Diamonds"* ([arXiv:0711.3030](https://arxiv.org/abs/0711.3030)) across five models and four blind evaluation rounds produced several counterintuitive empirical findings—several of which reversed our own mid-experiment conclusions.
+Rewriting Saharon Shelah's notoriously terse 13-page *"Diamonds"* ([arXiv:0711.3030](https://arxiv.org/abs/0711.3030)) across five frontier models, two rewrite stages, and four blind evaluation rounds produced several counterintuitive empirical findings—several of which reversed our own mid-experiment conclusions.
 
 ## 1. Second-Stage Auditing Matters More Than Model-Switching (Yet Cross-Family Checks Catch Disjoint Bugs)
 
@@ -22,7 +22,7 @@ On Turn 1, every model operates in *shipping mode*: compile cleanly, clear warni
 
 ## 3. Depth vs. Ergonomics ("Too Smart Hurts Readability")
 
-Original `Astra` earned 9.67–10.00 Depth across Rounds 1–3 by proving five major forcing results in 33 pages—including unbroken 5-page uniformization and 3.5-page Mitchell proofs—yet scored only 6.83–8.17 Clarity and 7.00–7.50 Readability (5th on Opus's Round 2 ballot at 5.5 Readability). Length alone is not the remedy: `Carbon` reached 52 pages (Depth 9.17, the only non-Astra rewrite catching all four errata E1–E4) yet also scored 7.50 Readability due to elementary padding and exclamatory prose. On the ZFC core, `Fable` (34 pp., 9.17 Readability) and `Opus` (33 pp., 9.17 Clarity) hit the sweet spot; on the full forcing monograph, `Astra → Astra` achieved 9.5 Correctness and 8.5 Readability in 47 pages—proving you do not need `Astra → Opus`'s 68 pages (9.5 Readability, 9 figures, dependency DAG, *Idea* boxes) to make deep forcing readable.
+Original `Astra` earned 9.67–10.00 Depth across Rounds 1–3 by proving five major forcing results in 33 pages—including unbroken 5-page uniformization and 3.5-page Mitchell proofs—yet scored only 6.83–8.17 Clarity and 7.00–7.50 Readability (5th on Opus's Round 2 ballot at 5.5 Readability). Length alone is not the remedy: `Carbon` reached 52 pages (Depth 9.17, the only non-Astra rewrite catching all four errata E1–E4) yet also scored 7.50 Readability due to elementary padding and exclamatory prose. On the ZFC core, `Fable` (34 pp., 9.17 Readability) and `Opus` (33 pp., 9.17 Clarity) hit the sweet spot; on the full forcing monograph, `Astra → Astra` achieved 9.5 Correctness and 8.5 Readability in 47 pages—proving you do not need `Astra → Opus`'s 68 pages (8.83 Readability in Round 3 / 9.5 in Round 4, 9 figures, dependency DAG, *Idea* boxes) to make deep forcing readable.
 
 ## 4. Asymmetric Failure Modes Across Model Families
 

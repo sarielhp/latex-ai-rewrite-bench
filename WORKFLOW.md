@@ -9,7 +9,7 @@ We used Saharon Shelah's landmark 13-page set-theory paper *"Diamonds"* (Publ. N
 Each model ran in its own isolated directory containing:
 - `prompt.md` — the exact verification, literature-audit, exposition, figure-generation (Julia + `QuickEnv` + `BasicCompGeometry.IpeDraw`), and LaTeX quality-gate prompt ([prompt.md](prompt.md)).
 - `shelah/` (Stage 1) or `astra/` (Stage 2) — read-only copy of the source manuscript's LaTeX and compiled PDF.
-- `01/` — output directory for the rewritten LaTeX, figures, Julia scripts, and compiled PDF (`l -llm -f`).
+- `01/` — output directory for the rewritten LaTeX, figures, Julia scripts, and compiled PDF (compiled via `l -llm -f`, where `l` is `leeni`, a XeLaTeX/BibLaTeX build wrapper equivalent to `latexmk`).
 
 ### Multi-Pass `"Anything Else?"` Protocol
 - **Turn 1:** `"Read prompt.md and apply it to shelah/, storing the rewrite in 01/."` (In Stage 2, applied to `astra/` with the explicit instruction to preserve all theorems and forcing constructions while maximizing clarity, modularity, and readability.)
@@ -26,7 +26,7 @@ Each model ran in its own isolated directory containing:
 
 ## 3. Blind Comparative Review Protocol
 
-Across all four evaluation stages, every manuscript was copied into a fresh isolated blind directory with shuffled anonymous filenames (`Paper_A`–`Paper_D`, `Paper_1`–`Paper_6`, `Version_X`–`Version_Z`, `Paper_P`–`Paper_S`) alongside plain-text extractions (`pdftotext`) for convenience while instructing judges to inspect the PDFs directly for formulas, typography, figures, and tables.
+Across all four evaluation rounds, every manuscript was copied into a fresh isolated blind directory with shuffled anonymous filenames (`Paper_A`–`Paper_D`, `Paper_1`–`Paper_6`, `Version_X`–`Version_Z`, `Paper_P`–`Paper_S`) alongside plain-text extractions (`pdftotext`) for convenience while instructing judges to inspect the PDFs directly for formulas, typography, figures, and tables.
 
 ### Judges & Rubric
 Three independent judges—**Claude Opus 5.5 (High)**, **GPT-6.3 Astra (High)**, and **Gemini 4 Neon (High)**—scored each manuscript from **0 to 10** (0.5 increments permitted) on five equally weighted criteria:
@@ -46,7 +46,7 @@ Each judge also produced a **strict overall ranking (no ties)**, a single gradua
 
 ## 4. Methodological Caveats
 
-1. **Confirmation turns on `"anything else?"`:** When asked `"anything else?"`, Carbon and Neon acted immediately, whereas Opus and Astra paused to present prioritized checklists and ask confirmation; we gave brief confirmation turns telling them to execute their proposed audits/fixes.
-2. **Claude CLI advisor setting:** In the external `claude` CLI runs, `--settings '{"advisorModel":null}'` emitted a schema validation warning (expecting a string) and was ignored, leaving the user's configured `advisorModel` active during Opus's rewrite turns.
+1. **Confirmation turns on `"anything else?"`:** When asked `"anything else?"`, Carbon and Neon acted immediately, whereas Opus and Astra paused to present prioritized checklists and ask confirmation; brief confirmation turns instructed them to execute their proposed audits/fixes.
+2. **Claude CLI advisor setting:** In the external `claude` CLI runs (both Stage 2 rewrites and Rounds 2–3 Opus judging), passing `--settings '{"advisorModel":null}'` emitted a schema validation warning (expecting a string) and was ignored, leaving the local CLI's configured `advisorModel` active during those runs.
 3. **Single-paper benchmark ($n=1$):** All rewrites target one dense combinatorial set theory / forcing paper; conclusions about model rankings may vary on other mathematical subfields.
-4. **Single-judge Round 4 control:** Round 4 (`astra-by-astra` control arm) was judged solely by Neon to avoid tripling review cost after Rounds 1–3 established Neon's calibration and zero/low self-bias.
+4. **Single-judge Round 4 control:** Round 4 (`astra-by-astra` control arm) was judged solely by Neon to avoid tripling review cost after Rounds 1–3 established Neon's calibration and low self-bias.

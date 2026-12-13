@@ -15,11 +15,11 @@
   <p>Every manuscript was anonymized under shuffled blind IDs and scored 0&ndash;10 across five equally weighted dimensions (<strong>Readability</strong>, <strong>Mathematical Clarity</strong>, <strong>Correctness</strong>, <strong>Mathematical Depth</strong>, and <strong>Grad Student Recommendation</strong>) plus a strict no-ties ranking. See <a href="reviews.html">Blind Reviews</a> for every raw transcript.</p>
 
   <h2 id="round4">Round 4 (Final Control Arm): Four Astra Versions (Neon Judge)</h2>
-  <p>To test whether Round&nbsp;3&rsquo;s jump came from cross-family handoff or simply a fresh second-pass rewrite, we ran <strong>GPT-6.3 Astra (High)</strong> on its own 33-page draft (3 passes, 47 pp.) and had zero-self-bias judge <strong>Neon</strong> evaluate all four Astra versions blindly.</p>
+  <p>To test whether Round&nbsp;3&rsquo;s jump came from cross-family handoff or simply a fresh second-pass rewrite, we ran <strong>GPT-6.3 Astra (High)</strong> on its own 33-page draft (3 passes, 47 pp.) and had <strong>Neon</strong> (lowest self-bias judge across Rounds&nbsp;1&ndash;3: 0.00, &minus;0.30, +0.45 self-delta; ranking its own Astra&nbsp;&rarr;&nbsp;Neon rewrite 3rd here) evaluate all four Astra versions blindly.</p>
   <div class="scroll">
-    <table>
+    <table class="scores-table">
       <thead>
-        <tr><th>Rank</th><th>Version</th><th class="num">Pages</th><th class="num">Readability</th><th class="num">Math Clarity</th><th class="num">Correctness</th><th class="num">Math Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th>PDF</th></tr>
+        <tr><th>Rank</th><th>Version</th><th class="num">Pages</th><th class="num">Read.</th><th class="num">Clarity</th><th class="num">Correct.</th><th class="num">Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th>PDF</th></tr>
       </thead>
       <tbody>
         <tr class="winner"><td><strong>1</strong></td><td><strong>Astra &rarr; Astra</strong> <span class="badge">Final Winner</span></td><td class="num">47</td><td class="num">8.5</td><td class="num"><strong>9.0</strong></td><td class="num"><strong>9.5</strong></td><td class="num"><strong>9.5</strong></td><td class="num"><strong>9.0</strong></td><td class="num"><strong>9.10</strong></td><td><a href="pdfs/astra-by-astra.pdf">PDF</a></td></tr>
@@ -31,25 +31,25 @@
   </div>
 
   <h2 id="round3">Round 3: Three Astra Versions (3-Judge Panel: Opus, Astra, Neon)</h2>
-  <p>Unanimous 3-for-3 ranking across all three judges—even Astra ranked both expanded rewrites ahead of its own original 33-page draft.</p>
+  <p>Unanimous 3-for-3 ranking across all three judges&mdash;even Astra ranked both expanded rewrites ahead of its own original 33-page draft.</p>
   <div class="scroll">
-    <table>
+    <table class="scores-table">
       <thead>
-        <tr><th>Rank</th><th>Version</th><th class="num">Pages</th><th class="num">Readability</th><th class="num">Math Clarity</th><th class="num">Correctness</th><th class="num">Math Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Avg Rank</th><th class="num">Borda</th><th>#1 Votes</th></tr>
+        <tr><th>Rank</th><th>Version</th><th class="num">Pages</th><th class="num">Read.</th><th class="num">Clarity</th><th class="num">Correct.</th><th class="num">Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Avg Rank</th><th class="num">Borda</th><th>#1 Votes</th></tr>
       </thead>
       <tbody>
-        <tr class="winner"><td><strong>1</strong></td><td><strong>Astra &rarr; Opus</strong> <span class="badge">Unanimous</span></td><td class="num">68</td><td class="num"><strong>8.83</strong></td><td class="num"><strong>9.17</strong></td><td class="num"><strong>9.33</strong></td><td class="num">9.00</td><td class="num"><strong>9.33</strong></td><td class="num"><strong>9.13</strong></td><td class="num"><strong>1.00</strong></td><td class="num"><strong>9 / 9</strong></td><td>3 / 3</td></tr>
-        <tr><td><strong>2</strong></td><td><strong>Astra &rarr; Neon</strong></td><td class="num">63</td><td class="num">8.17</td><td class="num">8.83</td><td class="num">8.33</td><td class="num">9.33</td><td class="num">8.33</td><td class="num"><strong>8.60</strong></td><td class="num">2.00</td><td class="num">6 / 9</td><td>0 / 3</td></tr>
-        <tr><td><strong>3</strong></td><td><strong>Astra original</strong></td><td class="num">33</td><td class="num">7.00</td><td class="num">6.83</td><td class="num">8.33</td><td class="num"><strong>9.67</strong></td><td class="num">6.67</td><td class="num"><strong>7.70</strong></td><td class="num">3.00</td><td class="num">3 / 9</td><td>0 / 3</td></tr>
+        <tr class="winner"><td><strong>1</strong></td><td><strong>Astra &rarr; Opus</strong> (<a href="pdfs/astra-by-opus.pdf">PDF</a>) <span class="badge">Unanimous</span></td><td class="num">68</td><td class="num"><strong>8.83</strong></td><td class="num"><strong>9.17</strong></td><td class="num"><strong>9.33</strong></td><td class="num">9.00</td><td class="num"><strong>9.33</strong></td><td class="num"><strong>9.13</strong></td><td class="num"><strong>1.00</strong></td><td class="num"><strong>9 / 9</strong></td><td>3 / 3</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Astra &rarr; Neon</strong> (<a href="pdfs/astra-by-neon.pdf">PDF</a>)</td><td class="num">63</td><td class="num">8.17</td><td class="num">8.83</td><td class="num">8.33</td><td class="num">9.33</td><td class="num">8.33</td><td class="num"><strong>8.60</strong></td><td class="num">2.00</td><td class="num">6 / 9</td><td>0 / 3</td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Astra original</strong> (<a href="pdfs/astra.pdf">PDF</a>)</td><td class="num">33</td><td class="num">7.00</td><td class="num">6.83</td><td class="num">8.33</td><td class="num"><strong>9.67</strong></td><td class="num">6.67</td><td class="num"><strong>7.70</strong></td><td class="num">3.00</td><td class="num">3 / 9</td><td>0 / 3</td></tr>
       </tbody>
     </table>
   </div>
 
   <h3>Round 3 Judge-by-Judge Breakdown</h3>
   <div class="scroll">
-    <table>
+    <table class="scores-table">
       <thead>
-        <tr><th>Version</th><th>Judge</th><th class="num">Readability</th><th class="num">Clarity</th><th class="num">Correctness</th><th class="num">Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Rank</th></tr>
+        <tr><th>Version</th><th>Judge</th><th class="num">Read.</th><th class="num">Clarity</th><th class="num">Correct.</th><th class="num">Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Rank</th></tr>
       </thead>
       <tbody>
         <tr class="winner"><td><strong>Astra &rarr; Opus</strong></td><td>Opus</td><td class="num">9.0</td><td class="num">9.0</td><td class="num">9.5</td><td class="num">8.5</td><td class="num">9.5</td><td class="num">9.10</td><td class="num"><strong>1</strong></td></tr>
@@ -68,17 +68,17 @@
   <h2 id="round2">Round 2: Six Versions of Shelah&rsquo;s <em>Diamonds</em> (3-Judge Panel)</h2>
   <p>Full Stage&nbsp;1 benchmark comparing Shelah&rsquo;s original 13-page paper against five independent AI rewrites (Opus, Astra, Fable, Carbon with 3 passes; Neon with 1 pass).</p>
   <div class="scroll">
-    <table>
+    <table class="scores-table">
       <thead>
-        <tr><th>Rank</th><th>Manuscript</th><th class="num">Pages</th><th class="num">Readability</th><th class="num">Math Clarity</th><th class="num">Correctness</th><th class="num">Math Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Avg Rank</th><th class="num">Borda</th><th>#1 Grad Votes</th></tr>
+        <tr><th>Rank</th><th>Manuscript</th><th class="num">Pages</th><th class="num">Read.</th><th class="num">Clarity</th><th class="num">Correct.</th><th class="num">Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Avg Rank</th><th class="num">Borda</th><th>#1 Votes</th></tr>
       </thead>
       <tbody>
-        <tr class="winner"><td><strong>1</strong></td><td><strong>Opus</strong> (<a href="pdfs/opus.pdf">PDF</a>)</td><td class="num">33</td><td class="num">8.83</td><td class="num"><strong>9.17</strong></td><td class="num">8.67</td><td class="num">8.83</td><td class="num"><strong>9.00</strong></td><td class="num"><strong>8.90</strong></td><td class="num"><strong>2.00</strong></td><td class="num"><strong>15</strong></td><td>1 / 3 (Opus)</td></tr>
-        <tr><td><strong>2</strong></td><td><strong>Astra</strong> (<a href="pdfs/astra.pdf">PDF</a>)</td><td class="num">33</td><td class="num">7.50</td><td class="num">8.17</td><td class="num"><strong>9.00</strong></td><td class="num"><strong>9.83</strong></td><td class="num">8.50</td><td class="num">8.60</td><td class="num">2.33</td><td class="num">14</td><td><strong>2 / 3</strong> (Astra, Neon)</td></tr>
-        <tr><td><strong>3</strong></td><td><strong>Fable</strong> (<a href="pdfs/fable.pdf">PDF</a>)</td><td class="num">34</td><td class="num"><strong>9.17</strong></td><td class="num">9.00</td><td class="num">8.50</td><td class="num">7.83</td><td class="num">8.50</td><td class="num">8.60</td><td class="num">2.67</td><td class="num">13</td><td>0 / 3</td></tr>
-        <tr><td><strong>4</strong></td><td><strong>Carbon</strong> (<a href="pdfs/carbon.pdf">PDF</a>)</td><td class="num">52</td><td class="num">7.50</td><td class="num">8.50</td><td class="num">8.50</td><td class="num">9.17</td><td class="num">8.33</td><td class="num">8.40</td><td class="num">3.33</td><td class="num">11</td><td>0 / 3</td></tr>
-        <tr><td><strong>5</strong></td><td><strong>Neon</strong> (<a href="pdfs/neon.pdf">PDF</a>)</td><td class="num">34</td><td class="num">8.33</td><td class="num">8.17</td><td class="num">7.50</td><td class="num">7.50</td><td class="num">7.50</td><td class="num">7.80</td><td class="num">4.67</td><td class="num">7</td><td>0 / 3</td></tr>
-        <tr><td><strong>6</strong></td><td><strong>Shelah</strong> (<a href="https://arxiv.org/abs/0711.3030">arXiv</a>)</td><td class="num">13</td><td class="num">4.33</td><td class="num">4.67</td><td class="num">6.00</td><td class="num">8.50</td><td class="num">4.17</td><td class="num">5.53</td><td class="num">6.00</td><td class="num">3</td><td>0 / 3</td></tr>
+        <tr class="winner"><td><strong>1</strong></td><td><strong>Opus</strong> (<a href="pdfs/opus.pdf">PDF</a>)</td><td class="num">33</td><td class="num">8.83</td><td class="num"><strong>9.17</strong></td><td class="num">8.67</td><td class="num">8.83</td><td class="num"><strong>9.00</strong></td><td class="num"><strong>8.90</strong></td><td class="num"><strong>2.00</strong></td><td class="num"><strong>15</strong></td><td>1/3 (Opus)</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Astra</strong> (<a href="pdfs/astra.pdf">PDF</a>)</td><td class="num">33</td><td class="num">7.50</td><td class="num">8.17</td><td class="num"><strong>9.00</strong></td><td class="num"><strong>9.83</strong></td><td class="num">8.50</td><td class="num">8.60</td><td class="num">2.33</td><td class="num">14</td><td><strong>2/3</strong> (Astra, Neon)</td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Fable</strong> (<a href="pdfs/fable.pdf">PDF</a>)</td><td class="num">34</td><td class="num"><strong>9.17</strong></td><td class="num">9.00</td><td class="num">8.50</td><td class="num">7.83</td><td class="num">8.50</td><td class="num">8.60</td><td class="num">2.67</td><td class="num">13</td><td>0/3</td></tr>
+        <tr><td><strong>4</strong></td><td><strong>Carbon</strong> (<a href="pdfs/carbon.pdf">PDF</a>)</td><td class="num">52</td><td class="num">7.50</td><td class="num">8.50</td><td class="num">8.50</td><td class="num">9.17</td><td class="num">8.33</td><td class="num">8.40</td><td class="num">3.33</td><td class="num">11</td><td>0/3</td></tr>
+        <tr><td><strong>5</strong></td><td><strong>Neon</strong> (<a href="pdfs/neon.pdf">PDF</a>)</td><td class="num">34</td><td class="num">8.33</td><td class="num">8.17</td><td class="num">7.50</td><td class="num">7.50</td><td class="num">7.50</td><td class="num">7.80</td><td class="num">4.67</td><td class="num">7</td><td>0/3</td></tr>
+        <tr><td><strong>6</strong></td><td><strong>Shelah</strong> (<a href="https://arxiv.org/abs/0711.3030">arXiv</a>)</td><td class="num">13</td><td class="num">4.33</td><td class="num">4.67</td><td class="num">6.00</td><td class="num">8.50</td><td class="num">4.17</td><td class="num">5.53</td><td class="num">6.00</td><td class="num">3</td><td>0/3</td></tr>
       </tbody>
     </table>
   </div>
@@ -101,15 +101,15 @@
   <h2 id="round1">Round 1: Initial Four-Paper Benchmark (3-Judge Panel)</h2>
   <p>Initial blind comparison prior to adding Carbon and Opus.</p>
   <div class="scroll">
-    <table>
+    <table class="scores-table">
       <thead>
-        <tr><th>Rank</th><th>Manuscript</th><th class="num">Readability</th><th class="num">Math Clarity</th><th class="num">Correctness</th><th class="num">Math Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Avg Rank</th><th class="num">Borda</th><th>#1 Grad Votes</th></tr>
+        <tr><th>Rank</th><th>Manuscript</th><th class="num">Pages</th><th class="num">Read.</th><th class="num">Clarity</th><th class="num">Correct.</th><th class="num">Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Avg Rank</th><th class="num">Borda</th><th>#1 Votes</th></tr>
       </thead>
       <tbody>
-        <tr class="winner"><td><strong>1</strong></td><td><strong>Fable</strong></td><td class="num"><strong>9.17</strong></td><td class="num"><strong>9.50</strong></td><td class="num">8.83</td><td class="num">8.50</td><td class="num"><strong>9.33</strong></td><td class="num"><strong>9.07</strong></td><td class="num"><strong>1.33</strong></td><td class="num"><strong>11</strong></td><td><strong>2 / 3</strong> (Opus, Neon)</td></tr>
-        <tr><td><strong>2</strong></td><td><strong>Astra</strong></td><td class="num">7.50</td><td class="num">8.00</td><td class="num"><strong>9.00</strong></td><td class="num"><strong>10.00</strong></td><td class="num">8.33</td><td class="num">8.57</td><td class="num">2.00</td><td class="num">9</td><td>1 / 3 (Astra)</td></tr>
-        <tr><td><strong>3</strong></td><td><strong>Neon</strong></td><td class="num">8.50</td><td class="num">8.67</td><td class="num">8.17</td><td class="num">8.17</td><td class="num">8.50</td><td class="num">8.40</td><td class="num">2.67</td><td class="num">7</td><td>0 / 3</td></tr>
-        <tr><td><strong>4</strong></td><td><strong>Shelah</strong></td><td class="num">4.17</td><td class="num">4.33</td><td class="num">5.33</td><td class="num">8.17</td><td class="num">4.17</td><td class="num">5.23</td><td class="num">4.00</td><td class="num">3</td><td>0 / 3</td></tr>
+        <tr class="winner"><td><strong>1</strong></td><td><strong>Fable</strong> (<a href="pdfs/fable.pdf">PDF</a>)</td><td class="num">34</td><td class="num"><strong>9.17</strong></td><td class="num"><strong>9.50</strong></td><td class="num">8.83</td><td class="num">8.50</td><td class="num"><strong>9.33</strong></td><td class="num"><strong>9.07</strong></td><td class="num"><strong>1.33</strong></td><td class="num"><strong>11</strong></td><td><strong>2/3</strong> (Opus, Neon)</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Astra</strong> (<a href="pdfs/astra.pdf">PDF</a>)</td><td class="num">33</td><td class="num">7.50</td><td class="num">8.00</td><td class="num"><strong>9.00</strong></td><td class="num"><strong>10.00</strong></td><td class="num">8.33</td><td class="num">8.57</td><td class="num">2.00</td><td class="num">9</td><td>1/3 (Astra)</td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Neon</strong> (<a href="pdfs/neon.pdf">PDF</a>)</td><td class="num">34</td><td class="num">8.50</td><td class="num">8.67</td><td class="num">8.17</td><td class="num">8.17</td><td class="num">8.50</td><td class="num">8.40</td><td class="num">2.67</td><td class="num">7</td><td>0/3</td></tr>
+        <tr><td><strong>4</strong></td><td><strong>Shelah</strong> (<a href="https://arxiv.org/abs/0711.3030">arXiv</a>)</td><td class="num">13</td><td class="num">4.17</td><td class="num">4.33</td><td class="num">5.33</td><td class="num">8.17</td><td class="num">4.17</td><td class="num">5.23</td><td class="num">4.00</td><td class="num">3</td><td>0/3</td></tr>
       </tbody>
     </table>
   </div>
