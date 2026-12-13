@@ -2,7 +2,7 @@
 
 ## 1. Setup & Methodology
 
-Six manuscripts in `docs/pdfs/`—Shelah's original paper plus five independent rewrites—were evaluated blindly by the same three judges:
+Six manuscripts—five independent AI rewrites in `docs/pdfs/` plus Shelah's original paper on arXiv—were evaluated blindly by the same three judges:
 
 - **Judges:**
   1. **Claude Opus 5.5 (High)** (`claude --model opus --effort high`; note: inline `--settings` advisor override was ignored by CLI validation)

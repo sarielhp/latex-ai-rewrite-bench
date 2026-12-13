@@ -86,10 +86,28 @@ pre {
 }
 pre.transcript {
   white-space: pre;
-  overflow-x: auto;
+  overflow: auto;
+  max-height: 72vh;
   font-size: .8rem;
   line-height: 1.48;
   max-width: 100%;
+}
+.chart-box {
+  margin: 1.35rem 0 1.8rem;
+  padding: 1rem 1.1rem .8rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+.chart-box svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.chart-caption {
+  margin: .55rem 0 0;
+  font-size: .84rem;
+  color: var(--muted);
 }
 .toc-bar {
   display: flex;
@@ -127,43 +145,7 @@ code {
   padding: .08em .3em;
   border-radius: 3px;
 }
-pre pre.transcript {
-  white-space: pre;
-  overflow-x: auto;
-  font-size: .8rem;
-  line-height: 1.48;
-  max-width: 100%;
-}
-.toc-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .45rem .7rem;
-  margin: 1rem 0 1.4rem;
-}
-.toc-bar a {
-  display: inline-block;
-  padding: .3rem .72rem;
-  font-size: .86rem;
-  font-weight: 600;
-  text-decoration: none;
-  background: var(--panel);
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-}
-.toc-bar a:hover {
-  border-color: var(--accent);
-  background: var(--raised);
-}
-.blind-key {
-  font-size: .88rem;
-  color: var(--muted);
-  margin: -.35rem 0 1rem;
-  padding: .5rem .8rem;
-  background: var(--panel);
-  border-left: 3px solid var(--rule);
-  border-radius: 3px;
-}
-code { background: none; padding: 0; font-size: inherit; }
+pre code { background: none; padding: 0; font-size: inherit; }
 
 .note, .important, .winner-box {
   max-width: 84ch;

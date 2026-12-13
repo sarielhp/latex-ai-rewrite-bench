@@ -47,6 +47,6 @@ Each judge also produced a **strict overall ranking (no ties)**, a single gradua
 ## 4. Methodological Caveats
 
 1. **Confirmation turns on `"anything else?"`:** When asked `"anything else?"`, Carbon and Neon acted immediately, whereas Opus and Astra paused to present prioritized checklists and ask confirmation; brief confirmation turns instructed them to execute their proposed audits/fixes.
-2. **Claude CLI advisor setting:** In the external `claude` CLI runs (both Stage 2 rewrites and Rounds 2–3 Opus judging), passing `--settings '{"advisorModel":null}'` emitted a schema validation warning (expecting a string) and was ignored, leaving the local CLI's configured `advisorModel` active during those runs.
+2. **Claude CLI advisor setting:** In the external `claude` CLI runs (both Stage 1–2 Opus rewrites and Rounds 2–3 Opus judging), passing `--settings '{"advisorModel":null}'` emitted a schema validation warning (expecting a string) and was ignored, leaving the local CLI's configured `advisorModel` active during those runs.
 3. **Single-paper benchmark ($n=1$):** All rewrites target one dense combinatorial set theory / forcing paper; conclusions about model rankings may vary on other mathematical subfields.
 4. **Single-judge Round 4 control:** Round 4 (`astra-by-astra` control arm) was judged solely by Neon to avoid tripling review cost after Rounds 1–3 established Neon's calibration and low self-bias.

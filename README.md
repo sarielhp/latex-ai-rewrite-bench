@@ -17,7 +17,7 @@ This repository is the full-paper sequel to the **[LaTeX Proof Editing Benchmark
 - **Blind panels need multiple families.** Even blinded, Astra showed **+1.10 to +1.20** self-preference; Opus had ~0 mean delta yet ranked Claude siblings #1/#2 in Round 2; Neon ranged from −0.30 to +0.45.
 - **Practical recipe:** Run a 3-pass rewrite with your deepest reasoning model, run a fresh-context second pass to audit and modularize, then use a second model family specifically for citation audits, notation hygiene, and diagrams.
 
-Read the full analysis in **[LESSONS.md](LESSONS.md)**, inspect all score tables on **[Rankings](https://sarielhp.github.io/latex-ai-rewrite-bench/rankings.html)**, or browse the raw blind referee transcripts in **[reviews/](reviews/)**.
+Read the full analysis in **[LESSONS.md](LESSONS.md)**, inspect all score tables on **[Rankings](https://sarielhp.github.io/latex-ai-rewrite-bench/rankings.html)** ([raw JSON](data/scores.json)), or browse the raw blind referee transcripts in **[reviews/](reviews/)**.
 
 ## Credits & License
 

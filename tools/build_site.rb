@@ -3,13 +3,17 @@
 
 require "cgi"
 require "fileutils"
+require "json"
 
-REPO_ROOT = File.expand_path("..", __dir__)
-DOCS_DIR  = File.join(REPO_ROOT, "docs")
-GH_REPO   = "https://github.com/sarielhp/latex-ai-rewrite-bench"
-PREV_SITE = "https://sarielhp.github.io/latex-proof-edit-bench/"
-ARXIV_URL = "https://arxiv.org/abs/0711.3030"
-PAMS_DOI  = "https://doi.org/10.1090/S0002-9939-10-10254-8"
+REPO_ROOT  = File.expand_path("..", __dir__)
+DOCS_DIR   = File.join(REPO_ROOT, "docs")
+SITE_URL   = "https://sarielhp.github.io/latex-ai-rewrite-bench"
+GH_REPO    = "https://github.com/sarielhp/latex-ai-rewrite-bench"
+PREV_SITE  = "https://sarielhp.github.io/latex-proof-edit-bench/"
+ARXIV_URL  = "https://arxiv.org/abs/0711.3030"
+PAMS_DOI   = "https://doi.org/10.1090/S0002-9939-10-10254-8"
+
+SCORES_DATA = JSON.parse(File.read(File.join(REPO_ROOT, "data/scores.json")))
 
 NAV_ITEMS = [
   ["index.html",       "Overview"],
@@ -25,12 +29,163 @@ def h(str)
   CGI.escapeHTML(str.to_s)
 end
 
-def page_shell(filename, title, body_html)
+def verify_scores_data!
+  criteria = SCORES_DATA.fetch("criteria")
+  expected_means = {
+    "round1" => { "fable" => 9.07, "astra" => 8.57, "neon" => 8.40, "shelah" => 5.23 },
+    "round2" => { "opus" => 8.90, "astra" => 8.60, "fable" => 8.60, "carbon" => 8.40, "neon" => 7.80, "shelah" => 5.53 },
+    "round3" => { "astra-by-opus" => 9.13, "astra-by-neon" => 8.60, "astra" => 7.70 },
+    "round4" => { "astra-by-astra" => 9.10, "astra-by-opus" => 8.80, "astra-by-neon" => 8.00, "astra" => 7.10 }
+  }
+  SCORES_DATA.fetch("rounds").each do |round|
+    rid = round.fetch("id")
+    round.fetch("manuscripts").each do |ms|
+      vals = ms.fetch("scores").values.flat_map { |sc| criteria.map { |c| sc.fetch(c) } }
+      mean = (vals.sum / vals.size.to_f).round(2)
+      exp  = expected_means.fetch(rid).fetch(ms.fetch("id"))
+      raise "Score mismatch #{rid}/#{ms['id']}: got #{mean}, expected #{exp}" unless (mean - exp).abs < 1e-6
+    end
+  end
+end
+
+def render_tradeoff_svg
+  r2 = SCORES_DATA.fetch("rounds").find { |r| r["id"] == "round2" }
+  r4 = SCORES_DATA.fetch("rounds").find { |r| r["id"] == "round4" }
+
+  # Panel 1 (left): Round 2 3-Judge Mean — Readability (4..10) vs Math Depth (7..10.2)
+  p1_x = ->(v) { 68.0 + ((v - 4.0) / 6.0) * 370.0 }
+  p1_y = ->(v) { 268.0 - ((v - 7.0) / 3.2) * 204.0 }
+
+  p1_offsets = {
+    "shelah" => [10, 4, "start"],
+    "astra"  => [-10, 4, "end"],
+    "carbon" => [-10, 4, "end"],
+    "neon"   => [-10, 14, "end"],
+    "opus"   => [10, -4, "start"],
+    "fable"  => [-10, -8, "end"]
+  }
+
+  p1_grid = [4, 6, 8, 10].map do |xv|
+    x = p1_x.call(xv).round(1)
+    %(<line x1="#{x}" y1="64" x2="#{x}" y2="268" stroke="#26373b" stroke-width="1"/>) +
+      %(<text x="#{x}" y="286" text-anchor="middle" fill="#a6b7b8" font-size="11">#{xv}</text>)
+  end.join("\n    ")
+
+  p1_ygrid = [7, 8, 9, 10].map do |yv|
+    y = p1_y.call(yv).round(1)
+    %(<line x1="68" y1="#{y}" x2="438" y2="#{y}" stroke="#26373b" stroke-width="1"/>) +
+      %(<text x="58" y="#{(y + 4).round(1)}" text-anchor="end" fill="#a6b7b8" font-size="11">#{yv}</text>)
+  end.join("\n    ")
+
+  p1_pts = r2.fetch("manuscripts").map do |ms|
+    read_m  = ms["scores"].values.sum { |s| s["readability"] } / 3.0
+    depth_m = ms["scores"].values.sum { |s| s["depth"] } / 3.0
+    cx = p1_x.call(read_m).round(1)
+    cy = p1_y.call(depth_m).round(1)
+    dx, dy, anchor = p1_offsets.fetch(ms["id"])
+    fill = case ms["id"]
+           when "opus" then "#7ce0ca"
+           when "astra" then "#ffbc8a"
+           when "shelah" then "#7f9294"
+           else "#d7e3e2"
+           end
+    label = "#{ms['label']} (#{ms['pages']}p)"
+    <<~SVG.chomp
+      <circle cx="#{cx}" cy="#{cy}" r="#{ms['id'] == 'opus' || ms['id'] == 'astra' ? 6 : 4.8}" fill="#{fill}" stroke="#101618" stroke-width="1.5"/>
+      <text x="#{(cx + dx).round(1)}" y="#{(cy + dy).round(1)}" text-anchor="#{anchor}" fill="#{fill}" font-size="11.5" font-weight="#{ms['id'] == 'opus' || ms['id'] == 'astra' ? '700' : '500'}">#{h(label)}</text>
+    SVG
+  end.join("\n    ")
+
+  # Panel 2 (right): Round 4 Neon Control — Readability (6..10) vs Rigor = Mean(Correctness, Depth) (7.5..10.0)
+  p2_x = ->(v) { 548.0 + ((v - 6.0) / 4.0) * 370.0 }
+  p2_y = ->(v) { 268.0 - ((v - 7.5) / 2.5) * 204.0 }
+
+  p2_grid = [6, 7, 8, 9, 10].map do |xv|
+    x = p2_x.call(xv).round(1)
+    %(<line x1="#{x}" y1="64" x2="#{x}" y2="268" stroke="#26373b" stroke-width="1"/>) +
+      %(<text x="#{x}" y="286" text-anchor="middle" fill="#a6b7b8" font-size="11">#{xv}</text>)
+  end.join("\n    ")
+
+  p2_ygrid = [7.5, 8.0, 8.5, 9.0, 9.5, 10.0].map do |yv|
+    y = p2_y.call(yv).round(1)
+    %(<line x1="548" y1="#{y}" x2="918" y2="#{y}" stroke="#26373b" stroke-width="1"/>) +
+      %(<text x="538" y="#{(y + 4).round(1)}" text-anchor="end" fill="#a6b7b8" font-size="11">#{format('%.1f', yv)}</text>)
+  end.join("\n    ")
+
+  r4_coords = r4.fetch("manuscripts").each_with_object({}) do |ms, acc|
+    sc = ms["scores"]["Neon"]
+    rigor = (sc["correctness"] + sc["depth"]) / 2.0
+    acc[ms["id"]] = [p2_x.call(sc["readability"]).round(1), p2_y.call(rigor).round(1), ms]
+  end
+
+  ox, oy, = r4_coords.fetch("astra")
+  p2_arrows = %w[astra-by-astra astra-by-opus astra-by-neon].map do |tid|
+    tx, ty, = r4_coords.fetch(tid)
+    color = tid == "astra-by-astra" ? "#7ce0ca" : (tid == "astra-by-opus" ? "#ffbc8a" : "#89a3a6")
+    %(<line x1="#{ox}" y1="#{oy}" x2="#{tx}" y2="#{ty}" stroke="#{color}" stroke-width="#{tid == 'astra-by-astra' ? 2.2 : 1.6}" stroke-dasharray="5,4" opacity="0.85"/>)
+  end.join("\n    ")
+
+  p2_offsets = {
+    "astra"          => [10, 18, "start"],
+    "astra-by-neon"  => [0, 20, "middle"],
+    "astra-by-opus"  => [-10, -10, "end"],
+    "astra-by-astra" => [-12, -10, "end"]
+  }
+
+  p2_pts = r4_coords.map do |id, (cx, cy, ms)|
+    dx, dy, anchor = p2_offsets.fetch(id)
+    fill = case id
+           when "astra-by-astra" then "#7ce0ca"
+           when "astra-by-opus"  then "#ffbc8a"
+           when "astra"          then "#9ab0b2"
+           else "#d7e3e2"
+           end
+    ring = id == "astra-by-astra" ? %(<circle cx="#{cx}" cy="#{cy}" r="11" fill="none" stroke="#7ce0ca" stroke-width="1.5" opacity="0.6"/>) : ""
+    label = "#{ms['label']} (#{ms['pages']}p)"
+    <<~SVG.chomp
+      #{ring}
+      <circle cx="#{cx}" cy="#{cy}" r="#{id == 'astra-by-astra' ? 6.5 : 5.2}" fill="#{fill}" stroke="#101618" stroke-width="1.5"/>
+      <text x="#{(cx + dx).round(1)}" y="#{(cy + dy).round(1)}" text-anchor="#{anchor}" fill="#{fill}" font-size="11.5" font-weight="#{id == 'astra-by-astra' || id == 'astra-by-opus' ? '700' : '500'}">#{h(label)}</text>
+    SVG
+  end.join("\n    ")
+
+  <<~HTML
+    <div class="chart-box">
+      <svg viewBox="0 0 960 326" role="img" aria-label="Readability versus Mathematical Depth and Rigor across Stage 1 and Stage 2">
+        <rect x="0" y="0" width="960" height="326" fill="#192225" rx="4"/>
+        <!-- Left Panel -->
+        <text x="253" y="28" text-anchor="middle" fill="#f9f6ec" font-family="Spectral, Georgia, serif" font-size="14.5" font-weight="600">Stage 1: Readability vs. Depth (Round 2, 3-Judge Mean)</text>
+        <text x="253" y="47" text-anchor="middle" fill="#a6b7b8" font-size="11.5">Depth hurts readability in a single pass (Astra 9.83 depth, 7.50 read.)</text>
+        #{p1_grid}
+        #{p1_ygrid}
+        <rect x="68" y="64" width="370" height="204" fill="none" stroke="#36474b" stroke-width="1.2"/>
+        #{p1_pts}
+        <text x="253" y="312" text-anchor="middle" fill="#a6b7b8" font-size="12">Readability (0&ndash;10)</text>
+        <text x="22" y="166" text-anchor="middle" fill="#a6b7b8" font-size="12" transform="rotate(-90 22 166)">Math Depth (0&ndash;10)</text>
+
+        <!-- Right Panel -->
+        <text x="733" y="28" text-anchor="middle" fill="#f9f6ec" font-family="Spectral, Georgia, serif" font-size="14.5" font-weight="600">Stage 2 Control: Breaking the Trade-off (Round 4, Neon)</text>
+        <text x="733" y="47" text-anchor="middle" fill="#a6b7b8" font-size="11.5">Second-pass rewriting jumps +2.0 to +3.0 in readability without losing rigor</text>
+        #{p2_grid}
+        #{p2_ygrid}
+        <rect x="548" y="64" width="370" height="204" fill="none" stroke="#36474b" stroke-width="1.2"/>
+        #{p2_arrows}
+        #{p2_pts}
+        <text x="733" y="312" text-anchor="middle" fill="#a6b7b8" font-size="12">Readability (0&ndash;10)</text>
+        <text x="500" y="166" text-anchor="middle" fill="#a6b7b8" font-size="12" transform="rotate(-90 500 166)">Mean(Correctness, Depth)</text>
+      </svg>
+      <p class="chart-caption">Plotted directly from <a href="#{GH_REPO}/blob/main/data/scores.json"><code>data/scores.json</code></a>. Each panel uses a single blind rubric (left: Round&nbsp;2 3-judge panel; right: Round&nbsp;4 4-way Neon control) with no cross-round score mixing.</p>
+    </div>
+  HTML
+end
+
+def page_shell(filename, title, description, body_html)
   nav_links = NAV_ITEMS.map do |href, label|
     current = (href == filename) ? ' aria-current="page"' : ""
     %(<a href="#{href}"#{current}>#{h(label)}</a>)
   end
   nav_links << %(<a href="#{GH_REPO}">GitHub &#8599;</a>)
+  canonical = filename == "index.html" ? "#{SITE_URL}/" : "#{SITE_URL}/#{filename}"
 
   <<~HTML
     <!doctype html>
@@ -39,7 +194,13 @@ def page_shell(filename, title, body_html)
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       <title>#{h(title)} &middot; LaTeX AI Rewrite Benchmark</title>
+      <meta name="description" content="#{h(description)}">
+      <meta property="og:title" content="#{h(title)} · LaTeX AI Rewrite Benchmark">
+      <meta property="og:description" content="#{h(description)}">
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="#{canonical}">
       <meta name="color-scheme" content="dark">
+      <link rel="icon" type="image/svg+xml" href="favicon.svg">
       <link href="style.css" rel="stylesheet">
     </head>
     <body>
@@ -135,7 +296,8 @@ def build_rankings
   <<~HTML
     <article>
       <h1>Rankings &amp; Blind Review Tables</h1>
-      <p>Every manuscript was anonymized under shuffled blind IDs and scored 0&ndash;10 across five equally weighted dimensions (<strong>Readability</strong>, <strong>Mathematical Clarity</strong>, <strong>Correctness</strong>, <strong>Mathematical Depth</strong>, and <strong>Grad Student Recommendation</strong>) plus a strict no-ties ranking. See <a href="reviews.html">Blind Reviews</a> for every raw transcript.</p>
+      <p>Every manuscript was anonymized under shuffled blind IDs and scored 0&ndash;10 across five equally weighted dimensions (<strong>Readability</strong>, <strong>Mathematical Clarity</strong>, <strong>Correctness</strong>, <strong>Mathematical Depth</strong>, and <strong>Grad Student Recommendation</strong>) plus a strict no-ties ranking. Download machine-readable scores in <a href="#{GH_REPO}/blob/main/data/scores.json"><code>data/scores.json</code> &#8599;</a> or read every raw transcript on <a href="reviews.html">Blind Reviews</a>.</p>
+      #{render_tradeoff_svg}
 
       <h2 id="round4">Round 4 (Final Control Arm): Four Astra Versions (Neon Judge)</h2>
       <p>To test whether Round&nbsp;3&rsquo;s jump came from cross-family handoff or simply a fresh second-pass rewrite, we ran <strong>GPT-6.3 Astra (High)</strong> on its own 33-page draft (3 passes, 47 pp.) and had <strong>Neon</strong> (lowest self-bias judge across Rounds&nbsp;1&ndash;3: 0.00, &minus;0.30, +0.45 self-delta; ranking its own Astra&nbsp;&rarr;&nbsp;Neon rewrite 3rd here) evaluate all four Astra versions blindly.</p>
@@ -633,18 +795,20 @@ def build_reviews
   HTML
 end
 
+verify_scores_data!
+
 pages = {
-  "index.html"       => ["Overview",          build_index],
-  "rankings.html"    => ["Rankings",          build_rankings],
-  "manuscripts.html" => ["PDFs & LaTeX",      build_manuscripts],
-  "errata.html"      => ["Errata Audit",      build_errata],
-  "lessons.html"     => ["Lessons Learned",   build_lessons],
-  "workflow.html"    => ["Prompt & Workflow", build_workflow],
-  "reviews.html"     => ["Blind Reviews",     build_reviews]
+  "index.html"       => ["Overview",          "Can frontier AI models verify and rewrite Shelah's Diamonds into a graduate-readable monograph? 8 AI rewrites, 5 models, 4 blind evaluation rounds.", build_index],
+  "rankings.html"    => ["Rankings",          "All four blind evaluation round score tables, Readability vs. Depth trade-off charts, and self-preference bias measurements.", build_rankings],
+  "manuscripts.html" => ["PDFs & LaTeX",      "Direct PDF downloads and full LaTeX, Julia, and Ipe sources for all eight AI-generated monographs of Shelah's Diamonds.", build_manuscripts],
+  "errata.html"      => ["Errata Audit",      "Cross-model audit matrix covering four published errata in Shelah [Sh:922] and subtle forcing bugs uncovered in Stage 2.", build_errata],
+  "lessons.html"     => ["Lessons Learned",   "Empirical findings across two rewrite stages and four blind rounds: second-pass auditing, the 'anything else?' effect, depth vs. readability, and blind judging bias.", build_lessons],
+  "workflow.html"    => ["Prompt & Workflow", "Exact prompt.md, multi-pass 'anything else?' rewrite workflow, blind review protocol, and methodological caveats.", build_workflow],
+  "reviews.html"     => ["Blind Reviews",     "All 10 verbatim blind referee reports by Claude Opus, GPT Astra, and Gemini Neon across all four evaluation rounds.", build_reviews]
 }
 
-pages.each do |filename, (title, body)|
-  File.write(File.join(DOCS_DIR, filename), page_shell(filename, title, body))
+pages.each do |filename, (title, desc, body)|
+  File.write(File.join(DOCS_DIR, filename), page_shell(filename, title, desc, body))
 end
 
-puts "Built #{pages.size} HTML pages in #{DOCS_DIR}"
+puts "Verified scores.json and built #{pages.size} HTML pages in #{DOCS_DIR}"

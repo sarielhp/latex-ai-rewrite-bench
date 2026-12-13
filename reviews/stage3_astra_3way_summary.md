@@ -58,7 +58,7 @@ Notably, **Opus's rewrite actually scored higher with external judges (9.15) tha
 
 **Resoundingly yes.** All three judges unanimously agreed that expanding Astra's compressed 33-page research draft into a modular 63–68 page monograph was **not bloat**—it unlocked Astra's 10/10 forcing constructions (uniformization on $S^{\omega_2}_{\omega_1}$, club-shooting preparation, and the Mahlo/Mitchell refutation) for graduate students while actually uncovering and fixing real technical gaps.
 
-### 3.1 Why Opus's Rewrite (`astra_opus.pdf`, 68 pp.) Won Unanimously (1st on All 3 Ballots)
+### 3.1 Why Opus's Rewrite (`astra-by-opus.pdf`, 68 pp.) Won Unanimously (1st on All 3 Ballots)
 - **Highest Correctness (9.33) & Math Clarity (9.17):**
   - Only version to prove **both directions** of the Projection/Quotient Lemma (forward genericity Lemma 7.13(b) + lifting generics Lemma 15.8), filling a real gap in both Astra original and Neon's rewrite.
   - Caught that Rinot's Theorem 1.12 / Shelah (1984) states **$\chi$-distributivity** rather than "$<\chi^+$-sequence preservation", and explicitly derived the preservation of $\lambda = \chi^+$ and $\mathcal{P}(\chi)$ from $\chi$'s singularity (Fact 8.4 / Thm. 8.5).
@@ -66,7 +66,7 @@ Notably, **Opus's rewrite actually scored higher with external judges (9.15) tha
   - Best architectural scaffolding: Section 1.4 dependency DAG (Fig. 1), *Idea* overview paragraphs, 9 crisp Julia/Ipe figures, named claims splitting every hard forcing proof, and a scholarly audit distinguishing `(checked)` vs. `(inherited)` items.
 - **Main Drawback (caught by all 3 judges):** Unnecessarily added **GCH** to the main statement of Theorem 8.5 (general-filter counterexample), even though it proved the GCH-free collapse right above it in Lemma 8.1 and noted in Remark 8.6(c) that GCH isn't needed—costing it 0.5–1.0 points on Mathematical Depth (9.00 vs. Neon's 9.33 and Astra's 9.67).
 
-### 3.2 Why Neon's Rewrite (`astra_neon.pdf`, 63 pp.) Took a Clear 2nd (2nd on All 3 Ballots)
+### 3.2 Why Neon's Rewrite (`astra-by-neon.pdf`, 63 pp.) Took a Clear 2nd (2nd on All 3 Ballots)
 - **Strengths over both Astra and Opus:**
   - **Preserved full GCH-free Depth (9.33)** in Theorem 5.2 (general-filter counterexample) and achieved a genuine simplification of the exact Cohen criterion (Theorem 6.6 via raw binary strings $^{<\lambda}2$ instead of parity of block-coded functions) plus dropped a redundant preservation hypothesis in Lemma 5.4(ii).
   - Strongest single-chapter macro-organization (8 cohesive chapters vs. Opus's 16 shorter sections), spotless notation disambiguation, 8 clean Julia/Ipe figures, and independently caught and fixed Astra's Mitchell two-condition lifting bug (defaulting to $\emptyset$ off $r_0$).

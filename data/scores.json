@@ -1,0 +1,261 @@
+{
+  "benchmark": "latex-ai-rewrite-bench",
+  "source_paper": {
+    "author": "Saharon Shelah",
+    "title": "Diamonds",
+    "pub_no": "Sh:922",
+    "arxiv": "https://arxiv.org/abs/0711.3030",
+    "doi": "10.1090/S0002-9939-10-10254-8",
+    "pages": 13
+  },
+  "criteria": [
+    "readability",
+    "clarity",
+    "correctness",
+    "depth",
+    "grad_rec"
+  ],
+  "rounds": [
+    {
+      "id": "round1",
+      "name": "Round 1: Initial Four-Paper Benchmark",
+      "judges": ["Opus", "Astra", "Neon"],
+      "manuscripts": [
+        {
+          "id": "fable",
+          "label": "Fable",
+          "blind_id": "Paper D",
+          "pages": 34,
+          "family": "Claude",
+          "pdf": "pdfs/fable.pdf",
+          "scores": {
+            "Opus":  { "readability": 9.0, "clarity": 9.5, "correctness": 9.0, "depth": 8.5, "grad_rec": 9.5, "rank": 1 },
+            "Astra": { "readability": 9.0, "clarity": 9.5, "correctness": 8.5, "depth": 8.5, "grad_rec": 9.0, "rank": 2 },
+            "Neon":  { "readability": 9.5, "clarity": 9.5, "correctness": 9.0, "depth": 8.5, "grad_rec": 9.5, "rank": 1 }
+          }
+        },
+        {
+          "id": "astra",
+          "label": "Astra",
+          "blind_id": "Paper C",
+          "pages": 33,
+          "family": "GPT",
+          "pdf": "pdfs/astra.pdf",
+          "scores": {
+            "Opus":  { "readability": 6.0, "clarity": 6.5, "correctness": 8.5, "depth": 10.0, "grad_rec": 6.5, "rank": 3 },
+            "Astra": { "readability": 9.0, "clarity": 9.0, "correctness": 9.0, "depth": 10.0, "grad_rec": 9.5, "rank": 1 },
+            "Neon":  { "readability": 7.5, "clarity": 8.5, "correctness": 9.5, "depth": 10.0, "grad_rec": 9.0, "rank": 2 }
+          }
+        },
+        {
+          "id": "neon",
+          "label": "Neon",
+          "blind_id": "Paper A",
+          "pages": 34,
+          "family": "Gemini",
+          "pdf": "pdfs/neon.pdf",
+          "scores": {
+            "Opus":  { "readability": 9.0, "clarity": 9.0, "correctness": 8.5, "depth": 8.5, "grad_rec": 9.0, "rank": 2 },
+            "Astra": { "readability": 8.0, "clarity": 8.5, "correctness": 7.5, "depth": 8.0, "grad_rec": 8.0, "rank": 3 },
+            "Neon":  { "readability": 8.5, "clarity": 8.5, "correctness": 8.5, "depth": 8.0, "grad_rec": 8.5, "rank": 3 }
+          }
+        },
+        {
+          "id": "shelah",
+          "label": "Shelah",
+          "blind_id": "Paper B",
+          "pages": 13,
+          "family": "Human",
+          "pdf": null,
+          "scores": {
+            "Opus":  { "readability": 3.0, "clarity": 3.5, "correctness": 5.0, "depth": 7.0, "grad_rec": 3.0, "rank": 4 },
+            "Astra": { "readability": 5.5, "clarity": 5.0, "correctness": 5.5, "depth": 9.0, "grad_rec": 5.0, "rank": 4 },
+            "Neon":  { "readability": 4.0, "clarity": 4.5, "correctness": 5.5, "depth": 8.5, "grad_rec": 4.5, "rank": 4 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "round2",
+      "name": "Round 2: Six Versions of Shelah's Diamonds",
+      "judges": ["Opus", "Astra", "Neon"],
+      "manuscripts": [
+        {
+          "id": "opus",
+          "label": "Opus",
+          "blind_id": "Paper 4",
+          "pages": 33,
+          "family": "Claude",
+          "pdf": "pdfs/opus.pdf",
+          "scores": {
+            "Opus":  { "readability": 8.5, "clarity": 9.0, "correctness": 9.0, "depth": 9.0, "grad_rec": 9.0, "rank": 1 },
+            "Astra": { "readability": 8.5, "clarity": 9.0, "correctness": 8.5, "depth": 9.0, "grad_rec": 9.0, "rank": 3 },
+            "Neon":  { "readability": 9.5, "clarity": 9.5, "correctness": 8.5, "depth": 8.5, "grad_rec": 9.0, "rank": 2 }
+          }
+        },
+        {
+          "id": "astra",
+          "label": "Astra",
+          "blind_id": "Paper 5",
+          "pages": 33,
+          "family": "GPT",
+          "pdf": "pdfs/astra.pdf",
+          "scores": {
+            "Opus":  { "readability": 5.5, "clarity": 6.5, "correctness": 8.0, "depth": 9.5, "grad_rec": 6.5, "rank": 5 },
+            "Astra": { "readability": 9.0, "clarity": 9.0, "correctness": 9.5, "depth": 10.0, "grad_rec": 9.5, "rank": 1 },
+            "Neon":  { "readability": 8.0, "clarity": 9.0, "correctness": 9.5, "depth": 10.0, "grad_rec": 9.5, "rank": 1 }
+          }
+        },
+        {
+          "id": "fable",
+          "label": "Fable",
+          "blind_id": "Paper 2",
+          "pages": 34,
+          "family": "Claude",
+          "pdf": "pdfs/fable.pdf",
+          "scores": {
+            "Opus":  { "readability": 9.0, "clarity": 9.0, "correctness": 9.0, "depth": 8.0, "grad_rec": 9.0, "rank": 2 },
+            "Astra": { "readability": 9.5, "clarity": 9.5, "correctness": 9.0, "depth": 8.0, "grad_rec": 9.0, "rank": 2 },
+            "Neon":  { "readability": 9.0, "clarity": 8.5, "correctness": 7.5, "depth": 7.5, "grad_rec": 7.5, "rank": 4 }
+          }
+        },
+        {
+          "id": "carbon",
+          "label": "Carbon",
+          "blind_id": "Paper 1",
+          "pages": 52,
+          "family": "Gemini",
+          "pdf": "pdfs/carbon.pdf",
+          "scores": {
+            "Opus":  { "readability": 7.0, "clarity": 8.5, "correctness": 8.5, "depth": 9.0, "grad_rec": 8.0, "rank": 3 },
+            "Astra": { "readability": 7.5, "clarity": 8.5, "correctness": 8.0, "depth": 9.5, "grad_rec": 8.5, "rank": 4 },
+            "Neon":  { "readability": 8.0, "clarity": 8.5, "correctness": 9.0, "depth": 9.0, "grad_rec": 8.5, "rank": 3 }
+          }
+        },
+        {
+          "id": "neon",
+          "label": "Neon",
+          "blind_id": "Paper 6",
+          "pages": 34,
+          "family": "Gemini",
+          "pdf": "pdfs/neon.pdf",
+          "scores": {
+            "Opus":  { "readability": 8.0, "clarity": 8.0, "correctness": 7.5, "depth": 7.5, "grad_rec": 7.5, "rank": 4 },
+            "Astra": { "readability": 8.5, "clarity": 8.5, "correctness": 7.5, "depth": 8.0, "grad_rec": 8.0, "rank": 5 },
+            "Neon":  { "readability": 8.5, "clarity": 8.0, "correctness": 7.5, "depth": 7.0, "grad_rec": 7.0, "rank": 5 }
+          }
+        },
+        {
+          "id": "shelah",
+          "label": "Shelah",
+          "blind_id": "Paper 3",
+          "pages": 13,
+          "family": "Human",
+          "pdf": null,
+          "scores": {
+            "Opus":  { "readability": 4.0, "clarity": 4.5, "correctness": 6.5, "depth": 8.0, "grad_rec": 4.5, "rank": 6 },
+            "Astra": { "readability": 5.5, "clarity": 5.5, "correctness": 6.5, "depth": 9.0, "grad_rec": 5.0, "rank": 6 },
+            "Neon":  { "readability": 3.5, "clarity": 4.0, "correctness": 5.0, "depth": 8.5, "grad_rec": 3.0, "rank": 6 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "round3",
+      "name": "Round 3: Three Astra Versions (3-Judge Panel)",
+      "judges": ["Opus", "Astra", "Neon"],
+      "manuscripts": [
+        {
+          "id": "astra-by-opus",
+          "label": "Astra → Opus",
+          "blind_id": "Version Z",
+          "pages": 68,
+          "family": "Claude",
+          "pdf": "pdfs/astra-by-opus.pdf",
+          "scores": {
+            "Opus":  { "readability": 9.0, "clarity": 9.0, "correctness": 9.5, "depth": 8.5, "grad_rec": 9.5, "rank": 1 },
+            "Astra": { "readability": 9.0, "clarity": 9.5, "correctness": 9.0, "depth": 9.5, "grad_rec": 9.5, "rank": 1 },
+            "Neon":  { "readability": 8.5, "clarity": 9.0, "correctness": 9.5, "depth": 9.0, "grad_rec": 9.0, "rank": 1 }
+          }
+        },
+        {
+          "id": "astra-by-neon",
+          "label": "Astra → Neon",
+          "blind_id": "Version X",
+          "pages": 63,
+          "family": "Gemini",
+          "pdf": "pdfs/astra-by-neon.pdf",
+          "scores": {
+            "Opus":  { "readability": 7.0, "clarity": 8.5, "correctness": 8.5, "depth": 9.0, "grad_rec": 8.0, "rank": 2 },
+            "Astra": { "readability": 8.5, "clarity": 9.0, "correctness": 8.0, "depth": 9.5, "grad_rec": 8.5, "rank": 2 },
+            "Neon":  { "readability": 9.0, "clarity": 9.0, "correctness": 8.5, "depth": 9.5, "grad_rec": 8.5, "rank": 2 }
+          }
+        },
+        {
+          "id": "astra",
+          "label": "Astra original",
+          "blind_id": "Version Y",
+          "pages": 33,
+          "family": "GPT",
+          "pdf": "pdfs/astra.pdf",
+          "scores": {
+            "Opus":  { "readability": 6.5, "clarity": 6.5, "correctness": 8.5, "depth": 9.5, "grad_rec": 6.0, "rank": 3 },
+            "Astra": { "readability": 8.0, "clarity": 8.0, "correctness": 9.0, "depth": 10.0, "grad_rec": 7.5, "rank": 3 },
+            "Neon":  { "readability": 6.5, "clarity": 6.0, "correctness": 7.5, "depth": 9.5, "grad_rec": 6.5, "rank": 3 }
+          }
+        }
+      ]
+    },
+    {
+      "id": "round4",
+      "name": "Round 4 (Final Control Arm): Four Astra Versions (Neon Judge)",
+      "judges": ["Neon"],
+      "manuscripts": [
+        {
+          "id": "astra-by-astra",
+          "label": "Astra → Astra",
+          "blind_id": "Paper P",
+          "pages": 47,
+          "family": "GPT",
+          "pdf": "pdfs/astra-by-astra.pdf",
+          "scores": {
+            "Neon": { "readability": 8.5, "clarity": 9.0, "correctness": 9.5, "depth": 9.5, "grad_rec": 9.0, "rank": 1 }
+          }
+        },
+        {
+          "id": "astra-by-opus",
+          "label": "Astra → Opus",
+          "blind_id": "Paper Q",
+          "pages": 68,
+          "family": "Claude",
+          "pdf": "pdfs/astra-by-opus.pdf",
+          "scores": {
+            "Neon": { "readability": 9.5, "clarity": 9.0, "correctness": 8.5, "depth": 8.5, "grad_rec": 8.5, "rank": 2 }
+          }
+        },
+        {
+          "id": "astra-by-neon",
+          "label": "Astra → Neon",
+          "blind_id": "Paper S",
+          "pages": 63,
+          "family": "Gemini",
+          "pdf": "pdfs/astra-by-neon.pdf",
+          "scores": {
+            "Neon": { "readability": 8.5, "clarity": 8.0, "correctness": 7.0, "depth": 9.0, "grad_rec": 7.5, "rank": 3 }
+          }
+        },
+        {
+          "id": "astra",
+          "label": "Astra original",
+          "blind_id": "Paper R",
+          "pages": 33,
+          "family": "GPT",
+          "pdf": "pdfs/astra.pdf",
+          "scores": {
+            "Neon": { "readability": 6.5, "clarity": 6.5, "correctness": 7.0, "depth": 9.0, "grad_rec": 6.5, "rank": 4 }
+          }
+        }
+      ]
+    }
+  ]
+}
