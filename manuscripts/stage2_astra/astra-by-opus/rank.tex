@@ -1,0 +1,294 @@
+\section{The exceptional cofinality}\seclab{rank}
+
+\begin{overview}
+When $\cf\delta=\cf\chi$, the arrival times of the indices of
+$g\rest\alpha$ can climb all the way up to $\chi$, and \lemref{times}
+fails. We show that if diamond fails on a stationary set of such
+$\delta$, the failure leaves a trace: a single function
+$\rk:\lambda\to\cf\chi$ that is strictly increasing along a club of
+almost every such $\delta$. This is a strong form of
+\emph{non-reflection}. So a counterexample to diamond at the exceptional
+cofinality can only live in a universe where this combinatorial
+non-reflection principle holds. The function $\rk$ records, at stages
+of smaller cofinality, how late the correct fragments arrive.
+\end{overview}
+
+\subsection{Strong non-reflection}
+\begin{definition}\deflab{snr}
+Let $\omega\le\kappa<\lambda$ be regular cardinals and
+$S\subseteq\slice\lambda\kappa$. \emphi{Strong non-reflection}
+$\SNR(\lambda,S,\kappa)$ asserts that there are a function
+$h:\lambda\to\kappa$ and a club $F$ of $\lambda$ such that for every
+$\delta\in S\cap F$ there is a club of $\delta$ on which $h$ is strictly
+increasing. We write $\SNR(\lambda,\kappa)$ for
+$\SNR(\lambda,\slice\lambda\kappa,\kappa)$. A witness with
+$F=\lambda$ is called an \emphi{everywhere witness}.
+\end{definition}
+
+We say that a set $T$ \emphi{reflects} at $\delta$ if $\cf\delta>\omega$
+and $T\cap\delta$ is stationary in $\delta$. The name is explained by
+the following lemma: $h$ is increasing on a club of $\delta$ exactly
+when no set $\Set{x}{h(x)\le i}$, $i<\kappa$, reflects at $\delta$.
+
+\begin{lemma}\lemlab{increase}
+Let $\cf\delta=\kappa>\omega$ and $h:\delta\to\kappa$. The following are
+equivalent:
+\begin{enumerate}[label=(\roman*)]
+\item $h$ is injective on some club of $\delta$;
+\item $h$ is strictly increasing on some club of $\delta$;
+\item $h[T]$ is unbounded in $\kappa$ for every stationary $T\subseteq\delta$;
+ equivalently, for every $i<\kappa$ the set $\Set{x<\delta}{h(x)\le i}$
+ is not stationary in $\delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(ii)$\Rightarrow$(i) is trivial.
+(i)$\Rightarrow$(iii): if $h$ is injective on a club $C$ and $T$ is
+stationary, then $T\cap C$ is stationary, hence unbounded in $\delta$,
+hence of size $\ge\cf\delta=\kappa$; so $h[T\cap C]$ has size $\kappa$ and
+is unbounded in the regular cardinal $\kappa$.
+(iii)$\Rightarrow$(ii): fix a strictly increasing continuous cofinal
+$c:\kappa\to\delta$ (\lemref{cof}(a)) and let $v(i)=h(c(i))$. For $j<\kappa$
+the set $\Set{x<\delta}{h(x)\le v(j)}$ is not stationary, so there is a
+club $C_j$ of $\delta$ on which $h>v(j)$. By \lemref{clubs}(d),
+$c^{-1}[C_j]$ is a club of $\kappa$, so the diagonal intersection
+$E=\triangle_{j<\kappa}c^{-1}[C_j]$ is a club of $\kappa$
+(\lemref{close}(b), applied to the regular uncountable $\kappa$). If
+$i<i'$ are in $E$, then $i'\in c^{-1}[C_i]$, so
+$h(c(i'))>v(i)=h(c(i))$. Thus $h$ is strictly increasing on $c[E]$, which
+is a club of $\delta$ by \lemref{clubs}(d).
+\end{proof}
+
+\subsection{Full slices}
+For the full slice the outer club $F$ in \defref{snr} is harmless, and at
+$\kappa=\omega$ the principle is a theorem.
+
+\begin{proposition}\proplab{fullslice}
+Let $\omega\le\kappa<\lambda$ be regular.
+\begin{enumerate}[label=(\alph*)]
+\item If $\kappa=\omega$, there is an everywhere witness for
+ $\SNR(\lambda,\omega)$, so $\SNR(\lambda,\omega)$ holds in ZFC.
+\item If $\kappa>\omega$ and $\SNR(\lambda,\kappa)$ holds, it has an
+ everywhere witness.
+\item An everywhere witness for $\SNR(\lambda,\kappa)$, restricted to a
+ regular $\lambda'$ with $\kappa<\lambda'<\lambda$, is an everywhere
+ witness for $\SNR(\lambda',\kappa)$.
+\end{enumerate}
+Consequently, for each regular $\kappa>\omega$ the class of regular
+$\lambda>\kappa$ with $\SNR(\lambda,\kappa)$ is an initial segment of the
+regular cardinals above $\kappa$; let $\lambda^*_\kappa$ denote the least
+regular $\lambda>\kappa$ for which $\SNR(\lambda,\kappa)$ fails ($\infty$
+if there is none).
+\end{proposition}
+\begin{proof}
+(a) Let $h(\alpha)$ be the finite part of $\alpha$ (so $h(\beta+n)=n$ for
+$\beta$ zero or a limit). Let $\cf\delta=\omega$ and let
+$\seq{y_n:n<\omega}$ be cofinal in $\delta$. Define $x_0=y_0$ and, given
+$x_n$, let $z=\max(y_{n+1},x_n+1)<\delta$ and $x_{n+1}=z+m$, where $m$
+is large enough that $h(z)+m>h(x_n)$; then $x_{n+1}<\delta$ since
+$\delta$ is a limit, and $h(x_{n+1})=h(z)+m>h(x_n)$. The range of
+$\seq{x_n}$ is a club of $\delta$ of order type $\omega$ (\exref{club})
+on which $h$ is strictly increasing.
+
+(b) Let $h,F$ witness $\SNR(\lambda,\kappa)$ and let $c:\lambda\to F$ be
+the strictly increasing continuous enumeration of $F$ (its order type is
+$\lambda$ by regularity). We claim $h\circ c$ is an everywhere witness.
+Let $\cf\delta=\kappa$. Then $c(\delta)=\sup_{\xi<\delta}c(\xi)$ has
+cofinality $\kappa$ and lies in $F$, so $h$ is strictly increasing on
+some club $C$ of $c(\delta)$. The set $\ran(c\rest\delta)=F\cap c(\delta)$
+is a club of $c(\delta)$, so $C\cap\ran(c\rest\delta)$ is a club of
+$c(\delta)$ (\lemref{clubs}(a), using $\kappa>\omega$), and its preimage
+under $c\rest\delta$ is a club of $\delta$ (continuity, as in
+\lemref{clubs}(d)) on which $h\circ c$ is strictly increasing.
+
+(c) Clubs of $\delta<\lambda'$ do not depend on whether we view $\delta$
+inside $\lambda'$ or $\lambda$, and
+$\slice{\lambda'}{\kappa}=\slice\lambda\kappa\cap\lambda'$.
+
+The consequence follows from (b) and (c).
+\end{proof}
+
+\begin{example}[the outer club matters for small $S$]\exlab{outer}
+For a non-full $S$ the reindexing in (b) changes the set of stages, and
+the outer club cannot be removed in general. Suppose $\SNR(\lambda',\kappa)$
+fails for some regular $\lambda'>\kappa>\omega$ (this is consistent
+relative to large cardinals; see \cite{691} and \secref{history}). Let
+$\lambda>\lambda'$ be regular and $S=\slice{\lambda'}{\kappa}$, viewed as a
+(bounded, hence nonstationary) subset of $\slice\lambda\kappa$. Then $\SNR(\lambda,S,\kappa)$ holds
+vacuously with the outer club $F=(\lambda',\lambda)$, but an everywhere
+witness for $S$ would, restricted to $\lambda'$, witness
+$\SNR(\lambda',\kappa)$.
+\end{example}
+
+\subsection{A rank at smaller cofinalities}
+For the rest of this section assume
+\[
+ \lambda=\chi^+=2^\chi\quad\text{and}\quad\omega<\kappa=\cf\chi<\chi ,
+\]
+so $\chi$ is singular of uncountable cofinality. Keep the enumeration
+$\seq{f_\beta:\beta<\lambda}$, the index functions $\iota_g$, the
+injections $j_\delta$ and the sets $U_{\delta,t}$ of \secref{successor}.
+Choose a strictly increasing sequence of infinite cardinals
+$\seq{\mu_i:i<\kappa}$ with $\kappa\le\mu_i<\chi$, cofinal in $\chi$
+(possible since $\chi$ is a singular, hence limit, cardinal of
+cofinality $\kappa$). Use the coding of \secref{extract} for $\kappa$
+coordinates, with readers $\pi_i$, $i<\kappa$.
+
+For $\beta<\lambda$ with $\omega\le\cf\beta<\kappa$ and for $i<\kappa$
+define the families of \emph{available} and \emph{read} fragments
+\[
+ \mathcal A_i(\beta)=\Set{f_\xi}{\xi\in U_{\beta,\mu_i},\ \dom f_\xi<\beta},
+ \qquad
+ \mathcal R_i(\beta)=\Set{\pi_i\circ p}{p\in\mathcal A_i(\beta)} .
+\]
+The families $\mathcal A_i(\beta)$ increase with $i$; the reader used in
+$\mathcal R_i(\beta)$ changes with $i$. For $g:\lambda\to\lambda$ let
+\[
+ Z_i(g)=\Set{\beta<\lambda}{\omega\le\cf\beta<\kappa\text{ and }
+ \mathcal R_i(\beta)\text{ covers }g\text{ at }\beta}.
+\]
+
+\begin{lemma}\lemlab{reflect}
+Let $D\supseteq\Cl_\lambda$ be a $\lambda$-complete filter and let
+$S\subseteq\slice\lambda\kappa$ be $D$-positive. Suppose that for some
+$i<\kappa$ and every $g:\lambda\to\lambda$, the set of $\delta\in S$ at
+which $Z_i(g)$ reflects is $D$-positive. Then $\Dia_{D+S}$ holds.
+\end{lemma}
+\begin{proof}
+For each $\delta\in S$ fix a club $C_\delta$ of $\delta$ of order type
+$\kappa$ (the range of a continuous cofinal sequence), and let
+\[
+ \Fam_\delta=\bigcup\Set{\mathcal R_i(\beta)}{\beta\in C_\delta,\ \omega\le\cf\beta<\kappa}.
+\]
+Then $\cardin{\Fam_\delta}\le\kappa\cdot\mu_i=\mu_i$. If $Z_i(g)$
+reflects at $\delta$, then $Z_i(g)\cap C_\delta$ is unbounded in $\delta$
+(\lemref{clubs}(c)). Given $\gamma<\delta$, pick
+$\beta\in Z_i(g)\cap C_\delta$ above $\gamma$ and then $\alpha\in(\gamma,\beta)$
+with $g\rest\alpha\in\mathcal R_i(\beta)\subseteq\Fam_\delta$. So
+$\Fam_\delta$ covers $g$ at $\delta$. Hence the hypothesis of
+\lemref{extract} holds with $\theta=\mu_i^+<\lambda$ (and
+$\lambda^\theta=\lambda$ by \lemref{lambdaless}).
+\end{proof}
+
+\begin{theorem}[Shelah]\thmlab{rank}
+Assume $\lambda=\chi^+=2^\chi$ and $\omega<\kappa=\cf\chi<\chi$. Let
+$D\supseteq\Cl_\lambda$ be a $\lambda$-complete filter and
+$S\subseteq\slice\lambda\kappa$ a $D$-positive set. If $\Dia_{D+S}$ fails,
+then there are $B\in D$ and $\rk:\lambda\to\kappa$ such that for every
+$\delta\in S\cap B$ the function $\rk$ is strictly increasing on some club
+of $\delta$.
+\end{theorem}
+
+\begin{proof}
+\topic{Choosing the failures}
+Since $\Dia_{D+S}$ fails, by \lemref{reflect} for each $i<\kappa$ there are $g_i$ and $B_i\in D$
+such that $Z_i(g_i)$ reflects at no $\delta\in S\cap B_i$. Let $\hat g$
+be the combination of $\seq{g_i:i<\kappa}$ and let $C^*$ be the club of
+nonzero limits closed under $\iota_{\hat g}$.
+
+\topic{The rank}
+For $\beta\in C^*$ with $\omega\le\cf\beta<\kappa$ let
+\[
+ \rk(\beta)=\min\Set{i<\kappa}{\mathcal A_i(\beta)\text{ covers }\hat g\text{ at }\beta},
+\]
+and let $\rk(\beta)=0$ for all other $\beta$. The minimum exists: choose a
+cofinal set $A\subseteq\beta$ of size $\cf\beta<\kappa$. The indices
+$\iota_{\hat g}(\alpha)$, $\alpha\in A$, lie below $\beta$, and their
+arrival times $j_\beta(\iota_{\hat g}(\alpha))$ are fewer than
+$\kappa=\cf\chi$ ordinals below $\chi$, so all of them are below some
+$\mu_i$. Then $\hat g\rest\alpha=f_{\iota_{\hat g}(\alpha)}\in\mathcal
+A_i(\beta)$ for all $\alpha\in A$. The rank measures how late the
+correct fragments of $\hat g$ arrive at $\beta$.
+
+\begin{claim}\clmlab{rankmono}
+If $\beta\in C^*$, $\omega\le\cf\beta<\kappa$ and $\rk(\beta)\le i$, then
+$\beta\in Z_i(g_i)$.
+\end{claim}
+\begin{proof}[Proof of the claim]
+Since the families $\mathcal A_i(\beta)$ increase with $i$,
+$\mathcal A_i(\beta)$ covers $\hat g$ at $\beta$. Reading with $\pi_i$
+turns each $\hat g\rest\alpha$ into $g_i\rest\alpha$, so $\mathcal
+R_i(\beta)$ covers $g_i$ at $\beta$.
+\end{proof}
+
+Note that the rank is computed from the combined target $\hat g$ itself;
+the readers are applied only afterwards.
+
+\topic{Increasing along a club}
+Let $B=\acc(C^*)\cap\bigcap_{i<\kappa}B_i$, which is in $D$. Fix
+$\delta\in S\cap B$; then $\cf\delta=\kappa$. Since $\delta\in\acc(C^*)$,
+the set $C^*\cap\delta$ is a club of $\delta$. Fix a continuous
+increasing cofinal $c:\kappa\to\delta$ and let $L=\Set{c(i)}{i<\kappa
+\text{ a nonzero limit}}$. The nonzero limits form a club of $\kappa$,
+so $L$ is a club of $\delta$ (\lemref{clubs}(d)), and every $c(i)\in L$
+has cofinality $\cf i\in[\omega,\kappa)$. Thus
+\[
+ C'=C^*\cap L
+\]
+is a club of $\delta$ consisting of points $\beta\in C^*$ with
+$\omega\le\cf\beta<\kappa$.
+
+Suppose $\rk\rest\delta$ were strictly increasing on no club of $\delta$.
+By \lemref{increase} there is $i<\kappa$ such that
+$T=\Set{x<\delta}{\rk(x)\le i}$ is stationary in $\delta$. Then $T\cap C'$
+is stationary in $\delta$, and by \clmref{rankmono} it is contained in
+$Z_i(g_i)$. So $Z_i(g_i)$ reflects at $\delta$, contradicting
+$\delta\in B_i$.
+\end{proof}
+
+\begin{corollary}\corlab{snr}
+Under the same arithmetic assumptions, if $S\subseteq\slice\lambda\kappa$
+is stationary and $\Dia_S$ fails, then $\SNR(\lambda,S,\kappa)$ holds. In
+particular, if $\Dia_{\slice\lambda\kappa}$ fails then
+$\SNR(\lambda,\kappa)$ holds, with an everywhere witness.
+\end{corollary}
+\begin{proof}
+Take $D=\Cl_\lambda$: then $B$ contains a club, which serves as the
+outer club. The last assertion uses \propref{fullslice}(b).
+\end{proof}
+
+\subsection{Why the filter matters}
+For a general filter, \thmref{rank} provides $\rk$ only on $S\cap B$ for
+some $B\in D$, and this can be much less than ``$S$ minus a nonstationary
+set''. For instance, by \lemref{split} we can write
+$\slice\lambda\kappa\supseteq T_0\cup T_1$ with $T_0,T_1$ disjoint and
+stationary. Let $D=\Cl_\lambda+T_0$ and $S=\slice\lambda\kappa$. Then
+$S\in D$, so $D+S=D$ (\lemref{filter}(b)), and $T_0\in D$, but $S\setminus
+T_0\supseteq T_1$ is stationary. In \secref{filtercounter} we show that
+this is not just a weakness of the proof: consistently (from the failure of
+some $\SNR(\mu,\kappa)$), there is a $\lambda$-complete filter
+$D\supseteq\Cl_\lambda$ with $S\in D$ for which $\Dia_D$ fails while
+$\SNR(\lambda,S,\kappa)$ fails as well.
+
+\subsection{Partitions from several witnesses}
+A single coordinate of a vector of witnesses can control reflection at
+one cofinality; together they give a partition into non-reflecting
+pieces.
+
+\begin{proposition}\proplab{partition}
+Let $\omega<\kappa_*<\lambda$ be regular, let $R$ be the set of infinite
+regular cardinals below $\kappa_*$, and let $X=\bigcup_{\rho\in
+R}\slice\lambda\rho$. Suppose $\SNR(\lambda,\rho)$ holds for every
+$\rho\in R$. Then $X$ can be partitioned into at most
+$\prod_{\rho\in R}\rho$ pieces such that for every $\delta\in X$ and
+every piece $P$, some club of $\delta$ meets $P$ in at most one point.
+In particular no piece reflects at any $\delta\in X$, and the restriction
+of the partition to $\slice\lambda\omega$ partitions $\slice\lambda\omega$
+into at most $\prod_{\rho\in R}\rho$ sets none of which reflects at any
+ordinal of $X$. If $\prod_{\rho\in R}\rho<\lambda$, there are fewer
+than $\lambda$ pieces.
+\end{proposition}
+\begin{proof}
+By \propref{fullslice}(a),(b) choose everywhere witnesses $h_\rho$ for
+$\SNR(\lambda,\rho)$, $\rho\in R$, and put $x,y\in X$ in the same piece
+iff $h_\rho(x)=h_\rho(y)$ for all $\rho\in R$. The number of pieces is at
+most the number of possible vectors, $\prod_{\rho\in R}\rho$. Given
+$\delta\in X$, let $\rho=\cf\delta\in R$; $h_\rho$ is strictly increasing,
+hence injective, on a club $C$ of $\delta$. Two points of $C$ in the same
+piece would have equal $h_\rho$-values, so each piece meets $C$ at most
+once.
+\end{proof}
+
+This is the corrected form of Shelah's Observation 2.6 \cite{922}: the
+hypothesis must provide a witness on each full slice
+$\slice\lambda\rho$, $\rho\in R$; see \apxref{audit}.

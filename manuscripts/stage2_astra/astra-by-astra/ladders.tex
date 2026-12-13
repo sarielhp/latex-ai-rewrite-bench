@@ -1,0 +1,48 @@
+\section{Ladders and their colors}\seclab{ladders}
+A diamond guess describes the entire past. To thwart it, we only
+need a disagreement somewhere on a cofinal sequence. The useful
+construction produces disagreements on a whole tail of each sequence.
+
+\begin{definition}\deflab{ladder}
+For uncountable regular $\rho$, set $\Lambda=\rho^+$ and
+$S=\slice\Lambda\rho$. A \emphi{ladder system} chooses a cofinal
+$A_\delta\subseteq\delta$ of order type $\rho$ for each $\delta\in S$.
+For every family of colorings $u_\delta:A_\delta\to\rho$ ask for
+a single $u:\Lambda\to\rho$. We distinguish two requirements.
+\begin{itemize}
+\item \emphi{Uniformization} requires $u(x)=u_\delta(x)$ eventually
+on each $A_\delta$.
+\item \emphi{Strict domination} requires $u(x)>u_\delta(x)$ eventually
+on each $A_\delta$.
+\end{itemize}
+Eventually means for all $x\in A_\delta$ above a bound $b_\delta<\delta$
+which may depend on the family and on $\delta$.
+\end{definition}
+
+\begin{lemma}\lemlab{dominate}
+Uniformization implies strict domination, which rules out $\Dia_S$.
+\end{lemma}
+\begin{proof}
+Uniformize the successor colors $u_\delta(x)+1<\rho$. For the second
+claim let a proposed functional predictor $d_\delta$ supply the local
+colors on $A_\delta$, replacing values at least $\rho$ by zero. Test
+the predictor against the global dominator $u$. A correct guess
+would give $u_\delta(x)=u(x)$ everywhere on that ladder, impossible.
+\end{proof}
+
+\begin{lemma}\lemlab{preserve}
+Forcing with the $\rho$-chain condition preserves strict domination
+on a fixed ladder system.
+\end{lemma}
+\begin{proof}
+By \lemref{names}, $\rho$ and $\Lambda$ remain regular cardinals.
+The slice $S$ is unchanged. Cofinalities at least $\rho$ are preserved,
+and shorter cofinal sequences remain cofinal.
+
+Below a condition naming the new colorings take the sets of possible
+answers $W_{\delta,x}$ from deciding antichains as in \lemref{names}.
+Each has size $<\rho$. By regularity $v_\delta(x)=(\sup W_{\delta,x})+1$
+is still a color. An old eventual dominator of these upper bounds
+works for every realization of the names on the very same tails.
+Even an old uniformizer of the bounds would work.
+\end{proof}

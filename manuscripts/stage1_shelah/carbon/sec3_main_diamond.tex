@@ -1,0 +1,532 @@
+\section{Diamond off the Critical Cofinality}
+\seclab{main-diamond}
+
+In this section we prove Shelah's central $\ZFC$ theorem: assuming only $\lambda = \chi^+ = 2^\chi$,
+Jensen's diamond principle $\diamondsuit_S$ holds for every stationary subset $S \subseteq \lambda$
+whose elements avoid the single cofinality $\cf(\chi)$---and more generally, $\diamondsuit_{D + S}$
+holds for every $\lambda$-complete filter $D$ on $\lambda$ extending the club filter $\cD_\lambda$.
+
+\subsection{Intuitive Overview of the Two-Stage Strategy}
+\subseclab{main-overview}
+
+Why can we no longer build $\diamondsuit_S$ by first constructing a $\diamondsuit^*_S$-sequence
+$\langle \cA_\delta : \delta \in S \rangle$ ($|\cA_\delta| \leq |\delta| \leq \chi$) and applying
+Kunen's Diagonal Reduction (\thmref{kunen-reduction}(a))? Suppose $\chi = \aleph_1$, $\lambda = \aleph_2$,
+and $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, with $S = S^{\aleph_2}_{\aleph_0}$ (ordinals below
+$\aleph_2$ of countable cofinality). Because $2^{\aleph_0} = \aleph_2$, already the first $\omega$
+ordinals admit $\aleph_2$ distinct subsets, so no family $\cA_\delta$ of cardinality $\leq \aleph_1$
+can hope to capture $A \cap \delta$ on a club for every $A \subseteq \aleph_2$.
+
+Instead of trying to capture \emph{full} restrictions $g \rest \delta \in {}^\delta \delta$ at once
+inside a family of size $\leq \chi$, Shelah splits the problem into two stages:
+
+\begin{enumerate}[label=\textbf{Stage~\arabic*:},leftmargin=5.2em]
+  \item \textbf{From cofinal local pieces to a full diamond sequence (the Bootstrapping Engine).}
+    Suppose we already have, at each $\delta \in S$, a \emph{strictly smaller} pool $U_\delta \subseteq \delta$
+    of cardinality $|U_\delta| < \mu < \lambda$ (where $\mu \leq \chi$ is a cardinal such that $D$
+    is $\mu^+$-complete) and a master list $\langle f_\beta : \beta < \lambda \rangle$ of bounded
+    functions such that for every $g \in {}^\lambda \lambda$, on $D$-positively many $\delta \in S$,
+    \emph{arbitrarily large proper initial segments} $g \rest \alpha$ ($\alpha \in U_\delta$) appear
+    among $\{f_\beta : \beta \in U_\delta\}$. Even though pasting arbitrary pieces from $U_\delta$
+    could branch into $\mu^{\cf(\delta)} = \lambda$ combinations, we use the bounding coding
+    bijection $\enc \colon {}^\mu \lambda \xrightarrow{\;\sim\;} \lambda$ (\lemref{bounding-coding})
+    to test $\mu$ coordinate projections $\dec_\varepsilon \circ f_\beta$ ($\varepsilon < \mu$) one
+    at a time. Whenever stage $\varepsilon$ fails to yield a $D$-diamond sequence, its counterexample
+    function $g_\varepsilon$ \emph{eliminates at least one surviving candidate pair} from the local
+    pool at $\delta$. Because a finite or transfinite pool of initial cardinality $< \mu$ cannot
+    strictly lose an element at every step for $\mu$ steps, the transfinite induction \emph{must
+    halt} at some stage $\varepsilon < \mu$, and the halting stage hands us a genuine $D$-diamond
+    sequence!
+  \item \textbf{Obtaining cofinal local pieces via continuous filtration when $\cf(\delta) \neq \cf(\chi)$.}
+    Decompose each ordinal $\delta < \lambda$ ($|\delta| \leq \chi$) as the union of a continuous
+    increasing chain $\langle U_{\delta, \varepsilon} : \varepsilon < \chi \rangle$ of small subsets
+    $|U_{\delta, \varepsilon}| < \chi$. Because $\cf(\delta) \neq \cf(\chi)$, any cofinal set of
+    pairs $\{\alpha, h_g(\alpha)\} \subseteq \delta$ cannot climb the $\chi$-hierarchy in lockstep
+    with $\delta$: by a pigeonhole argument, \emph{one single slice} $\varepsilon_* < \chi$ must
+    already contain unboundedly many pairs below $\delta$, providing the exact input $U_\delta := U_{\delta, \varepsilon_*}$
+    required by Stage~1.
+\end{enumerate}
+
+Following strict logical order, we establish Stage~1 first and then deduce Stage~2 and the main
+theorem.
+
+\subsection{The Abstract Bootstrapping Engine}
+\subseclab{bootstrapping}
+
+\begin{theorem}[Abstract Bootstrapping Engine]
+\thmlab{bootstrapping-engine}
+Let $\lambda$ be a regular uncountable cardinal, let $\mu < \lambda$ be an infinite cardinal, and
+let $D$ be a $\mu^+$-complete filter on $\lambda$ extending the club filter $\cD_\lambda$. Assume:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item $\lambda = \lambda^{<\lambda}$ (or simply $\lambda^\mu = \lambda$);
+  \item $\bar{f} = \langle f_\beta : \beta < \lambda \rangle$ is a sequence of functions in
+    ${}^{<\lambda} \lambda = \bigcup_{\alpha < \lambda} {}^\alpha \lambda$;
+  \item $S \in D^+$;
+  \item $\bar{U} = \langle U_\delta : \delta \in S \rangle$ satisfies $U_\delta \subseteq \delta$
+    and $|U_\delta| < \mu$ for every $\delta \in S$ (equivalently, $\sup\{|U_\delta|^+ : \delta \in S\} \leq \mu$);
+  \item \textbf{(Cofinal local guessing)} for every $g \in {}^\lambda \lambda$, the set
+    \[
+      S_g := \Bigl\{\delta \in S : \delta = \sup\bigl\{\alpha \in U_\delta : \exists \beta \in U_\delta,\;
+             g \rest \alpha = f_\beta\bigr\}\Bigr\}
+    \]
+    belongs to $D^+$.
+\end{enumerate}
+Then there exist a subset $S^\diamond \subseteq S$ with $S^\diamond \in D^+$ and a $D$-diamond
+sequence $\langle g^*_\delta : \delta \in S^\diamond \rangle$ (with $g^*_\delta \in {}^\delta \delta$
+for all $\delta \in S^\diamond$); in particular, both $\diamondsuit_{D + S}$ and $\diamondsuit_D$ hold.
+\end{theorem}
+
+\begin{remark}[Clean Hypotheses and Notation]
+\remlab{bootstrapping-cleanups}
+Compared to~\cite[Claim~2.5(2)]{Shelah2010Diamonds}, notice three simplifications in
+\thmref{bootstrapping-engine}:
+(1)~assumption~(b) requires $\bar{f}$ only to be a sequence in ${}^{<\lambda} \lambda$, not a
+surjectivity-enforced listing of all of ${}^{<\lambda} \lambda$ (surjectivity is never used in the
+engine, allowing arbitrary sequences in ${}^{<\lambda} \lambda$);
+(2)~assumption~(d) replaces the equality $\mu = \sup\{|U_\alpha|^+ : \alpha < \lambda\}$ (which
+referenced undefined $U_\alpha$ for $\alpha \notin S$ and prevented passing a strict upper bound
+$\mu$) by the clean bound $|U_\delta| < \mu$ for $\delta \in S$; and
+(3)~recording $S^\diamond \subseteq S$ explicitly yields $\diamondsuit_{D + S}$ directly via
+\propref{set-func-equiv}(b).
+\end{remark}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/bootstrapping_halting.pdf}
+\caption{Illustration of the proof of \thmref{bootstrapping-engine}: shrinking candidate pools
+$P^{(\varepsilon)}_\delta$ of initial size $< \mu$ must halt at some stage $\varepsilon < \mu$,
+where the compatible unbounded stratum $S^*_3$ yields $g^*_\delta \in {}^\delta \delta$.}
+\figlab{bootstrapping}
+\end{figure}
+
+\begin{proof}[Proof of \thmref{bootstrapping-engine}]
+First, we restrict $S$ to a club of well-behaved limit ordinals so that every decoded local piece
+maps strictly into $\delta$. For each $\beta < \lambda$, $f_\beta \in {}^{\alpha_\beta} \lambda$
+for some ordinal $\alpha_\beta = \dom(f_\beta) < \lambda$; since $\lambda$ is regular and
+$|\alpha_\beta| < \lambda$, the ordinal $r(\beta) := \sup\{f_\beta(\eta) + 1 : \eta < \alpha_\beta\}$
+satisfies $r(\beta) < \lambda$. By \lemref{club-intersections}(b)(ii), the range-closure set
+\[
+  E_{\rng} := \{\delta \in \Lim \cap \lambda : \forall \beta < \delta,\; r(\beta) < \delta\}
+\]
+is a club of $\lambda$, so $E_{\rng} \in \cD_\lambda \subseteq D$. Replace $S$ by
+$S_0 := S \cap E_{\rng} \subseteq S$. Note that $S_0 \in D^+$ (since $S \setminus S_0 \subseteq \lambda \setminus E_{\rng}$
+cannot cover $S$ modulo $D$), every $\delta \in S_0$ is a limit ordinal, and for every
+$g \in {}^\lambda \lambda$, the local guessing set $S_g \cap E_{\rng}$ still belongs to $D^+$.
+
+Since $\mu < \lambda$ is an infinite cardinal and $\lambda^\mu = \lambda$ (note
+$1 \leq \lambda \leq \lambda^\mu \leq \lambda^{<\lambda} = \lambda$ when $\lambda = \lambda^{<\lambda}$),
+\lemref{bounding-coding} furnishes a bijection $\enc \colon {}^\mu \lambda \xrightarrow{\;\sim\;} \lambda$
+and coordinate projections $\dec_\zeta \colon \lambda \to \lambda$ ($\zeta < \mu$) such that
+$\dec_\zeta(\enc(\bar{\gamma})) = \gamma_\zeta$ for all $\bar{\gamma} \in {}^\mu \lambda$ and
+$\dec_\zeta(\gamma) \leq \gamma$ for all $\gamma < \lambda$.
+
+For each $\delta \in S_0$, define the \emph{local candidate pool} of domain-index pairs
+\[
+  P_\delta := \{(\alpha, \beta) \in U_\delta \times U_\delta : \dom(f_\beta) = \alpha\}.
+\]
+Because $|U_\delta| < \mu$ and $\mu$ is an infinite cardinal, $|P_\delta| \leq |U_\delta \times U_\delta| < \mu$.
+Notice also that for every $\delta \in S_0$, every $(\alpha, \beta) \in P_\delta$, every $\zeta < \mu$,
+and every $\eta < \alpha$: since $\beta \in U_\delta \subseteq \delta$ and $\delta \in E_{\rng}$,
+we have $f_\beta(\eta) < r(\beta) < \delta$, and hence by \lemref{bounding-coding}(c),
+\begin{equation}
+  \eqlab{decoded-range-bound}
+  (\dec_\zeta \circ f_\beta)(\eta) = \dec_\zeta\bigl(f_\beta(\eta)\bigr) \leq f_\beta(\eta) < \delta.
+\end{equation}
+Thus $\dec_\zeta \circ f_\beta \in {}^\alpha \delta$ maps $\alpha \subseteq \delta$ strictly into $\delta$.
+
+We now attempt to construct, by transfinite recursion on $\varepsilon < \mu$, a pair
+$(g_\varepsilon, E_\varepsilon)$ consisting of a function $g_\varepsilon \in {}^\lambda \lambda$ and
+a filter set $E_\varepsilon \in D$, where for every ordinal $\varepsilon \leq \mu$ (for which
+$(g_\zeta, E_\zeta)$ has been chosen for all $\zeta < \varepsilon$) we set
+\[
+  E'_\varepsilon := \lambda \cap \bigcap_{\zeta < \varepsilon} E_\zeta
+  \qquad\text{(so } E'_0 = \lambda\text{)}
+\]
+and, for each $\delta \in S_0 \cap E'_\varepsilon$, define the \emph{stage-$\varepsilon$ surviving pool}
+\[
+  P^{(\varepsilon)}_\delta := \bigl\{(\alpha, \beta) \in P_\delta : \forall \zeta < \varepsilon,\;
+                              g_\zeta \rest \alpha = \dec_\zeta \circ f_\beta\bigr\}.
+\]
+Observe that $P^{(0)}_\delta = P_\delta$, that $\zeta_1 \leq \zeta_2 \leq \varepsilon$ implies
+$P^{(\zeta_2)}_\delta \subseteq P^{(\zeta_1)}_\delta$, and that for limit $\varepsilon$,
+$P^{(\varepsilon)}_\delta = \bigcap_{\zeta < \varepsilon} P^{(\zeta)}_\delta$.
+We require at each step $\varepsilon < \mu$ that:
+\begin{enumerate}[label=(R\arabic*),leftmargin=2.8em]
+  \item $E_\varepsilon \in D$ and $E_\varepsilon \subseteq E'_\varepsilon$ (so
+    $E'_{\varepsilon + 1} = E'_\varepsilon \cap E_\varepsilon = E_\varepsilon \in D$, because
+    $E'_\varepsilon \in D$ by $\mu^+$-completeness of $D$ as $|\varepsilon| < \mu < \mu^+$);
+  \item \textbf{(Elimination or boundedness on $S_0 \cap E'_{\varepsilon + 1}$)} for every
+    $\delta \in S_0 \cap E'_{\varepsilon + 1} = S_0 \cap E_\varepsilon$, either
+    \[
+      P^{(\varepsilon + 1)}_\delta \subsetneq P^{(\varepsilon)}_\delta
+      \qquad\text{or}\qquad
+      \sup\bigl\{\alpha : (\alpha, \beta) \in P^{(\varepsilon + 1)}_\delta\bigr\} < \delta.
+    \]
+\end{enumerate}
+The proof now splits into two clean claims (illustrated in \figref{bootstrapping}).
+
+\begin{claim}[The Recursion Must Halt Before $\mu$]
+\clmlab{recursion-halts}
+It is impossible to carry out the recursive choice of $(g_\varepsilon, E_\varepsilon)$ satisfying
+\textup{(R1)}--\textup{(R2)} for all $\varepsilon < \mu$.
+\end{claim}
+
+\begin{proof}[Proof of \clmref{recursion-halts}]
+Suppose toward a contradiction that $(g_\varepsilon, E_\varepsilon)$ is defined for all
+$\varepsilon < \mu$. Since $|\mu| < \mu^+$ and $D$ is $\mu^+$-complete, the intersection
+$E := \bigcap_{\varepsilon < \mu} E_\varepsilon$ belongs to $D$ (and $E \subseteq E'_{\varepsilon + 1}$
+for every $\varepsilon < \mu$). Pack the $\mu$ functions $\langle g_\varepsilon : \varepsilon < \mu \rangle$
+pointwise into a single master function $g \in {}^\lambda \lambda$ by setting
+\[
+  g(\eta) := \enc\bigl(\langle g_\varepsilon(\eta) : \varepsilon < \mu \rangle\bigr) \qquad (\eta < \lambda).
+\]
+By assumption~(e), the local guessing set $S_g$ belongs to $D^+$. Since $E \cap E_{\rng} \in D$, we
+have $S_g \cap E \cap E_{\rng} \neq \emptyset$; fix an ordinal
+$\delta \in S_g \cap E \cap E_{\rng} \subseteq S_0 \cap E$.
+
+By definition of $S_g$, the set
+\[
+  B := \bigl\{\alpha \in U_\delta : \exists \beta \in U_\delta,\; g \rest \alpha = f_\beta\bigr\}
+\]
+satisfies $\sup B = \delta$. For each $\alpha \in B$, choose $\beta(\alpha) \in U_\delta$ such that
+$g \rest \alpha = f_{\beta(\alpha)}$. First, $\dom(f_{\beta(\alpha)}) = \dom(g \rest \alpha) = \alpha$,
+so $(\alpha, \beta(\alpha)) \in P_\delta$. Second, for \emph{every} $\zeta < \mu$ and every
+$\eta < \alpha$, \lemref{bounding-coding}(b) gives
+\[
+  (\dec_\zeta \circ f_{\beta(\alpha)})(\eta)
+  = \dec_\zeta\bigl(g(\eta)\bigr)
+  = \dec_\zeta\Bigl(\enc\bigl(\langle g_\nu(\eta) : \nu < \mu \rangle\bigr)\Bigr)
+  = g_\zeta(\eta),
+\]
+so $g_\zeta \rest \alpha = \dec_\zeta \circ f_{\beta(\alpha)}$ for all $\zeta < \mu$. Consequently,
+$(\alpha, \beta(\alpha)) \in P^{(\varepsilon)}_\delta$ for \emph{every} $\varepsilon < \mu$!
+Since this holds for all $\alpha \in B$, we have
+$B \subseteq \{\alpha : (\alpha, \beta) \in P^{(\varepsilon + 1)}_\delta\}$ and therefore
+\[
+  \sup\bigl\{\alpha : (\alpha, \beta) \in P^{(\varepsilon + 1)}_\delta\bigr\} \geq \sup B = \delta
+  \qquad\text{for all } \varepsilon < \mu.
+\]
+Because $\delta \in S_0 \cap E \subseteq S_0 \cap E'_{\varepsilon + 1}$ for every $\varepsilon < \mu$,
+the second alternative of (R2) \emph{never} occurs at $\delta$. Hence (R2) forces
+\[
+  P^{(0)}_\delta \supsetneq P^{(1)}_\delta \supsetneq \dots \supsetneq P^{(\varepsilon)}_\delta
+  \supsetneq P^{(\varepsilon + 1)}_\delta \supsetneq \dots \qquad (\varepsilon < \mu).
+\]
+Selecting one element $p_\varepsilon \in P^{(\varepsilon)}_\delta \setminus P^{(\varepsilon + 1)}_\delta$
+for each $\varepsilon < \mu$ yields $\mu$ pairwise distinct elements inside $P^{(0)}_\delta = P_\delta$,
+contradicting $|P_\delta| < \mu$!
+\end{proof}
+
+By \clmref{recursion-halts}, there is a least ordinal $\varepsilon < \mu$ at which no pair
+$(g_\varepsilon, E_\varepsilon)$ satisfying (R1)--(R2) exists. Because $(g_\zeta, E_\zeta)$ is
+already defined for all $\zeta < \varepsilon$, the filter set $E'_\varepsilon = \lambda \cap \bigcap_{\zeta < \varepsilon} E_\zeta$
+belongs to $D$ (by $\mu^+$-completeness of $D$), and the surviving pools $P^{(\varepsilon)}_\delta$
+are well-defined for all $\delta \in S_* := S_0 \cap E'_\varepsilon$.
+
+For each $\delta \in S_*$, consider the stage-$\varepsilon$ family of decoded local functions
+\[
+  \cF_\delta := \bigl\{\dec_\varepsilon \circ f_\beta : (\alpha, \beta) \in P^{(\varepsilon)}_\delta\bigr\}.
+\]
+By \equref{decoded-range-bound}, each member of $\cF_\delta$ is a function from some $\alpha \in U_\delta \subseteq \delta$
+into $\delta$. Partition $S_*$ into three pairwise disjoint subsets according to whether $\cF_\delta$
+pastes into a single total function on $\delta$:
+\begin{align*}
+  S^*_1 &:= \{\delta \in S_* : \exists f', f'' \in \cF_\delta \text{ that are incompatible as functions}\}, \\
+  S^*_2 &:= \Bigl\{\delta \in S_* \setminus S^*_1 : \dom\Bigl(\bigcup \cF_\delta\Bigr) \neq \delta\Bigr\}, \\
+  S^*_3 &:= S_* \setminus (S^*_1 \cup S^*_2)
+          = \Bigl\{\delta \in S_* \setminus S^*_1 : \dom\Bigl(\bigcup \cF_\delta\Bigr) = \delta\Bigr\}
+\end{align*}
+(here two functions $f', f''$ are \emph{incompatible} if $f'(\eta) \neq f''(\eta)$ for some
+$\eta \in \dom(f') \cap \dom(f'')$). For every $\delta \in S^*_3$, the functions in $\cF_\delta$
+are pairwise compatible, their union $g^*_\delta := \bigcup \cF_\delta$ has domain $\delta$, and by
+\equref{decoded-range-bound} its range is contained in $\delta$; thus $g^*_\delta \in {}^\delta \delta$.
+
+\begin{claim}[The Stratum $S^*_3$ Carries a $D$-Diamond Sequence]
+\clmlab{halting-gives-diamond}
+We have $S^*_3 \in D^+$, and $\langle g^*_\delta : \delta \in S^*_3 \rangle$ is a $D$-diamond sequence.
+\end{claim}
+
+\begin{proof}[Proof of \clmref{halting-gives-diamond}]
+Suppose toward a contradiction that either $S^*_3 \notin D^+$ or $\langle g^*_\delta : \delta \in S^*_3 \rangle$
+fails to be a $D$-diamond sequence. In either case, there exists a function $g \in {}^\lambda \lambda$
+such that $T_g := \{\delta \in S^*_3 : g \rest \delta = g^*_\delta\} \notin D^+$ (if $S^*_3 \notin D^+$,
+any $g \in {}^\lambda \lambda$ has $T_g \subseteq S^*_3 \notin D^+$). By definition of $D^+$,
+$E_0 := \lambda \setminus T_g \in D$, so $E := E_0 \cap E'_\varepsilon \in D$ satisfies
+$E \subseteq E'_\varepsilon$ and
+\[
+  \forall \delta \in S^*_3 \cap E,\qquad g \rest \delta \neq g^*_\delta.
+\]
+We check that setting $(g_\varepsilon, E_\varepsilon) := (g, E)$ satisfies (R1) and (R2) at stage
+$\varepsilon$, contradicting our choice of $\varepsilon$ as the halting stage! Clause (R1) holds by
+construction ($E \in D$ and $E \subseteq E'_\varepsilon$). For (R2), let
+$\delta \in S_0 \cap E'_{\varepsilon + 1} = S_0 \cap E \subseteq S_0 \cap E'_\varepsilon = S_* = S^*_1 \cup S^*_2 \cup S^*_3$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Case 1 ($\delta \in S^*_1 \cap E$):} There exist $(\alpha_1, \beta_1), (\alpha_2, \beta_2) \in P^{(\varepsilon)}_\delta$
+    and $\eta < \min(\alpha_1, \alpha_2)$ such that
+    $(\dec_\varepsilon \circ f_{\beta_1})(\eta) \neq (\dec_\varepsilon \circ f_{\beta_2})(\eta)$.
+    The single value $g(\eta)$ cannot equal both, so at least one of $(\alpha_1, \beta_1), (\alpha_2, \beta_2)$
+    fails to belong to $P^{(\varepsilon + 1)}_\delta$; hence $P^{(\varepsilon + 1)}_\delta \subsetneq P^{(\varepsilon)}_\delta$.
+  \item \emph{Case 2 ($\delta \in S^*_2 \cap E$):} Since $\delta \notin S^*_1$, $\bigcup \cF_\delta$
+    is a function of domain $\bigcup\{\alpha : (\alpha, \beta) \in P^{(\varepsilon)}_\delta\}
+    = \sup\{\alpha : (\alpha, \beta) \in P^{(\varepsilon)}_\delta\} \leq \delta$. Because $\delta \in S^*_2$,
+    this ordinal is not equal to $\delta$, so it is strictly less than $\delta$. Since
+    $P^{(\varepsilon + 1)}_\delta \subseteq P^{(\varepsilon)}_\delta$, we obtain
+    $\sup\{\alpha : (\alpha, \beta) \in P^{(\varepsilon + 1)}_\delta\} < \delta$.
+  \item \emph{Case 3 ($\delta \in S^*_3 \cap E$):} Here $g^*_\delta = \bigcup \cF_\delta \in {}^\delta \delta$
+    and $g \rest \delta \neq g^*_\delta$, so there exists $\eta < \delta$ with $g(\eta) \neq g^*_\delta(\eta)$.
+    Because $\eta \in \delta = \dom(g^*_\delta)$, there is some $(\alpha, \beta) \in P^{(\varepsilon)}_\delta$
+    with $\eta < \alpha$ and $(\dec_\varepsilon \circ f_\beta)(\eta) = g^*_\delta(\eta) \neq g(\eta)$.
+    Thus $g \rest \alpha \neq \dec_\varepsilon \circ f_\beta$, meaning $(\alpha, \beta) \notin P^{(\varepsilon + 1)}_\delta$,
+    and hence $P^{(\varepsilon + 1)}_\delta \subsetneq P^{(\varepsilon)}_\delta$.
+\end{itemize}
+In every case (R2) holds, contradicting that stage $\varepsilon$ cannot be defined.
+\end{proof}
+
+Setting $S^\diamond := S^*_3 \subseteq S_* \subseteq S_0 \subseteq S$ completes the proof of
+\thmref{bootstrapping-engine} (with $\diamondsuit_{D + S}$ and $\diamondsuit_D$ following immediately
+from \propref{set-func-equiv}(b)).
+\end{proof}
+
+\subsection{Continuous Filtrations and the Main Theorem off $\cf(\chi)$}
+\subseclab{off-critical-proofs}
+
+We now execute Stage~2 of the strategy: using continuous filtrations of ordinals $< \lambda$ into
+pieces of size $< \chi$ and the cofinality mismatch $\cf(\delta) \neq \cf(\chi)$ to feed
+\thmref{bootstrapping-engine}. Let us first record the elementary pigeonhole lemma for unequal
+cofinalities that drives the argument.
+
+\begin{lemma}[Cofinality Mismatch Pigeonhole Principle]
+\lemlab{cofinality-pigeonhole}
+Let $\delta$ and $\chi$ be limit ordinals such that $\cf(\delta) \neq \cf(\chi)$. For every
+function $\varphi \colon \delta \to \chi$, there exists an ordinal $\varepsilon_* < \chi$ such that
+the preimage
+\[
+  B := \{\alpha < \delta : \varphi(\alpha) < \varepsilon_*\}
+\]
+is unbounded in $\delta$.
+\end{lemma}
+
+\begin{proof}
+Fix a strictly increasing cofinal subset $A \subseteq \delta$ of order type $\cf(\delta)$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Case 1 ($\cf(\delta) < \cf(\chi)$):} The image $\varphi[A] \subseteq \chi$ has
+    cardinality $|\varphi[A]| \leq |A| = \cf(\delta) < \cf(\chi)$. By \lemref{cofinality-basics}(a),
+    no subset of $\chi$ of cardinality $< \cf(\chi)$ is unbounded in $\chi$, so
+    $\sup \varphi[A] < \chi$. Taking $\varepsilon_* := (\sup \varphi[A]) + 1 < \chi$ (as $\chi \in \Lim$)
+    gives $A \subseteq B$, so $B$ is unbounded in $\delta$.
+  \item \emph{Case 2 ($\cf(\delta) > \cf(\chi)$):} Fix an unbounded subset $Y \subseteq \chi$ of
+    cardinality $|Y| = \cf(\chi)$ (\lemref{cofinality-basics}(a)). Since $\chi \in \Lim$, every
+    $\alpha \in A$ satisfies $\varphi(\alpha) < \varepsilon$ for some $\varepsilon \in Y$, so
+    $A = \bigcup_{\varepsilon \in Y} \{\alpha \in A : \varphi(\alpha) < \varepsilon\}$. If every
+    piece $A_\varepsilon := \{\alpha \in A : \varphi(\alpha) < \varepsilon\}$ ($\varepsilon \in Y$)
+    were bounded strictly below $\delta$, say by $\beta_\varepsilon := \sup A_\varepsilon < \delta$,
+    then the set $\{\beta_\varepsilon + 1 : \varepsilon \in Y\} \subseteq \delta$ (recall $\delta \in \Lim$)
+    would have cardinality at most $|Y| = \cf(\chi) < \cf(\delta)$ and therefore supremum
+    $\beta^* < \delta$ by \lemref{cofinality-basics}(a), contradicting that $A$ is unbounded in
+    $\delta$ and every $\alpha \in A$ satisfies $\alpha \leq \beta_\varepsilon < \beta^*$. Hence
+    for some $\varepsilon_* \in Y$, $A_{\varepsilon_*} \subseteq B$ is unbounded in $\delta$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Filter Diamond off the Critical Cofinality]
+\thmlab{filter-off-critical}
+Assume $\chi$ is an infinite cardinal, $\lambda = \chi^+ = 2^\chi$, and $D$ is a $\lambda$-complete
+filter on $\lambda$ extending the club filter $\cD_\lambda$. If $S \in D^+$ satisfies
+\[
+  \forall \delta \in S,\qquad \cf(\delta) \neq \cf(\chi),
+\]
+then $\diamondsuit_{D + S}$ holds.
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/filtration_pigeonhole.pdf}
+\caption{Illustration of the proof of \thmref{filter-off-critical}: when $\cf(\delta_*) \neq \cf(\chi)$
+(left), a single filtration level $U_{\delta_*, \varepsilon_*}$ captures an unbounded set $B$ of
+pairs $\{\alpha, h_g(\alpha)\}$; when $\cf(\delta_*) = \cf(\chi)$ (right), the pairs can escape
+diagonally across all levels $\varepsilon < \chi$.}
+\figlab{filtration-pigeonhole}
+\end{figure}
+
+\begin{proof}
+First consider the boundary case $\chi = \aleph_0$, where $\lambda = \aleph_1$ and $\cf(\chi) = \aleph_0$.
+Every countable limit ordinal $\delta \in \Lim \cap \aleph_1$ admits a countable cofinal sequence
+and therefore satisfies $\cf(\delta) = \aleph_0 = \cf(\chi)$. Thus any set $S \subseteq \aleph_1$
+with $\delta \in S \implies \cf(\delta) \neq \cf(\chi)$ is disjoint from the club
+$\Lim \cap \aleph_1 \in \cD_{\aleph_1} \subseteq D$, which forces $\aleph_1 \setminus S \in D$, i.e.,
+$S \notin D^+$. Hence for $\chi = \aleph_0$ the hypothesis $S \in D^+$ is never satisfied and the
+theorem holds vacuously.
+
+Assume henceforth that $\chi > \aleph_0$. By \lemref{local-gch-power}, $\lambda = \chi^+ = 2^\chi$
+implies $\lambda^\chi = \lambda^{<\lambda} = \lambda$. In particular, $|{}^{<\lambda} \lambda| = \lambda^{<\lambda} = \lambda$,
+so we may fix an enumeration
+\[
+  \bar{f} = \langle f_\beta : \beta < \lambda \rangle \quad\text{listing all of}\quad {}^{<\lambda} \lambda,
+\]
+and for each $g \in {}^\lambda \lambda$ define the minimal-code function $h_g \in {}^\lambda \lambda$ by
+\[
+  h_g(\alpha) := \min\{\beta < \lambda : g \rest \alpha = f_\beta\} \qquad (\alpha < \lambda).
+\]
+For every nonzero ordinal $\delta < \lambda = \chi^+$, we have $|\delta| \leq \chi$, so there exists
+a surjection $e_\delta \colon \chi \to \delta$ (for $\delta = 0$, set $U_{0, \varepsilon} := \emptyset$).
+Defining $U_{\delta, \varepsilon} := \{e_\delta(\zeta) : \zeta < \varepsilon\} \subseteq \delta$
+for each $\varepsilon < \chi$ yields a continuous $\subseteq$-increasing filtration
+$\langle U_{\delta, \varepsilon} : \varepsilon < \chi \rangle$ (meaning
+$U_{\delta, \gamma} = \bigcup_{\varepsilon < \gamma} U_{\delta, \varepsilon}$ for every limit
+ordinal $\gamma < \chi$) satisfying
+\[
+  \bigcup_{\varepsilon < \chi} U_{\delta, \varepsilon} = \delta
+  \qquad\text{and}\qquad
+  |U_{\delta, \varepsilon}| \leq |\varepsilon| < \chi \quad\text{for all } \varepsilon < \chi.
+\]
+
+By \lemref{bounding-coding} (with $\mu = \chi < \lambda$), fix a bijection
+$\enc \colon {}^\chi \lambda \xrightarrow{\;\sim\;} \lambda$ and coordinate projections
+$\dec_\varepsilon \colon \lambda \to \lambda$ ($\varepsilon < \chi$). Since $\Lim \cap \lambda \in \cD_\lambda \subseteq D$, \lemref{filter-basics}(b)(iv) shows that
+replacing $S$ by $S \cap \Lim$ changes neither $S \in D^+$ nor the filter $D + S$; thus we may
+assume every $\delta \in S$ is a limit ordinal.
+
+For each $g \in {}^\lambda \lambda$ and each $\varepsilon < \chi$, define
+\[
+  S^\varepsilon_g := \Bigl\{\delta \in S : \delta = \sup\bigl\{\alpha \in U_{\delta, \varepsilon} :
+                     \exists \beta \in U_{\delta, \varepsilon},\; g \rest \alpha = \dec_\varepsilon \circ f_\beta\bigr\}\Bigr\}.
+\]
+
+\begin{claim}[Uniform Filtration Level]
+\clmlab{uniform-filtration-level}
+There exists a single ordinal $\varepsilon_* < \chi$ such that $S^{\varepsilon_*}_g \in D^+$ for
+\emph{every} $g \in {}^\lambda \lambda$.
+\end{claim}
+
+\begin{proof}[Proof of \clmref{uniform-filtration-level}]
+Suppose toward a contradiction that no such $\varepsilon_* < \chi$ exists. Then for every
+$\varepsilon < \chi$, we may choose a counterexample function $g_\varepsilon \in {}^\lambda \lambda$
+such that $S^\varepsilon_{g_\varepsilon} \notin D^+$, together with a filter member
+$E_\varepsilon := \lambda \setminus S^\varepsilon_{g_\varepsilon} \in D$ disjoint from
+$S^\varepsilon_{g_\varepsilon}$.
+
+Pack the $\chi$ counterexample functions $\langle g_\varepsilon : \varepsilon < \chi \rangle$ into
+a single function $g \in {}^\lambda \lambda$ via
+\[
+  g(\eta) := \enc\bigl(\langle g_\varepsilon(\eta) : \varepsilon < \chi \rangle\bigr) \qquad (\eta < \lambda).
+\]
+By \lemref{club-intersections}(b)(ii), the $h_g$-closure set
+$C_{h_g} = \{\delta \in \Lim \cap \lambda : \forall \alpha < \delta,\; h_g(\alpha) < \delta\}$ is a
+club of $\lambda$ and hence belongs to $D$. Because $D$ is $\lambda$-complete and $\chi < \lambda$,
+the intersection
+\[
+  E := C_{h_g} \cap \bigcap_{\varepsilon < \chi} E_\varepsilon
+\]
+also belongs to $D$. Since $S \in D^+$, $S \cap E \neq \emptyset$; fix an ordinal $\delta_* \in S \cap E$.
+
+For every $\alpha < \delta_*$, since $\delta_* \in C_{h_g}$, both $\alpha$ and $h_g(\alpha)$ are
+strictly less than $\delta_* = \bigcup_{\varepsilon < \chi} U_{\delta_*, \varepsilon}$. Because the
+filtration $\langle U_{\delta_*, \varepsilon} : \varepsilon < \chi \rangle$ is $\subseteq$-increasing,
+the ordinal
+\[
+  \varphi(\alpha) := \min\bigl\{\varepsilon < \chi : \{\alpha, h_g(\alpha)\} \subseteq U_{\delta_*, \varepsilon}\bigr\} < \chi
+\]
+is well-defined and satisfies $\{\alpha, h_g(\alpha)\} \subseteq U_{\delta_*, \varepsilon}$ for
+every $\varepsilon \in [\varphi(\alpha), \chi)$. Since $\delta_* \in S$ is a limit ordinal and
+$\cf(\delta_*) \neq \cf(\chi)$ by hypothesis, \lemref{cofinality-pigeonhole} applied to
+$\varphi \colon \delta_* \to \chi$ yields an ordinal $\varepsilon_* < \chi$ such that the set
+\[
+  B := \{\alpha < \delta_* : \varphi(\alpha) < \varepsilon_*\}
+\]
+is unbounded in $\delta_*$ (see \figref{filtration-pigeonhole}, left panel).
+
+Now take any $\alpha \in B$. First, $\varphi(\alpha) < \varepsilon_*$ implies
+$\alpha \in U_{\delta_*, \varepsilon_*}$ and $\beta := h_g(\alpha) \in U_{\delta_*, \varepsilon_*}$.
+Second, by definition of $h_g(\alpha)$, we have $g \rest \alpha = f_\beta$, so for every $\eta < \alpha$,
+\[
+  (\dec_{\varepsilon_*} \circ f_\beta)(\eta) = \dec_{\varepsilon_*}\bigl(g(\eta)\bigr) = g_{\varepsilon_*}(\eta),
+\]
+giving $g_{\varepsilon_*} \rest \alpha = \dec_{\varepsilon_*} \circ f_\beta$. Thus $B$ is contained
+in $\{\alpha \in U_{\delta_*, \varepsilon_*} : \exists \beta \in U_{\delta_*, \varepsilon_*},\; g_{\varepsilon_*} \rest \alpha = \dec_{\varepsilon_*} \circ f_\beta\}$;
+since $\sup B = \delta_*$ and $\delta_* \in S$, this places $\delta_* \in S^{\varepsilon_*}_{g_{\varepsilon_*}}$.
+Yet $\delta_* \in E \subseteq E_{\varepsilon_*} = \lambda \setminus S^{\varepsilon_*}_{g_{\varepsilon_*}}$,
+a contradiction!
+\end{proof}
+
+With $\varepsilon_* < \chi$ fixed by \clmref{uniform-filtration-level}, let
+$\theta := |\varepsilon_*| + \aleph_0$. Because $\chi > \aleph_0$ is an uncountable cardinal and
+$\varepsilon_* < \chi$, we have $\theta < \chi$, so $\mu := \theta^+ \leq \chi < \lambda$.
+Consequently:
+\begin{itemize}[leftmargin=1.5em]
+  \item $\mu^+ \leq \chi^+ = \lambda$, so the $\lambda$-complete filter $D$ is $\mu^+$-complete;
+  \item for every $\delta \in S$, $|U_{\delta, \varepsilon_*}| \leq |\varepsilon_*| \leq \theta < \theta^+ = \mu$;
+  \item $\langle \dec_{\varepsilon_*} \circ f_\beta : \beta < \lambda \rangle$ is a sequence in
+    ${}^{<\lambda} \lambda$; and
+  \item by \clmref{uniform-filtration-level}, for every $g \in {}^\lambda \lambda$, the local
+    guessing set $S^{\varepsilon_*}_g$ belongs to $D^+$.
+\end{itemize}
+All hypotheses (a)--(e) of \thmref{bootstrapping-engine} are therefore satisfied by
+$(\lambda, \mu, D, \langle \dec_{\varepsilon_*} \circ f_\beta : \beta < \lambda \rangle, S,
+\langle U_{\delta, \varepsilon_*} : \delta \in S \rangle)$, which yields $\diamondsuit_{D + S}$.
+\end{proof}
+
+Specializing \thmref{filter-off-critical} to the club filter $D = \cD_\lambda$ immediately gives
+Shelah's main theorem and its global corollary from the abstract of~\cite{Shelah2010Diamonds}.
+
+\begin{theorem}[Shelah's Main Theorem off $\cf(\chi)$]
+\thmlab{main-off-critical}
+Assume $\chi$ is an infinite cardinal and $\lambda = \chi^+ = 2^\chi$. For every stationary subset
+$S \subseteq \lambda$ such that $\delta \in S \implies \cf(\delta) \neq \cf(\chi)$, the diamond
+principle $\diamondsuit_S$ holds.
+\end{theorem}
+
+\begin{proof}
+By \lemref{filter-basics}(a), $D := \cD_\lambda$ is a $\lambda$-complete filter on $\lambda$ and
+$S \in (\cD_\lambda)^+$. By \thmref{filter-off-critical}, $\diamondsuit_{\cD_\lambda + S}$ holds,
+which is equivalent to $\diamondsuit_S$ by \propref{set-func-equiv}(b).
+\end{proof}
+
+\begin{corollary}[Global Diamond Above $\aleph_1$]
+\corlab{global-diamond}
+If $\chi$ is an infinite cardinal and $\lambda = \chi^+ = 2^\chi > \aleph_1$, then $\diamondsuit_\lambda$
+holds in $\ZFC$.
+\end{corollary}
+
+\begin{proof}
+Since $\lambda = \chi^+ > \aleph_1$, we have $\chi \geq \aleph_1$. We distinguish two cases
+according to $\cf(\chi)$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Case 1 ($\cf(\chi) > \aleph_0$):} Since $\aleph_0 < \lambda$ is regular,
+    \lemref{continuous-clubs}(c) shows that $S := S^\lambda_{\aleph_0}$ is stationary in $\lambda$.
+    Every $\delta \in S$ has $\cf(\delta) = \aleph_0 \neq \cf(\chi)$, so \thmref{main-off-critical}
+    yields $\diamondsuit_{S^\lambda_{\aleph_0}}$, and upward monotonicity (\propref{diamond-monotonicity}(a))
+    gives $\diamondsuit_\lambda$.
+  \item \emph{Case 2 ($\cf(\chi) = \aleph_0$):} Because $\chi \geq \aleph_1$ while $\cf(\chi) = \aleph_0 < \chi$,
+    $\chi$ is an uncountable singular cardinal (so $\chi \geq \aleph_\omega > \aleph_1$), and hence
+    $\aleph_1 < \chi < \chi^+ = \lambda$. Since $\aleph_1$ is regular, \lemref{continuous-clubs}(c)
+    shows that $S := S^\lambda_{\aleph_1}$ is stationary in $\lambda$. Every $\delta \in S$ has
+    $\cf(\delta) = \aleph_1 \neq \aleph_0 = \cf(\chi)$, so \thmref{main-off-critical} yields
+    $\diamondsuit_{S^\lambda_{\aleph_1}}$, and \propref{diamond-monotonicity}(a) again gives
+    $\diamondsuit_\lambda$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{example}[Concrete Instances of \thmref{main-off-critical} and \corref{global-diamond}]
+\exlab{concrete-instances}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \textbf{At $\lambda = \aleph_2$ ($\chi = \aleph_1$):} Assume $2^{\aleph_1} = \aleph_2$
+    (making no assumption on $2^{\aleph_0}$, so either $2^{\aleph_0} = \aleph_1$ or
+    $2^{\aleph_0} = \aleph_2$ is allowed!). Here $\cf(\chi) = \aleph_1$. Every limit ordinal
+    $\delta < \aleph_2$ has $\cf(\delta) \in \{\aleph_0, \aleph_1\}$, so avoiding $\cf(\chi) = \aleph_1$
+    means restricting to $S \subseteq S^{\aleph_2}_{\aleph_0}$. By \thmref{main-off-critical},
+    $\diamondsuit_S$ holds for \emph{every} stationary $S \subseteq S^{\aleph_2}_{\aleph_0}$, and in
+    particular $\diamondsuit_{\aleph_2}$ holds---even when $\CH$ fails ($2^{\aleph_0} = \aleph_2$)!
+  \item \textbf{At $\lambda = \aleph_{\omega + 1}$ ($\chi = \aleph_\omega$):} Assume $2^{\aleph_\omega} = \aleph_{\omega + 1}$
+    (even if $2^{\aleph_0} = \aleph_{\omega + 1}$!). Here $\cf(\chi) = \aleph_0$, so the critical
+    stratum is $S^{\aleph_{\omega + 1}}_{\aleph_0}$. By \thmref{main-off-critical}, $\diamondsuit_S$
+    holds on \emph{every} stationary $S \subseteq \bigcup_{1 \leq n < \omega} S^{\aleph_{\omega + 1}}_{\aleph_n}$
+    (and indeed on every stationary $S \subseteq \aleph_{\omega + 1}$ disjoint from $S^{\aleph_{\omega + 1}}_{\aleph_0}$).
+  \item \textbf{Why $\lambda = \aleph_1$ ($\chi = \aleph_0$) escapes \corref{global-diamond}:}
+    When $\chi = \aleph_0$ and $\lambda = \aleph_1 = 2^{\aleph_0}$ ($\CH$), there is \emph{only one}
+    infinite regular cardinal below $\aleph_1$, namely $\aleph_0 = \cf(\chi)$ itself! Thus
+    $\aleph_1 \setminus S^{\aleph_1}_{\aleph_0} = \{0\} \cup \{\beta + 1 : \beta < \aleph_1\}$
+    contains no limit ordinals and no stationary subsets, leaving no non-critical cofinality on
+    which \thmref{main-off-critical} can gain traction.
+\end{enumerate}
+\end{example}

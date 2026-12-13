@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rankings &middot; LaTeX AI Rewrite Benchmark</title>
+  <meta name="color-scheme" content="dark">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <header><nav><a href="index.html">Overview</a> <a href="rankings.html" aria-current="page">Rankings</a> <a href="manuscripts.html">PDFs &amp; LaTeX</a> <a href="errata.html">Errata Audit</a> <a href="lessons.html">Lessons</a> <a href="workflow.html">Prompt &amp; Workflow</a> <a href="reviews.html">Blind Reviews</a> <a href="https://github.com/sarielhp/latex-ai-rewrite-bench">GitHub &#8599;</a></nav></header>
+  <main>
+    <article>
+  <h1>Rankings &amp; Blind Review Tables</h1>
+  <p>Every manuscript was anonymized under shuffled blind IDs and scored 0&ndash;10 across five equally weighted dimensions (<strong>Readability</strong>, <strong>Mathematical Clarity</strong>, <strong>Correctness</strong>, <strong>Mathematical Depth</strong>, and <strong>Grad Student Recommendation</strong>) plus a strict no-ties ranking. See <a href="reviews.html">Blind Reviews</a> for every raw transcript.</p>
+
+  <h2 id="round4">Round 4 (Final Control Arm): Four Astra Versions (Neon Judge)</h2>
+  <p>To test whether Round&nbsp;3&rsquo;s jump came from cross-family handoff or simply a fresh second-pass rewrite, we ran <strong>GPT-6.3 Astra (High)</strong> on its own 33-page draft (3 passes, 47 pp.) and had zero-self-bias judge <strong>Neon</strong> evaluate all four Astra versions blindly.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Version</th><th class="num">Pages</th><th class="num">Readability</th><th class="num">Math Clarity</th><th class="num">Correctness</th><th class="num">Math Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th>PDF</th></tr>
+      </thead>
+      <tbody>
+        <tr class="winner"><td><strong>1</strong></td><td><strong>Astra &rarr; Astra</strong> <span class="badge">Final Winner</span></td><td class="num">47</td><td class="num">8.5</td><td class="num"><strong>9.0</strong></td><td class="num"><strong>9.5</strong></td><td class="num"><strong>9.5</strong></td><td class="num"><strong>9.0</strong></td><td class="num"><strong>9.10</strong></td><td><a href="pdfs/astra-by-astra.pdf">PDF</a></td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Astra &rarr; Opus</strong></td><td class="num">68</td><td class="num"><strong>9.5</strong></td><td class="num"><strong>9.0</strong></td><td class="num">8.5</td><td class="num">8.5</td><td class="num">8.5</td><td class="num"><strong>8.80</strong></td><td><a href="pdfs/astra-by-opus.pdf">PDF</a></td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Astra &rarr; Neon</strong></td><td class="num">63</td><td class="num">8.5</td><td class="num">8.0</td><td class="num">7.0</td><td class="num">9.0</td><td class="num">7.5</td><td class="num"><strong>8.00</strong></td><td><a href="pdfs/astra-by-neon.pdf">PDF</a></td></tr>
+        <tr><td><strong>4</strong></td><td><strong>Astra original</strong></td><td class="num">33</td><td class="num">6.5</td><td class="num">6.5</td><td class="num">7.0</td><td class="num">9.0</td><td class="num">6.5</td><td class="num"><strong>7.10</strong></td><td><a href="pdfs/astra.pdf">PDF</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="round3">Round 3: Three Astra Versions (3-Judge Panel: Opus, Astra, Neon)</h2>
+  <p>Unanimous 3-for-3 ranking across all three judges—even Astra ranked both expanded rewrites ahead of its own original 33-page draft.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Version</th><th class="num">Pages</th><th class="num">Readability</th><th class="num">Math Clarity</th><th class="num">Correctness</th><th class="num">Math Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Avg Rank</th><th class="num">Borda</th><th>#1 Votes</th></tr>
+      </thead>
+      <tbody>
+        <tr class="winner"><td><strong>1</strong></td><td><strong>Astra &rarr; Opus</strong> <span class="badge">Unanimous</span></td><td class="num">68</td><td class="num"><strong>8.83</strong></td><td class="num"><strong>9.17</strong></td><td class="num"><strong>9.33</strong></td><td class="num">9.00</td><td class="num"><strong>9.33</strong></td><td class="num"><strong>9.13</strong></td><td class="num"><strong>1.00</strong></td><td class="num"><strong>9 / 9</strong></td><td>3 / 3</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Astra &rarr; Neon</strong></td><td class="num">63</td><td class="num">8.17</td><td class="num">8.83</td><td class="num">8.33</td><td class="num">9.33</td><td class="num">8.33</td><td class="num"><strong>8.60</strong></td><td class="num">2.00</td><td class="num">6 / 9</td><td>0 / 3</td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Astra original</strong></td><td class="num">33</td><td class="num">7.00</td><td class="num">6.83</td><td class="num">8.33</td><td class="num"><strong>9.67</strong></td><td class="num">6.67</td><td class="num"><strong>7.70</strong></td><td class="num">3.00</td><td class="num">3 / 9</td><td>0 / 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Round 3 Judge-by-Judge Breakdown</h3>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Version</th><th>Judge</th><th class="num">Readability</th><th class="num">Clarity</th><th class="num">Correctness</th><th class="num">Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Rank</th></tr>
+      </thead>
+      <tbody>
+        <tr class="winner"><td><strong>Astra &rarr; Opus</strong></td><td>Opus</td><td class="num">9.0</td><td class="num">9.0</td><td class="num">9.5</td><td class="num">8.5</td><td class="num">9.5</td><td class="num">9.10</td><td class="num"><strong>1</strong></td></tr>
+        <tr class="winner"><td></td><td>Astra</td><td class="num">9.0</td><td class="num">9.5</td><td class="num">9.0</td><td class="num">9.5</td><td class="num">9.5</td><td class="num"><strong>9.30</strong></td><td class="num"><strong>1</strong></td></tr>
+        <tr class="winner"><td></td><td>Neon</td><td class="num">8.5</td><td class="num">9.0</td><td class="num">9.5</td><td class="num">9.0</td><td class="num">9.0</td><td class="num">9.00</td><td class="num"><strong>1</strong></td></tr>
+        <tr><td><strong>Astra &rarr; Neon</strong></td><td>Opus</td><td class="num">7.0</td><td class="num">8.5</td><td class="num">8.5</td><td class="num">9.0</td><td class="num">8.0</td><td class="num">8.20</td><td class="num">2</td></tr>
+        <tr><td></td><td>Astra</td><td class="num">8.5</td><td class="num">9.0</td><td class="num">8.0</td><td class="num">9.5</td><td class="num">8.5</td><td class="num">8.70</td><td class="num">2</td></tr>
+        <tr><td></td><td>Neon</td><td class="num">9.0</td><td class="num">9.0</td><td class="num">8.5</td><td class="num">9.5</td><td class="num">8.5</td><td class="num">8.90</td><td class="num">2</td></tr>
+        <tr><td><strong>Astra original</strong></td><td>Opus</td><td class="num">6.5</td><td class="num">6.5</td><td class="num">8.5</td><td class="num">9.5</td><td class="num">6.0</td><td class="num">7.40</td><td class="num">3</td></tr>
+        <tr><td></td><td>Astra</td><td class="num">8.0</td><td class="num">8.0</td><td class="num">9.0</td><td class="num">10.0</td><td class="num">7.5</td><td class="num">8.50</td><td class="num">3</td></tr>
+        <tr><td></td><td>Neon</td><td class="num">6.5</td><td class="num">6.0</td><td class="num">7.5</td><td class="num">9.5</td><td class="num">6.5</td><td class="num">7.20</td><td class="num">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="round2">Round 2: Six Versions of Shelah&rsquo;s <em>Diamonds</em> (3-Judge Panel)</h2>
+  <p>Full Stage&nbsp;1 benchmark comparing Shelah&rsquo;s original 13-page paper against five independent AI rewrites (Opus, Astra, Fable, Carbon with 3 passes; Neon with 1 pass).</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Manuscript</th><th class="num">Pages</th><th class="num">Readability</th><th class="num">Math Clarity</th><th class="num">Correctness</th><th class="num">Math Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Avg Rank</th><th class="num">Borda</th><th>#1 Grad Votes</th></tr>
+      </thead>
+      <tbody>
+        <tr class="winner"><td><strong>1</strong></td><td><strong>Opus</strong> (<a href="pdfs/opus.pdf">PDF</a>)</td><td class="num">33</td><td class="num">8.83</td><td class="num"><strong>9.17</strong></td><td class="num">8.67</td><td class="num">8.83</td><td class="num"><strong>9.00</strong></td><td class="num"><strong>8.90</strong></td><td class="num"><strong>2.00</strong></td><td class="num"><strong>15</strong></td><td>1 / 3 (Opus)</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Astra</strong> (<a href="pdfs/astra.pdf">PDF</a>)</td><td class="num">33</td><td class="num">7.50</td><td class="num">8.17</td><td class="num"><strong>9.00</strong></td><td class="num"><strong>9.83</strong></td><td class="num">8.50</td><td class="num">8.60</td><td class="num">2.33</td><td class="num">14</td><td><strong>2 / 3</strong> (Astra, Neon)</td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Fable</strong> (<a href="pdfs/fable.pdf">PDF</a>)</td><td class="num">34</td><td class="num"><strong>9.17</strong></td><td class="num">9.00</td><td class="num">8.50</td><td class="num">7.83</td><td class="num">8.50</td><td class="num">8.60</td><td class="num">2.67</td><td class="num">13</td><td>0 / 3</td></tr>
+        <tr><td><strong>4</strong></td><td><strong>Carbon</strong> (<a href="pdfs/carbon.pdf">PDF</a>)</td><td class="num">52</td><td class="num">7.50</td><td class="num">8.50</td><td class="num">8.50</td><td class="num">9.17</td><td class="num">8.33</td><td class="num">8.40</td><td class="num">3.33</td><td class="num">11</td><td>0 / 3</td></tr>
+        <tr><td><strong>5</strong></td><td><strong>Neon</strong> (<a href="pdfs/neon.pdf">PDF</a>)</td><td class="num">34</td><td class="num">8.33</td><td class="num">8.17</td><td class="num">7.50</td><td class="num">7.50</td><td class="num">7.50</td><td class="num">7.80</td><td class="num">4.67</td><td class="num">7</td><td>0 / 3</td></tr>
+        <tr><td><strong>6</strong></td><td><strong>Shelah</strong> (<a href="https://arxiv.org/abs/0711.3030">arXiv</a>)</td><td class="num">13</td><td class="num">4.33</td><td class="num">4.67</td><td class="num">6.00</td><td class="num">8.50</td><td class="num">4.17</td><td class="num">5.53</td><td class="num">6.00</td><td class="num">3</td><td>0 / 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Round 2 Per-Judge Ranked Lists</h3>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Rank</th><th>Opus Judge</th><th>Astra Judge</th><th>Neon Judge</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1st</strong></td><td>Opus (8.90)</td><td>Astra (9.40)</td><td>Astra (9.20)</td></tr>
+        <tr><td><strong>2nd</strong></td><td>Fable (8.80)</td><td>Fable (9.00)</td><td>Opus (9.00)</td></tr>
+        <tr><td><strong>3rd</strong></td><td>Carbon (8.20)</td><td>Opus (8.80)</td><td>Carbon (8.60)</td></tr>
+        <tr><td><strong>4th</strong></td><td>Neon (7.70)</td><td>Carbon (8.40)</td><td>Fable (8.00)</td></tr>
+        <tr><td><strong>5th</strong></td><td>Astra (7.20)</td><td>Neon (8.10)</td><td>Neon (7.60)</td></tr>
+        <tr><td><strong>6th</strong></td><td>Shelah (5.50)</td><td>Shelah (6.30)</td><td>Shelah (4.80)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="round1">Round 1: Initial Four-Paper Benchmark (3-Judge Panel)</h2>
+  <p>Initial blind comparison prior to adding Carbon and Opus.</p>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Manuscript</th><th class="num">Readability</th><th class="num">Math Clarity</th><th class="num">Correctness</th><th class="num">Math Depth</th><th class="num">Grad Rec</th><th class="num">Mean</th><th class="num">Avg Rank</th><th class="num">Borda</th><th>#1 Grad Votes</th></tr>
+      </thead>
+      <tbody>
+        <tr class="winner"><td><strong>1</strong></td><td><strong>Fable</strong></td><td class="num"><strong>9.17</strong></td><td class="num"><strong>9.50</strong></td><td class="num">8.83</td><td class="num">8.50</td><td class="num"><strong>9.33</strong></td><td class="num"><strong>9.07</strong></td><td class="num"><strong>1.33</strong></td><td class="num"><strong>11</strong></td><td><strong>2 / 3</strong> (Opus, Neon)</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Astra</strong></td><td class="num">7.50</td><td class="num">8.00</td><td class="num"><strong>9.00</strong></td><td class="num"><strong>10.00</strong></td><td class="num">8.33</td><td class="num">8.57</td><td class="num">2.00</td><td class="num">9</td><td>1 / 3 (Astra)</td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Neon</strong></td><td class="num">8.50</td><td class="num">8.67</td><td class="num">8.17</td><td class="num">8.17</td><td class="num">8.50</td><td class="num">8.40</td><td class="num">2.67</td><td class="num">7</td><td>0 / 3</td></tr>
+        <tr><td><strong>4</strong></td><td><strong>Shelah</strong></td><td class="num">4.17</td><td class="num">4.33</td><td class="num">5.33</td><td class="num">8.17</td><td class="num">4.17</td><td class="num">5.23</td><td class="num">4.00</td><td class="num">3</td><td>0 / 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="bias">Self-Preference Bias Analysis (Same-Family vs. External Judges)</h2>
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr><th>Round</th><th>Manuscript</th><th class="num">Same-Family Score</th><th class="num">External Mean (n=2)</th><th class="num">Delta (Self &minus; Ext)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Round 1</td><td>Fable</td><td class="num">9.10 (Opus)</td><td class="num">9.05</td><td class="num">+0.05</td></tr>
+        <tr><td>Round 1</td><td>Neon</td><td class="num">8.40 (Neon)</td><td class="num">8.40</td><td class="num">0.00</td></tr>
+        <tr><td>Round 1</td><td>Astra</td><td class="num">9.30 (Astra)</td><td class="num">8.20</td><td class="num"><strong>+1.10</strong></td></tr>
+        <tr><td>Round 2</td><td>Opus</td><td class="num">8.90 (Opus)</td><td class="num">8.90</td><td class="num">0.00</td></tr>
+        <tr><td>Round 2</td><td>Fable</td><td class="num">8.80 (Opus)</td><td class="num">8.50</td><td class="num">+0.30</td></tr>
+        <tr><td>Round 2</td><td>Carbon</td><td class="num">8.60 (Neon)</td><td class="num">8.30</td><td class="num">+0.30</td></tr>
+        <tr><td>Round 2</td><td>Neon</td><td class="num">7.60 (Neon)</td><td class="num">7.90</td><td class="num">&minus;0.30</td></tr>
+        <tr><td>Round 2</td><td>Astra</td><td class="num">9.40 (Astra)</td><td class="num">8.20</td><td class="num"><strong>+1.20</strong></td></tr>
+        <tr><td>Round 3</td><td>Astra &rarr; Opus</td><td class="num">9.10 (Opus)</td><td class="num">9.15</td><td class="num">&minus;0.05</td></tr>
+        <tr><td>Round 3</td><td>Astra &rarr; Neon</td><td class="num">8.90 (Neon)</td><td class="num">8.45</td><td class="num">+0.45</td></tr>
+        <tr><td>Round 3</td><td>Astra original</td><td class="num">8.50 (Astra)</td><td class="num">7.30</td><td class="num"><strong>+1.20</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</article>
+
+  </main>
+  <footer>
+    <span>LaTeX AI Rewrite Benchmark &middot; Sequel to <a href="https://sarielhp.github.io/latex-proof-edit-bench/">LaTeX Proof Editing Benchmark &#8599;</a></span>
+    <span><a href="https://github.com/sarielhp/latex-ai-rewrite-bench">Repository on GitHub &#8599;</a> &middot; <a href="https://arxiv.org/abs/0711.3030">Shelah [Sh:922] on arXiv &#8599;</a></span>
+  </footer>
+</body>
+</html>

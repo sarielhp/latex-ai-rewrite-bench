@@ -1,0 +1,252 @@
+\section{Historical Survey, Summary Comparison, and Open Problems}
+\seclab{history}
+
+With all set-theoretic preliminaries, positive $\ZFC$ theorems, critical-cofinality dichotomies,
+and forcing optimality results established in \secref{prelim}--\secref{independence}, we can now
+situate Shelah's theorems in \emph{Diamonds}~\cite{Shelah2010Diamonds} within the broader
+development of infinitary combinatorics, compare prior and subsequent results in a structured table,
+and formulate the main open questions that remain.
+
+\subsection{From Jensen's Constructible Universe to Local $\GCH$}
+\subseclab{history-narrative}
+
+Jensen~\cite{Jensen1972FineStructure} introduced $\diamondsuit_S$ and $\diamondsuit^*_S$ while
+analyzing the fine structure of G\"odel's constructible universe $\Luniv$. He proved that in
+$\Luniv$, $\diamondsuit_S$ holds for every regular uncountable cardinal $\lambda$ and every
+stationary subset $S \subseteq \lambda$ (and $\diamondsuit^*_S$ holds on every successor cardinal
+$\lambda = \chi^+$), and used $\diamondsuit_{\aleph_1}$ to construct a Souslin tree on $\aleph_1$.
+
+\begin{remark}[Substantive Erratum~4: Failure of $\diamondsuit^*_S$ at Ineffable Cardinals in $\Luniv$]
+\remlab{ineffable-erratum}
+In the introduction of~\cite[p.~2151]{Shelah2010Diamonds}, it is stated in passing that
+$\diamondsuit^*_S$ holds in $\Luniv$ for \emph{every} regular uncountable cardinal $\kappa$ and
+every stationary $S \subseteq \kappa$. That unqualified universal statement requires an exception
+for large cardinals: Jensen and Kunen~\cite{JensenKunen1969Ineffable} proved that in $\Luniv$, for
+a regular uncountable cardinal $\kappa$, $\diamondsuit^*_\kappa$ (and $\diamondsuit^*_S$ for every
+stationary $S \subseteq \kappa$) holds \emph{if and only if $\kappa$ is not ineffable}---whereas if
+$\kappa$ is an \emph{ineffable} cardinal (a large-cardinal property consistent with $\Vuniv = \Luniv$),
+then $\diamondsuit^*_\kappa$ provably fails in $\ZFC$! Indeed, an ineffable
+cardinal $\kappa$ is strongly inaccessible and has the property that for every sequence
+$\langle B_\alpha : \alpha < \kappa \rangle$ with $B_\alpha \subseteq \alpha$, there exists
+$B \subseteq \kappa$ such that $\{\alpha < \kappa : B \cap \alpha = B_\alpha\}$ is stationary in
+$\kappa$. Given any candidate $\diamondsuit^*_\kappa$-sequence $\langle \cA_\alpha : \alpha < \kappa \rangle$,
+strong inaccessibility gives $|\cA_\alpha| \leq |\alpha| < 2^{|\alpha|} = |\cP(\alpha)|$ for every
+$\alpha \in [1, \kappa)$, allowing us to pick $B_\alpha \in \cP(\alpha) \setminus \cA_\alpha$; any
+subset $B \subseteq \kappa$ guessing $\langle B_\alpha \rangle$ stationarily often then violates
+$B \cap \alpha \in \cA_\alpha$ on a stationary set, defeating every club.
+\end{remark}
+
+Because the axiom $\Vuniv = \Luniv$ imposes severe global restrictions on the set-theoretic universe
+(for instance, it forbids measurable cardinals), set theorists immediately sought to determine how
+much of $\diamondsuit$ follows in $\ZFC$ from cardinal-arithmetic hypotheses such as $\GCH$, or
+more locally from $\lambda = \chi^+ = 2^\chi$.
+
+\subsubsection*{1. Failure at $\aleph_1$ under $\CH$}
+At the lowest uncountable cardinal $\lambda = \aleph_1 = \aleph_0^+$, Jensen proved via iterated
+forcing that the Continuum Hypothesis ($2^{\aleph_0} = \aleph_1$) is consistent with the failure of
+$\diamondsuit_{\aleph_1}$ (published in Devlin and Johnsbr{\aa}ten~\cite{DevlinJohnsbraten1974Souslin}).
+Recognizing that full $\diamondsuit_{\aleph_1}$ cannot be deduced from cardinal arithmetic, Devlin
+and Shelah~\cite{DevlinShelah1978WeakDiamond} proved in 1978 that the strict inequality
+$2^{\aleph_0} < 2^{\aleph_1}$ is equivalent in $\ZFC$ to the weak diamond principle $\Phi_{\aleph_1}$
+(\defref{weak-diamond}), which predicts a single bit rather than the entire initial segment.
+
+\subsubsection*{2. Classical $\diamondsuit^*_S$ Theorems under Full $\GCH$ (Gregory and Shelah)}
+At successor cardinals $\lambda = \chi^+ > \aleph_1$, the situation changed dramatically. In 1976,
+John Gregory~\cite{Gregory1976HigherSouslin} proved that if $\lambda = \chi^+ = 2^\chi$ and $\kappa < \lambda$
+is a regular cardinal satisfying $\chi^\kappa = \chi$ (note that $\chi^\kappa = \chi$ automatically
+forces $\kappa \neq \cf(\chi)$ by K\"onig's cofinality inequality $\chi^{\cf(\chi)} > \chi$,
+\lemref{cofinality-basics}(d)), then the strong club-guessing principle $\diamondsuit^*_{S^\lambda_\kappa}$
+holds! In 1979, Shelah~\cite{Shelah1979SuccessorsSingular} extended Gregory's theorem to singular
+cardinals $\chi$ at cofinalities $\kappa$ \emph{above} $\cf(\chi)$: even though
+$\chi^\kappa \geq \chi^{\cf(\chi)} > \chi$ when $\cf(\chi) < \kappa < \chi$, Shelah proved that $\diamondsuit^*_{S^\lambda_\kappa}$ still holds
+whenever $\lambda = \chi^+ = 2^\chi$, $\cf(\chi) < \kappa = \cf(\kappa) < \chi$, and
+$|\alpha|^\kappa < \chi$ for all $\alpha < \chi$. Together, the Gregory--Shelah theorems established
+that \emph{under full $\GCH$}, $\diamondsuit^*_S$ (and hence $\diamondsuit_S$, by Kunen's
+\thmref{kunen-reduction}(a)) holds on every stationary set $S \subseteq \chi^+ \setminus S^{\chi^+}_{\cf(\chi)}$.
+(In \thmref{zfc-positive-star}(a) of \secref{independence}, we gave a unified self-contained $\ZFC$
+proof of both Gregory's and Shelah's classical $\diamondsuit^*_S$ theorems via tree exponentiation.)
+
+\subsubsection*{3. Obstructions at the Critical Cofinality $\kappa = \cf(\chi)$}
+Can the restriction $\cf(\delta) \neq \cf(\chi)$ be removed?
+\begin{itemize}[leftmargin=2em]
+  \item \textbf{Regular $\chi$:} When $\chi$ is regular ($\cf(\chi) = \chi$), the critical stratum
+    is $S^{\chi^+}_\chi$. Shelah~\cite{Shelah1984DiamondsUniformization,Shelah2003NotCollapsing}
+    proved that even assuming full $\GCH$, it is consistent (relative to $\ZFC$ alone!) that
+    $\diamondsuit_{S^{\chi^+}_\chi}$ fails. Moreover, when $\CH$ fails and
+    $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, one may ask whether $\diamondsuit$ holds on
+    $S^{\aleph_2}_{\aleph_0}$ or $S^{\aleph_2}_{\aleph_1}$: Shelah's main theorem
+    (\thmref{main-off-critical}) settles $S^{\aleph_2}_{\aleph_0}$ \emph{positively} in $\ZFC$,
+    while \thmref{s21-failure} in \secref{independence} settles $S^{\aleph_2}_{\aleph_1}$
+    \emph{negatively} via forcing.
+  \item \textbf{Singular $\chi$:} When $\chi$ is singular of cofinality $\kappa = \cf(\chi) < \chi$
+    and $\GCH$ holds, Shelah~\cite{Shelah1984DiamondsUniformization,Shelah2003SuccessorSingulars}
+    proved that one can force a \emph{non-reflecting} stationary subset $S \subseteq S^{\chi^+}_\kappa$
+    on which $\diamondsuit_S$ fails while preserving all cardinals, cofinalities, and $\GCH$
+    (though when $\chi$ is a strong limit cardinal with $2^\chi = \chi^+$, weaker equality-guessing
+    properties survive on every stationary $S \subseteq S^{\chi^+}_\kappa$~\cite{Shelah2003SuccessorSingulars}).
+    Conversely, Shelah~\cite[\S3]{Shelah1984DiamondsUniformization} proved that if $\chi$ is
+    singular, $2^\chi = \chi^+ = \lambda$, and Jensen's square principle $\square_\chi$
+    (\defref{square-principles}) holds, then $\diamondsuit_{S^\lambda_\kappa}$ \emph{does} hold---and
+    more generally, $\diamondsuit_S$ holds for every stationary $S \subseteq S^\lambda_\kappa$ that
+    reflects at stationarily many $\delta < \lambda$.
+\end{itemize}
+
+\subsubsection*{4. Diamond Above Strong Limit Cardinals and Black Boxes}
+Prior to~\cite{Shelah2010Diamonds}, another line of attack sought to dispense with $\GCH$ below
+$\chi$ by working above a \emph{strong limit} singular cardinal $\mu > \aleph_0$ (meaning
+$\theta < \mu \implies 2^\theta < \mu$). Using pcf theory and his Revised $\GCH$ theorem,
+Shelah~\cite{Shelah2000GCHRevisited} proved that if $\lambda = \chi^+ = 2^\chi > \mu$ with $\mu$
+strong limit, then the set of regular cardinals $\kappa < \mu$ for which $\diamondsuit^*_{S^\lambda_\kappa}$
+fails is bounded below $\mu$. In~\cite{Shelah2006RevisedGCHBlackBox}, Shelah strengthened this for
+$\diamondsuit$ itself: outside a \emph{finite} exceptional set $\mathfrak{d} \subseteq \Reg \cap \mu$,
+every regular $\kappa \in (\Reg \cap \mu) \setminus \mathfrak{d}$ satisfies $\diamondsuit_{S^\lambda_\kappa}$
+(and $\diamondsuit^*_S$ holds on approachable stationary subsets $S \subseteq S^\lambda_\kappa$, with
+related black-box results for $\lambda = \cf(2^\chi)$). Meanwhile, at weakly inaccessible cardinals
+$\lambda = \lambda^{<\lambda} = 2^\mu$ and successors of singulars, Shelah developed weaker
+``middle diamond'' / super-black-box relatives such as $\Dl_S$~\cite{Shelah2005SuperBlackBox,Shelah2013PcfAbelianGroups},
+and together with Cummings and D{\v z}amonja~\cite{CummingsDzamonjaShelah1995WeakReflection,DzamonjaShelah1996SaturatedFilters,DzamonjaShelah2003WeakReflection}
+showed that the failure of \emph{strong non-reflection} ($\SNR$, studied in \secref{snr}) aids
+reflection, non-saturation of normal filters, and guessing principles.
+
+\subsubsection*{5. Shelah's Breakthrough in \emph{Diamonds} and Subsequent Developments}
+All pre-2010 $\ZFC$ derivations of $\diamondsuit_S$ from $\lambda = \chi^+ = 2^\chi$ either assumed
+small powers below $\chi$ (to get $\diamondsuit^*_S$) or worked only at cofinalities below an
+auxiliary strong limit cardinal $\mu < \lambda$. In \emph{Diamonds}~\cite{Shelah2010Diamonds},
+Shelah eliminated \emph{all} auxiliary hypotheses below $\chi$: assuming only $\lambda = \chi^+ = 2^\chi$,
+$\diamondsuit_S$ holds in $\ZFC$ for \emph{every} stationary $S \subseteq \lambda \setminus S^\lambda_{\cf(\chi)}$,
+and at the critical cofinality $\kappa = \cf(\chi) > \aleph_0$ for singular $\chi$, failure of
+$\diamondsuit_S$ on $S \subseteq S^\lambda_\kappa$ implies $\SNR(\lambda, S, \kappa)$. Because
+$\diamondsuit^*_S$ genuinely fails when $2^{<\chi} = \lambda$, Shelah's theorem does not subsume the
+Gregory--Shelah $\diamondsuit^*_S$ theorems when $\chi^\kappa = \chi$, nor could any $\diamondsuit^*_S$
+method prove Shelah's theorem.
+
+Shortly after Shelah's preprint circulated, Martin Zeman~\cite{Zeman2010DiamondGCHWeakSquare}
+adapted Shelah's bootstrapping technique to the critical cofinality of singular cardinals under
+Jensen's \emph{weak square} principle $\square^*_\chi$ (\defref{square-principles}), proving that if
+$\chi$ is singular, $2^\chi = \chi^+$, and $\square^*_\chi$ holds, then $\diamondsuit_S$ holds for
+every stationary $S \subseteq \chi^+$ that reflects stationarily often (and in particular
+$\diamondsuit_{S^{\chi^+}_{\cf(\chi)}}$ holds, removing both full $\square_\chi$ and $\GCH$ below
+$\chi$ from~\cite[\S3]{Shelah1984DiamondsUniformization}). Assaf Rinot~\cite{Rinot2010ApproachabilityDiamond} (see also the review~\cite{Rinot2010SearchForDiamonds}
+and survey~\cite{Rinot2011JensensDiamond}) unified these results via a relative $\cI[S; \chi]$ of
+Shelah's approachability ideal, proving that fatness of $\cI[S; \chi]$ together with $2^\chi = \chi^+$
+yields both $\diamondsuit_S$ and the non-saturation of the non-stationary ideal restricted to $S$. In the opposite direction, Moti Gitik
+and Assaf Rinot~\cite{GitikRinot2012FailureDiamond} proved in 2012 that, modulo a supercompact
+cardinal, it is consistent with $\GCH$ (and even with the approachability property at $\aleph_\omega$)
+that $\diamondsuit_S$ \emph{fails} on a stationary subset $S \subseteq S^{\aleph_{\omega + 1}}_{\aleph_0}$
+that \emph{does} reflect stationarily often!
+
+\subsection{Structured Comparison of Prior, Present, and Subsequent Results}
+\subseclab{comparison-table}
+
+Using the diamond, multi-diamond, strong non-reflection, and square definitions established in
+\secref{prelim}--\secref{independence} (including $\square_\chi$ and $\square^*_\chi$ from
+\defref{square-principles}), the table below summarizes the forty-year landscape of positive $\ZFC$
+theorems and consistency results.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of $\ZFC$ and independence results on diamond principles at regular uncountable
+cardinals $\lambda$ (primarily $\lambda = \chi^+$).}
+\tablab{literature-comparison}
+\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}@{}}
+\toprule
+\textbf{Reference} & \textbf{Hypotheses} & \textbf{Target Set $S \subseteq \lambda$} & \textbf{Conclusion} \\
+\midrule
+Jensen--Kunen (1969)~\cite{JensenKunen1969Ineffable}; Jensen (1972)~\cite{Jensen1972FineStructure}
+  & $\Vuniv = \Luniv$, $\lambda \in \Reg \setminus \{\aleph_0\}$
+  & Every stationary $S \subseteq \lambda$
+  & $\diamondsuit_S$ holds; $\diamondsuit^*_S \iff \lambda$ not ineffable \\
+Devlin--Johnsbr{\aa}ten (1974)~\cite{DevlinJohnsbraten1974Souslin}
+  & $\operatorname{Con}(\ZFC)$ ($\lambda = \aleph_1$, $\chi = \aleph_0$)
+  & $S = \aleph_1 = S^{\aleph_1}_{\aleph_0} \cup \text{non-lim}$
+  & Consistent: $2^{\aleph_0} = \aleph_1$ and $\neg \diamondsuit_{\aleph_1}$ \\
+Gregory (1976)~\cite{Gregory1976HigherSouslin}
+  & $\lambda = \chi^+ = 2^\chi$, $\kappa \in \Reg \cap \lambda$, $\chi^\kappa = \chi$
+  & Every stationary $S \subseteq S^\lambda_\kappa$ ($\kappa \neq \cf(\chi)$ automatic)
+  & $\diamondsuit^*_S$ (hence $\diamondsuit_S$) holds in $\ZFC$ \\
+Devlin--Shelah (1978)~\cite{DevlinShelah1978WeakDiamond}
+  & $\lambda = \chi^+$, $2^\chi < 2^{\chi^+}$
+  & $S = \lambda$ (or $S \supseteq \Lim \cap E_*$; cf.\ \remref{weak-diamond-subset-caveat})
+  & Weak diamond $\Phi_S$ holds in $\ZFC$ \\
+Shelah (1979)~\cite{Shelah1979SuccessorsSingular}
+  & $\lambda = \chi^+ = 2^\chi$, $\cf(\chi) < \kappa \in \Reg \cap \chi$, $(\forall \alpha < \chi)(|\alpha|^\kappa < \chi)$
+  & Every stationary $S \subseteq S^\lambda_\kappa$
+  & $\diamondsuit^*_S$ (hence $\diamondsuit_S$) holds in $\ZFC$ \\
+Shelah (1984)~\cite{Shelah1984DiamondsUniformization}
+  & $\lambda = \chi^+ = 2^\chi$, $\chi$ singular, $\square_\chi$
+  & $S = S^\lambda_{\cf(\chi)}$, or reflecting stationary $S \subseteq S^\lambda_{\cf(\chi)}$
+  & $\diamondsuit_S$ holds in $\ZFC$ \\
+Shelah (1984, 2003)~\cite{Shelah1984DiamondsUniformization,Shelah2003NotCollapsing,Shelah2003SuccessorSingulars}
+  & $\operatorname{Con}(\ZFC)$ ($\GCH$ preserved)
+  & $S = S^{\chi^+}_\chi$ ($\chi$ regular), or non-reflecting $S \subseteq S^{\chi^+}_{\cf(\chi)}$ ($\chi$ singular)
+  & Consistent: $\GCH$ and $\neg \diamondsuit_S$ \\
+Shelah (2000, 2006)~\cite{Shelah2000GCHRevisited,Shelah2006RevisedGCHBlackBox}
+  & $\lambda = \chi^+ = 2^\chi > \mu$, $\mu > \aleph_0$ strong limit
+  & $S^\lambda_\kappa$ for all but finitely many $\kappa \in \Reg \cap \mu$
+  & $\diamondsuit_{S^\lambda_\kappa}$ in $\ZFC$ ($\diamondsuit^*_S$ on good $S \subseteq S^\lambda_\kappa$) \\
+\textbf{Shelah (2010)~\cite{Shelah2010Diamonds}} (\thmref{main-off-critical}, \corref{global-diamond})
+  & \textbf{$\lambda = \chi^+ = 2^\chi$ alone (no hypothesis below $\chi$)}
+  & \textbf{Every stationary $S \subseteq \lambda$ with $\delta \in S \implies \cf(\delta) \neq \cf(\chi)$}
+  & \textbf{$\diamondsuit_S$ in $\ZFC$ (and $\diamondsuit_\lambda$ whenever $\lambda > \aleph_1$)} \\
+\textbf{Shelah (2010)~\cite{Shelah2010Diamonds}} (\thmref{main-critical-snr})
+  & \textbf{$\lambda = \chi^+ = 2^\chi$, $\aleph_0 < \kappa = \cf(\chi) < \chi$}
+  & \textbf{Every stationary $S \subseteq S^\lambda_\kappa$}
+  & \textbf{$\diamondsuit_S$ holds, or else $\SNR(\lambda, S, \kappa)$ holds} \\
+\textbf{Shelah (2010)~\cite{Shelah2010Diamonds}} (\thmref{s21-failure}, \thmref{cohen-kills-star})
+  & \textbf{$\operatorname{Con}(\ZFC)$}
+  & \textbf{$S = S^{\aleph_2}_{\aleph_1}$ under $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$; tree-branching $S \subseteq \lambda$}
+  & \textbf{Consistent: $\neg\diamondsuit_{S^{\aleph_2}_{\aleph_1}}$; consistent: $\neg\diamondsuit^*_S$ and $\neg\Dls_S$} \\
+Zeman (2010)~\cite{Zeman2010DiamondGCHWeakSquare}; Rinot (2010)~\cite{Rinot2010ApproachabilityDiamond}
+  & $\lambda = \chi^+ = 2^\chi$, $\chi$ singular, $\square^*_\chi$ (or $\cI[S;\chi]$ fat)
+  & Reflecting stationary $S \subseteq S^\lambda_{\cf(\chi)}$ (incl.\ $S = S^\lambda_{\cf(\chi)}$)
+  & $\diamondsuit_S$ holds in $\ZFC$ \\
+Gitik--Rinot (2012)~\cite{GitikRinot2012FailureDiamond}
+  & $\operatorname{Con}(\ZFC + \text{supercompact})$
+  & Reflecting stationary $S \subsetneq S^{\aleph_{\omega+1}}_{\aleph_0}$
+  & Consistent: $\GCH + \mathrm{AP}_{\aleph_\omega} + \neg\diamondsuit_S$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main Open Problems}
+\subseclab{open-problems}
+
+Comparing the rows of \tabref{literature-comparison} pinpoints the exact frontier left open by
+Shelah's theorem and subsequent work. First, for a regular cardinal $\chi$, $\diamondsuit_{S^{\chi^+}_\chi}$
+can consistently fail under $\GCH$, so \thmref{main-off-critical} is completely sharp. For a
+\emph{singular} cardinal $\chi$, however, $\diamondsuit_S$ can fail on thin (or even reflecting,
+by Gitik--Rinot~\cite{GitikRinot2012FailureDiamond}) proper stationary subsets $S \subsetneq S^{\chi^+}_{\cf(\chi)}$,
+yet whether $\diamondsuit$ can ever fail on the \emph{full} critical stratum $S^{\chi^+}_{\cf(\chi)}$
+remains one of the flagship open problems in singular cardinal combinatorics.
+
+\begin{problem}[Diamond on the Full Critical Cofinality at a Singular Successor]
+\problab{critical-singular}
+Let $\chi$ be a singular cardinal and assume $\lambda = \chi^+ = 2^\chi$ (or even full $\GCH$).
+Does $\diamondsuit_{S^\lambda_{\cf(\chi)}}$ necessarily hold in $\ZFC$?
+\end{problem}
+
+By Zeman~\cite{Zeman2010DiamondGCHWeakSquare} (extending Shelah~\cite[\S3]{Shelah1984DiamondsUniformization}),
+a negative consistency answer to \probref{critical-singular} forces the failure of weak square
+$\square^*_\chi$, and therefore requires very large cardinals (at least supercompact-level strength
+by Jensen's covering theory). Moreover, when $\cf(\chi) > \aleph_0$, Shelah's second main theorem
+(\thmref{main-critical-snr}) shows that any model in which $\diamondsuit_{S^\lambda_{\cf(\chi)}}$
+fails must simultaneously violate $\square^*_\chi$ \emph{and} satisfy strong non-reflection
+$\SNR(\lambda, S^\lambda_{\cf(\chi)}, \cf(\chi))$.
+
+Second, moving from successor cardinals $\lambda = \chi^+$ to regular limit (inaccessible) cardinals
+raises the question of what prediction principles follow in $\ZFC$ from cardinal arithmetic alone.
+
+\begin{question}[$\ZFC$ Prediction Principles at Inaccessible Cardinals]
+\queslab{inaccessible-diamond}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item Can any non-trivial $\ZFC$ result toward $\diamondsuit_\lambda$ (beyond $\Dl_S$, which holds
+    trivially by \thmref{kunen-reduction}(c)) be deduced for a \emph{strongly inaccessible} cardinal
+    $\lambda$ (for instance, assuming failure of strong non-reflection)?
+  \item For a \emph{weakly inaccessible} cardinal $\lambda$ satisfying $\lambda = \lambda^{<\lambda} = 2^\mu$
+    (where $\Dl_S$ is no longer trivial), what diamond or $\Dl_S$-type principles hold in $\ZFC$,
+    and how much does the failure of $\SNR$ yield (compare~\cite{DzamonjaShelah1996SaturatedFilters,Shelah2005SuperBlackBox,Shelah2013PcfAbelianGroups})?
+\end{enumerate}
+\end{question}

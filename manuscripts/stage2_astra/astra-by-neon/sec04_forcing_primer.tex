@@ -1,0 +1,380 @@
+\section{A Self-Contained Forcing Primer}\seclab{forcing_primer}
+
+The remainder of the paper investigates independence and optimality: when diamond \emph{fails}
+at the critical cofinality, when starred principles survive or fail under Cohen forcing,
+and why general filters cannot be upgraded to strong non-reflection. All of these results
+use Cohen's method of \emphi{forcing}.
+
+This section provides a self-contained reference for every forcing tool used in
+Sections~\ref{sec:ladders}--\ref{sec:mitchell}. We state the foundational ZFC forcing
+theorems cleanly as external black boxes (citing Jech~\cite{jech} and Kunen~\cite{kunen1980}),
+and then give complete proofs of all combinatorial forcing lemmas we actually invoke:
+chain conditions, closure and strategic closure, cardinal and stationarity preservation,
+the $\Delta$-system lemma, projections and quotient forcing, and the avoidance of fresh
+subsets.
+
+\subsection{Posets, dense sets, and generic filters}
+A \emphi{forcing poset} (or simply a \emphi{forcing}) is a partially ordered set
+$(\PP, \le)$ with a greatest element $\one_{\PP}$ (the weakest condition; often a preorder
+is used, with equivalent conditions identified when convenient). We follow the set-theoretic
+convention that $q \le p$ means ``$q$ is stronger than $p$'' (gives at least as much
+information as $p$).
+\begin{itemize}
+  \item Two conditions $p, q \in \PP$ are \emphi{compatible} if there exists $r \in \PP$
+        with $r \le p$ and $r \le q$; otherwise they are \emphi{incompatible}, written
+        $p \perp q$.
+  \item A subset $E \subseteq \PP$ is \emphi{dense} if for every $p \in \PP$ there exists
+        $q \in E$ with $q \le p$; it is \emphi{dense below $p_0$} if every $p \le p_0$ has
+        an extension $q \in E$ with $q \le p$. A subset $E \subseteq \PP$ is \emphi{open}
+        (downward closed) if $q \le p \in E \implies q \in E$.
+  \item A \emphi{filter} on $\PP$ is a nonempty subset $G \subseteq \PP$ that is upward
+        closed ($p \in G$ and $p \le q \implies q \in G$) and pairwise compatible
+        ($p_1, p_2 \in G \implies \exists r \in G\ (r \le p_1 \text{ and } r \le p_2)$).
+  \item Given a ground universe $V$ of ZFC containing $\PP$, a filter $G \subseteq \PP$ is
+        \emphi{$V$-generic} if $G \cap E \neq \varnothing$ for every dense set
+        $E \subseteq \PP$ belonging to $V$.
+\end{itemize}
+
+\begin{example}[Adding one Cohen real]\exlab{cohen_real}
+Let $\CC_1 = \Add(\omega, 1)$ be the set of finite partial functions $p : \omega \rightharpoonup 2$,
+ordered by reverse inclusion ($q \le p \iff q \supseteq p$), with $\one = \varnothing$.
+For each $n < \omega$, the set $E_n = \Set{p \in \CC_1}{n \in \dom(p)}$ is dense, so for
+any $V$-generic filter $G \subseteq \CC_1$, the union $c = \bigcup G$ is a total function
+$c : \omega \to 2$. Moreover, for any fixed $f : \omega \to 2$ in $V$, the set
+$E'_f = \Set{p \in \CC_1}{\exists n \in \dom(p)\ (p(n) \neq f(n))}$ is dense (pick any
+$n \notin \dom(p)$ and assign $1 - f(n)$). Hence $c \notin V$: forcing adds a genuinely
+new real number, called a \emphi{Cohen real}.
+\end{example}
+
+\subsection{External forcing foundations}
+We treat the standard metamathematical foundations of forcing in ZFC as external machinery
+(see Jech~\cite[Chapter~14]{jech} or Kunen~\cite[Chapter~VII]{kunen1980}). Concretely,
+for any forcing poset $\PP \in V$, we use the following facts:
+\begin{enumerate}[label=\textbf{(F\arabic*)}]
+  \item \textbf{Names and generic extensions.} A \emphi{$\PP$-name} $\dot{x}$ is a set of
+        pairs $(\dot{y}, p)$ where $\dot{y}$ is an earlier $\PP$-name and $p \in \PP$.
+        Every $x \in V$ has a canonical \emphi{check name} $\check{x}$. Given a $V$-generic
+        filter $G \subseteq \PP$, each name evaluates recursively via
+        $\dot{x}^G = \Set{\dot{y}^G}{\exists p \in G\ ((\dot{y},p) \in \dot{x})}$, and the
+        \emphi{generic extension} $V[G] = \Set{\dot{x}^G}{\dot{x}\text{ a }\PP\text{-name}}$
+        is a model of ZFC containing $V$ and $G$ with the same ordinals as $V$. Relative
+        consistency means that from a starting model of ZFC satisfying the given hypotheses,
+        forcing produces a model of ZFC satisfying the conclusion.
+  \item \textbf{Forcing relation and Truth Lemma.} For every formula $\varphi(v_1,\dots,v_k)$
+        in the language of set theory, the relation $p \Vdash_{\PP} \varphi(\dot{x}_1,\dots,\dot{x}_k)$
+        (``$p$ forces $\varphi$'') is definable inside $V$ and holds iff
+        $V[G] \models \varphi(\dot{x}_1^G,\dots,\dot{x}_k^G)$ for every $V$-generic
+        $G \subseteq \PP$ containing $p$. Conversely (Truth Lemma), whenever
+        $V[G] \models \varphi(\dot{x}_1^G,\dots,\dot{x}_k^G)$, there exists $p \in G$ such
+        that $p \Vdash_{\PP} \varphi(\dot{x}_1,\dots,\dot{x}_k)$.
+  \item \textbf{Maximality Principle and mixing.} If $p \Vdash \exists x\,\varphi(x)$,
+        then there exists a $\PP$-name $\dot{x}$ such that $p \Vdash \varphi(\dot{x})$. In
+        particular, if $p \Vdash \dot{\alpha} \in \Ord$, then the set of conditions below
+        $p$ deciding $\dot{\alpha}$ (forcing $\dot{\alpha} = \check{\xi}$ for some
+        specific ordinal $\xi \in V$) is dense below $p$. Moreover, given a maximal
+        antichain $A$ below $p$ and $\PP$-names $\dot{x}_r$ ($r \in A$), there is a single
+        \emphi{mixed name} $\dot{x}$ such that $r \Vdash \dot{x} = \dot{x}_r$ for all
+        $r \in A$.
+  \item \textbf{Products and two-step iterations.} For two ground-model posets
+        $\PP, \QQ \in V$, the product $\PP \times \QQ$ (ordered coordinatewise) satisfies
+        the \emphi{Product Lemma}: $G \times H$ is $V$-generic for $\PP \times \QQ$ iff $G$
+        is $V$-generic for $\PP$ and $H$ is $V[G]$-generic for $\QQ$ (equivalently, $H$ is
+        $V$-generic for $\QQ$ and $G$ is $V[H]$-generic for $\PP$). More generally, if
+        $\dot{\QQ}$ is a $\PP$-name for a forcing poset, the \emphi{two-step iteration}
+        $\PP * \dot{\QQ}$ consists of pairs $(p, \dot{q})$ with $p \in \PP$ and
+        $p \Vdash_{\PP} \dot{q} \in \dot{\QQ}$, ordered by
+        $(p', \dot{q}') \le (p, \dot{q}) \iff p' \le p \text{ and } p' \Vdash_{\PP} \dot{q}' \le \dot{q}$.
+        Generic extensions by $\PP * \dot{\QQ}$ are precisely two-step extensions
+        $V[G][H]$ where $G$ is $V$-generic for $\PP$ and $H$ is $V[G]$-generic for
+        $\dot{\QQ}^G$.
+\end{enumerate}
+
+\topic{Nice names for subsets}
+Suppose $\dot{X}$ is a $\PP$-name for a subset of a ground set $I \in V$. For each
+$i \in I$, pick a maximal antichain $A_i \subseteq \PP$ of conditions deciding whether
+$\check{i} \in \dot{X}$, and let $B_i = \Set{p \in A_i}{p \Vdash \check{i} \in \dot{X}}$.
+Then the \emphi{nice name}
+\[
+  \dot{X}^* = \bigcup_{i \in I} \bigl(\{\check{i}\} \times B_i\bigr)
+\]
+satisfies $\one_{\PP} \Vdash \dot{X}^* = \dot{X}$ (for any $G$, $i \in (\dot{X}^*)^G$ iff
+$G \cap B_i \neq \varnothing$ iff $i \in \dot{X}^G$, because $G$ meets the maximal
+antichain $A_i$). Crucially, $\dot{X}^*$ is completely determined by the function
+$i \mapsto B_i$ assigning one antichain of $\PP$ to each element of $I$.
+
+\subsection{Chain conditions, closure, and preservation lemmas}
+To control which cardinals, cofinalities, and stationary sets survive a forcing extension,
+we use two complementary properties: chain conditions (which control behavior \emph{above}
+a cardinal) and closure (which controls behavior \emph{below} a cardinal).
+
+\begin{definition}[Chain conditions and closure]\deflab{cc_closure}
+Let $\PP$ be a forcing poset and $\tau$ an infinite cardinal.
+\begin{itemize}
+  \item An \emphi{antichain} in $\PP$ is a set of pairwise incompatible conditions.
+  \item $\PP$ satisfies the \emphi{$\tau$-chain condition} ($\tau$-cc) if every antichain
+        in $\PP$ has size strictly less than $\tau$. The $\omega_1$-cc is called the
+        \emphi{countable chain condition} (ccc).
+  \item $\PP$ is \emphi{$<\tau$-closed} if every decreasing sequence
+        $\seq{p_i : i < \gamma}$ in $\PP$ of length $\gamma < \tau$ has a lower bound
+        $q \in \PP$ ($q \le p_i$ for all $i < \gamma$). A $<\omega_1$-closed poset is
+        called \emphi{countably closed}.
+\end{itemize}
+\end{definition}
+
+Note that any poset $\PP$ trivially satisfies the $\cardin{\PP}^+$-cc.
+
+\begin{lemma}[Cardinal, cofinality, and sequence preservation]\lemlab{names}
+Let $\tau$ be a regular infinite cardinal and $\PP$ a forcing poset.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\PP$ has the $\tau$-cc, then for every $\PP$-name $\dot{\alpha}$ forced by
+        $p_0$ to be an ordinal, there is a ground set $W \in V$ of size $\cardin{W} < \tau$
+        such that $p_0 \Vdash \dot{\alpha} \in \check{W}$. Consequently, $\PP$ preserves
+        all cardinals $\gamma \ge \tau$ and all cofinalities $\ge \tau$ (that is, if
+        $(\cf\beta)^V \ge \tau$, then $(\cf\beta)^{V[G]} = (\cf\beta)^V$).
+  \item If $\PP$ is $<\tau$-closed, then $\PP$ adds no new sequences of ordinals of length
+        strictly less than $\tau$. Consequently, $\PP$ preserves all cardinals $\le \tau$
+        and all cofinalities $\le \tau$ (and leaves $\Pow(\nu)$ unchanged for all
+        $\nu < \tau$).
+  \item If $\PP$ has the $\tau$-cc, then the number of subsets of an infinite cardinal
+        $\nu$ in $V[G]$ is at most $\cardin{\PP}^{<\tau}$ raised to the power $\nu$
+        (computed in $V$); specifically, $\cardin{\Pow(\nu)}^{V[G]} \le \bigl((\cardin{\PP}^{<\tau})^\nu\bigr)^V$,
+        and always $\le 2^{\cardin{\PP}\cdot\nu}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Well-order the set of all conditions $p \le p_0$ that decide $\dot{\alpha}$ (which is
+dense below $p_0$ by \textbf{(F3)}), and greedily select a maximal antichain $A$ of such
+conditions. For each $p \in A$, let $\xi_p$ be the unique ordinal with
+$p \Vdash \dot{\alpha} = \check{\xi}_p$, and set $W = \Set{\xi_p}{p \in A} \in V$. By
+$\tau$-cc, $\cardin{W} \le \cardin{A} < \tau$, and since $A$ is maximal below $p_0$,
+$p_0 \Vdash \dot{\alpha} \in \check{W}$.
+
+Now let $\gamma \ge \tau$ be a cardinal in $V$, and suppose some $p_0$ forces
+$\dot{f} : \nu \to \gamma$ with $\nu < \gamma$. For each $i < \nu$, choose $W_i \in V$ of
+size $<\tau$ with $p_0 \Vdash \dot{f}(i) \in \check{W}_i$. Put $W = \bigcup_{i<\nu} W_i \in V$.
+If $\gamma = \tau$, then $\nu < \tau$ and regularity of $\tau$ (\lemref{regular}(iv)) gives
+$\cardin{W} < \tau = \gamma$. If $\gamma > \tau$, then both $\nu < \gamma$ and
+$\tau < \gamma$, so $\cardin{W} \le \nu \cdot \tau = \max(\nu, \tau) < \gamma$ (even if
+$\gamma$ is singular!). In either case $W \neq \gamma$, so $p_0$ cannot force $\dot{f}$ to
+be surjective; thus $\gamma$ stays a cardinal in $V[G]$. Similarly, if $\beta$ is a limit
+ordinal with $\gamma = (\cf\beta)^V \ge \tau$ (recall $\gamma$ is regular in $V$), the same
+calculation shows that any function $\dot{f} : \nu \to \beta$ with $\nu < \gamma$ has range
+covered by $W \subseteq \beta$ of size $<\gamma$, hence bounded in $\beta$. Because old
+cofinal maps remain cofinal, $(\cf\beta)^{V[G]} = (\cf\beta)^V$.
+
+(ii) Suppose $p_0 \Vdash \dot{f} : \nu \to \Ord$ with $\nu < \tau$. Recursively build a
+decreasing chain $\seq{p_i : i \le \nu}$ in $\PP$ below $p_0$: set $p_0$ as given; given
+$p_i$ ($i < \nu$), extend to $p_{i+1} \le p_i$ deciding $\dot{f}(i) = \check{\alpha}_i$;
+at any nonzero limit $\eta \le \nu$ (noting $\eta \le \nu < \tau$), use $<\tau$-closure to
+pick a lower bound $p_\eta$ of $\seq{p_i : i < \eta}$. Then $p_\nu \le p_0$ forces
+$\dot{f} = \check{g}$, where $g(i) = \alpha_i$ belongs to $V$. Because $p_0$ was arbitrary,
+every $\nu$-sequence of ordinals in $V[G]$ lies in $V$. Any surjection $\nu \to \gamma$
+with $\nu < \gamma \le \tau$ or cofinal map $\nu \to \beta$ with $\nu < (\cf\beta)^V \le \tau$
+has domain $\nu < \tau$, so it would already lie in $V$; hence all cardinals and
+cofinalities $\le \tau$ are preserved.
+
+(iii) Every subset of $\nu$ in $V[G]$ has a nice name determined by a map
+$i \mapsto B_i \subseteq \PP$ ($i < \nu$), where each $B_i$ is an antichain of size
+$<\tau$. The number of subsets of $\PP$ of size $<\tau$ is at most
+$\cardin{\PP}^{<\tau}$ (and trivially at most $2^{\cardin{\PP}}$), so the number of nice
+names is at most $(\cardin{\PP}^{<\tau})^\nu$ (and at most $(2^{\cardin{\PP}})^\nu = 2^{\cardin{\PP}\cdot\nu}$).
+\end{proof}
+
+In particular, every ccc forcing preserves \emph{all} infinite cardinals and cofinalities
+(since $\omega$ is always the least infinite ordinal).
+
+\begin{lemma}[Preservation of stationary sets]\lemlab{preserve_stat}
+Let $\lambda$ be a regular uncountable cardinal and $S \subseteq \lambda$ stationary in $V$.
+If a forcing poset $\PP$ either satisfies the $\lambda$-cc or is $<\lambda$-closed, then
+$S$ remains stationary in $V[G]$.
+\end{lemma}
+\begin{proof}
+Let $p_0 \Vdash \dot{C} \subseteq \lambda\text{ is a club}$. We show some $q \le p_0$
+forces $\dot{C} \cap \check{S} \neq \varnothing$.
+
+\emph{Case 1: $\PP$ has the $\lambda$-cc.} For each $\alpha < \lambda$, let $\dot{\beta}_\alpha$
+be a $\PP$-name for $\min(\dot{C} \setminus (\alpha + 1))$. By \lemref{names}(i), there
+exists a ground set $W_\alpha \subseteq \lambda$ of size $<\lambda$ with
+$p_0 \Vdash \dot{\beta}_\alpha \in \check{W}_\alpha$. Define $g(\alpha) = \sup W_\alpha + 1 < \lambda$
+(by regularity of $\lambda$). Let $E \subseteq \lambda$ be the ground-model club of nonzero
+limits closed under $g$ (\lemref{close}(i)). For every $\delta \in E$ and every
+$\alpha < \delta$, $p_0$ forces $\alpha < \dot{\beta}_\alpha < g(\alpha) < \delta$, so
+$p_0 \Vdash \sup(\dot{C} \cap \delta) = \delta$ and hence $p_0 \Vdash \delta \in \dot{C}$.
+Thus $p_0 \Vdash \check{E} \subseteq \dot{C}$. Picking $\delta \in S \cap E$ gives
+$p_0 \Vdash \check{\delta} \in \dot{C} \cap \check{S}$.
+
+\emph{Case 2: $\PP$ is $<\lambda$-closed.} Build a decreasing chain $\seq{p_i : i < \lambda}$
+below $p_0$ and ordinals $\seq{y_i : i < \lambda}$: start at $p_0$; given $p_i$, extend to
+$p_{i+1} \le p_i$ forcing some specific ordinal $y_i > i$ into $\dot{C}$; at nonzero limits
+$\eta < \lambda$, use $<\lambda$-closure to pick a lower bound $p_\eta$ of
+$\seq{p_i : i < \eta}$. By \lemref{close}(i) and stationarity of $S$, pick a nonzero limit
+$\delta \in S$ closed under $i \mapsto y_i$. Then $i < y_i < \delta$ for all $i < \delta$,
+so $\sup_{i<\delta} y_i = \delta$, and hence $p_\delta \le p_0$ forces
+$\check{\delta} \in \dot{C} \cap \check{S}$.
+\end{proof}
+
+We will also repeatedly use the following classic combinatorial lemma to prove the ccc for
+finite-support Cohen forcings.
+
+\begin{lemma}[$\Delta$-system lemma for finite sets]\lemlab{delta_system}
+Let $\seq{A_i : i < \omega_1}$ be an uncountable indexed family of finite sets. Then there
+exist an uncountable set $J \subseteq \omega_1$ and a finite set $R$ (the \emphi{root})
+such that $A_i \cap A_j = R$ for all distinct $i, j \in J$.
+\end{lemma}
+\begin{proof}
+Since $\omega_1$ is regular uncountable and $\cardin{A_i} < \omega$, pigeonhole gives an
+uncountable $I \subseteq \omega_1$ on which $\cardin{A_i} = n$ is constant. We prove the
+claim for families of $n$-element sets by induction on $n < \omega$. For $n = 0$, every
+$A_i = \varnothing$, so $J = I$ and $R = \varnothing$ work (indexed repetitions are allowed).
+
+For $n \ge 1$, consider two cases:
+\begin{itemize}
+  \item \emph{Case 1:} Some element $x$ belongs to $A_i$ for uncountably many $i \in I$,
+        say for $i \in I_1$. Put $A'_i = A_i \setminus \{x\}$ ($i \in I_1$); each $A'_i$
+        has size $n - 1$. By the induction hypothesis, there exist uncountable $J \subseteq I_1$
+        and finite $R'$ with $A'_i \cap A'_j = R'$ for all distinct $i, j \in J$. Then
+        $A_i \cap A_j = R' \cup \{x\}$ for all distinct $i, j \in J$.
+  \item \emph{Case 2:} Every element $x$ belongs to at most countably many $A_i$ ($i \in I$).
+        Recursively pick $i_\alpha \in I$ for $\alpha < \omega_1$: having chosen
+        $\Set{i_\beta}{\beta < \alpha}$, the union $U_\alpha = \bigcup_{\beta < \alpha} A_{i_\beta}$
+        is countable, so $\Set{i \in I}{A_i \cap U_\alpha \neq \varnothing} = \bigcup_{x \in U_\alpha} \Set{i \in I}{x \in A_i}$
+        is a countable union of countable sets, hence countable. Pick $i_\alpha \in I$
+        outside it. Then $J = \Set{i_\alpha}{\alpha < \omega_1}$ gives pairwise disjoint
+        sets ($R = \varnothing$). \qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Projections and quotient forcing}
+In \secref{mitchell}, we analyze a complicated forcing extension by embedding it inside a
+product of simpler posets via a \emphi{projection}.
+
+\begin{definition}[Projection and quotient]\deflab{projection}
+Let $\PP$ and $\QQ$ be forcing posets. A map $\pi : \PP \to \QQ$ is a \emphi{projection} if:
+\begin{enumerate}[label=(\roman*)]
+  \item $\pi(\one_{\PP}) = \one_{\QQ}$;
+  \item (Order preservation) $p' \le_{\PP} p \implies \pi(p') \le_{\QQ} \pi(p)$;
+  \item (Lifting) for every $p \in \PP$ and every $q \le_{\QQ} \pi(p)$, there exists
+        $p' \le_{\PP} p$ such that $\pi(p') \le_{\QQ} q$.
+\end{enumerate}
+Given a $V$-generic filter $H \subseteq \QQ$, the \emphi{quotient forcing} is
+$\PP / H = \Set{p \in \PP}{\pi(p) \in H}$, ordered as a suborder of $\PP$.
+\end{definition}
+
+\begin{lemma}[Projection and quotient lemma]\lemlab{projection}
+Let $\pi : \PP \to \QQ$ be a projection in $V$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $G \subseteq \PP$ is $V$-generic, then
+        $H_G = \Set{q \in \QQ}{\exists p \in G\ (\pi(p) \le_{\QQ} q)}$ is $V$-generic for
+        $\QQ$, and $V[H_G] \subseteq V[G]$.
+  \item Conversely, if $H \subseteq \QQ$ is $V$-generic and $G \subseteq \PP / H$ is
+        $V[H]$-generic, then $G$ is $V$-generic for $\PP$ and $H_G = H$ (in particular,
+        $V[H] \subseteq V[G]$).
+  \item Suppose in addition that $\pi$ \emphi{reflects compatibility}: whenever
+        $p_1, p_2 \in \PP$ have compatible images $\pi(p_1), \pi(p_2)$ in $\QQ$, $p_1$ and
+        $p_2$ are compatible in $\PP$. Then for any $V$-generic $G \subseteq \PP$, we have
+        $G = \pi^{-1}[H_G]$ and hence $V[G] = V[H_G]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) By definition $H_G$ is upward closed and contains $\one_{\QQ} = \pi(\one_{\PP})$. If
+$q_1, q_2 \in H_G$ are witnessed by $p_1, p_2 \in G$, pick $p_3 \in G$ below $p_1, p_2$;
+then $\pi(p_3) \in H_G$ extends both $q_1$ and $q_2$. For any dense open $E \subseteq \QQ$
+in $V$, lifting implies $\pi^{-1}[E]$ is dense in $\PP$: given $p \in \PP$, extend $\pi(p)$
+to $q \in E$ and lift $q$ to $p' \le p$ with $\pi(p') \le q$, so $\pi(p') \in E$. Hence $G$
+meets $\pi^{-1}[E]$ and $H_G$ meets $E$.
+
+(ii) First, $G$ is a filter on $\PP$: if $p \in G$ and $p \le_{\PP} p'$, then
+$\pi(p) \le_{\QQ} \pi(p')$ and $\pi(p) \in H$, so $\pi(p') \in H$, meaning
+$p' \in \PP / H$ and hence $p' \in G$. Next, let $E \subseteq \PP$ be dense open in $V$.
+We check that $E \cap (\PP/H)$ is dense in $\PP/H$. Fix $p \in \PP/H$, and define in $V$
+\[
+  W = \Set{q \in \QQ}{q \perp \pi(p)\ \text{or}\ \exists p' \in E\ (p' \le_{\PP} p \text{ and } q \le_{\QQ} \pi(p'))}.
+\]
+To see that $W$ is dense in $\QQ$, take any $r \in \QQ$. If $r \perp \pi(p)$, then $r \in W$.
+Otherwise pick $q_0 \le r, \pi(p)$, lift $q_0$ to $p_1 \le p$ with $\pi(p_1) \le q_0$, and
+extend $p_1$ to $p' \in E$. Then $q = \pi(p')$ satisfies $q \le \pi(p_1) \le q_0 \le r$ and
+$q \in W$. Because $H$ is $V$-generic and $\pi(p) \in H$, $H$ meets $W$ at some $q \in H$
+compatible with $\pi(p)$, giving $p' \in E$ with $p' \le p$ and $q \le \pi(p')$. Upward
+closure of $H$ gives $\pi(p') \in H$, so $p' \in E \cap (\PP/H)$. Thus $G$ meets $E$,
+proving $G$ is $V$-generic for $\PP$.
+
+Finally, clearly $H_G \subseteq H$ since $G \subseteq \PP/H$. Conversely, fix any $q \in H$.
+We check that $E_q = \Set{p \in \PP/H}{\pi(p) \le_{\QQ} q}$ is dense in $\PP/H$: given
+$p \in \PP/H$, pick $r \in H$ extending both $\pi(p)$ and $q$. For every $u \le_{\QQ} r$,
+lifting $u$ yields $p' \le_{\PP} p$ with $\pi(p') \le_{\QQ} u \le_{\QQ} r$; hence
+$\Set{s \in \QQ}{\exists p' \le_{\PP} p\ (s = \pi(p') \le_{\QQ} r)}$ is dense below $r$ in
+$\QQ$. Because $r \in H$, this set meets $H$ at some $\pi(p') \in H$ with $p' \le p$ and
+$\pi(p') \le r \le q$, putting $p' \in E_q$. Thus $G$ meets $E_q$, so $q \in H_G$.
+
+(iii) Clearly $G \subseteq \pi^{-1}[H_G]$. Conversely, suppose $p \in \PP$ satisfies
+$\pi(p) \in H_G$, and suppose for contradiction that $p \notin G$. Because $G$ is generic, it meets the dense set
+$\Set{s \in \PP}{s \le p \text{ or } s \perp p}$ at some $r \in G$; since $p \notin G$
+and $G$ is upward closed, we must have $r \perp p$.
+Yet $\pi(r) \in H_G$ and $\pi(p) \in H_G$ are compatible in $\QQ$, so by compatibility
+reflection $r$ and $p$ must be compatible in $\PP$, a contradiction. Thus
+$G = \pi^{-1}[H_G] \in V[H_G]$, yielding $V[G] = V[H_G]$.
+\end{proof}
+
+\subsection{Two criteria against fresh subsets}
+\begin{definition}[Fresh subset]\deflab{fresh}
+Let $W \subseteq W'$ be models of set theory and $\nu$ a limit ordinal. A subset
+$A \subseteq \nu$ in $W'$ is \emphi{fresh over $W$} if $A \notin W$, yet every proper
+initial segment $A \cap \alpha$ ($\alpha < \nu$) belongs to $W$.
+\end{definition}
+
+Observe that ``adding no fresh subset of $\nu$'' is transitive across towers of models: if
+$W_0 \subseteq W_1 \subseteq W_2$, $W_1$ adds no fresh subset of $\nu$ over $W_0$, and
+$W_2$ adds no fresh subset of $\nu$ over $W_1$, then $W_2$ adds no fresh subset of $\nu$
+over $W_0$ (if $A \subseteq \nu$ in $W_2$ has $A \cap \alpha \in W_0 \subseteq W_1$ for all
+$\alpha < \nu$, then $A \in W_1$, and hence $A \in W_0$). Moreover, if a poset $\PP$
+projects onto $\QQ$ and $\PP$ adds no fresh subset of $\nu$ over $V$, then neither does
+$\QQ$, because by \lemref{projection}(ii) any $\QQ$-extension $V[H]$ embeds into a
+$\PP$-extension $V[G]$.
+
+\begin{lemma}[Product chain condition prevents fresh subsets]\lemlab{fresh_cc}
+Let $\nu$ be a limit ordinal with $\theta = \cf\nu > \omega$, and let $\RR$ be a forcing
+poset such that $\RR \times \RR$ has the $\theta$-cc. Then $\RR$ adds no fresh subset of
+$\nu$.
+\end{lemma}
+\begin{proof}
+Suppose to the contrary that $p_0 \in \RR$ forces $\dot{A} \subseteq \nu$ to be fresh over
+$V$. We construct pairs $(q_\xi, r_\xi) \in \RR \times \RR$ and ordinals
+$\gamma_\xi < \nu$ by recursion on $\xi < \theta$ so that $\beta_\xi = \gamma_\xi + 1$ is
+strictly increasing. At stage $\xi < \theta$, since $\xi < \theta = \cf\nu$, put
+$\alpha_\xi = \sup_{\eta < \xi} \beta_\eta < \nu$. Because $p_0 \Vdash \dot{A} \cap \alpha_\xi \in \check{V}$,
+pick $p_\xi \le p_0$ and a ground set $a_\xi \subseteq \alpha_\xi$ in $V$ such that
+$p_\xi \Vdash \dot{A} \cap \alpha_\xi = \check{a}_\xi$.
+
+There must exist an ordinal $\gamma_\xi < \nu$ and extensions $q_\xi, r_\xi \le p_\xi$ such
+that $q_\xi \Vdash \check{\gamma}_\xi \in \dot{A}$ and $r_\xi \Vdash \check{\gamma}_\xi \notin \dot{A}$:
+otherwise $p_\xi$ would already decide $\check{\gamma} \in \dot{A}$ for every
+$\gamma < \nu$, forcing $\dot{A} = \Set{\gamma < \nu}{p_\xi \Vdash \check{\gamma} \in \dot{A}} \in V$,
+contradicting freshness. Because $p_\xi$ already decided $\dot{A} \cap \alpha_\xi$, we
+automatically have $\alpha_\xi \le \gamma_\xi < \nu$. Set $\beta_\xi = \gamma_\xi + 1 < \nu$.
+
+We claim that $\Set{(q_\xi, r_\xi)}{\xi < \theta}$ is an antichain of size $\theta$ in
+$\RR \times \RR$. Take any $\eta < \xi < \theta$, and suppose $(u, v) \in \RR \times \RR$
+extends both $(q_\eta, r_\eta)$ and $(q_\xi, r_\xi)$. Since $\gamma_\eta < \beta_\eta \le \alpha_\xi$:
+\begin{itemize}
+  \item $u \le q_\xi \le p_\xi$ forces $\check{\gamma}_\eta \in \dot{A} \iff \gamma_\eta \in a_\xi$,
+        and $u \le q_\eta$ forces $\check{\gamma}_\eta \in \dot{A}$, so $\gamma_\eta \in a_\xi$;
+  \item $v \le r_\xi \le p_\xi$ forces $\check{\gamma}_\eta \in \dot{A} \iff \gamma_\eta \in a_\xi$,
+        and $v \le r_\eta$ forces $\check{\gamma}_\eta \notin \dot{A}$, so $\gamma_\eta \notin a_\xi$;
+\end{itemize}
+a contradiction. This contradicts the $\theta$-cc of $\RR \times \RR$.
+\end{proof}
+
+Our second criterion against fresh subsets is an external theorem of Hamkins, which we use
+in \secref{mitchell}.
+
+\begin{theorem}[Hamkins's Key Lemma~{\cite[Lemma~1.1]{hamkins}}]\thmlab{hamkins}
+Let $\CC_1 = \Add(\omega, 1)$ be the forcing to add one Cohen real, and let $\dot{\QQ}$ be
+a $\CC_1$-name for a countably closed forcing poset. For every ordinal $\nu$ with
+$(\cf\nu)^V > \omega$, the two-step iteration $\CC_1 * \dot{\QQ}$ adds no fresh subset of
+$\nu$ over $V$.
+\end{theorem}
+
+Note carefully the order of the two steps in \thmref{hamkins}: adding the single Cohen real
+\emph{first} and following it by a countably closed forcing prevents fresh subsets of
+uncountable-cofinality ordinals (whereas countably closed forcing alone can easily add a
+fresh subset of $\omega_1$, for example $\Add(\omega_1,1)$!).

@@ -1,0 +1,680 @@
+%======================================================================
+\section{Preliminaries}
+\seclab{prelim}
+%======================================================================
+
+This section collects, with proofs, everything that the later sections
+use.  We assume that the reader knows the basic theory of ordinals and
+cardinals in \textup{ZFC} (with the axiom of choice), as covered in the
+first chapters of \cite{Jec03} or \cite{Kun80}.
+
+\subsection{Conventions and standard facts}
+
+An ordinal is the set of its predecessors, so $\alpha<\beta$ means
+$\alpha\in\beta$, and $\sup X=\bigcup X$ for a set $X$ of ordinals.  A
+cardinal is an ordinal that is not equinumerous with a smaller ordinal;
+$\card{X}$ is the cardinality of $X$, $\chi^+$ is the least cardinal
+above $\chi$, and $\omega=\aleph_0$.  The letters
+$\alpha,\beta,\gamma,\delta,\eps,\zeta,\xi,\rho$ and $i,j$ denote
+ordinals; $\chi,\kappa,\lambda,\mu,\theta,\sigma$ denote infinite
+cardinals.
+
+\paragraph{Functions.}
+For sets $X,Y$ we write $\fs{X}{Y}$ for the set of all functions from
+$X$ to~$Y$, and for a cardinal $\lambda$,
+\[
+   \fs{<\lambda}{\lambda}=\bigcup_{\alpha<\lambda}\fs{\alpha}{\lambda}
+\]
+is the set of all functions from an ordinal below $\lambda$ into
+$\lambda$.  For a function $f$ we write $\dom(f)$ and $\ran(f)$ for its
+domain and range, $f\rest X$ for its restriction to $X$, and
+$f[X]=\set{f(x):x\in X\cap\dom(f)}$ for the image of $X$.  Functions are
+sets of ordered pairs, so $f\subseteq g$ means that $g$ extends~$f$.
+Two functions are \emph{compatible} if they agree on the intersection
+of their domains.  The union of a family of pairwise compatible
+functions is a function whose domain is the union of their domains.
+
+\paragraph{Cofinality.}
+A subset $X$ of a limit ordinal $\delta$ is \emph{unbounded} in
+$\delta$ if $\sup X=\delta$.  The \emph{cofinality} $\cf(\delta)$ is the
+least cardinality of an unbounded subset of $\delta$.  A cardinal
+$\kappa$ is \emph{regular} if $\cf(\kappa)=\kappa$, and \emph{singular}
+otherwise; $\Reg$ denotes the class of infinite regular cardinals.  For
+regular $\kappa<\lambda$ we let
+\[
+   S^\lambda_\kappa=\set{\delta<\lambda : \cf(\delta)=\kappa}.
+\]
+
+We shall use the following standard facts freely.
+
+\begin{fact}
+  \factlab{basic}
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{basic:mult} $\mu\cdot\mu=\mu$ for every infinite
+    cardinal $\mu$; hence a union of at most $\mu$ sets, each of
+    cardinality at most $\mu$, has cardinality at most $\mu$.
+  \item\itemlab{basic:exp} $(\mu^{\nu})^{\rho}=\mu^{\nu\cdot\rho}$ for
+    all cardinals $\mu,\nu,\rho$.
+  \item\itemlab{basic:reg} $\cf(\delta)$ is a regular cardinal, and
+    every successor cardinal $\chi^+$ is regular.
+  \item\itemlab{basic:bdd} If $\kappa$ is regular and $X\subseteq\kappa$
+    has cardinality less than $\kappa$, then $\sup X<\kappa$.  If
+    $\kappa$ is regular and $\kappa$ is the union of fewer than $\kappa$
+    sets, then one of these sets has cardinality $\kappa$, and is
+    therefore unbounded in~$\kappa$.
+  \item\itemlab{basic:normal} If $\delta$ is a limit ordinal and
+    $\theta=\cf(\delta)$, there is a \emph{normal cofinal map}
+    $c\colon\theta\to\delta$: a strictly increasing function with
+    $\sup\ran(c)=\delta$ that is continuous, i.e.\
+    $c(i)=\sup_{j<i}c(j)$ for limit $i<\theta$.  For such $c$ and limit
+    $i<\theta$ we have $\cf(c(i))=\cf(i)<\theta$.
+  \end{enumerate}
+\end{fact}
+
+\begin{lemma}
+  \lemlab{arith}
+  If $\lambda=\chi^+=2^\chi$, then $\lambda^\chi=\lambda$ and
+  $\card{\fs{<\lambda}{\lambda}}=\lambda$.
+\end{lemma}
+
+\begin{proof}
+  By \factref{basic}\itemref{basic:exp} and \itemref{basic:mult},
+  $\lambda^\chi=(2^\chi)^\chi=2^{\chi\cdot\chi}=2^\chi=\lambda$.  If
+  $\alpha<\lambda=\chi^+$, then $\card{\alpha}\le\chi$, so
+  $\card{\fs{\alpha}{\lambda}}\le\lambda^\chi=\lambda$.  Thus
+  $\fs{<\lambda}{\lambda}$ is a union of $\lambda$ sets of cardinality
+  at most $\lambda$, and it contains the $\lambda$ functions with
+  domain~$1$.
+\end{proof}
+
+\subsection{Closed unbounded sets and stationary sets}
+\seclab{clubs}
+
+\begin{definition}
+  \deflab{club}
+  Let $\delta$ be a limit ordinal with $\cf(\delta)>\aleph_0$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item A set $C\subseteq\delta$ is \emph{closed} in $\delta$ if for
+    every limit ordinal $\alpha<\delta$ such that $C\cap\alpha$ is
+    unbounded in $\alpha$ we have $\alpha\in C$.  A \emph{club} of
+    $\delta$ is a closed and unbounded subset of~$\delta$.
+  \item A set $T\subseteq\delta$ is \emph{stationary} in $\delta$ if
+    $T\cap C\ne\emptyset$ for every club $C$ of~$\delta$.
+  \item For $C\subseteq\delta$, $\acc(C)$ is the set of limit ordinals
+    $\alpha<\delta$ such that $C\cap\alpha$ is unbounded in~$\alpha$.
+  \end{enumerate}
+\end{definition}
+
+Clubs should be thought of as the ``large'' subsets of $\delta$, in the
+sense in which sets of measure one are large, and stationary sets as the
+sets that are ``not small''.  The condition $\cf(\delta)>\aleph_0$ is
+needed to make this work; whenever we speak of clubs or stationary
+subsets of $\delta$ this condition is assumed.
+
+\begin{example}
+  \exmlab{clubs}
+  Let $\lambda$ be a regular uncountable cardinal.  The set of limit
+  ordinals below $\lambda$ is a club of~$\lambda$, so the set of
+  successor ordinals is \emph{not} stationary.
+\end{example}
+
+\begin{lemma}
+  \lemlab{clubs}
+  Let $\delta$ be a limit ordinal with $\theta=\cf(\delta)>\aleph_0$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{clubs:int} The intersection of fewer than $\theta$
+    clubs of $\delta$ is a club of~$\delta$.
+  \item\itemlab{clubs:acc} If $C$ is a club of $\delta$, then
+    $\acc(C)\subseteq C$, the set $\acc(C)$ is a club of $\delta$, and
+    $C\setminus\alpha$ is a club of $\delta$ for every $\alpha<\delta$.
+  \item\itemlab{clubs:stat} If $T$ is stationary in $\delta$ and $C$ is
+    a club of $\delta$, then $T\cap C$ is stationary in~$\delta$.  Every
+    stationary subset of $\delta$ is unbounded in $\delta$ and has
+    cardinality at least~$\theta$.
+  \item\itemlab{clubs:normal} Let $c\colon\theta\to\delta$ be a normal
+    cofinal map.  Then $\ran(c)$ is a club of $\delta$; the set
+    $\set{c(i): i<\theta \text{ a limit ordinal}}$ is a club of $\delta$
+    all of whose members have cofinality less than $\theta$; and a set
+    $T\subseteq\theta$ is stationary in $\theta$ if and only if $c[T]$
+    is stationary in~$\delta$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \itemref{clubs:int} Let $\seq{C_i : i<\tau}$ be clubs of $\delta$
+  with $\tau<\theta$ and let $C=\bigcap_{i<\tau}C_i$.  If
+  $\alpha<\delta$ is a limit ordinal and $C\cap\alpha$ is unbounded in
+  $\alpha$, then each $C_i\cap\alpha$ is unbounded in $\alpha$, so
+  $\alpha\in C_i$ for all~$i$; thus $C$ is closed.  To see that $C$ is
+  unbounded, let $\alpha_0<\delta$.  Given $\alpha_n<\delta$, let
+  $\alpha_{n+1}=\sup\set{\min(C_i\setminus(\alpha_n+1)) : i<\tau}$.
+  This is the supremum of fewer than $\cf(\delta)$ ordinals below
+  $\delta$, so $\alpha_{n+1}<\delta$, and clearly
+  $\alpha_n<\alpha_{n+1}$.  Let $\alpha_\omega=\sup_n\alpha_n$; it is a
+  limit ordinal, and $\alpha_\omega<\delta$ because
+  $\cf(\delta)>\aleph_0$.  For each $i$ the set $C_i$ meets every
+  interval $(\alpha_n,\alpha_{n+1}]$, so $C_i\cap\alpha_\omega$ is
+  unbounded in $\alpha_\omega$ and $\alpha_\omega\in C_i$.  Hence
+  $\alpha_\omega\in C$ and $\alpha_\omega>\alpha_0$.
+
+  \itemref{clubs:acc} $\acc(C)\subseteq C$ is the definition of
+  closedness.  If $\alpha<\delta$ is a limit and $\acc(C)\cap\alpha$ is
+  unbounded in $\alpha$, then so is $C\cap\alpha$, hence
+  $\alpha\in\acc(C)$.  Given $\alpha_0<\delta$, choose
+  $\alpha_0<\alpha_1<\alpha_2<\cdots$ in $C$; then
+  $\sup_n\alpha_n\in\acc(C)$.  The statement on $C\setminus\alpha$ is
+  clear.
+
+  \itemref{clubs:stat} If $C'$ is a club, then $C\cap C'$ is a club by
+  \itemref{clubs:int}, so $(T\cap C)\cap C'=T\cap(C\cap C')\ne\emptyset$.
+  For every $\alpha<\delta$ the set $\delta\setminus\alpha$ is a club,
+  so $T$ has a member $\ge\alpha$; thus $T$ is unbounded, and an
+  unbounded subset of $\delta$ has at least $\cf(\delta)$ elements.
+
+  \itemref{clubs:normal} $\ran(c)$ is unbounded by assumption and
+  closed by continuity: if $\alpha<\delta$ is a limit and
+  $\ran(c)\cap\alpha$ is unbounded in $\alpha$, let
+  $i=\sup\set{j : c(j)<\alpha}$; then $i$ is a limit ordinal and
+  $c(i)=\sup_{j<i}c(j)=\alpha$.  The same argument shows that
+  $\set{c(i): i \text{ limit}}$ is closed, and it is unbounded since
+  $c(i+\omega)>c(i)$; its members have cofinality $\cf(i)<\theta$ by
+  \factref{basic}\itemref{basic:normal}.  For the last statement note
+  that $c$ is an order isomorphism from $\theta$ onto the club $\ran(c)$
+  that preserves suprema.  Hence, if $C$ is a club of $\theta$ then
+  $c[C]$ is a club of $\delta$, and if $C'$ is a club of $\delta$ then
+  $c^{-1}[C']=c^{-1}[C'\cap\ran(c)]$ is a club of $\theta$, because
+  $C'\cap\ran(c)$ is a club by \itemref{clubs:int}.  So $T$ meets every
+  club of $\theta$ if and only if $c[T]$ meets every club of~$\delta$.
+\end{proof}
+
+\begin{lemma}
+  \lemlab{clubs:reg}
+  Let $\lambda$ be a regular uncountable cardinal.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{clubs:closure} For every $f\colon\lambda\to\lambda$ the
+    set of \emph{closure points}
+    \[
+        C_f=\set{\delta<\lambda : \delta \text{ is a limit ordinal and }
+          f[\delta]\subseteq\delta}
+    \]
+    is a club of~$\lambda$.
+  \item\itemlab{clubs:diag} If $\seq{C_\gamma:\gamma<\lambda}$ are
+    clubs of $\lambda$, then their \emph{diagonal intersection}
+    $\set{\alpha<\lambda : \alpha\in C_\gamma \text{ for all }
+      \gamma<\alpha}$ is a club of~$\lambda$.
+  \item\itemlab{clubs:cof} For every regular $\theta<\lambda$ the set
+    $S^\lambda_\theta$ is stationary in~$\lambda$.
+  \item\itemlab{clubs:ideal} The union of fewer than $\lambda$
+    non-stationary subsets of $\lambda$ is non-stationary.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \itemref{clubs:closure} Closed: let $\alpha<\lambda$ be a limit such
+  that $C_f\cap\alpha$ is unbounded in~$\alpha$, and let $\beta<\alpha$.
+  Choose $\gamma\in C_f$ with $\beta<\gamma<\alpha$; then
+  $f(\beta)<\gamma<\alpha$.  So $\alpha\in C_f$.  Unbounded: given
+  $\alpha_0<\lambda$ let
+  $\alpha_{n+1}=\max(\alpha_n,\sup f[\alpha_n])+1$, which is below
+  $\lambda$ by \factref{basic}\itemref{basic:bdd}.  Then
+  $\alpha_\omega=\sup_n\alpha_n<\lambda$ is a limit ordinal with
+  $f[\alpha_\omega]\subseteq\alpha_\omega$.
+
+  \itemref{clubs:diag} Call the diagonal intersection $\Delta$.
+  Closed: let $\alpha$ be a limit with $\Delta\cap\alpha$ unbounded in
+  $\alpha$, and let $\gamma<\alpha$.  Every
+  $\beta\in\Delta\cap(\gamma,\alpha)$ belongs to $C_\gamma$, so
+  $C_\gamma\cap\alpha$ is unbounded in $\alpha$ and
+  $\alpha\in C_\gamma$.  Hence $\alpha\in\Delta$.  Unbounded: given
+  $\alpha_0$, choose $\alpha_{n+1}>\alpha_n$ in
+  $\bigcap_{\gamma<\alpha_n}C_\gamma$, which is a club by
+  \lemref{clubs}\itemref{clubs:int}.  Let
+  $\alpha_\omega=\sup_n\alpha_n$.  If $\gamma<\alpha_\omega$, then
+  $\gamma<\alpha_n$ for some $n$, and $\alpha_m\in C_\gamma$ for all
+  $m>n$, so $\alpha_\omega\in C_\gamma$.  Hence
+  $\alpha_\omega\in\Delta$.
+
+  \itemref{clubs:cof} Let $C$ be a club of $\lambda$ and let
+  $\seq{c_i:i\le\theta}$ enumerate its first $\theta+1$ elements in
+  increasing order.  As $C$ is closed,
+  $c_\theta=\sup_{i<\theta}c_i$, so $\cf(c_\theta)=\cf(\theta)=\theta$
+  and $c_\theta\in C\cap S^\lambda_\theta$.
+
+  \itemref{clubs:ideal} If $T_i$ ($i<\tau$, $\tau<\lambda$) are
+  disjoint from clubs $C_i$, then $\bigcup_iT_i$ is disjoint from the
+  club $\bigcap_iC_i$.
+\end{proof}
+
+\begin{example}
+  \exmlab{clubs:disjoint}
+  By \itemref{clubs:cof}, the sets $S^{\aleph_2}_{\aleph_0}$ and
+  $S^{\aleph_2}_{\aleph_1}$ are both stationary in $\aleph_2$, and they
+  are disjoint.  So, unlike clubs, two stationary sets need not meet,
+  and this is why a diamond \emph{on a prescribed stationary set} is a
+  stronger statement than a diamond on~$\lambda$.
+\end{example}
+
+\subsection{Filters}
+\seclab{filters}
+
+Shelah proves the main theorem not only for the family of stationary
+sets but for the positive sets of an arbitrary sufficiently complete
+filter.  The extra generality costs nothing, and it is exactly what makes
+it possible to treat $\Dia_S$ for all stationary $S$ uniformly.
+
+\begin{definition}
+  \deflab{filter}
+  Let $\lambda$ be a regular uncountable cardinal.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item A \emph{filter} on $\lambda$ is a family $D$ of subsets of
+    $\lambda$ such that $\lambda\in D$, $\emptyset\notin D$, $D$ is
+    closed under supersets, and $X\cap Y\in D$ whenever $X,Y\in D$.
+    The filter $D$ is \emph{$\theta$-complete} if the intersection of
+    fewer than $\theta$ members of $D$ belongs to~$D$.
+  \item A set $X\subseteq\lambda$ is \emph{$D$-positive} if
+    $\lambda\setminus X\notin D$; equivalently, if $X\cap E\ne\emptyset$
+    for every $E\in D$.  The family of $D$-positive sets is
+    denoted~$D^+$.
+  \item For $S\in D^+$ let
+    $D+S=\set{X\subseteq\lambda : X\cup(\lambda\setminus S)\in D}$.
+  \item The \emph{club filter} $\cD_\lambda$ is the family of all
+    subsets of $\lambda$ that include a club of~$\lambda$.
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}
+  \lemlab{filters}
+  Let $D$ be a filter on a regular uncountable cardinal $\lambda$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{filters:pos} $D\subseteq D^+$, and if $X\in D^+$ and
+    $E\in D$ then $X\cap E\in D^+$.  If $D\subseteq D'$ are filters,
+    then $(D')^+\subseteq D^+$.
+  \item\itemlab{filters:plus} If $S\in D^+$, then $D+S$ is a filter with
+    $D\cup\set{S}\subseteq D+S$; it is $\theta$-complete if $D$ is; and
+    $(D+S)^+=\set{X\subseteq\lambda : X\cap S\in D^+}$.
+  \item\itemlab{filters:club} $\cD_\lambda$ is a $\lambda$-complete
+    filter, and $\cD_\lambda^+$ is the family of stationary subsets
+    of~$\lambda$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \itemref{filters:pos} If $X\in D$ and $\lambda\setminus X\in D$ then
+  $\emptyset\in D$.  If $X\in D^+$, $E\in D$ and
+  $\lambda\setminus(X\cap E)\in D$, then
+  $E\setminus X=E\cap(\lambda\setminus(X\cap E))\in D$, hence
+  $\lambda\setminus X\in D$, a contradiction.  The last statement is
+  clear from the definition.
+
+  \itemref{filters:plus} Closure under supersets is clear; closure
+  under intersections of fewer than $\theta$ sets follows from
+  $\bigl(\bigcap_iX_i\bigr)\cup(\lambda\setminus S)
+  =\bigcap_i\bigl(X_i\cup(\lambda\setminus S)\bigr)$; and
+  $\emptyset\notin D+S$ because $\lambda\setminus S\notin D$.  Clearly
+  $D\subseteq D+S$ and $S\in D+S$.  Finally, $X\in(D+S)^+$ if and only
+  if $(\lambda\setminus X)\cup(\lambda\setminus S)
+  =\lambda\setminus(X\cap S)\notin D$, that is, if and only if
+  $X\cap S\in D^+$.
+
+  \itemref{filters:club} This is a restatement of
+  \lemref{clubs}\itemref{clubs:int} and of the definition of
+  stationarity.
+\end{proof}
+
+\subsection{The diamond principle}
+\seclab{diamond}
+
+\begin{definition}
+  \deflab{diamond}
+  Let $\lambda$ be a regular uncountable cardinal and let $D$ be a
+  filter on $\lambda$ that extends the club filter~$\cD_\lambda$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item A \emph{$D$-diamond sequence} is a sequence
+    $\seq{g_\delta:\delta<\lambda}$ with
+    $g_\delta\in\fs{\delta}{\delta}$ such that for every
+    $g\in\fs{\lambda}{\lambda}$,
+    \[
+       \set{\delta<\lambda : g\rest\delta=g_\delta}\in D^+ .
+    \]
+    The principle $\Dia_D$ asserts that a $D$-diamond sequence exists.
+  \item For a stationary $S\subseteq\lambda$, $\Dia_S$ means
+    $\Dia_{\cD_\lambda+S}$, and $\Dia_\lambda$ means
+    $\Dia_{\cD_\lambda}$.
+  \end{enumerate}
+\end{definition}
+
+By \lemref{filters}, $\Dia_S$ says that there are
+$g_\delta\in\fs{\delta}{\delta}$ for $\delta\in S$ such that for every
+$g\colon\lambda\to\lambda$ the set
+$\set{\delta\in S:g\rest\delta=g_\delta}$ is stationary; the functions
+$g_\delta$ with $\delta\notin S$ play no role.  \figref{guess}
+illustrates the definition.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{guess}
+  \caption{A diamond sequence: at $\delta$ the guess $g_\delta$
+    coincides with $g\rest\delta$, at $\delta'$ the guess is wrong.
+    Every $g$ is guessed correctly at stationarily many $\delta$.}
+  \figlab{guess}
+\end{figure}
+
+\begin{lemma}
+  \lemlab{dia:basic}
+  Let $\lambda$ be regular uncountable and let $D\subseteq D'$ be
+  filters on $\lambda$ extending $\cD_\lambda$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{dia:mono} \textup{(Monotonicity.)} $\Dia_{D'}$ implies
+    $\Dia_D$.  In particular $\Dia_{D+S}$ implies $\Dia_D$ for
+    $S\in D^+$, and if $S\subseteq S'$ are stationary then
+    $\Dia_S\Rightarrow\Dia_{S'}\Rightarrow\Dia_\lambda$.
+  \item\itemlab{dia:relax} \textup{(Relaxation.)} Let
+    $S'\subseteq\lambda$ and let $\seq{c_\delta:\delta\in S'}$ be such
+    that $c_\delta$ is a function from $\delta$ to $\lambda$ and
+    $\set{\delta\in S' : c_\delta=g\rest\delta}\in D^+$ for every
+    $g\in\fs{\lambda}{\lambda}$.  Then $\Dia_D$ holds.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \itemref{dia:mono} A $D'$-diamond sequence is a $D$-diamond sequence
+  because $(D')^+\subseteq D^+$.  For the particular cases note that
+  $D\subseteq D+S$ and that
+  $\cD_\lambda\subseteq\cD_\lambda+S'\subseteq\cD_\lambda+S$ when
+  $S\subseteq S'$.
+
+  \itemref{dia:relax} For $\delta<\lambda$ let $g_\delta=c_\delta$ if
+  $\delta\in S'$ and $\ran(c_\delta)\subseteq\delta$, and let
+  $g_\delta$ be the function on $\delta$ with constant value $0$
+  otherwise.  Let $g\in\fs{\lambda}{\lambda}$ and
+  $X=\set{\delta\in S':c_\delta=g\rest\delta}\in D^+$.  The club $C_g$
+  of closure points of $g$ (\lemref{clubs:reg}\itemref{clubs:closure})
+  belongs to $D$, so $X\cap C_g\in D^+$ by
+  \lemref{filters}\itemref{filters:pos}.  If $\delta\in X\cap C_g$,
+  then $c_\delta=g\rest\delta$ maps $\delta$ into $\delta$, so
+  $g_\delta=c_\delta=g\rest\delta$.
+\end{proof}
+
+Jensen's original formulation of diamond guesses subsets of $\lambda$
+rather than functions.  The two versions are equivalent; we use the
+functional version because it combines well with coding.
+
+\begin{lemma}[Set version]
+  \lemlab{dia:set}
+  Let $S$ be a stationary subset of a regular uncountable cardinal
+  $\lambda$.  Then $\Dia_S$ holds if and only if there is a sequence
+  $\seq{A_\delta:\delta\in S}$ with $A_\delta\subseteq\delta$ such that
+  for every $A\subseteq\lambda$ the set
+  $\set{\delta\in S : A\cap\delta=A_\delta}$ is stationary.
+\end{lemma}
+
+\begin{proof}
+  Suppose $\seq{g_\delta:\delta\in S}$ witnesses $\Dia_S$ and let
+  $A_\delta=\set{\alpha<\delta : g_\delta(\alpha)=1}$.  Given
+  $A\subseteq\lambda$, let $g\colon\lambda\to\lambda$ be its
+  characteristic function.  If $g\rest\delta=g_\delta$ then
+  $A\cap\delta=A_\delta$, and this happens for stationarily many
+  $\delta\in S$.
+
+  Conversely, let $\seq{A_\delta:\delta\in S}$ be as in the lemma.  Fix
+  a bijection $\pi\colon\lambda\times\lambda\to\lambda$.  The set
+  $C_\pi=\set{\delta<\lambda:\delta \text{ limit},\ \pi[\delta\times\delta]=\delta}$
+  is a club: it is the set of closure points of the function sending
+  $\alpha$ to the supremum of the finitely many ordinals
+  $\beta+1$, $\gamma+1$ with $\pi(\beta,\gamma)=\alpha$ and of all
+  $\pi(\beta,\gamma)+1$ with $\beta,\gamma\le\alpha$.  For
+  $\delta\in S$ let $c_\delta=\pi^{-1}[A_\delta]$ if this set of pairs
+  is a function from $\delta$ to $\delta$; otherwise let $c_\delta$ be
+  constantly~$0$ on~$\delta$.  Let $g\in\fs{\lambda}{\lambda}$ and
+  $A=\pi[g]$, the image of the set of pairs~$g$.  The set
+  $T=\set{\delta\in S:A\cap\delta=A_\delta}$ is stationary, hence so is
+  $T\cap C_\pi\cap C_g$.  For $\delta$ in this set,
+  $g\rest\delta=g\cap(\delta\times\delta)$ because $g[\delta]\subseteq\delta$,
+  and therefore
+  $\pi[g\rest\delta]=A\cap\pi[\delta\times\delta]=A\cap\delta=A_\delta$.
+  So $c_\delta=g\rest\delta$.  Thus $\seq{c_\delta:\delta\in S}$
+  witnesses $\Dia_S$.
+\end{proof}
+
+\begin{lemma}
+  \lemlab{dia:ch}
+  Let $\lambda$ be regular uncountable.  If $\Dia_\lambda$ holds, then
+  $2^\chi\le\lambda$ for every cardinal $\chi<\lambda$.  In particular,
+  $\Dia_{\chi^+}$ implies $2^\chi=\chi^+$.
+\end{lemma}
+
+\begin{proof}
+  Let $\seq{g_\delta:\delta<\lambda}$ be a diamond sequence.  For
+  $A\subseteq\chi$ let $g_A\colon\lambda\to\lambda$ be the
+  characteristic function of~$A$.  The set
+  $\set{\delta:g_A\rest\delta=g_\delta}$ is stationary, hence
+  unbounded, so we can choose $\delta_A\ge\chi$ in it.  Then
+  $A=\set{\alpha<\chi:g_{\delta_A}(\alpha)=1}$, so $A\mapsto\delta_A$ is
+  an injection of the power set of $\chi$ into~$\lambda$.
+\end{proof}
+
+\subsection{Coding many functions by one}
+\seclab{coding}
+
+The following device is used in every proof below.  If
+$\lambda^\chi=\lambda$, then a single ordinal below $\lambda$ can store a
+whole $\chi$-sequence of ordinals below $\lambda$; consequently a single
+function $g\colon\lambda\to\lambda$ can store $\chi$ functions
+$g_\eps\colon\lambda\to\lambda$, in such a way that the restriction
+$g\rest\alpha$ stores exactly the restrictions $g_\eps\rest\alpha$
+(\figref{coding}).  For $\chi=2$ and $\lambda=\omega$ this is the
+familiar coding of two sequences $(a_n)$, $(b_n)$ of natural numbers by
+the single sequence $(2^{a_n}3^{b_n})$.
+
+\begin{definition}
+  \deflab{coding}
+  Let $\chi<\lambda$ be infinite cardinals with $\lambda^\chi=\lambda$.
+  A \emph{coding} (for $\chi$ and $\lambda$) is a bijection
+  $\cd\colon\fs{\chi}{\lambda}\to\lambda$.  Its \emph{decoding
+  functions} $\cd_\eps\colon\lambda\to\lambda$ ($\eps<\chi$) are
+  defined by
+  \[
+     \cd_\eps\bigl(\cd(\seq{\alpha_\zeta:\zeta<\chi})\bigr)=\alpha_\eps .
+  \]
+  Given a coding:
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item for a function $f$ with $\ran(f)\subseteq\lambda$ and
+    $\eps<\chi$, the \emph{$\eps$-th coordinate} of $f$ is the function
+    $\dec{f}{\eps}=\cd_\eps\circ f$, which has the same domain as~$f$;
+  \item for functions $g_\eps\in\fs{\lambda}{\lambda}$ ($\eps<\tau$),
+    where $\tau\le\chi$, their \emph{join} is the function
+    $g=\bigoplus_{\eps<\tau}g_\eps\in\fs{\lambda}{\lambda}$ given by
+    $g(\alpha)=\cd(\seq{g_\eps(\alpha):\eps<\chi})$, where we put
+    $g_\eps(\alpha)=0$ for $\tau\le\eps<\chi$.
+  \end{enumerate}
+\end{definition}
+
+\begin{lemma}
+  \lemlab{coding}
+  In the situation of \defref{coding}, let
+  $g=\bigoplus_{\eps<\tau}g_\eps$ and $\eps<\tau$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{coding:rest} $\dec{(f\rest X)}{\eps}=\dec{f}{\eps}\rest X$
+    for every function $f$ into $\lambda$ and every set~$X$.
+  \item\itemlab{coding:join} $\dec{g}{\eps}=g_\eps$.  Hence, if
+    $\alpha<\lambda$ and $f=g\rest\alpha$, then
+    $\dec{f}{\eps}=g_\eps\rest\alpha$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \itemref{coding:rest} is immediate from the definition.  For
+  \itemref{coding:join},
+  $\dec{g}{\eps}(\alpha)=\cd_\eps(\cd(\seq{g_\zeta(\alpha):\zeta<\chi}))
+  =g_\eps(\alpha)$; the second statement follows
+  by~\itemref{coding:rest}.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{coding}
+  \caption{The join $g=\bigoplus_{\eps<\chi}g_\eps$ stores the column
+    $\seq{g_\eps(\alpha):\eps<\chi}$ in the single value $g(\alpha)$;
+    the decoding function $\cd_\eps$ recovers $g_\eps(\alpha)$.}
+  \figlab{coding}
+\end{figure}
+
+\subsection{Relatives of diamond and Kunen's lemma}
+\seclab{kunen}
+
+\begin{definition}
+  \deflab{relatives}
+  Let $S$ be a stationary subset of a regular uncountable
+  cardinal~$\lambda$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item $\Dia^*_S$ asserts that there is a sequence
+    $\seq{\cA_\delta:\delta\in S}$ such that $\cA_\delta$ is a family
+    of subsets of $\delta$ with $\card{\cA_\delta}\le\card{\delta}$, and
+    for every $A\subseteq\lambda$ there is a club $C$ of $\lambda$ with
+    $A\cap\delta\in\cA_\delta$ for all $\delta\in C\cap S$.
+  \item $\Dl_S$ asserts that there is a sequence
+    $\seq{\cP_\delta:\delta\in S}$ such that
+    $\cP_\delta\subseteq\fs{\delta}{\delta}$,
+    $\card{\cP_\delta}<\lambda$, and for every
+    $g\in\fs{\lambda}{\lambda}$ the set
+    $\set{\delta\in S:g\rest\delta\in\cP_\delta}$ is stationary.
+  \item $\Dl^*_S$ is defined like $\Dl_S$, but requiring that for every
+    $g\in\fs{\lambda}{\lambda}$ there is a club $C$ of $\lambda$ with
+    $g\rest\delta\in\cP_\delta$ for all $\delta\in C\cap S$.
+  \end{enumerate}
+\end{definition}
+
+Thus $\Dl_S$ weakens $\Dia_S$ by allowing fewer than $\lambda$ guesses
+at each $\delta$, and the starred principles demand that the guessing
+succeeds on a club (relative to $S$) instead of a stationary set.
+Trivially $\Dia_S\Rightarrow\Dl_S$ and $\Dl^*_S\Rightarrow\Dl_S$.  If
+$\lambda$ is strongly inaccessible, then $\Dl^*_S$ holds trivially with
+$\cP_\delta=\fs{\delta}{\delta}$.  If $\lambda=\chi^+$, the translation
+between sets and functions used in the proof of \lemref{dia:set} shows
+that $\Dia^*_S$ and $\Dl^*_S$ are equivalent (at most $\chi$ guesses at
+each~$\delta\ge\chi$).
+
+For successor cardinals, Kunen proved that $\Dl_S$ is no weaker than
+$\Dia_S$.  We present the proof because the main theorem is proved by
+the same idea: \emph{if every one of $\chi$ candidate sequences fails,
+the join of the $\chi$ counterexamples is a function for which all
+candidates fail simultaneously.}
+
+\begin{proposition}[Kunen]
+  \prolab{kunen}
+  Let $\lambda=\chi^+$ and let $S\subseteq\lambda$ be stationary.  Then
+  $\Dl_S$ implies $\Dia_S$.  Consequently $\Dia^*_S$ implies $\Dia_S$.
+\end{proposition}
+
+\begin{proof}
+  Let $\seq{\cP_\delta:\delta\in S}$ witness $\Dl_S$.  We may assume
+  that every $\cP_\delta$ is non-empty.
+
+  First, $2^\chi=\lambda$.  Indeed, for $A\subseteq\chi$ let $g_A$ be
+  its characteristic function on $\lambda$ and choose $\delta_A\ge\chi$
+  in $S$ with $g_A\rest\delta_A\in\cP_{\delta_A}$.  The map
+  $A\mapsto(\delta_A,g_A\rest\delta_A)$ is an injection of the power
+  set of $\chi$ into $\bigcup_{\delta\in S}\set{\delta}\times\cP_\delta$,
+  a set of cardinality at most~$\lambda$.  Hence
+  $\lambda^\chi=\lambda$ by \lemref{arith}, and we can fix a coding
+  $\cd$ for $\chi$ and~$\lambda$.
+
+  As $\card{\cP_\delta}\le\chi$, write
+  $\cP_\delta=\set{p^\delta_i:i<\chi}$ and let
+  $c^i_\delta=\dec{(p^\delta_i)}{i}$, a function from $\delta$
+  to~$\lambda$.  We claim that for some $i<\chi$ the sequence
+  $\seq{c^i_\delta:\delta\in S}$ satisfies the hypothesis of
+  \lemref{dia:basic}\itemref{dia:relax} for $D=\cD_\lambda+S$, which
+  gives $\Dia_S$.  If not, then for every $i<\chi$ there are
+  $g_i\in\fs{\lambda}{\lambda}$ and a club $C_i$ such that
+  $c^i_\delta\ne g_i\rest\delta$ for all $\delta\in S\cap C_i$.  Let
+  $g=\bigoplus_{i<\chi}g_i$.  The set
+  $\set{\delta\in S:g\rest\delta\in\cP_\delta}$ is stationary and
+  $\bigcap_{i<\chi}C_i$ is a club, so there is $\delta\in S$ in all
+  $C_i$ with $g\rest\delta=p^\delta_j$ for some $j<\chi$.  By
+  \lemref{coding}, $c^j_\delta=\dec{(g\rest\delta)}{j}=g_j\rest\delta$,
+  contradicting $\delta\in S\cap C_j$.
+
+  The last statement follows from
+  $\Dia^*_S\Rightarrow\Dl^*_S\Rightarrow\Dl_S$.
+\end{proof}
+
+\subsection{Filtrations of an ordinal below \texorpdfstring{$\chi^+$}{chi+}}
+\seclab{filtration}
+
+An ordinal $\delta<\chi^+$ has at most $\chi$ elements, so it is the
+union of an increasing chain of $\chi$ sets of cardinality less
+than~$\chi$.  The next lemma is the place where the hypothesis
+$\cf(\delta)\ne\cf(\chi)$ of the main theorem enters.
+
+\begin{definition}
+  \deflab{filtration}
+  Let $\chi$ be an infinite cardinal and $\delta<\chi^+$ an ordinal.  A
+  \emph{filtration} of $\delta$ is a sequence
+  $\seq{u_\eps:\eps<\chi}$ of subsets of $\delta$ such that
+  $u_\eps\subseteq u_{\eps'}$ for $\eps<\eps'<\chi$,
+  $\bigcup_{\eps<\chi}u_\eps=\delta$, and $\card{u_\eps}<\chi$ for
+  all~$\eps$.
+\end{definition}
+
+Every $\delta<\chi^+$ has a filtration: if $\delta\ne0$, fix a
+surjection $\pi\colon\chi\to\delta$ and let $u_\eps=\pi[\eps]$, so that
+$\card{u_\eps}\le\card{\eps}<\chi$.
+
+\begin{lemma}[Catching lemma]
+  \lemlab{catching}
+  Let $\chi$ be an infinite cardinal, let $\delta<\chi^+$ be a limit
+  ordinal with $\cf(\delta)\ne\cf(\chi)$, and let
+  $\seq{u_\eps:\eps<\chi}$ be a filtration of~$\delta$.  Let
+  $A\subseteq\delta$ be unbounded in $\delta$ and for each
+  $\alpha\in A$ let $F_\alpha$ be a finite subset of~$\delta$.  Then
+  there is $\eps<\chi$ such that
+  $\set{\alpha\in A : F_\alpha\subseteq u_\eps}$ is unbounded
+  in~$\delta$.
+\end{lemma}
+
+\begin{proof}
+  Let $\theta=\cf(\delta)$ and $\kappa=\cf(\chi)$; both are regular,
+  and $\theta\ne\kappa$.  For $\alpha\in A$ let $\rho(\alpha)<\chi$ be
+  the least $\eps$ with $F_\alpha\subseteq u_\eps$; it exists because
+  $F_\alpha$ is finite and the $u_\eps$ increase with union~$\delta$.
+  Fix a strictly increasing sequence $\seq{\alpha_i:i<\theta}$ of
+  members of $A$ with supremum $\delta$, and a strictly increasing
+  sequence $\seq{\chi_j:j<\kappa}$ of ordinals with supremum~$\chi$.
+  For $i<\theta$ let $j(i)<\kappa$ be least with
+  $\rho(\alpha_i)\le\chi_{j(i)}$.
+
+  \emph{Case $\theta<\kappa$.}  Then $j^*=\sup_{i<\theta}j(i)<\kappa$
+  by \factref{basic}\itemref{basic:bdd}, and for $\eps=\chi_{j^*}$ we
+  get $F_{\alpha_i}\subseteq u_{\rho(\alpha_i)}\subseteq u_\eps$ for
+  \emph{all}~$i<\theta$.
+
+  \emph{Case $\theta>\kappa$.}  The regular cardinal $\theta$ is the
+  union of the $\kappa<\theta$ sets $I_j=\set{i<\theta:j(i)=j}$, so by
+  \factref{basic}\itemref{basic:bdd} some $I_j$ is unbounded in
+  $\theta$.  Then $\set{\alpha_i:i\in I_j}$ is unbounded in $\delta$
+  and $F_{\alpha_i}\subseteq u_{\chi_j}$ for all $i\in I_j$, so
+  $\eps=\chi_j$ is as required.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{catch}
+  \caption{The catching lemma.  Each $\alpha\in A$ is plotted at the
+    height $\rho(\alpha)$, the first level of the filtration that
+    contains $F_\alpha$.  If $\cf(\delta)\ne\cf(\chi)$, the points
+    below some level $\eps$ are unbounded in $\delta$.}
+  \figlab{catch}
+\end{figure}
+
+\begin{example}
+  \exmlab{catching:fails}
+  The hypothesis $\cf(\delta)\ne\cf(\chi)$ cannot be omitted.  Let
+  $\chi=\aleph_\omega$ and let $\delta$ be the ordinal
+  $\omega_\omega=\chi$.  For $\eps<\chi$ let $u_\eps=\omega_n$, where
+  $n$ is least with $\eps<\omega_{n+1}$.  This is a filtration of
+  $\delta$, but for $A=\delta$ and $F_\alpha=\set{\alpha}$ no single
+  $u_\eps$ contains an unbounded set of~$\alpha$.  Similarly, for
+  regular $\chi$ and $\delta=\chi$ the filtration $u_\eps=\eps$ is a
+  counterexample.
+\end{example}

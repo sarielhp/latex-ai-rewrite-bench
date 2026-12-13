@@ -1,0 +1,164 @@
+\section{History and open questions}\seclab{history}
+At a successor there are two distinct improvements one might seek
+over diamond on the whole cardinal. One can prescribe the stationary
+set on which guesses must succeed, or require a list to succeed
+throughout a club. The arithmetic needed for these improvements can
+differ even at $\omega_2$.
+
+\subsection{From constructibility to local power bounds}
+Gödel's constructible universe $L$ starts from the empty set, takes
+subsets definable over the current level with parameters at successor
+steps, and takes unions at limits. The axiom $V=L$ says every set
+occurs. Jensen obtained diamond in this setting. Rinot \cite{rinot}
+surveys the successor principles, the reduction of Kunen and Jensen's
+consistency of CH with failure of $\Dia_{\omega_1}$. This last
+result explains the lower endpoint in \corref{whole}.
+
+\topic{Terminology for the comparison}
+Define $\beth_0=\omega$, $\beth_{n+1}=2^{\beth_n}$ and
+$\beth_\omega=\sup_{n<\omega}\beth_n$. This is strong limit, since
+each smaller cardinal lies below some $\beth_n$.
+For singular $\chi$, \emphi{weak square} $\square^*_\chi$ assigns
+each limit $\delta<\chi^+$ a nonempty family of at most $\chi$ clubs
+in $\delta$, each of order type at most $\chi$. Coherence means that
+if $C$ is assigned at $\delta$ and $\beta\in\acc(C)$, then $C\cap\beta$
+is assigned at $\beta$. The version assigning one club at each limit is square. Shelah
+\cite{922} also discusses coherent single clubs of size $<\chi$
+at cofinalities $<\chi$. For singular $\chi$ every limit below
+$\chi^+$ has such cofinality by regularity of cofinalities.
+
+\topic{Comparison}
+Let $\lambda=\chi^+$, with $\chi$ infinite, $\kappa\le\chi$ infinite
+regular and $S\subseteq\lambda$ stationary. Assume $2^\chi=\lambda$
+except in the first row. We say $S$ \emph{reflects stationarily often}
+if $\Set{\delta<\lambda}{S\text{ reflects at }\delta}$ is stationary.
+For the early results see Rinot \cite{rinot}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}Y L{.30\linewidth}@{}}
+\toprule
+Source & Extra assumption or setting & Guarantee\\
+\midrule
+Jensen via Rinot \cite{rinot} & $V=L$ &
+$\Star_S$ for every such $S$\\
+Gregory \cite{gregory} & $\kappa<\chi$, $\chi^\kappa=\chi$ & $\Star_{\slice\lambda\kappa}$\\
+Shelah \cite{108} & $\chi$ singular, $\cf\chi<\kappa<\chi$,
+$\mu^\kappa\le\chi$ for all cardinals $\mu<\chi$ &
+$\Star_{\slice\lambda\kappa}$\\
+Shelah \cite{460,829} & $\chi\ge\beth_\omega$ &
+$\Dia_{\slice\lambda\kappa}$ for all but finitely many regular $\kappa<\beth_\omega$\\
+Shelah \cite{922} & $S\cap\slice\lambda{\cf\chi}=\varnothing$ &
+$\Dia_S$ even for mixed cofinalities\\
+Zeman \cite{zeman} & $\chi$ singular, weak square, $S\subseteq
+\slice\lambda{\cf\chi}$ reflects stationarily often & $\Dia_S$\\
+\thmref{rank} & $\omega<\cf\chi<\chi$, weak reflection at
+$\lambda$ for $\cf\chi$ & $\Dia_{\slice\lambda{\cf\chi}}$\\
+\thmref{prepare} & $\tr(\chi,\kappa)>\chi$ & Force failure of both
+stars on every stationary subset of $\slice\lambda\kappa$ in the extension\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Why the older bounds give more}
+Under $\chi^\kappa=\chi$, even the full collection of $\kappa$-sequences
+on $\chi$ has size $\chi$. Hence by \lemref{paths} the lists $L_\delta$
+fit the star bound above $\chi$ on the slice. Under the singular-row
+hypotheses the same count requires one more idea. Enumerate the
+nodes of a tree of size at most $\chi$ and exhaust them by $\cf\chi$
+increasing sets of size below $\chi$. On each branch one set captures
+unboundedly many heights, since $\cf\chi<\kappa$ and $\kappa$ is
+regular. Record the node there at each captured height and a blank
+elsewhere. The record determines the branch by union. Each set allows
+at most $\chi$ records by the power hypothesis, so again the lists fit.
+
+Under GCH, $\mu^\kappa\le 2^{\max(\mu,\kappa)}\le\chi$ for infinite
+$\mu,\kappa<\chi$. This gives the singular row above $\cf\chi$.
+For $\kappa<\cf\chi$ every $\kappa$-sequence in $\chi$ has bounded
+range, so counting over all bounds gives $\chi^\kappa=\chi$.
+
+\topic{Eventual versus finite exceptions}
+For $\chi\ge\theta$ with $\theta$ uncountable strong limit, Shelah's
+revised GCH \cite{460} supplies, in the formulation of Rinot
+\cite{rinot}, the following consequence. For all sufficiently large
+regular $\kappa<\theta$ a family of $\chi$ many $\kappa$-element
+subsets of $\chi$ refines every $\kappa$-element subset by inclusion.
+Apply this to the nodes on a branch, identifying the tree with a
+subset of $\chi$. A selected subset on that branch determines it
+since $\kappa$ distinct heights are cofinal. This gives star under
+$2^\chi=\chi^+$. The finite-exception result for ordinary diamond
+in the table comes from Shelah \cite{829,922}. For ordinary diamond
+\thmref{successor} dispenses with a size threshold away from the
+critical cofinality. The example in \secref{readings} shows why star
+would be a stronger assertion.
+
+\subsection{The critical slice at a singular predecessor}
+Shelah \cite{186} proved the weak-square implication in the table
+for strong limit singulars. Zeman \cite{zeman} removed the strong
+limit hypothesis. In particular the full slice reflects at each
+$\delta<\chi^+$ with $\cf\delta=(\cf\chi)^+$. In any club there
+take the supremum of $\cf\chi$ strictly increasing points. It is
+below $\delta$, in the club and of cofinality $\cf\chi$.
+There are stationarily many such $\delta$ since
+$(\cf\chi)^+<\chi$.
+
+\topic{Subsets can behave differently}
+Shelah \cite{186} treats nonreflecting sets by forcing, as used in
+\secref{forcing}. Shelah \cite{667} also studies weaker demands on
+patterns of equal values along sequences. Gitik and Rinot \cite{gitik}
+obtain, relative to a supercompact cardinal (a large-cardinal hypothesis used
+only for this historical comparison), GCH and failure of
+diamond on a stationary subset of $\aleph_{\omega+1}$ reflecting
+stationarily often. Such a failure need not cover the full slice.
+
+\topic{The full-slice question}
+For singular $\chi$, does $2^\chi=\chi^+$ imply
+$\Dia_{\slice{\chi^+}{\cf\chi}}$? Does GCH suffice?
+These forms of the problem of Shelah \cite{922}, also discussed
+by Rinot \cite{rinot,note}, remain unresolved in the literature
+checked here. When $\cf\chi>\omega$, \thmref{rank} forces any
+counterexample to have full strong non-reflection. For the connections
+with stationary families see Džamonja and Shelah \cite{545}.
+Cummings \etal \cite{571} study models with both behaviors at
+unboundedly many parameters, and Džamonja and Shelah \cite{691}
+study first failure at a successor of a singular cardinal.
+
+\subsection{What can ZFC guarantee at inaccessibles?}
+The list bounds in \secref{guess} diverge here. At a strongly
+inaccessible $\lambda$ the list of all subsets at each infinite
+$\delta$ has size strictly between $\cardin\delta$ and $\lambda$.
+Thus $\DlStar$ is automatic, whereas \secref{prepare} shows how
+$\Star$ can fail. For weakly inaccessible $\lambda$ with
+$\lambda^{<\lambda}=\lambda$, let $S\subseteq\lambda$ be stationary.
+If some club $C\subseteq\lambda$ satisfies
+$\tr(\cardin\delta,\cf\delta)<\lambda$ for every limit ordinal
+$\delta\in S\cap C$, then \lemref{paths} gives $\DlStar_S$. Related forms of guessing on selected
+domains occur in Shelah \cite{775,898}.
+
+\topic{Even a single predicted bit}
+Weak diamond asks that for every $F:\fn{<\lambda}2\to2$ there be
+$d:\lambda\to2$ such that for each $X:\lambda\to2$,
+$d(\delta)=F(X\rest\delta)$ stationarily often.
+Ordinary diamond implies this by applying $F$ to the binary guesses.
+Ben-Neria \etal \cite{weak} give a relative consistency result for
+failure even of weak diamond at a strongly inaccessible cardinal.
+
+\topic{The boundary in the constructible universe}
+A regular uncountable $\lambda$ is \emphi{ineffable} if for each
+sequence $(X_\delta)_{\delta<\lambda}$ with $X_\delta\subseteq\delta$
+there is $X\subseteq\lambda$ such that $X\cap\delta=X_\delta$
+stationarily often. For any proposed star lists choose
+$X_\delta$ outside the corresponding list by Cantor's inequality.
+Ineffability gives a target defeating the lists on a stationary set.
+This also applies in $L$ if such a cardinal exists there.
+Hellsten \cite{hellsten} reports the exact Jensen--Kunen result.
+In $L$, a regular uncountable $\lambda$ carries $\Star_\lambda$
+precisely when it is not ineffable. In that case restriction gives star on every
+stationary subset.
+
+\topic{Two narrower unresolved issues}
+At a weakly inaccessible cardinal which is not strong limit, does
+the tree-power inequality alone suffice for the forcing conclusion
+about $\Star$ outside the attained cases of \thmref{prepare}?
+Can the unattained configuration described in \secref{prepare}
+occur? These are limits of the arguments given here.

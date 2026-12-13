@@ -1,0 +1,572 @@
+\section{Preliminaries: Ordinals, Clubs, and Guessing Principles}\seclab{preliminaries}
+
+To make sense of guessing initial segments of transfinite sequences, we need a precise
+way to measure ``often'' inside an uncountable cardinal. A naive requirement such as
+``unboundedly often'' is far too weak: a predictor could win trivially by guessing
+correctly only on a sparse set of stages while ignoring almost every ordinal.
+Set theory avoids this trap by testing successes against every \emph{closed unbounded}
+(club) set of stages—the combinatorial analogue of a set of full measure.
+
+This section develops all the foundational tools used in the first half of the paper:
+ordinals, cardinals, cofinalities, clubs, stationary sets, Fodor's pressing-down lemma,
+filters, and the four main guessing principles ($\Dia_S$, $\Star_S$, $\Dl_S$, and $\DlStar_S$).
+
+\subsection{Ordinals, cardinals, and basic arithmetic}
+We work throughout in ZFC (Zermelo--Fraenkel set theory with the Axiom of Choice).
+Every set can be well-ordered, meaning ordered linearly so that every nonempty subset
+has a least element. This supports \emphi{transfinite induction} (if a property fails,
+there is a first failure) and \emphi{transfinite recursion} (a construction at stage
+$\alpha$ may depend on the entire sequence constructed at stages strictly before
+$\alpha$). Compatible partial constructions fit together by union at limit stages, and
+uniqueness of a recursive construction follows by examining a least disagreement.
+
+Two linearly ordered sets have the same \emphi{order type} if there is an order-preserving
+bijection between them. An \emphi{ordinal} is a canonical representative of the order type
+of a well-ordered set, represented by the set of its strictly smaller ordinals. Thus
+$\xi < \delta$ means literally $\xi \in \delta$, and $0 = \varnothing$. The
+\emphi{successor} of $\xi$ is $\xi + 1 = \xi \cup \{\xi\}$. A nonzero ordinal with no
+immediate predecessor is a \emphi{limit ordinal} (such as $\omega$, the set of natural
+numbers). The \emphi{supremum} $\sup A$ of a set $A$ of ordinals is its union $\bigcup A$,
+with $\sup\varnothing = 0$. A subset $A$ of a limit ordinal $\delta$ is \emphi{unbounded}
+(or \emphi{cofinal}) in $\delta$ if $\sup A = \delta$; because $\delta$ is a limit, this
+is equivalent to saying that for every $\alpha < \delta$ there exists $\beta \in A$ with
+$\beta > \alpha$. We write $[\alpha, \beta) = \Set{\xi}{\alpha \le \xi < \beta}$.
+
+A \emphi{cardinal} is an ordinal that is not in bijection with any strictly smaller
+ordinal. We write $\cardin{X}$ for the cardinality (size) of a set $X$, and $\mu^+$ for
+the least cardinal strictly larger than $\mu$. The infinite cardinals are indexed by the
+ordinals: $\omega = \omega_0 = \aleph_0$ is the first infinite cardinal,
+$\omega_{i+1} = \omega_i^+$, and at a limit index $\eta$,
+$\omega_\eta = \sup_{i<\eta}\omega_i$. We follow standard convention in writing
+$\omega_i$ when emphasizing order type and $\aleph_i$ when emphasizing cardinality.
+
+For sets $X$ and $Y$, write $\fn{X}{Y}$ for the set of all functions from $X$ to $Y$,
+$f \rest A$ for the restriction of $f$ to $A \subseteq \dom(f)$, and $\Pow(X)$ for the
+power set of $X$. In cardinal arithmetic, $\kappa^\nu = \cardin{\fn{\nu}{\kappa}}$.
+Characteristic functions identify $\Pow(X)$ with $\fn{X}{2}$ (where $2 = \{0,1\}$), so
+$\cardin{\Pow(X)} = 2^{\cardin{X}}$. By Cantor's theorem, no map $F: X \to \Pow(X)$ is
+surjective, because the diagonal set $\Set{x \in X}{x \notin F(x)}$ differs from $F(x)$
+at $x$; hence $\cardin{X} < 2^{\cardin{X}}$, and therefore $\mu^+ \le 2^\mu$ for every
+infinite cardinal $\mu$. The \emphi{Generalized Continuum Hypothesis} (GCH) asserts that
+$\CH{\mu}$ holds for every infinite cardinal $\mu$.
+
+\begin{lemma}[Pair counting and exponentiation]\lemlab{pairs}
+For every infinite cardinal $\mu$ and every cardinal $\nu$:
+\begin{enumerate}[label=(\roman*)]
+  \item $\cardin{\mu \times \mu} = \mu$.
+  \item The union of at most $\mu$ sets, each of size at most $\mu$, has size at most $\mu$.
+  \item $(2^\mu)^\nu = 2^{\mu \cdot \nu}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) We induct on the infinite cardinal $\mu$. Clearly $\mu \le \cardin{\mu\times\mu}$
+via the diagonal $\alpha \mapsto (\alpha,\alpha)$. For the reverse inequality, define the
+G\"odel well-order $\prec$ on $\mu \times \mu$ by setting $(\alpha,\beta) \prec (\alpha',\beta')$
+iff either $\max(\alpha,\beta) < \max(\alpha',\beta')$, or the maxima are equal and
+$(\alpha,\beta)$ precedes $(\alpha',\beta')$ lexicographically. Given $(\alpha,\beta)\in\mu\times\mu$,
+put $\gamma = \max(\alpha,\beta) < \mu$. Every $\prec$-predecessor of $(\alpha,\beta)$
+lies inside $(\gamma+1) \times (\gamma+1)$. Since $\gamma < \mu$ and $\mu$ is an infinite
+cardinal, $\cardin{\gamma+1} < \mu$: if $\gamma$ is finite, then
+$\cardin{(\gamma+1)\times(\gamma+1)}$ is finite and hence $<\mu$; if $\gamma$ is infinite,
+then the induction hypothesis applied to $\cardin{\gamma+1} < \mu$ gives
+$\cardin{(\gamma+1)\times(\gamma+1)} = \cardin{\gamma+1} < \mu$. Therefore every initial
+segment of $(\mu\times\mu, \prec)$ has size strictly less than $\mu$, so its order type is
+an ordinal strictly less than $\mu$. Consequently the order type of $(\mu\times\mu,\prec)$
+is at most $\mu$, yielding $\cardin{\mu\times\mu} \le \mu$.
+
+(ii) Given sets $X_i$ ($i < \mu$) with $\cardin{X_i} \le \mu$, use Choice to pick a
+surjection $f_i : \mu \to X_i$ for each nonempty $X_i$. Then $(i,\xi) \mapsto f_i(\xi)$
+maps a subset of $\mu \times \mu$ onto $\bigcup_{i<\mu} X_i$, so the union has size at
+most $\cardin{\mu\times\mu} = \mu$.
+
+(iii) A sequence $\seq{A_i : i < \nu} \in \fn{\nu}{\Pow(\mu)}$ corresponds bijectively to
+the subset $\Set{(i,x) \in \nu \times \mu}{x \in A_i} \in \Pow(\nu \times \mu)$. Taking
+cardinalities yields $(2^\mu)^\nu = 2^{\cardin{\nu\times\mu}} = 2^{\mu\cdot\nu}$.
+\end{proof}
+
+\subsection{Cofinalities, clubs, and stationary sets}
+An ordinal can be ``approached from below'' at very different speeds. The countable limit
+ordinal $\omega$ can be climbed in $\omega$ steps, and so can the uncountable cardinal
+$\aleph_\omega = \sup_{n<\omega} \aleph_n$, whereas $\omega_1$ cannot be reached in
+countably many steps. Cofinality formalizes this speed.
+
+\begin{definition}[Cofinality, regularity, and cardinal types]\deflab{cofinality}
+The \emphi{cofinality} $\cf\delta$ of a limit ordinal $\delta$ is the least cardinality of
+a cofinal subset of $\delta$. We set $\cf 0 = 0$ and $\cf(\xi+1) = 1$. An infinite
+cardinal $\lambda$ is \emphi{regular} if $\cf\lambda = \lambda$, and \emphi{singular} if
+$\cf\lambda < \lambda$. For any ordinal $\lambda$ and cardinal $\kappa$, the
+\emphi{cofinality slice} is
+\[
+  \slice{\lambda}{\kappa} = \Set{\delta < \lambda}{\cf\delta = \kappa}.
+\]
+An infinite cardinal that is not a successor cardinal is a \emphi{limit cardinal}. A
+cardinal $\chi$ is a \emphi{strong limit} if $2^\nu < \chi$ for every cardinal
+$\nu < \chi$. An uncountable regular limit cardinal is \emphi{weakly inaccessible}; if it
+is also a strong limit, it is \emphi{strongly inaccessible}.
+\end{definition}
+
+\begin{example}\exlab{cofinalities}
+The cardinals $\omega, \omega_1, \omega_2$ are regular, while $\aleph_\omega$ is a
+singular limit cardinal with $\cf(\aleph_\omega) = \omega$ (witnessed by
+$\{\aleph_n : n < \omega\}$). Similarly, $\aleph_{\omega_1} = \sup_{i<\omega_1}\aleph_i$
+is singular with $\cf(\aleph_{\omega_1}) = \omega_1$. For any ordinal $\delta$ with
+$\omega < \delta < \omega_1$, we have $\cf\delta \le \cardin{\delta} = \omega$, so every
+limit ordinal below $\omega_1$ has cofinality $\omega$. By contrast, below $\omega_2$ the
+limit ordinals split into two cofinality slices: $\slice{\omega_2}{\omega}$ and
+$\slice{\omega_2}{\omega_1}$.
+\end{example}
+
+\begin{lemma}[Continuous cofinal sequences and regularity]\lemlab{regular}
+Let $\delta$ be a limit ordinal and $\kappa = \cf\delta$.
+\begin{enumerate}[label=(\roman*)]
+  \item There exists a strictly increasing, \emphi{continuous} (meaning
+        $c(\eta) = \sup_{i<\eta} c(i)$ at every nonzero limit $\eta < \kappa$), cofinal
+        function $c : \kappa \to \delta$.
+  \item $\kappa = \cf\delta$ is a regular cardinal. Conversely, if $c : \rho \to \delta$
+        is any strictly increasing cofinal map from an infinite regular cardinal $\rho$,
+        then $\cf\delta = \rho$.
+  \item Every infinite successor cardinal $\chi^+$ is regular.
+  \item If $\lambda$ is regular, then the union of fewer than $\lambda$ sets, each of size
+        strictly less than $\lambda$, has size strictly less than $\lambda$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Choose a cofinal sequence $\seq{a_i : i < \kappa}$ in $\delta$. Define $c : \kappa \to \delta$
+by transfinite recursion: put $c(0) = a_0$; at a successor stage, set
+$c(i+1) = \max(c(i), a_i) + 1$ (which is $<\delta$ because $\delta$ is a limit); at a
+nonzero limit $\eta < \kappa$, set $c(\eta) = \sup_{i<\eta} c(i)$. Because $\eta < \kappa = \cf\delta$,
+the set $\Set{c(i)}{i<\eta}$ has size $\cardin{\eta} < \cf\delta$ and therefore cannot be
+cofinal in $\delta$, so $c(\eta) < \delta$. By induction, $c$ is strictly increasing and
+continuous, and $a_i < c(i+1)$ for every $i < \kappa$, so $c$ is cofinal.
+
+(ii) If $A \subseteq \kappa$ were cofinal in $\kappa$ with $\cardin{A} < \kappa$, then
+$c[A]$ would be cofinal in $\delta$ with $\cardin{c[A]} \le \cardin{A} < \cf\delta$, a
+contradiction; thus $\cf\kappa = \kappa$. Conversely, suppose $c : \rho \to \delta$ is
+strictly increasing and cofinal with $\rho$ infinite regular. Then $\cf\delta \le \rho$.
+If $B \subseteq \delta$ is cofinal with $\cardin{B} < \rho$, assign to each $b \in B$ an
+index $i(b) < \rho$ with $c(i(b)) > b$. Because $\rho$ is regular and $\cardin{B} < \rho$,
+the supremum $\eta = \sup\Set{i(b)}{b\in B}$ lies strictly below $\rho$, so $c(\eta) < \delta$
+bounds all of $B$, a contradiction. Hence $\cf\delta = \rho$.
+
+(iii) Suppose $\cf(\chi^+) \le \chi$. Then $\chi^+$ is the union of at most $\chi$
+ordinals strictly below $\chi^+$, each of size at most $\chi$. By \lemref{pairs}(ii),
+this union has size at most $\chi$, contradicting $\cardin{\chi^+} = \chi^+$.
+
+(iv) For $\lambda = \omega$, a finite union of finite sets is finite. For uncountable
+regular $\lambda$, suppose $\gamma < \lambda$ and $\cardin{X_i} < \lambda$ for each
+$i < \gamma$. Put $\mu = \max(\omega, \cardin{\gamma}, \sup_{i<\gamma}\cardin{X_i})$.
+Because $\lambda$ is regular, $\sup_{i<\gamma}\cardin{X_i} < \lambda$, so $\mu < \lambda$.
+By \lemref{pairs}(ii), $\cardin{\bigcup_{i<\gamma} X_i} \le \mu < \lambda$.
+\end{proof}
+
+\begin{definition}[Clubs, stationary sets, and reflection]\deflab{club}
+Let $\delta$ be a limit ordinal.
+\begin{itemize}
+  \item A subset $C \subseteq \delta$ is \emphi{closed} in $\delta$ if it contains every
+        nonzero limit ordinal $\beta < \delta$ satisfying $\sup(C \cap \beta) = \beta$.
+        Write $\acc(C) = \Set{\beta < \delta}{\beta\text{ is a nonzero limit and }\sup(C\cap\beta)=\beta}$
+        for the set of \emphi{limit points} (accumulation points) of $C$ in $\delta$.
+  \item A \emphi{club} in $\delta$ is a closed and unbounded subset of $\delta$.
+  \item A subset $S \subseteq \delta$ is \emphi{stationary} in $\delta$ if $S \cap C \neq \varnothing$
+        for every club $C \subseteq \delta$.
+  \item A set $S$ of ordinals \emphi{reflects} at an ordinal $\delta$ if $\cf\delta > \omega$
+        and $S \cap \delta$ is stationary in $\delta$.
+\end{itemize}
+\end{definition}
+
+Note why reflection requires $\cf\delta > \omega$: when $\cf\delta = \omega$, any strictly
+increasing cofinal $\omega$-sequence in $\delta$ has no internal limit points and is
+therefore a club, so two clubs in $\delta$ can easily be disjoint (for example, the even
+and odd numbers in $\omega$). Whenever $\cf\delta > \omega$, however, clubs behave like a
+strongly consistent notion of ``almost everywhere.''
+
+First, observe that for any continuous strictly increasing cofinal map $c : \kappa \to \delta$,
+its range $\ran(c)$ is a club in $\delta$. Unboundedness is immediate. If $\beta < \delta$
+is a nonzero limit with $\sup(\ran(c)\cap\beta) = \beta$, let $\eta = \min\Set{i<\kappa}{c(i)\ge\beta}$.
+Then $\eta > 0$ (since $\ran(c)\cap\beta\neq\varnothing$), and $\eta$ cannot be a successor
+$\zeta+1$ (otherwise $\ran(c)\cap\beta \subseteq c(\zeta)+1$, forcing $\sup(\ran(c)\cap\beta) \le c(\zeta) < \beta$).
+Hence $\eta$ is a nonzero limit, and continuity gives
+$c(\eta) = \sup_{i<\eta} c(i) = \sup(\ran(c)\cap\beta) = \beta \in \ran(c)$.
+
+Also, every final interval $[\alpha, \delta)$ ($\alpha < \delta$) is a club in $\delta$, so
+every stationary subset of $\delta$ is unbounded in $\delta$.
+
+\begin{lemma}[Basic club algebra]\lemlab{clubs}
+Let $\delta$ be a limit ordinal with $\kappa = \cf\delta > \omega$.
+\begin{enumerate}[label=(\roman*)]
+  \item The intersection of fewer than $\kappa$ clubs in $\delta$ is a club in $\delta$.
+  \item If $A \subseteq \delta$ is unbounded in $\delta$, then $\acc(A)$ is a club in $\delta$.
+  \item If $S \subseteq \delta$ is stationary and $C \subseteq \delta$ is club, then
+        $S \cap C$ is stationary in $\delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) An empty intersection is $\delta$ itself, which is club. Let $\seq{C_i : i < \gamma}$
+be a family of clubs in $\delta$ with $0 < \gamma < \kappa$, and put $C = \bigcap_{i<\gamma} C_i$.
+If $\beta < \delta$ is a nonzero limit with $\sup(C\cap\beta) = \beta$, then
+$\sup(C_i\cap\beta) = \beta$ for each $i < \gamma$, so $\beta \in C_i$ by closure of $C_i$;
+hence $C$ is closed. To prove unboundedness, fix any $\alpha_0 < \delta$. Recursively
+define $\alpha_n < \delta$ for $n < \omega$: given $\alpha_n$, pick for each $i < \gamma$
+some $\beta_{n,i} \in C_i$ with $\beta_{n,i} > \alpha_n$. Because $\gamma < \kappa = \cf\delta$,
+the set $\Set{\beta_{n,i}}{i<\gamma}$ is bounded in $\delta$, so
+$\alpha_{n+1} = \sup_{i<\gamma}\beta_{n,i} + 1 < \delta$. Because $\omega < \kappa = \cf\delta$,
+the supremum $\alpha = \sup_{n<\omega}\alpha_n$ lies strictly below $\delta$. For every
+$i < \gamma$, we have $\alpha_n < \beta_{n,i} < \alpha_{n+1}$ for all $n < \omega$, so
+$\sup(C_i\cap\alpha) = \alpha$ and thus $\alpha \in C_i$. Therefore $\alpha \in C$ and
+$\alpha > \alpha_0$.
+
+(ii) Given $\alpha_0 < \delta$, recursively choose $a_0 \in A$ above $\alpha_0$ and
+$a_{n+1} \in A$ above $a_n$ for $n < \omega$. Then $\alpha = \sup_{n<\omega} a_n < \delta$
+(since $\cf\delta > \omega$) lies in $\acc(A)$ above $\alpha_0$, proving unboundedness.
+For closure, if $\beta < \delta$ is a nonzero limit with $\sup(\acc(A)\cap\beta) = \beta$,
+then for every $\xi < \beta$ there exists $\eta \in \acc(A)$ with $\xi < \eta < \beta$,
+and since $\sup(A\cap\eta) = \eta > \xi$, there exists $a \in A$ with $\xi < a < \eta < \beta$.
+Hence $\sup(A\cap\beta) = \beta$, so $\beta \in \acc(A)$.
+
+(iii) For any club $E \subseteq \delta$, $C \cap E$ is club by (i), so
+$(S\cap C)\cap E = S\cap(C\cap E) \neq \varnothing$.
+\end{proof}
+
+\begin{lemma}[Stationarity of cofinality slices]\lemlab{slices}
+Let $\lambda$ be a regular uncountable cardinal. For every infinite regular cardinal
+$\kappa < \lambda$, the slice $\slice{\lambda}{\kappa}$ is stationary in $\lambda$.
+\end{lemma}
+\begin{proof}
+Let $C \subseteq \lambda$ be a club. Recursively construct a continuous strictly increasing
+sequence $c : \kappa \to C$: set $c(0) = \min C$, $c(i+1) = \min(C \setminus (c(i)+1))$,
+and $c(\eta) = \sup_{i<\eta} c(i)$ at nonzero limits $\eta < \kappa$. Because $\lambda$ is
+regular and $\kappa < \lambda$, every $c(\eta)$ lies below $\lambda$ and belongs to $C$
+by closure. Put $\delta = \sup_{i<\kappa} c(i) < \lambda$. Then $\delta \in C$ by closure,
+and $\cf\delta = \kappa$ by \lemref{regular}(ii). Thus $\delta \in \slice{\lambda}{\kappa}\cap C$.
+\end{proof}
+
+At $\lambda = \omega_1$, the nonzero limit ordinals form a club equal to
+$\slice{\omega_1}{\omega}$. At $\lambda = \omega_2$, both $\slice{\omega_2}{\omega}$ and
+$\slice{\omega_2}{\omega_1}$ are disjoint stationary sets.
+
+An ordinal $\delta$ is \emphi{closed under a function} $f : \lambda^n \to \lambda$ (of
+finite arity $n < \omega$) if $f(x_1,\dots,x_n) < \delta$ whenever $x_1,\dots,x_n < \delta$
+(for $n=0$, a constant $c < \lambda$ requires $c < \delta$).
+
+\begin{lemma}[Closure clubs and diagonal intersection]\lemlab{close}
+Let $\lambda$ be a regular uncountable cardinal.
+\begin{enumerate}[label=(\roman*)]
+  \item For any family of fewer than $\lambda$ functions of finite arity from $\lambda$
+        into $\lambda$, the set of nonzero limits $\delta < \lambda$ closed under every
+        function in the family is a club in $\lambda$.
+  \item For any sequence $\seq{C_i : i < \lambda}$ of clubs in $\lambda$, its
+        \emphi{diagonal intersection}
+        \[
+          \Delta_{i<\lambda} C_i = \Set{\delta < \lambda}{\forall i < \delta\ (\delta \in C_i)}
+        \]
+        is a club in $\lambda$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Let $\mathcal{G}$ be the given family of fewer than $\lambda$ functions, and let $C$ be
+the set of nonzero limits closed under every $f \in \mathcal{G}$. For closure of $C$: if
+$\delta < \lambda$ is a limit of points in $C$, then $\delta$ is a nonzero limit, and any
+finite tuple $x_1,\dots,x_n < \delta$ lies below some $\beta \in C \cap \delta$, so
+$f(x_1,\dots,x_n) < \beta < \delta$. For unboundedness: given $\alpha_0 < \lambda$, define
+strictly increasing $\alpha_m < \lambda$ ($m<\omega$) by letting $\alpha_{m+1}$ exceed
+$\alpha_m$ and all values $f(x_1,\dots,x_n)$ for $f \in \mathcal{G}$ and
+$x_1,\dots,x_n < \alpha_m$. For each $f$ of arity $n$, the number of $n$-tuples from
+$\alpha_m$ is finite or equal to $\cardin{\alpha_m} < \lambda$ (by \lemref{pairs}(i)), so
+\lemref{regular}(iv) ensures that the set of all outputs has size $<\lambda$ and is
+therefore bounded below $\lambda$. Put $\delta = \sup_{m<\omega} \alpha_m < \lambda$.
+Because $\alpha_{m+1} > \alpha_m$, $\delta$ is a nonzero limit above $\alpha_0$; any finite
+tuple below $\delta$ lies below some $\alpha_m$, so its image under every $f\in\mathcal{G}$
+lies below $\alpha_{m+1} < \delta$.
+
+(ii) Put $D = \Delta_{i<\lambda} C_i$. For closure, suppose $\delta < \lambda$ is a nonzero
+limit with $\sup(D\cap\delta) = \delta$, and fix any $i < \delta$. Every
+$\beta \in D \cap (i, \delta)$ belongs to $C_i$, so $\sup(C_i\cap\delta) = \delta$, hence
+$\delta \in C_i$ by closure of $C_i$. Thus $\delta \in D$. For unboundedness, given
+$\alpha_0 < \lambda$, recursively pick $\alpha_{n+1} > \alpha_n$ in
+$\bigcap_{i \le \alpha_n} C_i$, which is a club by \lemref{clubs}(i) because
+$\cardin{\alpha_n+1} < \lambda$. Then $\delta = \sup_{n<\omega} \alpha_n < \lambda$
+exceeds $\alpha_0$. For any $i < \delta$, there is $n_0$ with $i \le \alpha_{n_0}$, so
+$\alpha_n \in C_i$ for all $n > n_0$; hence $\sup(C_i\cap\delta) = \delta$ and
+$\delta \in C_i$. Thus $\delta \in D$.
+\end{proof}
+
+\begin{lemma}[Fodor's pressing-down lemma]\lemlab{fodor}
+Let $\lambda$ be a regular uncountable cardinal, let $S \subseteq \lambda \setminus \{0\}$
+be stationary, and let $f : S \to \lambda$ be \emphi{regressive}, meaning $f(\delta) < \delta$
+for all $\delta \in S$. Then there exists $i < \lambda$ such that
+$\Set{\delta \in S}{f(\delta) = i}$ is stationary in $\lambda$.
+\end{lemma}
+\begin{proof}
+Suppose to the contrary that for every $i < \lambda$, the fiber
+$S_i = \Set{\delta \in S}{f(\delta) = i}$ is nonstationary. Choose a club $C_i \subseteq \lambda$
+disjoint from $S_i$. By \lemref{close}(ii), $D = \Delta_{i<\lambda} C_i$ is a club in
+$\lambda$. Since $S$ is stationary, pick $\delta \in S \cap D$, and put $i = f(\delta) < \delta$.
+Because $\delta \in D$ and $i < \delta$, we have $\delta \in C_i$, contradicting
+$C_i \cap S_i = \varnothing$.
+\end{proof}
+
+\subsection{Filters and generalized stationarity}
+In \secref{successor} and \secref{reflection}, Shelah's arguments work not only for
+stationary sets (relative to the club filter), but for any sufficiently complete filter
+extending the club filter. We record the basic vocabulary now.
+
+\begin{definition}[Filters and positive sets]\deflab{filter}
+A \emphi{filter} $\Filt$ on a nonempty set $I$ is a collection of subsets of $I$ such that:
+(1) $I \in \Filt$ and $\varnothing \notin \Filt$;
+(2) if $A \in \Filt$ and $A \subseteq B \subseteq I$, then $B \in \Filt$;
+(3) if $A, B \in \Filt$, then $A \cap B \in \Filt$.
+Members of $\Filt$ are called \emphi{$\Filt$-large}. Given a cardinal $\tau$, $\Filt$ is
+\emphi{$\tau$-complete} if the intersection of fewer than $\tau$ members of $\Filt$ belongs
+to $\Filt$. The collection of \emphi{$\Filt$-positive} sets is
+\[
+  \Filt^+ = \Set{S \subseteq I}{I \setminus S \notin \Filt}.
+\]
+For any $S \in \Filt^+$, the \emphi{restricted filter} $\Filt + S$ is
+\[
+  \Filt + S = \Set{B \subseteq I}{B \cup (I \setminus S) \in \Filt}.
+\]
+\end{definition}
+
+Let us verify the elementary properties of $\Filt^+$ and $\Filt + S$:
+\begin{itemize}
+  \item A set $S \subseteq I$ is $\Filt$-positive iff $S \cap A \neq \varnothing$ for every
+        $A \in \Filt$: if $S \cap A = \varnothing$, then $A \subseteq I \setminus S \in \Filt$,
+        so $S \notin \Filt^+$; conversely, if $I \setminus S \in \Filt$, then $S$ misses
+        the $\Filt$-large set $I \setminus S$.
+  \item If $S \in \Filt^+$ and $A \in \Filt$, then $S \cap A \in \Filt^+$ (for any
+        $B \in \Filt$, $A \cap B \in \Filt$, so $(S\cap A)\cap B = S\cap(A\cap B) \neq \varnothing$).
+  \item For $S \in \Filt^+$, $\Filt + S$ is a proper filter containing $S$ with the same
+        completeness as $\Filt$: $\varnothing \notin \Filt + S$ because $I \setminus S \notin \Filt$,
+        and $(\bigcap_{\xi<\gamma} B_\xi) \cup (I \setminus S) = \bigcap_{\xi<\gamma}(B_\xi \cup (I \setminus S))$.
+        Moreover, for every $B \subseteq I$,
+        \[
+          B \in (\Filt + S)^+ \quad\Longleftrightarrow\quad B \cap S \in \Filt^+,
+        \]
+        because $I \setminus B \in \Filt + S \iff (I \setminus B) \cup (I \setminus S) \in \Filt
+        \iff I \setminus (B \cap S) \in \Filt$.
+\end{itemize}
+
+For a regular uncountable cardinal $\lambda$, the \emphi{club filter} $\Cl_\lambda$ is
+the set of all $A \subseteq \lambda$ that contain a club in $\lambda$. By \lemref{clubs}(i),
+$\Cl_\lambda$ is $\lambda$-complete, and its positive sets $\Cl_\lambda^+$ are precisely
+the stationary subsets of $\lambda$.
+
+\subsection{The four guessing principles}
+Throughout this subsection, $\lambda$ is a regular uncountable cardinal and
+$S \subseteq \lambda$ is stationary. We introduce four increasingly permissive (or
+increasingly demanding) ways of guessing initial segments of arbitrary subsets or functions
+on $\lambda$.
+
+\begin{definition}[Diamond $\Dia_S$ and filter diamond $\Dia_{\Filt}$]\deflab{diamond}
+\begin{enumerate}[label=(\roman*)]
+  \item \emphi{Jensen's diamond principle} $\Dia_S$ asserts that there exists a sequence
+        $\seq{A_\delta : \delta \in S}$ with $A_\delta \subseteq \delta$ such that for
+        every $X \subseteq \lambda$, the success set
+        $\Set{\delta \in S}{A_\delta = X \cap \delta}$ is stationary in $\lambda$. We write
+        $\Dia_\lambda$ for $\Dia_\lambda$ (i.e., $S = \lambda$).
+  \item The \emphi{functional form} of $\Dia_S$ asserts that there exists a sequence
+        $\seq{d_\delta : \delta \in S}$ of functions $d_\delta : \delta \to \delta$ such
+        that for every $g : \lambda \to \lambda$, the set
+        $\Set{\delta \in S}{d_\delta = g \rest \delta}$ is stationary in $\lambda$.
+  \item More generally, for any filter $\Filt \supseteq \Cl_\lambda$ on $\lambda$,
+        \emphi{filter diamond} $\Dia_{\Filt}$ asserts that there exist functions
+        $d_\delta : \delta \to \delta$ ($\delta < \lambda$) such that for every
+        $g : \lambda \to \lambda$, $\Set{\delta < \lambda}{d_\delta = g \rest \delta} \in \Filt^+$.
+        Supplying guesses only on a positive set $S \in \Filt^+$ (and filling in default
+        zero functions elsewhere) yields $\Dia_{\Filt+S}$, which asks that
+        $\Set{\delta \in S}{d_\delta = g \rest \delta} \in \Filt^+$ for every $g:\lambda\to\lambda$.
+        In particular, $\Dia_{\Cl_\lambda+S}$ is the functional form of $\Dia_S$.
+\end{enumerate}
+\end{definition}
+
+Note that if $S \subseteq S' \subseteq \lambda$ are stationary, then $\Dia_S$ immediately
+implies $\Dia_{S'}$ by supplying arbitrary guesses on $S' \setminus S$.
+
+\begin{lemma}[Equivalence of subset and functional forms; arithmetic necessity]\lemlab{graph}
+Let $\lambda$ be regular uncountable and $S \subseteq \lambda$ stationary.
+\begin{enumerate}[label=(\roman*)]
+  \item The subset form and functional form of $\Dia_S$ are equivalent.
+  \item If $\lambda = \chi^+$ is a successor cardinal and $\Dia_S$ holds, then $\CH{\chi}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Given a functional $\Dia_S$-sequence $\seq{d_\delta : \delta \in S}$, set
+$A_\delta = \Set{x < \delta}{d_\delta(x) = 1}$. For any $X \subseteq \lambda$, apply
+functional guessing to its characteristic function $\chi_X : \lambda \to 2 \subseteq \lambda$:
+whenever $d_\delta = \chi_X \rest \delta$, we get $A_\delta = X \cap \delta$.
+
+Conversely, given a subset $\Dia_S$-sequence $\seq{A_\delta : \delta \in S}$, fix a
+bijection $b : \lambda \times \lambda \to \lambda$ (by \lemref{pairs}(i)) with coordinate
+inverses $b_0, b_1 : \lambda \to \lambda$ so that $b(b_0(z), b_1(z)) = z$. For each
+$\delta \in S$, check whether $b^{-1}[A_\delta]$ is the graph of a total function from
+$\delta$ into $\delta$; if so, let $d_\delta : \delta \to \delta$ be that function, and
+otherwise let $d_\delta$ be the constant zero function on $\delta$ (the empty function if
+$\delta = 0$). Now fix any target $g : \lambda \to \lambda$, and code its graph as
+$X = \Set{b(x, g(x))}{x < \lambda} \subseteq \lambda$. By \lemref{close}(i), the set $C$ of
+nonzero limits $\delta < \lambda$ closed under $b, b_0, b_1$, and $g$ is a club. For every
+$\delta \in C$:
+\begin{itemize}
+  \item if $x < \delta$, then $g(x) < \delta$ and hence $b(x, g(x)) < \delta$;
+  \item if $z \in X \cap \delta$, write $z = b(x, g(x))$; since $z < \delta$ and $\delta$
+        is closed under $b_0$, we have $x = b_0(z) < \delta$.
+\end{itemize}
+Thus $b^{-1}[X \cap \delta] = g \rest \delta$ for every $\delta \in C$. Since
+$\Set{\delta \in S}{A_\delta = X \cap \delta}$ is stationary and $C$ is a club, their
+intersection is stationary by \lemref{clubs}(iii), and at every $\delta$ in that
+intersection we have $d_\delta = g \rest \delta$.
+
+(ii) Suppose $\lambda = \chi^+$ and $\seq{A_\delta : \delta \in S}$ witnesses $\Dia_S$.
+For any $Y \subseteq \chi$, view $Y$ as a subset of $\chi^+$. Because
+$\Set{\delta \in S}{A_\delta = Y \cap \delta}$ is stationary, it is unbounded in $\chi^+$,
+so it contains some $\delta \ge \chi$. For this $\delta$, $Y = Y \cap \delta = A_\delta$.
+Hence $\Pow(\chi) \subseteq \Set{A_\delta}{\delta \in S}$, giving
+$2^\chi = \cardin{\Pow(\chi)} \le \cardin{S} \le \chi^+$. Cantor's theorem gives
+$\chi^+ \le 2^\chi$, so $\CH{\chi}$.
+\end{proof}
+
+Allowing a \emph{list} of guesses at each stage $\delta$, or demanding success on a whole
+\emph{club} rather than merely stationarily often, produces three closely related
+principles.
+
+\begin{definition}[Starred diamond and list principles]\deflab{starlist}
+Let $\lambda$ be regular uncountable and $S \subseteq \lambda$ stationary.
+\begin{enumerate}[label=(\roman*)]
+  \item \emphi{Diamond-star} $\Star_S$ asserts that there exist families
+        $\mathcal{A}_\delta \subseteq \Pow(\delta)$ of size $\cardin{\mathcal{A}_\delta} \le \cardin{\delta}$
+        ($\delta \in S$) such that for every $X \subseteq \lambda$, there is a club
+        $C \subseteq \lambda$ with $X \cap \delta \in \mathcal{A}_\delta$ for \emph{all}
+        $\delta \in S \cap C$.
+  \item The \emphi{list principle} $\Dl_S$ asserts that there exist families
+        $\mathcal{P}_\delta \subseteq \fn{\delta}{\delta}$ of size
+        $\cardin{\mathcal{P}_\delta} < \lambda$ ($\delta \in S$) such that for every
+        $g : \lambda \to \lambda$, the set $\Set{\delta \in S}{g \rest \delta \in \mathcal{P}_\delta}$
+        is stationary in $\lambda$.
+  \item The \emphi{starred list principle} $\DlStar_S$ asks for families
+        $\mathcal{P}_\delta \subseteq \fn{\delta}{\delta}$ of size
+        $\cardin{\mathcal{P}_\delta} < \lambda$ ($\delta \in S$) such that
+        \[
+          \forall g : \lambda \to \lambda \quad
+          \exists C \subseteq \lambda \text{ club} \quad
+          \forall \delta \in S \cap C \quad g \rest \delta \in \mathcal{P}_\delta.
+        \]
+\end{enumerate}
+\end{definition}
+
+Note the quantifier order in $\Star_S$ and $\DlStar_S$: the families are fixed once and
+for all \emph{before} the target is chosen, while the club $C$ may depend on the target.
+At finite $\delta$ (such as $\delta = 0$, where $\cardin{\mathcal{A}_0} \le 0$ forces
+$\mathcal{A}_0 = \varnothing$), there is no obstruction because the club $C$ may always be
+intersected with $[\omega, \lambda)$. Similarly, discarding any bounded subset of $S$ does
+not affect any of the four principles. Unlike ordinary $\Dia_S$ (which transfers upwards to
+larger stationary sets), the club-guessing principles $\Star_S$ and $\DlStar_S$ transfer
+\emph{downwards} to every stationary subset $S' \subseteq S$ simply by restricting the
+lists.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l L{.23\linewidth} Y L{.17\linewidth}@{}}
+\toprule
+Principle & List size at $\delta \in S$ & Required success for each target & Transfers\\
+\midrule
+$\Dia_S$ & $1$ (single guess) & Stationary in $\lambda$ & Upwards ($S \subseteq S'$)\\
+$\Dl_S$ & $<\lambda$ & Stationary in $\lambda$ & Upwards ($S \subseteq S'$)\\
+$\Star_S$ & $\le \cardin{\delta}$ & Contains $S \cap C$ for a club $C$ & Downwards ($S' \subseteq S$)\\
+$\DlStar_S$ & $<\lambda$ & Contains $S \cap C$ for a club $C$ & Downwards ($S' \subseteq S$)\\
+\bottomrule
+\end{tabularx}
+\captionof{table}{Comparison of the four guessing principles on a stationary set $S \subseteq \lambda$.}\tablab{principles}
+\end{center}
+
+Following Shelah~\cite{898}, one may state $\Dl_S$ and $\DlStar_S$ using lists of subsets
+of $\delta$ instead of lists of functions $\delta \to \delta$. The exact same
+characteristic-function and graph-decoding argument as in \lemref{graph}(i) converts
+between subset lists and function lists without increasing the list size at any $\delta$,
+and intersecting with the closure club preserves both stationary success and club success
+by \lemref{clubs}. We therefore switch freely between subset and function formulations.
+
+\begin{example}[Strongly inaccessible vs.\ successor cardinals]\exlab{inaccessible_list}
+If $\lambda$ is strongly inaccessible, then $\DlStar_S$ holds automatically for every
+stationary $S \subseteq \lambda$: at every infinite $\delta < \lambda$ with
+$\mu = \cardin{\delta} < \lambda$, the set $\fn{\delta}{\delta}$ of \emph{all} functions
+from $\delta$ to $\delta$ has size $\mu^\mu \le (2^\mu)^\mu = 2^\mu < \lambda$ (and for
+finite $\delta$, $\cardin{\fn{\delta}{\delta}} < \omega < \lambda$). Taking
+$\mathcal{P}_\delta = \fn{\delta}{\delta}$ succeeds on the closure club of any target $g$.
+Yet $\cardin{\mathcal{P}_\delta} = 2^{\cardin{\delta}} > \cardin{\delta}$, so this trivial
+list violates the tighter size bound of $\Star_S$.
+
+By contrast, at a successor cardinal $\lambda = \chi^+$, every $\delta$ in the club
+$[\chi, \chi^+)$ has $\cardin{\delta} = \chi$, so the bounds ``$<\lambda$'' and
+``$\le \cardin{\delta}$'' coincide on $[\chi,\chi^+)$. Using empty lists below $\chi$, we
+obtain the equivalence
+\[
+  \DlStar_S \quad\Longleftrightarrow\quad \Star_S
+  \qquad\text{whenever }\lambda = \chi^+\text{ is a successor cardinal.}
+\]
+\end{example}
+
+Clearly $\Star_S \implies \DlStar_S \implies \Dl_S$ at every regular uncountable $\lambda$
+(since $S \cap C$ is stationary). What is less obvious is that stationary guessing by lists
+of size $\le \cardin{\delta}$ collapses all the way down to a \emph{single} guess at each
+stage.
+
+\begin{lemma}[Kunen's reduction]\lemlab{kunen}
+Let $\lambda$ be regular uncountable and $S \subseteq \lambda$ stationary. Suppose there
+exist families $\mathcal{P}_\delta \subseteq \fn{\delta}{\delta}$ of size at most
+$\cardin{\delta}$ ($\delta \in S$) such that for every $g : \lambda \to \lambda$, the set
+$\Set{\delta \in S}{g \rest \delta \in \mathcal{P}_\delta}$ is stationary. Then $\Dia_S$
+holds. Consequently:
+\begin{enumerate}[label=(\roman*)]
+  \item $\Star_S \implies \Dia_S$ at every regular uncountable $\lambda$;
+  \item $\Dl_S \iff \Dia_S$ at every successor cardinal $\lambda = \chi^+$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The idea of Kunen's reduction (see~\cite{rinot}) is to test each position $i$ of the lists
+as a candidate single-guess diamond sequence; if every position fails, we pack all
+counterexamples into one coded target $F$ that defeats every position simultaneously.
+
+Fix a bijection $b : \lambda \times \lambda \to \lambda$. For each infinite $\delta \in S$,
+since $\cardin{\mathcal{P}_\delta} \le \cardin{\delta}$, index $\mathcal{P}_\delta$ as
+$\Set{w_{\delta,i}}{i < \delta}$ (allowing repetitions if $\mathcal{P}_\delta$ is smaller,
+and setting every $w_{\delta,i}$ to the constant zero function on $\delta$ if
+$\mathcal{P}_\delta = \varnothing$). For each $i < \lambda$, define a trial guess sequence
+$\seq{d^i_\delta : \delta \in S}$ by setting
+\[
+  d^i_\delta(x) = w_{\delta,i}\bigl(b(i,x)\bigr) \qquad (x < \delta)
+\]
+whenever $\delta \in S$ is infinite, $\delta > i$, and $\delta$ is closed under $b$ (note
+that then $b(i,x) < \delta$, so $w_{\delta,i}(b(i,x)) < \delta$ is well-defined); for all
+other $\delta \in S$, let $d^i_\delta$ be the constant zero function on $\delta$.
+
+Suppose for contradiction that no trial $i < \lambda$ witnesses functional $\Dia_S$. Then
+for every $i < \lambda$ there exist a target $g_i : \lambda \to \lambda$ and a club
+$C_i \subseteq \lambda$ such that $d^i_\delta \neq g_i \rest \delta$ for all
+$\delta \in S \cap C_i$. Define $F : \lambda \to \lambda$ by
+\[
+  F\bigl(b(i,x)\bigr) = g_i(x) \qquad (i,x < \lambda),
+\]
+which is well-defined because $b$ is a bijection. Let $C_{\mathrm{cl}}$ be the club of
+infinite ordinals $\delta < \lambda$ closed under $b$ (\lemref{close}(i) intersected with
+$[\omega,\lambda)$), and set $C^* = C_{\mathrm{cl}} \cap \Delta_{i<\lambda} C_i$. By
+\lemref{clubs} and \lemref{close}(ii), $C^*$ is a club in $\lambda$.
+
+Because $\seq{\mathcal{P}_\delta}$ guesses $F$ stationarily often, there exists
+$\delta \in S \cap C^*$ with $F \rest \delta \in \mathcal{P}_\delta$. In particular
+$\mathcal{P}_\delta \neq \varnothing$ and $\delta$ is infinite, so
+$F \rest \delta = w_{\delta,i}$ for some $i < \delta$. Because $\delta \in \Delta_{j<\lambda} C_j$
+and $i < \delta$, we have $\delta \in C_i$. Moreover, $\delta$ is infinite, $\delta > i$,
+and $\delta$ is closed under $b$, so for every $x < \delta$,
+\[
+  d^i_\delta(x) = w_{\delta,i}\bigl(b(i,x)\bigr)
+  = (F \rest \delta)\bigl(b(i,x)\bigr) = F\bigl(b(i,x)\bigr) = g_i(x).
+\]
+Thus $d^i_\delta = g_i \rest \delta$ at $\delta \in S \cap C_i$, contradicting the choice of
+$C_i$. Hence some trial $i < \lambda$ witnesses $\Dia_S$.
+
+For (i), convert the subset lists of $\Star_S$ to function lists via \lemref{graph}(i) and
+apply the lemma. For (ii), at $\lambda = \chi^+$ discard $S \cap \chi$ (a bounded set,
+irrelevant to stationarity); on $S \setminus \chi$, every $\delta$ has $\cardin{\delta}=\chi$,
+so ``$<\lambda$'' equals ``$\le \cardin{\delta}$''. The converse $\Dia_S \implies \Dl_S$ is
+immediate using singleton lists.
+\end{proof}

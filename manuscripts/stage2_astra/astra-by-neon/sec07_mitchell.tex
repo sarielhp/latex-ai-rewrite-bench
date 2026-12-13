@@ -1,0 +1,478 @@
+\section{Why Cohen Forcing Alone Can Miss a Stationary Set}\seclab{mitchell}
+
+In \thmref{prepare}, we destroyed $\Star_S$ and $\DlStar_S$ on every stationary subset of
+$\slice{\lambda}{\kappa}$ by preceding $\Add(\lambda, \lambda^+)$ with a club-shooting
+forcing $\QQ$. That preliminary club-shooting can destroy the stationarity of an existing
+ground-model stationary set $S$ (by shooting a club disjoint from $S$). Does one genuinely
+need this preparation, or does $\Add(\lambda, \lambda^+)$ \emph{alone} already destroy
+$\Star_S$ on every stationary $S \subseteq \slice{\lambda}{\kappa}$ whenever
+$\tr(\chi, \kappa) = \lambda$?
+
+In this section, we prove that $\Add(\lambda, \lambda^+)$ alone is \emph{not} enough—even
+at $\lambda = \omega_2$! Using a variant of Mitchell's forcing~\cite{mitchell} starting
+from a Mahlo cardinal $\Omega$, we build a model where
+$\lambda = \omega_2 = 2^\omega = 2^{\omega_1}$ and $\tr(\aleph_1, \omega_1) = \aleph_2$,
+yet there exists a stationary set $S \subseteq \slice{\omega_2}{\omega_1}$ on which both
+$\Star_S$ and $\DlStar_S$ \emph{still hold} after forcing with $\Add(\omega_2, \omega_3)$.
+
+\topic{Intuition for the Mitchell construction}
+How can $\tr(\aleph_1, \omega_1) = \aleph_2$ hold while $\cardin{L_\nu} \le \aleph_1$
+holds at stationarily many $\nu \in \slice{\omega_2}{\omega_1}$? The key is that these two
+counts involve \emph{different} trees:
+\begin{itemize}
+  \item We force simultaneously with $\HH = \Add(\omega_1, \Omega)$ (which adds $\Omega$
+        new $\omega_1$-branches through the ground-model binary tree $(\fn{<\omega_1}{2})^V$
+        of size $< \Omega$) and a Mitchell-style collapse $\MM_\Omega$ (which adds $\Omega$
+        Cohen reals and collapses every cardinal between $\omega_1$ and $\Omega$ to
+        $\aleph_1$). In the extension $V[\HH, \MM_\Omega]$, $\Omega$ becomes $\omega_2$,
+        the ground binary tree has size $\aleph_1$ with $\aleph_2$ branches (witnessing
+        $\tr(\aleph_1, \omega_1) = \aleph_2$), and $2^\omega = 2^{\omega_1} = \omega_2$.
+  \item Meanwhile, at every old strongly inaccessible cardinal $\nu < \Omega$ closed under
+        the support bounds of an enumeration $(s_\xi)_{\xi < \Omega}$, every proper prefix
+        of any $z \in L_\nu$ already belongs to the early model
+        $V'_\nu = V[\HH \rest \nu, \MM_\nu]$. Using projections, \lemref{fresh_cc}, and
+        Hamkins's Key Lemma (\thmref{hamkins}), we prove that the final model
+        $V[\HH, \MM_\Omega]$ adds \emph{no fresh subset of $\nu$} over $V'_\nu$!
+        Consequently $L_\nu \subseteq \Pow(\nu)^{V'_\nu}$, which has size at most
+        $(2^\nu)^V < \Omega$, hence is collapsed to size $\le \aleph_1$ in
+        $V[\HH, \MM_\Omega]$. Thus $\cardin{L_\nu} \le \aleph_1$ on a stationary set
+        $S \subseteq \slice{\omega_2}{\omega_1}$ of old inaccessibles, which survives
+        $\Add(\omega_2, \omega_3)$ by \lemref{preserve_stat} and witnesses $\Star_S$ and
+        $\DlStar_S$ by \thmref{criterion}!
+\end{itemize}
+
+\begin{theorem}[Survival of $\Star_S$ and $\DlStar_S$ after $\Add(\omega_2, \omega_3)$]\thmlab{miss}
+Assume $V$ contains a Mahlo cardinal $\Omega$ (meaning $\Omega$ is strongly inaccessible
+and the set of strongly inaccessible cardinals below $\Omega$ is stationary in $\Omega$).
+Then there is a forcing extension in which
+\[
+  \lambda = \omega_2 = 2^\omega = 2^{\omega_1}, \qquad
+  \tr(\aleph_1, \omega_1) = \aleph_2,
+\]
+and there exists a stationary set $S \subseteq \slice{\omega_2}{\omega_1} \setminus (\omega_1 + 1)$
+on which both $\Star_S$ and $\DlStar_S$ hold even after forcing with $\Add(\lambda, \lambda^+)$.
+\end{theorem}
+
+We modularize the proof into four self-contained lemmas covering the poset definition and
+absoluteness, product projections and collapses, chain conditions, and the quotient
+factorization at an inaccessible $\nu < \Omega$.
+
+\subsection{The Mitchell-style poset and countable-code absoluteness}
+Work in $V$ with a Mahlo cardinal $\Omega$. For any set $I$ of ordinals, write
+$\CC_I = \Add(\omega, I)$ for the poset of finite partial functions $I \times \omega \rightharpoonup 2$,
+ordered by reverse inclusion; for an ordinal $\eta$, write $\CC_\eta$ for $\CC_{\eta}$.
+Define two independent posets in $V$:
+\begin{enumerate}[label=\arabic*.]
+  \item $\HH = \Add(\omega_1, \Omega)$ consists of all countable partial functions
+        $\Omega \times \omega_1 \rightharpoonup 2$, ordered by reverse inclusion. For any
+        $I \subseteq \Omega$, write $\HH \rest I$ for the restriction to rows in $I$, and
+        $\HH \rest \eta$ for $\HH \rest \eta$. Clearly $\HH$ is countably closed.
+  \item For each ordinal $\eta \le \Omega$, define the Mitchell-style poset $\MM_\eta$:
+        a condition is a pair $(p, q)$ where $p \in \CC_\eta$, and $q$ is a function with
+        countable domain $\supp(q) \subseteq \Set{\alpha < \eta}{\alpha\text{ is a successor ordinal}}$
+        assigning to each $\alpha \in \supp(q)$ a canonical countable-code $\CC_\alpha$-name
+        $q(\alpha)$ forced by $\one_{\CC_\alpha}$ to be a countable partial function
+        $\omega_1 \rightharpoonup \alpha$ (omitted coordinates denote $\varnothing$).
+        Set $(p', q') \le_{\MM_\eta} (p, q)$ iff $p' \supseteq p$ and for every
+        $\alpha \in \supp(q)$,
+        \[
+          p' \rest \alpha \Vdash_{\CC_\alpha} q'(\alpha) \supseteq q(\alpha),
+        \]
+        where $p' \rest \alpha$ restricts $p'$ to rows in $\alpha$. (We identify
+        forcing-equivalent names when needed.)
+\end{enumerate}
+
+Let us make \emphi{countable-code $\CC_\alpha$-names} completely explicit. By
+\lemref{delta_system}, $\CC_\alpha$ is ccc. Any $\CC_\alpha$-name $\dot{f}$ forced by
+$\one_{\CC_\alpha}$ to be a countable partial function $\omega_1 \rightharpoonup \alpha$
+can be enumerated by a sequence $\seq{\dot{e}_n : n < \omega}$ where each $\dot{e}_n$ is
+forced to be either a pair $(\gamma, \beta) \in \omega_1 \times \alpha$ or a blank symbol
+$\bot$. For each $n < \omega$, choose a countable maximal antichain $A_n \subseteq \CC_\alpha$
+deciding $\dot{e}_n$ to be a specific value $v_{n,r} \in (\omega_1 \times \alpha) \cup \{\bot\}$
+($r \in A_n$). The countable relation $\Set{(n, r, v_{n,r})}{n < \omega,\ r \in A_n}$
+uniquely codes $\dot{f}$, and we restrict $\MM_\eta$ to such countable-code names.
+
+\begin{lemma}[Countable-code absoluteness over {$U = V[\HH]$}]\lemlab{mitchell_abs}
+Let $U = V[G_{\HH}]$ be a generic extension by $\HH$. For every $\eta \le \Omega$, the
+poset $\MM_\eta$ defined in $U$ is literally identical to $(\MM_\eta)^V$ (same elements and
+same ordering).
+\end{lemma}
+\begin{proof}
+Because $\HH$ is countably closed, it adds no new countable sequences of ground-model
+objects (\lemref{names}(ii)), so $\CC_\alpha$ and the set of all countable codes
+$\Set{(n, r, v_{n,r})}{n < \omega,\ r \in A_n}$ are identical in $V$ and in $U$. Moreover,
+whether a countable set $A_n \subseteq \CC_\alpha$ is a maximal antichain (every
+$c \in \CC_\alpha$ is compatible with some $r \in A_n$), whether a code represents a valid
+partial function (if $r_1 \in A_{n_1}$ forces $(\gamma, \beta_1)$ and $r_2 \in A_{n_2}$
+forces $(\gamma, \beta_2)$ with $\beta_1 \neq \beta_2$, then $r_1 \perp r_2$), and whether
+$p' \rest \alpha \Vdash_{\CC_\alpha} q'(\alpha) \supseteq q(\alpha)$ (for every $n$ and
+$r \in A_n$ compatible with $p' \rest \alpha$ forcing $(\gamma, \beta) \in q(\alpha)$, the
+conditions $s \in \CC_\alpha$ below some $r' \in A'_m$ forcing $(\gamma,\beta) \in q'(\alpha)$
+are dense below $(p' \rest \alpha) \cup r$) are all quantifier-free/first-order statements
+about the fixed ground poset $\CC_\alpha$ and countable codes, hence completely absolute
+between $V$ and $U$.
+\end{proof}
+
+In particular, forcing with $\HH \times \MM_\Omega$ over $V$ is the same as forcing first
+with $\HH$ to get $U = V[\HH]$ and then with $\MM_\Omega$ over $U$.
+
+\subsection{Product projection, countable sequences, and collapses}
+Work over $U = V[\HH]$ (or over $V$). For any $\eta \le \Omega$, define the \emphi{pure
+second-coordinate poset} $\QQ^*_\eta$ to consist of all second coordinates $q$ occurring
+in $\MM_\eta$, ordered by
+\[
+  q' \le^* q \quad\Longleftrightarrow\quad
+  \forall \alpha \in \supp(q) \quad \one_{\CC_\alpha} \Vdash_{\CC_\alpha} q'(\alpha) \supseteq q(\alpha).
+\]
+
+\begin{lemma}[Projections, countable sequences, and collapses for $\MM_\eta$]\lemlab{mitchell_proj}
+Work in $U = V[\HH]$, and fix $\eta \le \Omega$.
+\begin{enumerate}[label=(\roman*)]
+  \item $\QQ^*_\eta$ is countably closed, and the identity map
+        $(p, q) \mapsto (p, q)$ is a projection from $\CC_\eta \times \QQ^*_\eta$ onto
+        $\MM_\eta$.
+  \item Consequently, $U[G_{\MM_\eta}]$ and $U[G_{\CC_\eta}]$ have the exact same
+        countable sequences of ordinals (and if $c$ is one additional independent Cohen
+        real, $U[G_{\MM_\eta}][c]$ and $U[G_{\CC_\eta}][c]$ have the exact same countable
+        sequences of ordinals). In particular, $\MM_\eta$ preserves $\omega_1$.
+  \item For every successor ordinal $\alpha < \eta$, $\MM_\eta$ projects onto
+        $\CC_\alpha * \dot{\Col}(\omega_1, \alpha)$ (where $\dot{\Col}(\omega_1, \alpha)$
+        is countable partial maps $\omega_1 \rightharpoonup \alpha$ in $U[\CC_\alpha]$).
+        Hence $\MM_\Omega$ collapses every ordinal $\alpha$ with $\omega_1 < \alpha < \Omega$
+        to size $\aleph_1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Given $q_0 \ge^* q_1 \ge^* \dots$ in $\QQ^*_\eta$, put
+$\supp(q_\omega) = \bigcup_{n<\omega} \supp(q_n)$ (countable), and for each
+$\alpha \in \supp(q_\omega)$ take a countable-code $\CC_\alpha$-name $q_\omega(\alpha)$
+for $\bigcup_{n<\omega} q_n(\alpha)$. Thus $\QQ^*_\eta$ is countably closed.
+
+To check that $\pi : \CC_\eta \times \QQ^*_\eta \to \MM_\eta$, $\pi(p,q) = (p,q)$, is a
+projection (\defref{projection}): top and order preservation are immediate. For lifting,
+suppose $(p', q') \le_{\MM_\eta} (p, q)$. Put $p'' = p'$, and for each
+$\alpha \in \supp(q) \cup \supp(q')$, define a $\CC_\alpha$-name $q''(\alpha)$ by
+conditional mixing:
+\[
+  q''(\alpha) =
+  \begin{cases}
+    q'(\alpha) & \text{if } p' \rest \alpha \in \dot{G}_{\CC_\alpha},\\
+    q(\alpha)  & \text{otherwise.}
+  \end{cases}
+\]
+Because $p' \rest \alpha$ is a \emph{finite} partial function, the set consisting of
+$p' \rest \alpha$ together with one singleton condition flipping each bit of
+$\dom(p' \rest \alpha)$ forms a \emph{finite} maximal antichain in $\CC_\alpha$ deciding
+whether $p' \rest \alpha \in \dot{G}_{\CC_\alpha}$; thus $q''(\alpha)$ has a countable
+code. By construction, $\one_{\CC_\alpha} \Vdash q''(\alpha) \supseteq q(\alpha)$ (on
+$p' \rest \alpha$, $(p',q') \le_{\MM_\eta} (p,q)$ gives $q'(\alpha) \supseteq q(\alpha)$;
+off $p' \rest \alpha$, $q''(\alpha) = q(\alpha)$), so $(p'', q'') \le_{\CC_\eta \times \QQ^*_\eta} (p, q)$.
+Moreover, $p'' \rest \alpha = p' \rest \alpha \Vdash q''(\alpha) = q'(\alpha)$, so
+$(p'', q'') \le_{\MM_\eta} (p', q')$.
+
+(ii) By \lemref{projection}(ii), any generic extension $U[G_{\MM_\eta}]$ sits between
+$U[G_{\CC_\eta}]$ (since $(p,q) \mapsto p$ projects $\MM_\eta$ onto $\CC_\eta$) and
+$U[G_{\CC_\eta} \times G_{\QQ^*_\eta}] = U[G_{\QQ^*_\eta}][G_{\CC_\eta}]$. Because
+$\QQ^*_\eta$ is countably closed, forcing with $\QQ^*_\eta$ adds no new countable
+sequences of ordinals over $U$, and $\CC_\eta$ (finite partial functions) is unchanged in
+$U[G_{\QQ^*_\eta}]$. Every $\CC_\eta$-name for a countable sequence of ordinals in
+$U[G_{\QQ^*_\eta}]$ is determined by a countable family of deciding antichains in
+$\CC_\eta$, which already belongs to $U$. Thus every countable sequence of ordinals in
+$U[G_{\QQ^*_\eta}][G_{\CC_\eta}]$ already belongs to $U[G_{\CC_\eta}]$, forcing
+$U[G_{\MM_\eta}]$ and $U[G_{\CC_\eta}]$ to share the exact same countable sequences of
+ordinals! Adding one independent Cohen real $c$ corresponds to multiplying by $\CC_1$, so
+$\CC_{\eta} \times \CC_1 \times \QQ^*_\eta$ projects onto $\MM_\eta \times \CC_1$, giving
+the exact same conclusion for $U[G_{\MM_\eta}][c]$ and $U[G_{\CC_\eta}][c]$. Since
+$\CC_\eta$ is ccc, $\omega_1$ is preserved.
+
+(iii) Fix a successor $\alpha < \eta$, and define
+$\pi_\alpha : \MM_\eta \to \CC_\alpha * \dot{\Col}(\omega_1, \alpha)$ by
+$\pi_\alpha(p, q) = (p \rest \alpha, q(\alpha))$. To lift a strengthening
+$(p'_0, \dot{f}') \le (p \rest \alpha, q(\alpha))$, set
+$p' = p'_0 \cup (p \rest [\alpha, \eta))$ (compatible since $\dom(p'_0) \subseteq \alpha \times \omega$),
+define $q'(\alpha)$ to equal $\dot{f}'$ if $p'_0 \in \dot{G}_{\CC_\alpha}$ and $q(\alpha)$
+otherwise, and keep $q'(\beta) = q(\beta)$ for all $\beta \neq \alpha$. Then
+$(p', q') \le_{\MM_\eta} (p, q)$ and $\pi_\alpha(p', q') \le (p'_0, \dot{f}')$. By
+density, the generic map $\omega_1 \to \alpha$ is surjective, collapsing $\alpha$ to
+$\aleph_1$.
+\end{proof}
+
+\subsection{Chain conditions and cardinal arithmetic}
+\begin{lemma}[Chain conditions and arithmetic in {$V[\HH, \MM_\Omega]$}]\lemlab{mitchell_cc}
+In $V$:
+\begin{enumerate}[label=(\roman*)]
+  \item For every strongly inaccessible cardinal $\eta \le \Omega$ and any finite number
+        of sets $I_1, \dots, I_m \subseteq \Omega$, the product
+        $\MM_\eta \times (\HH \rest I_1) \times \dots \times (\HH \rest I_m)$ satisfies
+        the $\eta$-cc.
+  \item In the extension $V[\HH, \MM_\Omega]$, we have $\Omega = \omega_2$,
+        $2^\omega = 2^{\omega_1} = \omega_2$, and $\tr(\aleph_1, \omega_1) = \aleph_2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Given a sequence $\seq{c_j : j < \eta}$ of $\eta$ conditions in the product, each
+condition uses only countably many rows in each $\HH \rest I_k$ factor, so at most $\eta$
+rows appear across all $j < \eta$ in each factor; relabel those used rows by ordinals
+below $\eta$. Define the support $S_j \subseteq \eta$ of $c_j = ((p_j, q_j), h^1_j, \dots, h^m_j)$
+to be the union of its relabeled $\HH$-rows, the Cohen rows of $p_j$, and $\supp(q_j)$.
+Then each $S_j$ is countable.
+
+Because $\eta$ is regular and $\eta > \omega_1$, let $E \subseteq \eta$ be the club of
+ordinals $j$ such that $S_i \subseteq j$ for all $i < j$ (\lemref{close}(i)). For every
+$j \in E \cap \slice{\eta}{\omega_1}$, the countable set $S_j \cap j$ is bounded below
+some $f(j) < j$. By Fodor's lemma (\lemref{fodor}), there exist a stationary
+$T \subseteq E \cap \slice{\eta}{\omega_1}$ and a single $\gamma < \eta$ with
+$S_j \cap j \subseteq \gamma$ for all $j \in T$.
+
+Count the possible restrictions of $c_j$ below $\gamma$:
+\begin{itemize}
+  \item in each $\HH$-factor restricted to $\gamma$ relabeled rows: countable partial
+        functions $\gamma \times \omega_1 \rightharpoonup 2$, numbering at most
+        $(\cardin{\gamma \times \omega_1}^\omega) \cdot 2^\omega \le 2^{\max(\cardin{\gamma}, \omega_1)} < \eta$
+        (because $\eta$ is a strong limit);
+  \item in $\CC_\gamma$: at most $\max(\cardin{\gamma}, \omega) < \eta$ finite partial
+        functions;
+  \item in $q_j \rest \gamma$: a countable choice of coordinates $\alpha < \gamma$ and
+        countable-code $\CC_\alpha$-names (each code is a countable subset of
+        $\omega \times \CC_\alpha \times (\omega_1 \times \alpha \cup \{\bot\})$), giving
+        at most $\bigl(2^{\max(\cardin{\gamma},\omega_1)}\bigr)^\omega = 2^{\max(\cardin{\gamma},\omega_1)} < \eta$
+        possibilities.
+\end{itemize}
+Since $\cardin{T} = \eta$, pigeonhole gives two distinct $i < j$ in $T$ with identical
+restrictions below $\gamma$. Because $S_i \subseteq j$ and $S_j \cap j \subseteq \gamma$,
+their supports are disjoint on $[\gamma, \eta)$, so taking coordinatewise unions in all
+factors produces a common extension!
+
+(ii) By (i) at $\eta = \Omega$, $\HH \times \MM_\Omega$ has the $\Omega$-cc, so $\Omega$
+remains regular (\lemref{names}(i)). By \lemref{mitchell_proj}(ii)--(iii), $\omega_1$ is
+preserved and every $\alpha \in (\omega_1, \Omega)$ is collapsed to $\aleph_1$; hence
+$\Omega = \omega_2$ in $V[\HH, \MM_\Omega]$. Counting countable codes below each
+$\gamma < \Omega$ shows $\cardin{\HH \times \MM_\Omega} = \Omega$ (as $\Omega$ is strongly
+inaccessible), and $\Omega^{<\Omega} = \Omega$ in $V$. By \lemref{names}(iii) (with
+$\tau = \Omega$), the number of subsets of $\omega_1$ in $V[\HH, \MM_\Omega]$ is at most
+$(\Omega^{<\Omega})^{\omega_1} = \Omega^{\omega_1} = \Omega = \omega_2$. Meanwhile, the
+$\Omega$ Cohen rows of $\CC_\Omega$ yield $\Omega$ distinct reals, giving
+$2^\omega = 2^{\omega_1} = \omega_2$.
+
+Finally, let $T_0 = (\fn{<\omega_1}{2})^V$. In $V$, $\cardin{T_0} = 2^\omega < \Omega$, so
+in $V[\HH, \MM_\Omega]$ we have $\cardin{T_0} = \aleph_1$ (and $\omega_1^V = \omega_1$).
+Because $\HH$ is countably closed in $V$, every proper initial segment $h_\xi \rest \alpha$
+($\alpha < \omega_1$) of each generic row $h_\xi : \omega_1 \to 2$ ($\xi < \Omega$) of
+$\HH$ belongs to $T_0$. The $\Omega$ rows are pairwise distinct by density, so
+$\cardin{[T_0]} \ge \Omega = \aleph_2$, proving $\tr(\aleph_1, \omega_1) = \aleph_2$.
+\end{proof}
+
+\subsection{Factoring at an inaccessible $\nu < \Omega$: no fresh subsets}
+Now fix an old strongly inaccessible cardinal $\nu < \Omega$ (in $V$). Observe that
+restricting $\MM_\Omega$ to $\MM_\nu$ via $(p, q) \mapsto (p \rest \nu, q \rest \nu)$ is
+a projection (prefix extensions lift directly by keeping the tail unchanged). Define the
+two intermediate models
+\[
+  V'_\nu = V[\HH \rest \nu, \MM_\nu], \qquad
+  W = V[\HH, \MM_\nu] = U[\MM_\nu].
+\]
+Furthermore, because $\nu$ is a \emph{limit} ordinal, $\MM_\Omega$ has no name coordinate
+at $\alpha = \nu$! Consequently, the map
+\[
+  (p, q) \longmapsto \bigl((p \rest \nu, q \rest \nu),\ p \rest \{\nu\}\bigr)
+\]
+is a projection from $\MM_\Omega$ onto $\MM_\nu \times \CC_{\{\nu\}}$. Let $c$ be the
+generic Cohen real added on row $\nu$, and let $B = U[G_{\CC_{\nu+1}}]$. By
+\lemref{mitchell_proj}(ii), $B$ and $W[c] = U[G_{\MM_\nu}][c]$ have the exact same
+countable sequences of ordinals!
+
+\diagram[.95]{mitchell_factors}{Tower of extensions in \lemref{mitchell_fresh} for an old
+strongly inaccessible $\nu < \Omega$. Each step adds no fresh subset of $\nu$: the first
+by \lemref{fresh_cc} (product $\nu$-cc), the middle two by Hamkins's Key Lemma
+(\thmref{hamkins}), and the last by \lemref{fresh_cc} (ccc square). Thus the final model
+$V[\HH, \MM_\Omega]$ adds no fresh subset of $\nu$ over $V'_\nu$.}
+
+\begin{lemma}[No fresh subsets of $\nu$ over $V'_\nu$]\lemlab{mitchell_fresh}
+For every strongly inaccessible cardinal $\nu < \Omega$ in $V$, the final extension
+$V[\HH, \MM_\Omega]$ adds no fresh subset of $\nu$ over $V'_\nu = V[\HH \rest \nu, \MM_\nu]$.
+\end{lemma}
+\begin{proof}
+We verify the chain of extensions depicted in \figref{mitchell_factors} in three steps.
+
+\topic{Step 1: From $V'_\nu$ to $W$ (remaining rows of $\HH$)}
+By \lemref{mitchell_cc}(i), $\nu$ remains regular uncountable in both $V'_\nu$ and $W$.
+By the Product Lemma, $W = V'_\nu[G_{\HH \rest [\nu, \Omega)}]$, where $\HH_{\mathrm{hi}} = (\HH \rest [\nu, \Omega))^V$
+is the \emph{ground-model} poset. We check that $\HH_{\mathrm{hi}} \times \HH_{\mathrm{hi}}$
+has the $\nu$-cc in $V'_\nu$. Suppose to the contrary that some
+$r_0 \in (\HH \rest \nu) \times \MM_\nu$ forces $\seq{\dot{a}_\xi : \xi < \nu}$ to be an
+antichain in $\HH_{\mathrm{hi}}^2$. For each $\xi < \nu$, extend $r_0$ to $r_\xi \le r_0$
+deciding $\dot{a}_\xi = \check{b}_\xi \in \HH_{\mathrm{hi}}^2$. Then
+$\Set{(r_\xi, b_\xi)}{\xi < \nu}$ is an antichain of size $\nu$ in
+$(\HH \rest \nu) \times \MM_\nu \times \HH_{\mathrm{hi}} \times \HH_{\mathrm{hi}}$ (any
+common extension $(r, b)$ of $(r_\xi, b_\xi)$ and $(r_\eta, b_\eta)$ would have
+$r \le r_\xi, r_\eta$ forcing compatibility of $\dot{a}_\xi$ and $\dot{a}_\eta$),
+contradicting \lemref{mitchell_cc}(i)! By \lemref{fresh_cc}, $W$ adds no fresh subset of
+$\nu$ over $V'_\nu$.
+
+\topic{Step 2: Quotient equivalence over $W[c]$}
+Over $W[c]$, the remaining forcing from $W[c]$ to $V[\HH, \MM_\Omega]$ is the quotient
+\[
+  \RR_{\mathrm{quot}} = \MM_\Omega / (G_{\MM_\nu} \times G_{\CC_{\{\nu\}}})
+  = \Set{(p, q) \in \MM_\Omega}{(p \rest \nu, q \rest \nu) \in G_{\MM_\nu} \text{ and } p \rest \{\nu\} \in G_{\CC_{\{\nu\}}}}.
+\]
+Define the \emphi{tail Mitchell poset} $\MM_{\mathrm{tail}}$ in $B = U[G_{\CC_{\nu+1}}]$
+(and view it in $W[c] \supseteq B$): conditions are pairs $(p_{\mathrm{hi}}, q_{\mathrm{hi}})$
+where $p_{\mathrm{hi}} \in \CC_{[\nu+1, \Omega)}$ and $q_{\mathrm{hi}}$ has countable
+domain in $\Set{\alpha \in (\nu, \Omega)}{\alpha\text{ successor}}$, assigning to each
+$\alpha \in \supp(q_{\mathrm{hi}})$ a countable-code $\CC_{[\nu+1,\alpha)}$-name in $B$
+forced by $\one_{\CC_{[\nu+1,\alpha)}}$ to be a countable partial map
+$\omega_1 \rightharpoonup \alpha$, ordered by $p'_{\mathrm{hi}} \supseteq p_{\mathrm{hi}}$
+and $p'_{\mathrm{hi}} \rest [\nu+1, \alpha) \Vdash_{\CC_{[\nu+1,\alpha)}} q'_{\mathrm{hi}}(\alpha) \supseteq q_{\mathrm{hi}}(\alpha)$.
+
+Define $\Phi : \RR_{\mathrm{quot}} \to \MM_{\mathrm{tail}}$ in $W[c]$ by
+$\Phi(p, q) = \bigl(p \rest [\nu+1, \Omega),\ \alpha \mapsto q(\alpha)^{G_{\CC_{\nu+1}}}\bigr)$,
+interpreting the $\CC_{\nu+1}$-part of each $\CC_\alpha$-name $q(\alpha)$ ($\alpha > \nu$)
+via $\CC_\alpha \cong \CC_{\nu+1} \times \CC_{[\nu+1,\alpha)}$ and discarding coordinates
+below $\nu$. We claim that $\Phi$ is a projection \emph{and reflects compatibility}.
+
+Order preservation is immediate (since $p' \rest (\nu+1) \in G_{\CC_{\nu+1}}$ for
+$(p', q') \in \RR_{\mathrm{quot}}$). We check lifting and compatibility reflection
+together! Let $(p_1, q_1), (p_2, q_2) \in \RR_{\mathrm{quot}}$ (take $(p_2,q_2) = (p_1,q_1)$
+for ordinary lifting), and let $(p'_{\mathrm{hi}}, q'_{\mathrm{hi}}) \in \MM_{\mathrm{tail}}$
+extend both $\Phi(p_1, q_1)$ and $\Phi(p_2, q_2)$.
+\begin{enumerate}[label=\arabic*.]
+  \item Because $(p'_{\mathrm{hi}}, q'_{\mathrm{hi}}) \in B = U[G_{\CC_{\nu+1}}]$, its
+        countable code has a $\CC_{\nu+1}$-name in $U$. Because $\CC_{\nu+1}$ is ccc in
+        $U$, the countable set $\supp(q'_{\mathrm{hi}}) \subseteq (\nu, \Omega)$ is
+        covered by a countable set $I \subseteq (\nu, \Omega)$ in $U$ (collect all
+        possible values of a named $\omega$-enumeration of $\supp(q'_{\mathrm{hi}})$).
+  \item For each $\alpha \in I$, combine the $\CC_{\nu+1}$-name for $q'_{\mathrm{hi}}(\alpha)$
+        (defaulting to $\varnothing$ if $\alpha \notin \supp(q'_{\mathrm{hi}})$) with
+        $\CC_{[\nu+1,\alpha)}$ via $\CC_\alpha \cong \CC_{\nu+1} \times \CC_{[\nu+1,\alpha)}$
+        to obtain a countable-code $\CC_\alpha$-name $\dot{\tau}_\alpha$ in $U$ with
+        $(\dot{\tau}_\alpha)^{G_{\CC_{\nu+1}}} = q'_{\mathrm{hi}}(\alpha)$.
+  \item In $B$, the following countable conjunction holds: for every $\alpha \in I$,
+        $\one_{\CC_{[\nu+1,\alpha)}}$ forces $\dot{\tau}_\alpha^{G_{\CC_{\nu+1}}}$ to
+        be a valid countable partial map $\omega_1 \rightharpoonup \alpha$; and for every
+        $\alpha \in (\supp(q_1) \cup \supp(q_2)) \setminus (\nu + 1)$,
+        $p'_{\mathrm{hi}} \rest [\nu+1,\alpha)$ forces $\dot{\tau}_\alpha^{G_{\CC_{\nu+1}}}$
+        to extend both $q_1(\alpha)^{G_{\CC_{\nu+1}}}$ and $q_2(\alpha)^{G_{\CC_{\nu+1}}}$.
+        By the Truth Lemma for $\CC_{\nu+1}$ over $U$, a single finite condition
+        $r_0 \in G_{\CC_{\nu+1}}$ forces all of these simultaneously.
+  \item Put $J = I \cup ((\supp(q_1) \cup \supp(q_2)) \setminus (\nu + 1))$. For each
+        $\alpha \in J$, define a countable-code $\CC_\alpha$-name $q'(\alpha)$ in $U$ by
+        \[
+          q'(\alpha) =
+          \begin{cases}
+            \dot{\tau}_\alpha & \text{if } r_0 \in \dot{G}_{\CC_{\nu+1}},\\
+            \varnothing       & \text{otherwise.}
+          \end{cases}
+        \]
+        (Using the empty partial map $\varnothing$ off $r_0$ guarantees validity everywhere
+        and works cleanly for both one and two conditions!)
+  \item Because $(p_1 \rest \nu, q_1 \rest \nu)$, $(p_2 \rest \nu, q_2 \rest \nu)$, and
+        $(r_0 \rest \nu, \varnothing)$ all belong to the filter $G_{\MM_\nu}$, pick a
+        common extension $(p^*_0, q^*_0) \in G_{\MM_\nu}$, and set
+        $p' = p^*_0 \cup (p_1 \rest \{\nu\} \cup p_2 \rest \{\nu\} \cup r_0 \rest \{\nu\}) \cup p'_{\mathrm{hi}}$
+        and $q' = q^*_0 \cup (\alpha \in J \mapsto q'(\alpha))$.
+\end{enumerate}
+Then $(p', q') \in \RR_{\mathrm{quot}}$ (as $(p' \rest \nu, q' \rest \nu) = (p^*_0, q^*_0) \in G_{\MM_\nu}$
+and $p' \rest \{\nu\} \in G_{\CC_{\{\nu\}}}$), $\Phi(p', q') = (p'_{\mathrm{hi}}, q'_{\mathrm{hi}})$,
+and because $p' \rest (\nu + 1) \le r_0$, we have $(p', q') \le_{\MM_\Omega} (p_1, q_1), (p_2, q_2)$!
+By \lemref{projection}(iii), $\RR_{\mathrm{quot}}$ and $\MM_{\mathrm{tail}}$ produce the
+exact same generic extension over $W[c]$:
+\[
+  V[\HH, \MM_\Omega] = W[c][G_{\RR_{\mathrm{quot}}}] = W[c][G_{\MM_{\mathrm{tail}}}].
+\]
+
+\topic{Step 3: Apply Hamkins's Key Lemma and \lemref{fresh_cc}}
+Just as in \lemref{mitchell_proj}(i), over $W[c]$ the product
+$\QQ^*_{\mathrm{tail}} \times \CC_{[\nu+1, \Omega)}$ projects onto $\MM_{\mathrm{tail}}$,
+where $\QQ^*_{\mathrm{tail}}$ is the pure $q_{\mathrm{hi}}$-part of $\MM_{\mathrm{tail}}$
+ordered by $\one_{\CC_{[\nu+1,\alpha)}} \Vdash q'_{\mathrm{hi}}(\alpha) \supseteq q_{\mathrm{hi}}(\alpha)$.
+Crucially, $\QQ^*_{\mathrm{tail}}$ is \emph{countably closed in $W[c]$}: any decreasing
+$\omega$-sequence in $\QQ^*_{\mathrm{tail}}$ inside $W[c]$ is coded by a countable
+sequence of ordinals, which already belongs to $B$ (since $B$ and $W[c]$ have the same
+countable sequences of ordinals!), and unions work inside $B$.
+
+Therefore, by \lemref{projection}(ii) and the Product Lemma, $V[\HH, \MM_\Omega]$ embeds
+inside the three-step extension over $W$:
+\[
+  W \xrightarrow{\;\CC_{\{\nu\}}\;} W[c]
+    \xrightarrow{\;\QQ^*_{\mathrm{tail}}\;} W[c][G_{\QQ^*_{\mathrm{tail}}}]
+    \xrightarrow{\;\CC_{[\nu+1,\Omega)}\;} W[c][G_{\QQ^*_{\mathrm{tail}}}][G_{\CC_{[\nu+1,\Omega)}}].
+\]
+In $W$, $(\cf\nu)^W = \nu > \omega$. By Hamkins's Key Lemma (\thmref{hamkins}), the first
+two steps $\CC_{\{\nu\}} * \dot{\QQ}^*_{\mathrm{tail}}$ add no fresh subset of $\nu$ over
+$W$. In $W[c][G_{\QQ^*_{\mathrm{tail}}}]$, $\cf\nu$ remains uncountable ($\CC_{\{\nu\}}$ is
+ccc and $\QQ^*_{\mathrm{tail}}$ is countably closed in $W[c]$, so neither adds a cofinal
+$\omega$-sequence in $\nu$). Finally, $\CC_{[\nu+1,\Omega)} \times \CC_{[\nu+1,\Omega)}$
+is ccc (\lemref{delta_system}), hence has the $\cf\nu$-cc, so by \lemref{fresh_cc} the
+third step adds no fresh subset of $\nu$ either. By transitivity (\secref{forcing_primer}),
+no fresh subset of $\nu$ is added between $V'_\nu$ and the top model—and therefore none
+between $V'_\nu$ and the intermediate model $V[\HH, \MM_\Omega]$.
+\end{proof}
+
+\subsection{Bounding $\cardin{L_\nu}$ and completing the proof of \thmref{miss}}
+\begin{proof}[Proof of \thmref{miss}]
+Force over $V$ with $\HH \times \MM_\Omega$. By \lemref{mitchell_cc}(ii), in
+$V[\HH, \MM_\Omega]$ we have $\lambda = \Omega = \omega_2 = 2^\omega = 2^{\omega_1}$ and
+$\tr(\aleph_1, \omega_1) = \aleph_2$.
+
+In $V$, fix an $(\HH \times \MM_\Omega)$-name $\seq{\dot{s}_\xi : \xi < \Omega}$ for a
+bijective enumeration of $(\fn{<\omega_2}{2})^{V[\HH, \MM_\Omega]}$. For each $\xi < \Omega$:
+\begin{itemize}
+  \item by the $\Omega$-cc (\lemref{mitchell_cc}(i)) and regularity of $\Omega$, there is
+        a bound $\beta_\xi < \Omega$ forcing $\dom(\dot{s}_\xi) < \beta_\xi$;
+  \item for each $\alpha < \beta_\xi$, choose a maximal antichain of size $<\Omega$
+        deciding the bit $\dot{s}_\xi(\alpha)$;
+  \item let $f(\xi) < \Omega$ exceed all $\HH$-rows, Cohen rows, and $q$-coordinates
+        occurring in the supports of all conditions across these $\le \beta_\xi$ maximal
+        antichains.
+\end{itemize}
+Every condition in those deciding antichains then lies in $(\HH \rest f(\xi)) \times \MM_{f(\xi)}$
+(since for any $\alpha < f(\xi)$, a $\CC_\alpha$-name uses only Cohen rows below
+$\alpha < f(\xi)$). Hence $\dot{s}_\xi$ is already an $(\HH \rest f(\xi)) \times \MM_{f(\xi)}$-name.
+
+In $V$, define
+\[
+  S = \Set{\nu < \Omega}{\nu > \omega_1,\ \nu\text{ is strongly inaccessible in } V,\text{ and }\nu\text{ is closed under } f}.
+\]
+Because $\Omega$ is Mahlo and closure under $f$ is a club (\lemref{close}(i)), $S$ is
+stationary in $\Omega$ in $V$. Because $\HH \times \MM_\Omega$ has the $\Omega$-cc,
+\lemref{preserve_stat} ensures that $S$ remains stationary in $\Omega = \omega_2$ in
+$V[\HH, \MM_\Omega]$.
+
+Let us check that every $\nu \in S$ lies in $\slice{\omega_2}{\omega_1}$ and satisfies
+$\cardin{L_\nu} \le \aleph_1$ in $V[\HH, \MM_\Omega]$:
+\begin{enumerate}[label=\arabic*.]
+  \item \emph{Cofinality $\omega_1$:} Because $\nu < \Omega$ is collapsed to size
+        $\aleph_1$, $(\cf\nu)^{V[\HH, \MM_\Omega]} \le \omega_1$. On the other hand,
+        $(\cf\nu)^U > \omega$ (as $\HH$ is countably closed), so $(\cf\nu)^{U[\CC_\Omega]} > \omega$
+        (as $\CC_\Omega$ is ccc). By \lemref{mitchell_proj}(ii), $U[\MM_\Omega] = V[\HH, \MM_\Omega]$
+        has the same countable sequences of ordinals as $U[\CC_\Omega]$, so
+        $(\cf\nu)^{V[\HH, \MM_\Omega]} > \omega$. Hence $\cf\nu = \omega_1$, giving
+        $S \subseteq \slice{\omega_2}{\omega_1} \setminus (\omega_1 + 1)$.
+  \item \emph{Small $L_\nu$:} Take any $z \in L_\nu$ in $V[\HH, \MM_\Omega]$. For every
+        $\alpha < \nu$, there exists $\xi < \nu$ with $z \rest \alpha = s_\xi$. Because
+        $\nu$ is closed under $f$, $f(\xi) < \nu$, so $s_\xi \in V'_\nu = V[\HH \rest \nu, \MM_\nu]$.
+        Thus every proper initial segment of $z$ belongs to $V'_\nu$. By
+        \lemref{mitchell_fresh}, $V[\HH, \MM_\Omega]$ adds no fresh subset of $\nu$ over
+        $V'_\nu$, so $z \in V'_\nu$ itself! Consequently,
+        $L_\nu \subseteq \Pow(\nu)^{V'_\nu}$ (identifying binary strings with subsets).
+        In $V$, strong inaccessibility of $\nu$ gives $\cardin{(\HH \rest \nu) \times \MM_\nu} = \nu$,
+        so \lemref{names}(iii) bounds $\cardin{\Pow(\nu)^{V'_\nu}} \le (2^{\nu \cdot \nu})^V = (2^\nu)^V < \Omega$.
+        Because $\MM_\Omega$ collapses every cardinal below $\Omega$ to $\le \aleph_1$, we
+        obtain $\cardin{L_\nu} \le \aleph_1 = \cardin{\nu}$ in $V[\HH, \MM_\Omega]$!
+\end{enumerate}
+
+Finally, force over $V[\HH, \MM_\Omega]$ with $\PP = \Add(\omega_2, \omega_3)$. Because
+$\PP$ is $<\omega_2$-closed, \lemref{preserve_stat} guarantees that $S$ remains stationary
+in $\omega_2$, and $\PP$ leaves $(s_\xi)$ and all sets $L_\nu$ unchanged. Thus
+$\cardin{L_\nu} \le \cardin{\nu} < \omega_2$ holds for every $\nu \in S$ in the
+$\Add(\omega_2, \omega_3)$ extension, so \thmref{criterion} implies that \emph{both}
+$\Star_S$ and $\DlStar_S$ hold!
+\end{proof}
+
+\begin{remark}[Effect of club preparation on $S$]
+In the model $V[\HH, \MM_\Omega]$ of \thmref{miss}, the set $S$ has $\cardin{L_\nu} \le \aleph_1 < \omega_2$
+at every $\nu \in S$, whereas the club-shooting poset $\QQ$ of \thmref{prepare} shoots a
+club $C_{\QQ}$ through $\Gamma = \Set{\delta < \omega_2}{\cf\delta \neq \omega_1 \text{ or } \cardin{L_\delta} = \omega_2}$.
+Thus $C_{\QQ} \cap S = \varnothing$: \thmref{prepare} necessarily destroys the
+stationarity of this particular set $S$ before adding Cohen subsets.
+\end{remark}

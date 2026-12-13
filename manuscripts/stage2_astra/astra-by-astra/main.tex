@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\input{prefix}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{link}\sffamily\bfseries SET THEORY \quad / \quad A GUIDE TO SHELAH'S \emph{DIAMONDS}}
+\par\vspace{1.2em}
+\noindent{\Huge\bfseries\color{ink}Diamond at successor cardinals\par}
+\medskip
+\noindent{\Large How often can we guess an initial segment?\par}
+\bigskip\hrule\bigskip
+\noindent
+Imagine a sealed envelope for each countable ordinal. The envelope marked
+$\delta$ contains a guess about a set of ordinals. It says exactly which
+ordinals below $\delta$ belong to the set. You fill all the envelopes
+first. I get to read them all and then choose the set.
+
+I may also pick the stages where I check your guesses. The stages I pick
+must go arbitrarily far and include their limit points. Such a set is
+called a club. Can you guarantee a correct guess in every club?
+
+This is the diamond problem at the first uncountable cardinal.
+I can insist on checking only stages above $\omega$. Every subset of
+the natural numbers must therefore occur in the first $\omega$ bits
+of some guess. There are only $\aleph_1$ envelopes, so we need
+$2^{\aleph_0}=\aleph_1$. Even this equality leaves the answer undecided.
+
+\medskip
+\noindent\textbf{One cardinal higher.}
+With $\aleph_2$ envelopes the analogous bound
+$2^{\aleph_1}=\aleph_2$ suffices.
+Shelah's proof even lets you use just the limit stages approachable in
+countably many steps. The key is to let each envelope hold a few
+\emph{partial} answers first. If every attempt to combine them fails,
+we can find a single envelope in which each attempt rules out a different
+partial answer. There are too few answers for that to happen.
+
+\medskip
+\noindent\textbf{Scope.}
+The counting argument and its reflection consequence use ordinary set
+theory with choice. The consistency arguments use the forcing theorem.
+They distinguish guessing once in every club from guessing everywhere
+on some club. The proofs include the additional constructions in
+\texttt{astra/}. The two appendices track those results separately from
+the claims in Shelah \cite{922}.
+
+\input{guide}
+\clearpage
+\input{basics}
+\input{guesses}
+\input{extraction}
+\input{reflection}
+\input{forcing}
+\input{ladders}
+\input{uniform}
+\input{reals}
+\input{trees}
+\input{prepare}
+\input{mitchell}
+\input{history}
+\appendix
+\input{audit}
+\input{source}
+\clearpage
+\printbibliography[heading=bibintoc]
+\end{document}

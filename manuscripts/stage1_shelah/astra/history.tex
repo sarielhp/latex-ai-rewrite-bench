@@ -1,0 +1,178 @@
+\section{History and unresolved questions}\seclab{history}
+Two distinctions organize the history. A list required to succeed on
+a club is much more demanding than a list required to succeed
+stationarily often. And guessing on a stationary part can be harder
+than guessing somewhere in its full cofinality class.
+
+\subsection{From constructibility to arithmetic}
+Gödel's constructible universe $L$ is the inner universe obtained by
+starting with the empty set, taking the subsets definable over the
+current stage with parameters at each successor, and taking unions
+at limits. The assertion $V=L$ says every set appears in this hierarchy.
+Jensen's constructibility results are the starting point for diamond.
+For the successor versions and Kunen's reduction see Rinot \cite{rinot}.
+At $\omega_1$ Jensen's consistency result reported there also gives
+the continuum hypothesis $2^\omega=\omega_1$ together with failure
+of diamond. Thus the strict lower endpoint in the whole-cardinal
+corollary to \thmref{successor} cannot be dropped.
+
+\topic{Two terms for the comparison}
+Write $\beth_0=\omega$, $\beth_{n+1}=2^{\beth_n}$ and
+$\beth_\omega=\sup_{n<\omega}\beth_n$.
+For singular $\chi$, \emphi{weak square} $\square^*_\chi$ supplies at
+each limit $\delta<\chi^+$ a nonempty family of at most $\chi$ clubs
+of $\delta$, each of order type at most $\chi$. If $C$ is in the family
+and $\beta\in\acc(C)$, then $C\cap\beta$ is in the family at $\beta$.
+The one-club form is square. The source uses single coherent clubs
+of size $<\chi$ at cofinalities $<\chi$. For singular $\chi$ this
+covers every limit below $\chi^+$ since cofinalities are regular.
+
+The table records the hypotheses for each comparison. In its arithmetic
+rows $\lambda=\chi^+=2^\chi$ and $\kappa<\lambda$ is infinite regular.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}L{.24\linewidth}Y L{.30\linewidth}@{}}
+\toprule
+Source & Extra assumption or setting & Guarantee\\
+\midrule
+Jensen via Rinot \cite{rinot} & $V=L$, any infinite predecessor &
+$\Star_S$ on every stationary $S$ at its successor\\
+Gregory \cite{gregory} & $\chi^\kappa=\chi$ & $\Star_{\slice\lambda\kappa}$\\
+Shelah \cite{108} & $\chi$ singular, $\cf\chi<\kappa<\chi$,
+$\mu^\kappa\le\chi$ for all cardinals $\mu<\chi$ &
+$\Star_{\slice\lambda\kappa}$\\
+Shelah \cite{460,829} & $\chi\ge\beth_\omega$ &
+Ordinary diamond on the slices for all but finitely many regular $\kappa<\beth_\omega$\\
+Shelah \cite{922} & $S$ stationary and disjoint from
+$\slice\lambda{\cf\chi}$ & $\Dia_S$, including mixed cofinalities\\
+Zeman \cite{zeman} & $\chi$ singular, weak square, $S\subseteq
+\slice\lambda{\cf\chi}$ reflects stationarily often & $\Dia_S$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\topic{The older power bounds}
+Here is a direct verification of the two star rows using \lemref{paths}.
+Ignore $\delta<\chi$. Gregory's bound counts even all $\kappa$-sequences
+on $\chi$. For the singular row, exhaust a tree of at most $\chi$ nodes
+by $\cf\chi$ increasing sets of size $<\chi$, by enumerating its nodes.
+Along each branch one such set contains nodes at unboundedly many heights,
+since $\kappa$ is regular and $\cf\chi<\kappa$. Record at each height
+the node when present and a blank otherwise. The record determines the
+branch by union. Each set of nodes permits at most $\chi$ records by
+the assumed power bound, so there are at most $\chi$ branches. In
+both cases use $L_\delta$ directly. Under GCH, for $\kappa<\cf\chi$
+every $\kappa$-sequence is bounded in $\chi$, and for infinite
+$\mu,\kappa<\chi$,
+$\mu^\kappa\le 2^{\max(\mu,\kappa)}\le\chi$. Counting the possible
+bounds gives Gregory's hypothesis in the first case and the same
+inequality gives the singular row in the second.
+
+\topic{Large predecessors}
+Shelah's revised GCH work \cite{460} gives an eventual result.
+In the form surveyed by Rinot \cite{rinot}, above an uncountable
+strong limit $\theta\le\chi$ and for all sufficiently large regular
+$\kappa<\theta$, there are $\chi$ many $\kappa$-subsets of $\chi$
+such that each $\kappa$-subset contains one of them.
+Applied to the nodes along a branch (pad a smaller tree's ambient
+set to $\chi$), any such selected subset determines the branch by
+union, since $\kappa$ distinct heights are cofinal. Thus the star
+conclusion follows. The finite-exception ordinary diamond row uses
+Shelah's later work \cite{829}. \thmref{successor} removes
+size thresholds for ordinary diamond away from the critical cofinality.
+The counterexample in \secref{trees} explains why retaining star would
+change the conclusion.
+
+\subsection{Reflection and the remaining problem}
+Shelah \cite{186} obtained the positive reflection result for strong
+limit singulars. Zeman \cite{zeman} removed the strong limit condition,
+as also described by Rinot \cite{rinot}. The full critical slice reflects
+at every $\delta<\chi^+$ of cofinality $(\cf\chi)^+$, by taking the
+supremum of $\cf\chi$ increasing points in any club there. These
+$\delta$ form a stationary set since $\chi$ is singular. Thus weak square
+suffices for the full slice under the arithmetic assumption.
+
+For smaller stationary sets Shelah \cite{186} gives a forcing result
+for nonreflecting sets at strong limit singulars. Shelah \cite{667}
+also studies equality patterns among values of functions along sequences,
+a weaker demand than guessing an entire restriction.
+Gitik and Rinot \cite{gitik} obtain, relative to large cardinals,
+failure on a set reflecting stationarily often at $\aleph_{\omega+1}$
+with GCH. Such an example concerns a subset and leaves room for
+correct guesses elsewhere on the full slice.
+
+\topic{The full-slice question}
+For singular $\chi$, does $2^\chi=\chi^+$ imply
+$\Dia_{\slice{\chi^+}{\cf\chi}}$? What if one assumes all of GCH?
+These are the versions of Shelah's problem \cite{922,rinot,note}
+for which this survey found no general resolution. By \thmref{rank},
+a counterexample at uncountable cofinality would also have to satisfy
+full strong non-reflection. Failure of strong non-reflection is called
+\emphi{weak reflection}. Džamonja and Shelah \cite{545} connect it to
+restrictions on families of stationary sets. Cummings \etal \cite{571}
+study the consistency of both behaviors at unboundedly many parameters,
+and Džamonja and Shelah \cite{691} study first failure at a successor
+of a singular.
+
+\subsection{The inaccessible boundary}
+At successors the two list bounds agree on a tail. At a limit cardinal
+they can differ at every infinite $\delta<\lambda$. To see what changes,
+write all four principles using subsets of $\delta$ as guesses.
+The success set for $X\subseteq\lambda$ consists of the $\delta\in S$
+where the list contains $X\cap\delta$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l l Y@{}}
+\toprule
+Principle & List size at $\delta$ & Required success for each $X$\\
+\midrule
+$\Dia_S$ & One guess & Stationary in $\lambda$\\
+$\Dl_S$ & $<\lambda$ & Stationary in $\lambda$\\
+$\Star_S$ & $\le\cardin\delta$ & Contains $S\cap C$ for some club $C$\\
+$\DlStar_S$ & $<\lambda$ & Contains $S\cap C$ for some club $C$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For example, at a strongly inaccessible $\lambda$ the list of
+all subsets of an infinite $\delta$ has size
+$\cardin\delta<2^{\cardin\delta}<\lambda$.
+This list witnesses the starred list principle but violates the
+diamond-star size bound. This explains why the proposed correction
+to Observation 3.4(f) retains a separate role alongside part (e).
+
+\topic{What can fail}
+The source's Question 1.5 asks broadly for ZFC consequences at strongly
+inaccessible cardinals. A universal ordinary diamond conclusion faces a
+consistency obstruction. \emphi{Weak diamond} asks, for each two-coloring
+of shorter binary strings, for a function predicting the color of the
+initial segment of every binary target stationarily often. Diamond implies
+this by coloring its guesses. Ben-Neria \etal \cite{weak} give a relative
+consistency result for failure even of weak diamond at a strongly
+inaccessible cardinal.
+
+There is also a correction to the source's statement about $L$.
+Call a regular uncountable $\lambda$ \emphi{ineffable} if for every
+sequence $X_\delta\subseteq\delta$, $\delta<\lambda$, there is
+$X\subseteq\lambda$ with $X\cap\delta=X_\delta$ stationarily often.
+At such a cardinal choose $X_\delta$ outside each proposed star list,
+possible by Cantor's inequality. Ineffability supplies an $X$ contradicting
+club success. Thus even in $L$ an ineffable cardinal is a counterexample
+to the unrestricted star assertion, conditional on its existence there.
+Jensen and Kunen's exact whole-cardinal result in $L$, reported by
+Hellsten \cite{hellsten}, is that star holds precisely at nonineffable
+regular uncountable cardinals. Restriction then gives star on every
+stationary subset of each such cardinal.
+
+\topic{A positive result}
+For weakly inaccessible $\lambda$ with $\lambda^{<\lambda}=\lambda$,
+\lemref{paths} also gives a concrete positive result. If
+$\tr(\cardin\delta,\cf\delta)<\lambda$ on the infinite limits of a
+club relative to $S$, the lists $L_\delta$ give $\DlStar_S$ after graph
+decoding. Shelah \cite{775,898} studies related predictions on selected
+domains and applications. These results should be distinguished from
+a claim that one can always guess the whole initial segment.

@@ -1,0 +1,188 @@
+\section{A preparation that works for every stationary set}\seclab{prepare}
+
+\begin{overview}
+To destroy the starred principles on \emph{every} stationary subset of
+a slice, we first add a club consisting of stages $\delta$ at which
+$\Paths_\delta$ is already large, and then add Cohen subsets. Every
+stationary set meets the new club stationarily often, so
+\thmref{criterion} applies. The difficulty is to add this club without
+adding short sequences: while the forcing decides a sequence of length
+$\nu<\lambda$, every limit step of the decision process creates a new
+limit point of the club, and that point must already have many paths.
+We therefore embed trees with many branches at \emph{all} limit steps
+simultaneously, reserving for each of them pairwise disjoint blocks in advance.
+\end{overview}
+
+Throughout this section $\lambda$ is regular uncountable with
+$\lambda^{<\lambda}=\lambda$, and $\seq{s_\xi:\xi<\lambda}$,
+$\operatorname{ix}$ and $\Paths_\delta$ are as in \secref{cohen}.
+
+\begin{definition}\deflab{attained}
+Let $\mathcal K$ be the set of infinite regular $\kappa<\lambda$ for which
+there are $\mu$ with $\kappa\le\mu<\lambda$ and a tree
+$T\subseteq\fn{<\kappa}\mu$ with $\cardin T\le\mu$ and at least $\lambda$
+branches.
+\end{definition}
+
+\begin{theorem}\thmlab{prepare}
+There is a forcing notion of size $\lambda^+$ with the $\lambda^+$-c.c.,
+preserving all cardinals and cofinalities and adding no new sequences of
+ordinals of length $<\lambda$, in whose extension
+\[
+ \neg\Star_S\quad\text{and}\quad\neg\DlStar_S\qquad\text{for every stationary }
+ S\subseteq\textstyle\bigcup_{\kappa\in\mathcal K}\slice\lambda\kappa .
+\]
+\end{theorem}
+
+\begin{proof}
+\topic{The club-adding forcing}
+Let
+\[
+ \Gamma=\Set{\delta<\lambda}{\cf\delta\notin\mathcal K\ \text{or}\ \cardin{\Paths_\delta}=\lambda}
+\]
+(so every successor ordinal and $0$ are in $\Gamma$). Let $\SSS$ be the
+set of nonempty closed bounded subsets $c\subseteq\Gamma$ (closed means
+that $c$ contains all its limit points below $\lambda$, so $c$ has a
+largest element $\max c$), ordered by
+\emph{end-extension}: $c'\le c$ iff $c'\cap(\max c+1)=c$.
+$\cardin\SSS\le\lambda^{<\lambda}=\lambda$, so $\SSS$ has the
+$\lambda^+$-c.c. Any $c$ can be end-extended by a successor ordinal above
+any given bound. Hence for an $\SSS$-generic $G_\SSS$ the union $C_G=\bigcup G_\SSS$ is unbounded in
+$\lambda$; it is closed, because a limit point $\beta$ of $C_G$ lies below
+$\max c$ for some $c\in G$, and $C_G\cap(\max c+1)=c$ is closed. And
+$C_G\subseteq\Gamma$.
+
+\topic{$\SSS$ adds no short sequences}
+Let $\nu<\lambda$ be an infinite cardinal (other lengths reduce to this
+case) and let $c_0$ force that $\dot f$ is a function from $\nu$ to the
+ordinals. We construct a decreasing sequence $\seq{c_i:i\le\nu}$ deciding
+$\dot f$, together with ordinals $x_i$.
+
+\emph{Tasks.} For each limit $j\le\nu$ with $\kappa_j=\cf j\in\mathcal K$
+fix an increasing cofinal map $a_j:\kappa_j\to j$ and a tree
+$T_j\subseteq\fn{<\kappa_j}\mu_j$ with $\cardin{T_j}\le\mu_j<\lambda$ and at
+least $\lambda$ branches. The task $j$ will use a block of $\mu_j$ bits at
+each of the stages $a_j(t)$, $t<\kappa_j$.
+
+\emph{Successor stages.} Given $c_i$ ($i<\nu$), extend it to decide
+$\dot f(i)$, and then add a new maximum $x_i$: a successor ordinal above
+the new maximum and above all \emph{bounds saved} at earlier stages
+(defined next). Call the result $c_{i+1}$. Then, for each task $j$ with
+$i=a_j(t)$ and each node $u\in T_j$ of length $t+1$, let $w_{j,u}$ be the
+binary string of length $x_i+\mu_j$ whose ones are exactly at the
+positions
+\[
+ x_{a_j(r)}+u(r)\qquad(r\le t),
+\]
+and \emph{save} as bounds the endpoint $x_i+\mu_j$ and the indices of
+$w_{j,u}$ and of all its initial segments. Fewer than $\lambda$ bounds are
+saved at each stage, and fewer than $\lambda$ stages precede any stage, so
+the required $x_i$ exists by regularity of $\lambda$.
+
+\emph{Limit stages.} For a limit $j\le\nu$ let
+$\delta_j=\sup_{i<j}x_i$ and $c_j=\bigcup_{i<j}c_i\cup\{\delta_j\}$. This
+set is closed: its limit points below $\delta_j$ lie in some $c_i$ or are
+of the form $\delta_{j'}$, $j'<j$. It remains to check $\delta_j\in\Gamma$.
+Since the $x_i$ increase strictly, $\cf\delta_j=\cf j$. If $\cf j\notin
+\mathcal K$ we are done. Otherwise consider task $j$. For a branch $b$ of
+$T_j$, the strings $w_{j,b\rest(t+1)}$, $t<\kappa_j$, extend one another:
+the blocks $[x_{a_j(r)},x_{a_j(r)}+\mu_j)$ are pairwise disjoint because
+$x_{a_j(r')}$ was chosen above the saved endpoint $x_{a_j(r)}+\mu_j$ when
+$r<r'$, so $w_{j,b\rest(t'+1)}$ restricted to the length of
+$w_{j,b\rest(t+1)}$ is exactly $w_{j,b\rest(t+1)}$. Their union $z_b$ has
+length $\delta_j$. Every initial segment $z_b\rest\alpha$, $\alpha<\delta_j$,
+is an initial segment of some $w_{j,b\rest(t+1)}$; its index was saved at
+stage $a_j(t)<j$, so some later $x_i$ ($i<j$) is above it, and it is
+below $\delta_j$. Thus $z_b\in\Paths_{\delta_j}$, distinct branches give
+distinct strings (they put their ones at different places of some block),
+and $\cardin{\Paths_{\delta_j}}=\lambda$. So $\delta_j\in\Gamma$ and $c_j$
+is a condition. (This applies also at $j=\nu$, which is a limit.)
+
+The final condition $c_\nu$ decides $\dot f$. Such conditions are dense, so
+$\SSS$ adds no new sequences of length $<\lambda$; with the
+$\lambda^+$-c.c.\ it preserves all cardinals and cofinalities
+(\lemref{preserve}). It also adds no new strings of length $<\lambda$, so the
+enumeration, the sets $\Paths_\delta$ and $\lambda^{<\lambda}=\lambda$ are
+unchanged.
+
+\topic{Then add Cohen subsets}
+In $V[G_\SSS]$ force with $\AAA=\Add(\lambda,\lambda^+)$; it is the same
+partial order as in $V$, since $\SSS$ adds no new sets of ordinals of size $<\lambda$. So
+the two-step iteration is (densely) the product $\SSS\times\AAA$, which has
+size $\lambda^+$ and the $\lambda^+$-c.c.: among $\lambda^+$ conditions,
+$\lambda^+$ have the same first coordinate (as $\cardin\SSS=\lambda$), and
+\lemref{addbasic}(b) applies to their second coordinates. Both steps add
+no sequences of length $<\lambda$ and preserve cardinals and cofinalities.
+
+In the final model $C_G$ is still a club contained in $\Gamma$, and
+$\mathcal K$, $\Gamma$ and the sets $\Paths_\delta$ are computed there as in
+$V$ (no new trees of size $<\lambda$, branches, strings, or changes of
+cardinals and cofinalities). Let
+$S\subseteq\bigcup_{\kappa\in\mathcal K}\slice\lambda\kappa$ be stationary.
+Then $S\cap C_G$ is stationary and consists of points $\delta$ with
+$\cf\delta\in\mathcal K$ and $\cardin{\Paths_\delta}=\lambda>\cardin\delta$.
+By \thmref{criterion}, applied to $\AAA$ over $V[G_\SSS]$, both $\Star_S$
+and $\DlStar_S$ fail.
+\end{proof}
+
+\begin{corollary}[Observation 3.4(e) and corrected 3.4(f) at successors]\corlab{prepsucc}
+Let $\lambda=\chi^+$ with $2^\chi=\chi^+$. There is a forcing as in
+\thmref{prepare} after which $\Star_S$ ($\equiv\DlStar_S$) fails for every
+stationary $S\subseteq\lambda$ such that $\tr(\cardin\alpha,\cf\alpha)>\cardin\alpha$
+for all limit $\alpha\in S$ above $\chi$.
+\end{corollary}
+\begin{proof}
+For $\alpha\in S$ above $\chi$ we have $\cardin\alpha=\chi$; for limit $\alpha$ let
+$\kappa=\cf\alpha$. If
+$\tr(\chi,\kappa)>\chi$ then some tree on $\chi$ with at most $\chi$ nodes
+has more than $\chi$, hence at least $\chi^+=\lambda$, branches, so
+$\kappa\in\mathcal K$. (In particular a supremum $\tr(\mu,\kappa)=\lambda$
+with $\mu<\lambda$ is always attained at a successor $\lambda$: otherwise
+all trees would have at most $\chi$ branches.) Thus the set $S'$ of limits in $S\setminus(\chi+1)$ is a subset of
+$\bigcup_{\kappa\in\mathcal K}\slice\lambda\kappa$; it differs from $S$ by a
+nonstationary set, so it is stationary, and $\Star_S$ would imply
+$\Star_{S'}$ (\lemref{implications}(d)). Apply \thmref{prepare} to $S'$.
+\end{proof}
+
+At a successor $\lambda$, ``$\tr(\cardin\alpha,\cf\alpha)>\cardin\alpha$''
+and ``$\tr(\cardin\alpha,\cf\alpha)=\lambda$'' coincide above $\chi$, so the
+corollary proves both Observation 3.4(e)($\beta$) and the corrected
+Observation 3.4(f) (with $\neg\DlStar_S$) at every successor cardinal,
+including for stationary sets that are added by the forcing.
+
+\subsection{What remains at limit cardinals}
+Let $\lambda$ be weakly inaccessible with $\lambda^{<\lambda}=\lambda$.
+
+\topic{The attainment condition is necessary}
+If $\kappa\notin\mathcal K$, then no forcing that adds no sequences of
+ordinals of length $<\lambda$ and preserves cardinals can make
+$\DlStar_S$ fail for a stationary $S\subseteq\slice\lambda\kappa$. Indeed,
+the proof of \lemref{paths} produces for each $\delta$ of cofinality
+$\kappa$ a \emph{single} tree with $\cardin\delta<\lambda$ nodes whose
+branches include (codes of) all members of $\Paths_\delta$; as
+$\kappa\notin\mathcal K$, it has fewer than $\lambda$ branches, so
+$\cardin{\Paths_\delta}<\lambda$. Such a forcing adds no new trees of size
+$<\lambda$ and no new branches of length $\kappa$, so this remains true in
+the extension, and the lists $\Paths_\delta$ witness $\DlStar_S$ there (the
+sufficiency part of the proof of \thmref{criterion} only uses that the
+lists guess on a club). Consequently, if $\tr(\mu,\kappa)=\lambda$ for some
+$\mu<\lambda$ but the supremum is not attained by any tree on any
+$\mu'<\lambda$, the corrected Observation 3.4(f) fails for the slice
+$\slice\lambda\kappa\setminus\mu$. We do not know whether this arithmetic
+situation is consistent.
+
+\topic{Strongly inaccessible $\lambda$}
+Here Observation 3.4(e) already follows from $\AAA$ alone. For
+$\alpha<\lambda$ there are $2^{\cardin\alpha}<\lambda$ binary strings of
+length $\alpha$; on the club of $\delta$ closed under the map sending
+$\alpha$ to a bound for all their indices, $\Paths_\delta$ contains every
+binary string of length $\delta$, so $\cardin{\Paths_\delta}=2^{\cardin\delta}
+>\cardin\delta$. By \thmref{criterion}, $\Star_S$ fails for every
+stationary $S$ after $\AAA$. On the other hand the hypothesis of 3.4(f)
+never holds, since $\tr(\mu,\kappa)\le\mu^\kappa\le2^\mu<\lambda$, and
+$\DlStar_S$ holds trivially (\lemref{implications}(c)).
+
+\topic{The open case}
+What remains of Observation 3.4(e) concerns weakly inaccessible $\lambda$
+that are not strong limits, at cofinalities $\kappa\notin\mathcal K$
+where nonetheless $\tr(\cardin\alpha,\kappa)>\cardin\alpha$ on $S$.

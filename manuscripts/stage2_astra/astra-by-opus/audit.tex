@@ -1,0 +1,196 @@
+\premarksection{Verification appendix}% running head for the new page
+\clearpage
+\section{Verification appendix}\seclab{audit}
+
+This appendix documents the audit. \textbf{T} marks a typo or notation
+repair, \textbf{O} an omitted argument or missing side condition that we
+supply, and \textbf{G} a substantive gap or a false statement, with the
+counterexample or corrected statement indicated. We distinguish a failed
+\emph{proof} from a disproved \emph{claim}.
+
+\subsection{Shelah's paper}
+Item numbers refer to \cite{922} in the arXiv version 4
+\cite{shelah922arxiv}, which carries the same date (7 October 2009) as the
+manuscript underlying the earlier reading. Statements marked
+\emph{(checked)} were compared with the quoted source text; finer points
+attributed to specific lines of the manuscript were carried over from the
+earlier reading and are marked \emph{(inherited)}.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{longtable}{@{}L{.15\linewidth}L{.22\linewidth}L{.59\linewidth}@{}}
+\toprule
+Source & Here & Status and repair\\\midrule\endfirsthead
+\toprule
+Source & Here & Status and repair (continued)\\\midrule\endhead
+\bottomrule\endfoot
+Defs.\ 1.1--1.3 & \defref{diamond}, \lemref{decode}, \lemref{graph} &
+\textbf{O} Equivalence of set and functional forms via decoding on a club;
+$\Dia_{\chi^+}\Rightarrow2^\chi=\chi^+$.\\
+Def.\ 1.2, Kunen & \defref{star}, \lemref{kunen}, \lemref{implications} &
+\textbf{O} Proofs of restriction, of $\Star\Rightarrow\Dia$, and of the
+successor equivalences.\\
+Problem 1.4 & \qref{main}, \thmref{rank} & Open (checked against the
+literature up to 2026). Statement of the reflection results corrected
+(strong limit for \cite{186}, removed by \cite{zeman}).\\
+Question 1.5 & \secref{history} & \textbf{O} Separate the positive
+$\DlStar$ result (\propref{zfcstar}) and the consistency obstruction to
+weak diamond. \textbf{G} The claim that $\Star$ holds everywhere in
+$\mathrm L$ fails at ineffable cardinals (\propref{ineffable}).\\
+Def.\ 2.1 (checked) & \defref{snr}, \propref{fullslice}, \exref{outer} &
+\textbf{G} ``W.l.o.g.\ $F=\lambda$ (outer club)'' is true for full slices
+(\propref{fullslice}(b)) but not for small $S$ (\exref{outer}); at
+$\kappa=\omega$ the intersection argument fails and an explicit witness is
+used (\propref{fullslice}(a)).\\
+Remark 2.2 & \lemref{increase} & \textbf{O} Transfer to the regular
+cofinality before the diagonal intersection.\\
+Claim 2.3 (checked) & \thmref{successor}, \corref{snr} & Both parts hold
+as stated (with $D=\Cl_\lambda$).\\
+Def.\ 2.4 & \defref{filter}, \lemref{filter}, \defref{fd} &
+\textbf{T} Guesses must be total or the hit set restricted.
+\textbf{O} Properties of $D+S$.\\
+Claim 2.5(1) (checked) & \lemref{times}, \thmref{successor} &
+\textbf{O} Both cofinality cases; the trial is chosen independently of the
+target (\clmref{onet}); a strict size bound $\theta=\nu^+$ is used.\\
+Claim 2.5(2) (checked) & \lemref{extract}, \corref{indexed} &
+\textbf{T} $\theta$ is a supremum over the stationary set; domains must be
+indices. \textbf{G} (inherited, lines 677--679) the loss after a failed
+trial holds only on the large set chosen afterwards (\exref{loss}); trial
+guesses must be defined everywhere, and unions must be tested before use
+(read values need not be below $\delta$).\\
+Claim 2.5(3) (checked) & \lemref{reflect}, \thmref{rank},
+\thmref{filtercounter} & \textbf{G} For a general $\lambda$-complete $D$
+with $S\in D$, only the localized conclusion holds; the stated
+$\SNR(\lambda,S,\kappa)$ is refuted relative to GCH and weak reflection.
+(Inherited details: the proof must test reflection at smaller
+cofinalities, use stationarity in $\delta$, and rank the combined target
+before reading.)\\
+Obs.\ 2.6 (checked) & \propref{partition} & \textbf{G} The premise uses
+the slice of cofinality $\kappa_*$ for smaller cofinalities; replaced by
+witnesses on each full slice.\\
+Remark 2.7, Def.\ 2.8 & \propref{fullslice} & \textbf{O} Downward
+transfer proved; $\lambda^*_\kappa$ defined as a minimum over regular
+$\lambda>\kappa$.\\
+Question 3.1 (checked) & \thmref{successor}, \corref{q31} & Answered:
+yes for $\theta=\aleph_0$, consistently no for $\theta=\aleph_1$.\\
+Claim 3.2 & \defref{ladder}, \lemref{unifdom}, \lemref{dompreserve},
+\thmref{uniform}, \thmref{reals} & \textbf{O} Proofs of domination
+$\Rightarrow\neg\Dia$, preservation, cardinal arithmetic; independent proof of
+the uniformization step. \textbf{T} (inherited) a misprinted power equality
+and parenthesization in the proof.\\
+Remark 3.3 & \remref{othercard} & \textbf{O} General version stated with
+its hypotheses.\\
+Obs.\ 3.4(a--d) & \lemref{addbasic}, \lemref{localize} & \textbf{O} Size,
+closure, chain condition, localization of names.\\
+Obs.\ 3.4(e) (checked) & \thmref{criterion}, \thmref{prepare},
+\corref{prepsucc}, \thmref{miss} & \textbf{G} The proof ``use
+$\Add(\lambda,\lambda^+)$'' fails relative to a Mahlo cardinal; the
+existence statement is proved at all successors with a preparation; at
+limit cardinals see \secref{prepare}.\\
+Obs.\ 3.4(f) (checked) & \exref{readings}, \corref{prepsucc} &
+\textbf{G} The printed conclusion $\neg\Dl_S$ is false
+(\exref{readings}); the corrected conclusion $\neg\DlStar_S$ is proved at
+all successors; at limits it fails if a tree-power supremum is not
+attained.\\
+Def.\ 3.5 (checked) & \defref{tree}, \defref{list} & \textbf{T} The tree
+power is printed as a set; a supremum is meant. \textbf{O} Starred variant
+of the list principle added, following \cite{898}.\\
+Remark 3.6 (checked) & \secref{prepare} & \textbf{G} ``Best possible'' fails
+for the Cohen forcing alone (\thmref{miss}); with the preparation the
+tree-power threshold is sharp at successors.\\
+\end{longtable}
+\endgroup
+
+\subsection{Other sources}
+\begin{itemize}
+\item \cite[Claim 1.15(4)]{898} states $\DlStar_S\iff\Dia_S$ at successors.
+ \textbf{G} False: in the model of \exref{readings}, $\Dia_S$ holds and
+ $\DlStar_S$ fails. The true equivalences are $\Dl_S\iff\Dia_S$ and
+ $\DlStar_S\iff\Star_S$.
+\item The forcing of \cite[\S2]{186}, in the form stated by
+ \cite[Theorem~1.12]{rinot}, is $\chi$-distributive with the
+ $\chi^{++}$-c.c.; no cardinal-preservation or size clause is stated
+ there. The earlier reading used it as adding no sequences of length
+ $<\chi^+$. \textbf{O} The preservation of cardinals, cofinalities and
+ $2^\chi=\chi^+$ is derived from the stated clauses in the proof of
+ \thmref{filtercounter}; the remark after \cite[Problem 1.4]{922} concerns
+ Shelah's own construction and is not used (\remref{weakrefl}).
+\item Hamkins' Key Lemma \cite[Lemma 1.1]{hamkins} (also \cite{gapforcing})
+ is used for a nontrivial small forcing (one Cohen real).
+\item Rinot's note \cite{note} is an unrefereed manuscript.
+\end{itemize}
+
+\subsection{Correspondence with the earlier reading}
+The earlier reading (the \texttt{astra} manuscript) was reorganized as
+follows. All its results are retained; results stated there in running
+text now have numbers.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{longtable}{@{}L{.3\linewidth}L{.3\linewidth}L{.34\linewidth}@{}}
+\toprule
+Earlier reading & Here & Change\\\midrule\endfirsthead
+\toprule
+Earlier reading & Here & Change (continued)\\\midrule\endhead
+\bottomrule\endfoot
+Orders and sizes; counting pairs & \lemref{arith}, \lemref{lambdaless} & proofs expanded\\
+Cofinality, regularity & \defref{cof}, \lemref{cof} & proofs expanded\\
+Lemma clubs, slices & \lemref{clubs}, \lemref{slices} & part (d) added\\
+Lemma close, Fodor & \lemref{close}, \lemref{fodor} & ---\\
+Def.\ diamond, Lemma graph & \defref{diamond}, \lemref{decode}, \lemref{graph} & decoding isolated\\
+Defs.\ star, list, starlist & \defref{star}, \defref{list}, \lemref{forms}, \lemref{implications} & numbered\\
+Lemma kunen & \lemref{kunen} & ---\\
+Def.\ filter, fd & \defref{filter}, \lemref{filter}, \defref{fd} & proofs expanded\\
+Lemma extract; indexed version & \lemref{extract}, \clmref{loss}, \corref{indexed}, \exref{loss} & example clarified\\
+Lemma times, Thm successor, Cor. & \lemref{times}, \thmref{successor}, \corref{whole}, \exref{omega2} & claim isolated\\
+Def.\ snr, Lemma increase & \defref{snr}, \lemref{increase} & ---\\
+Full slices, $\lambda^*_\kappa$ & \propref{fullslice}, \exref{outer} & numbered\\
+Lemma reflect, Thm rank & \lemref{reflect}, \thmref{rank}, \corref{snr} & notation simplified\\
+Why the filter matters & \lemref{split}, \secref{rank} & splitting lemma isolated\\
+Partition by a vector & \propref{partition} & numbered\\
+Forcing facts, Lemma names & \secref{forcing} & consolidated primer\\
+Thm filtercounter & \lemref{nr}, \factref{sh186}, \thmref{filtercounter} & preservation derived (see above)\\
+Def.\ ladder, Lemma preserve & \defref{ladder}, \lemref{unifdom}, \lemref{dompreserve} & ---\\
+Thm uniform & \thmref{uniform} & minor omissions supplied\\
+Thm reals; other cardinals & \thmref{reals}, \corref{q31}, \remref{othercard} & ---\\
+Forcing $P$, Lemma support & \defref{addlambda}, \lemref{addbasic}, \lemref{localize} & split\\
+Thm fresh & \thmref{fresh} & ---\\
+Def.\ tree, Lemma paths & \defref{tree}, \defref{paths}, \lemref{paths} & ---\\
+Thm criterion & \thmref{criterion}, \corref{smalltree} & ---\\
+Lemma whole; block argument & \lemref{whole}, \corref{successorslice}, \propref{blockarg} & numbered\\
+Separating example & \exref{readings} & argument for $\Dl_S$ made explicit\\
+Thm prepare; limit cardinals & \thmref{prepare}, \corref{prepsucc}, \secref{prepare} & ---\\
+Thm miss & \thmref{miss} & minor omissions supplied\\
+History & \secref{history}, \propref{zfcstar}, \corref{gregory}, \propref{ineffable}, \tabref{comparison} & citations corrected\\
+\end{longtable}
+\endgroup
+
+\subsection{Repairs relative to the earlier reading}
+\begin{itemize}
+\item \textbf{O} \thmref{filtercounter}: see above; the earlier version
+ attributed to the external forcing a preservation property not contained
+ in the quoted statement.
+\item \textbf{T} The description of \cite{460,829} was corrected: by
+ \cite[Theorem 1.7]{rinot}, \cite{460} gives $\Star$ on all but boundedly
+ many slices below $\beth_\omega$ (not ordinary diamond with finitely many
+ exceptions); the finite-exception statement for $\Dl$ is
+ \cite[Claim 1.15(3)]{898}, citing \cite{829}.
+\item \textbf{O} \thmref{uniform}: in the consistency of prescriptions
+ (\clmref{consistent}), the case where the earlier step precedes the
+ witness step is settled by (R1) at the witness step; validity of the
+ limit strings at a ladder point uses one fixed witness step with (R3);
+ membership (\clmref{member}) is proved by induction, including
+ coordinates not yet active at a step; countable closure uses that earlier
+ stages add no countable sequences, which also preserves the cofinality of
+ the ladder points; and $2^{\aleph_0}=\aleph_1$ is used only to prepare
+ diamond (\lemref{diaforce}).
+\item \textbf{O} \thmref{miss}: the countable closure of the term order,
+ the location of the names $s_\xi$ in an early model (maximal antichains of
+ a restricted forcing), and the fact that compatible images imply
+ compatibility in the quotient are now proved.
+\item \textbf{T} In \exref{loss} the guessing function on the trial at
+ $\omega$ is described precisely, and the target is chosen so that the trial
+ genuinely fails (the zero target is guessed everywhere).
+\end{itemize}

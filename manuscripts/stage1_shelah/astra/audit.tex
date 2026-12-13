@@ -1,0 +1,188 @@
+\clearpage
+\section{Verification against the manuscript}\seclab{audit}
+Numbers and lines refer to the supplied \texttt{daimond.tex}.
+\textbf{T} marks a typo or notation repair, \textbf{O} an omitted
+argument or side condition, and \textbf{G} a mathematical gap or false
+statement. The entries distinguish a failed proof from a disproved
+claim. The abstract follows from \thmref{successor} and its corollary.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{}L{.175\linewidth}L{.225\linewidth}L{.555\linewidth}@{}}
+\toprule
+Source & Counterpart & Status and repair\\\midrule
+\endfirsthead
+\toprule
+Source & Counterpart & Status and repair (continued)\\\midrule
+\endhead
+\bottomrule
+\endfoot
+Defs.\ 1.1, 1.3\newline 151--161, 197--208 &
+\defref{diamond}, \lemref{graph} &
+\textbf{O} Prove both directions, graph decoding on a club and the
+necessary cardinal arithmetic.\\
+Def.\ 1.2\newline 167--192 &
+\defref{star}, \lemref{kunen}, \secref{history} &
+\textbf{O} Prove restriction and reduction to one guess.
+\textbf{G} Universal star in $L$ fails at ineffables by diagonal choice
+outside the lists.\\
+Introduction\newline 210--239 &
+\secref{history} &
+\textbf{O} State the two older power bounds separately. Distinguish
+eventual from finite-exception conclusions. Avoid the informal
+quantifier \emph{most}.\\
+Problem 1.4\newline 244--290 &
+\secref{history} &
+\textbf{O} Separate the full slice from subsets. Distinguish the
+strong limit result from Zeman's extension.\\
+Question 1.5\newline 292--316 &
+\secref{history} &
+\textbf{O} Separate the small-list result and the consistency
+obstruction to unrestricted prediction.\\
+Notation 1.6\newline 318--327 &
+\secref{clubs}, \defref{filter} &
+\textbf{T} $E^\lambda_\kappa$ denotes $S^\lambda_\kappa$.
+Use $\Cl_\lambda$ for the club filter.\\
+Def.\ 2.1\newline 333--348 &
+\defref{snr}, \secref{reflection} &
+\textbf{G} Removing the outer club by enumeration changes a localized
+$S$. See the bounded-slice example. For full slices handle the
+countable case separately.\\
+Remark 2.2\newline 350--364 &
+\lemref{increase} &
+\textbf{O} Transfer to the regular cofinality before using diagonal
+intersection.\\
+Claim 2.3\newline 367--381, 449--454 &
+\thmref{successor}, \thmref{rank} &
+\textbf{O} Both conclusions hold. Take the club filter and retain $S$.
+A localized failure gives the localized conclusion.\\
+Def.\ 2.4\newline 383--404 &
+\defref{filter}, \defref{fd} &
+\textbf{T} Replace $X$ by $\lambda$, restrict the hit set to the
+domain or fill in guesses. \textbf{O} Use a positive restricting set.\\
+Claim 2.5(1)\newline 412--416, 456--618 &
+\lemref{times}, \thmref{successor} &
+\textbf{O} Prove both cofinality cases and keep one trial independent
+of the target. A strict size bound replaces the unproved equality.
+Retain $D+S$ at 617. Injective coding suffices.\\
+Claim 2.5(2)\newline 419--440, 620--783 &
+\lemref{extract} &
+\textbf{T} Take the supremum over $S$. Fix the switched $\delta_*$
+and references at 725, 739 and 782.
+\textbf{G} At 677--679 require loss on the newly chosen large
+set. Define survivors everywhere. Ranges at 751 and 769 need not
+be local, so test the union before use.\\
+Claim 2.5(3)\newline 442--447, 785--983 &
+\lemref{reflect}, \thmref{rank} &
+\textbf{G} Proved on a $D$-large restriction, hence as stated for
+the club filter restricted to $S$. \thmref{filtercounter} refutes
+the general upgrade relative to weak reflection.\\
+Obs.\ 2.6\newline 986--1003 &
+\secref{reflection} &
+\textbf{G} The printed premise uses a slice of cofinality $\kappa_*$
+as input for smaller cofinalities, outside Definition 2.1. Use a
+witness on each corresponding full slice and restrict the product
+partition for (b).\\
+Remark 2.7, Def.\ 2.8\newline 1005--1020 &
+\secref{reflection} &
+\textbf{O} Prove downward transfer for full slices. Minimize over
+regular $\lambda>\kappa$, including the empty case.\\
+Question 3.1\newline 1026--1034 &
+\thmref{successor}, \thmref{reals} &
+\textbf{O} Yes for $\omega$, consistently no for $\omega_1$.
+The two powers may coincide.\\
+Claim 3.2\newline 1036--1160 &
+\defref{ladder}, \lemref{preserve}, \thmref{uniform}, \thmref{reals} &
+\textbf{T} The equality at 1075 contradicts Cantor even at $\omega$.
+Use successor powers. Fix parentheses at 1151 and separate ladder
+existence from domination.
+\textbf{O} Prove the color bound, failure of diamond and power
+counts. Supply an independent first step under the three local
+equalities. \textbf{G} Use the product only for the fixed order.\\
+Remark 3.3\newline 1068--1070 &
+\secref{forcing} &
+\textbf{O} State general transfer with the first-model input and
+uncountable regular color cardinal.\\
+Obs.\ 3.4(a--d)\newline 1168--1185 &
+\lemref{support} &
+\textbf{O} Specify conditions, prove size, closure, chain condition,
+preservation and localization of names.\\
+Obs.\ 3.4(e)\newline 1186--1196, 1229--1234 &
+\thmref{criterion}, \thmref{prepare}, \thmref{miss} &
+\textbf{G} Cohen forcing alone can fail relative to a Mahlo cardinal.
+A preliminary club gives the existence assertion at every successor.
+See \secref{prepare} for the limit-cardinal qualification.\\
+Obs.\ 3.4(f)\newline 1197--1201 &
+\thmref{fresh}, \secref{readings}, \thmref{prepare}, \thmref{miss} &
+\textbf{T} Probable missing star. Read $\neg\DlStar_S$.
+\textbf{G} The printed $\neg\Dl_S$ is false. The $\omega_2$ example
+separates the readings. The corrected existence result holds at
+all successors. At limits test actual branch counts.\\
+Def.\ 3.5\newline 1204--1227 &
+\defref{tree}, \defref{list}, \defref{starlist}, \lemref{kunen} &
+\textbf{T} Insert the missing supremum over tree sizes.
+\textbf{O} Keep the original list definition and add its starred
+variant following Shelah \cite{898}. Prove the successor equivalences.\\
+Remark 3.6\newline 1237--1240 &
+\secref{trees}, \secref{history} &
+\textbf{G} Optimality fails as printed. For both starred principles
+the exact Cohen test counts paths. With preparation the tree-power
+threshold is sharp at successors.\\
+\end{longtable}
+\endgroup
+
+\subsection*{Two tests for a proposed guess}
+At 677--679 consider the first trial with $S=\lambda$ and the club
+filter. At $\delta=\omega$ offer all finite prefixes of the constant
+function with value $e(\seq{0:i<\theta})$. Elsewhere offer nothing.
+The source's partial predictor has no full-domain union anywhere on
+the club above $\omega$. Yet for the zero target at $\omega$ every
+fragment survives and their lengths are cofinal. Thus failure on a new
+club does not force loss everywhere on the old domain. This example
+tests the local inference alone.
+
+At 751 put at index zero a function of domain $1$ whose value encodes
+a tuple starting with $\omega$. Even if $0,1\in u_\omega$, the first
+projection takes a value outside $\omega$.
+
+\subsection*{Details of the non-reflection repair}
+At 805--812 one reader per stage suffices. At 837 an arbitrary list
+does not give $r_g(\alpha)\ge\alpha$. Put the length-one zero function
+first and take $g$ constantly zero to get $r_g(1)=0$. At 843 use
+stationarity in $\delta$, since a subset of $\delta<\lambda$ misses a
+final club of $\lambda$. At 862 no lower bound on the index is
+available. At 869--898 use families directly, avoiding ordinal division.
+The correct uniform size bound is $\max(\kappa,\mu_i)$, with
+$\mu_i\ge\kappa$ by choice. Cofinality of the fragments is required
+only on the positive set for each target.
+
+At 917 the quantifier must be $\alpha<\delta$. As printed the closure
+set is empty because $r_G$ is injective by distinct domain lengths.
+At 938--968 the indexed functions code pieces of $G$ itself. Their
+projections give pieces of the separate targets. Test the original
+pieces first. At 972--980 take the intersection over all failure sets
+and the limit points of the closure club. The stationary test below
+$\delta$ must use smaller cofinalities. In fact
+$\slice\lambda\kappa\cap\delta$ misses the club of limit-index points
+of a continuous cofinal $\kappa$-sequence in $\delta$. The stationary
+subset of $S\cap\delta$ invoked at 978 cannot exist.
+
+\subsection*{Citation checks and limits}
+The references include all twelve original entries and update Shelah
+\cite{898} to the journal version. Its Claim 1.15(4) pairs
+$\DlStar_S$ with $\Dia_S$ at successors. This appears to be another
+misplaced star. The attribution to Kunen suggests deleting the star
+on the left. Adding one on the right also gives a true equivalence.
+Indeed the successor pairs are $\Dl_S\iff\Dia_S$ and
+$\DlStar_S\iff\Star_S$. The model in \secref{readings} separates
+the two pairs. For the early arithmetic attributions
+we used the statements collected by Rinot \cite{rinot} and supplied
+counting proofs. For uniformization we checked the account by Shelah
+\cite{abstracts,587} and the survey by Rinot \cite{rinot}. We did
+not have the full Steinhorn--King proof for comparison.
+\thmref{uniform} gives a separate construction. Results about
+$L$ and external forcing constructions are historical or explicitly
+identified inputs. Neither ordinary successor assertion in Claim 2.3
+relies on them.

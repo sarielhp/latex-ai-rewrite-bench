@@ -1,0 +1,167 @@
+\section{The successor theorem}\seclab{successor}
+
+\begin{overview}
+Let $\lambda=\chi^+=2^\chi$. Every proper initial segment $g\rest\alpha$
+of a target has an index in a fixed enumeration of length $\lambda$. At a
+stage $\delta$ the indices below $\delta$ are too many to list
+($\cardin\delta=\chi$ of them), so we let them ``arrive'' over $\chi$
+units of time, at most $\cardin t$ of them by time $t$. If
+$\cf\delta\ne\cf\chi$, a simple cofinality argument shows that for
+every target some fixed time $t<\chi$ already provides arbitrarily long
+correct fragments at $\delta$. One time $t$ that works for all targets
+at once is then found by the same ``combine the failures'' trick as in
+\secref{extract}, and the extraction lemma finishes the proof.
+\end{overview}
+
+Throughout this section $\chi$ is an infinite cardinal and
+$\lambda=\chi^+=2^\chi$. By \lemref{lambdaless}, $\lambda^{<\lambda}=\lambda$.
+Fix an enumeration $\seq{f_\beta:\beta<\lambda}$ of all functions whose
+domain is an ordinal below $\lambda$ and whose values are below $\lambda$
+(\lemref{lambdaless}). For $g:\lambda\to\lambda$ define its
+\emphi{index function}
+\[
+ \iota_g(\alpha)=\min\Set{\beta<\lambda}{f_\beta=g\rest\alpha}\qquad(\alpha<\lambda).
+\]
+If $\delta$ is closed under $\iota_g$, then every proper initial segment
+$g\rest\alpha$, $\alpha<\delta$, has an index below $\delta$.
+
+\subsection{Arrival times}
+For each $\delta<\lambda$ fix an injection $j_\delta:\delta\to\chi$ (it
+exists because $\cardin\delta\le\chi$). For $t\le\chi$ let
+\[
+ U_{\delta,t}=\Set{\beta<\delta}{j_\delta(\beta)<t}.
+\]
+Think of $j_\delta(\beta)$ as the time at which the index $\beta$
+becomes available at stage $\delta$. The sets $U_{\delta,t}$ increase with
+$t$, $U_{\delta,\chi}=\delta$, and $\cardin{U_{\delta,t}}\le\cardin t$.
+
+\begin{lemma}[two cofinalities]\lemlab{times}
+Let $\delta$ be a limit ordinal with $\cf\delta\ne\cf\chi$, and let
+$w:\delta\to\chi$ be any function. Then there is $t<\chi$ such that
+$\Set{\alpha<\delta}{w(\alpha)<t}$ is unbounded in $\delta$.
+\end{lemma}
+\begin{proof}
+\emph{Case $\cf\delta<\cf\chi$.} Choose a cofinal set $A\subseteq\delta$
+of size $\cf\delta$. The values $w(\alpha)$, $\alpha\in A$, are fewer than
+$\cf\chi$ ordinals below $\chi$, so they have a strict upper bound
+$t<\chi$. Then $A\subseteq\Set{\alpha}{w(\alpha)<t}$.
+
+\emph{Case $\cf\chi<\cf\delta$.} Choose a cofinal sequence
+$\seq{t_k:k<\cf\chi}$ in $\chi$. Every $w(\alpha)$ is below some $t_k$,
+so the sets $W_k=\Set{\alpha<\delta}{w(\alpha)<t_k}$ cover $\delta$. If
+each $W_k$ were bounded in $\delta$, say by $b_k<\delta$, then the
+fewer than $\cf\delta$ bounds $b_k$ would have a common bound below
+$\delta$, and the $W_k$ could not cover $\delta$. So some $W_k$ is
+unbounded; take $t=t_k$.
+\end{proof}
+
+\diagram[.84]{times}{Arrival times at a stage $\delta$. Each index
+$\beta<\delta$ arrives at time $j_\delta(\beta)<\chi$; the set
+$U_{\delta,t}$ consists of the indices that have arrived before time $t$.
+Red squares mark the indices $\iota_g(\alpha)$ of initial segments of a
+target $g$; in the picture unboundedly many of them lie in $U_{\delta,t}$,
+which is what \lemref{times} provides.}
+
+The hypothesis $\cf\delta\ne\cf\chi$ is necessary: for the stage
+$\delta=\chi$ itself (a limit below $\lambda$ with $\cf\delta=\cf\chi$) the
+identity function $w(\alpha)=\alpha$ has
+$\Set{\alpha}{w(\alpha)<t}=t$ bounded for every $t<\chi$. This is the
+source of the exceptional cofinality in the main theorem.
+
+\subsection{The theorem}
+\begin{theorem}[Shelah]\thmlab{successor}
+Let $\lambda=\chi^+=2^\chi$, let $D$ be a $\lambda$-complete filter on
+$\lambda$ extending $\Cl_\lambda$, and let $S\in D^+$ satisfy
+$\cf\delta\ne\cf\chi$ for every $\delta\in S$. Then $\Dia_{D+S}$ holds.
+In particular $\Dia_S$ holds for every stationary $S\subseteq\lambda$
+disjoint from $\slice\lambda{\cf\chi}$.
+\end{theorem}
+
+\begin{proof}
+If $\chi=\omega$, every nonzero limit below $\omega_1$ has cofinality
+$\omega=\cf\chi$, so $S$ is contained in the set of successors and $0$.
+That set misses the club of nonzero limits, which belongs to $D$; so
+$S\notin D^+$ and there is nothing to prove. Assume from now on
+$\chi>\omega$.
+
+\topic{Step 1: the trial families}
+Apply the coding of \secref{extract} with $\chi$ in place of $\theta$ (note
+$\lambda^\chi=\lambda$), obtaining $e$ and readers $\pi_t$, $t<\chi$.
+For $t<\chi$ and a nonzero limit $\delta\in S$ let
+\[
+ \Fam_{\delta,t}=\Set{\pi_t\circ f_\beta}{\beta\in U_{\delta,t},\
+ \dom f_\beta<\delta}.
+\]
+Each $\Fam_{\delta,t}$ is a family of at most $\cardin t$ fragments
+below $\delta$.
+
+\begin{claim}\clmlab{onet}
+There is $t<\chi$ such that for every $g:\lambda\to\lambda$ the set of
+nonzero limits $\delta\in S$ at which $\Fam_{\delta,t}$ covers $g$ is
+$D$-positive.
+\end{claim}
+\begin{proof}[Proof of the claim]
+Suppose not. Then for each $t<\chi$ there is a target $g_t$ such that
+the set of $\delta$ where $\Fam_{\delta,t}$ covers $g_t$ is not
+$D$-positive; so its complement $B_t$ is in $D$, and at every nonzero
+limit $\delta\in S\cap B_t$ the family $\Fam_{\delta,t}$ does not cover
+$g_t$. Let $\hat g$ be the combination of $\seq{g_t:t<\chi}$. By
+$\lambda$-completeness and \lemref{close}(a) there is a nonzero limit
+\[
+ \delta\in S\cap\bigcap_{t<\chi}B_t\quad\text{closed under }\iota_{\hat g}.
+\]
+Apply \lemref{times} to $w(\alpha)=j_\delta(\iota_{\hat g}(\alpha))$,
+which is defined for $\alpha<\delta$ by closure; this uses
+$\cf\delta\ne\cf\chi$. We get $t<\chi$ such that for unboundedly many
+$\alpha<\delta$ the index $\beta=\iota_{\hat g}(\alpha)$ lies in
+$U_{\delta,t}$. For each such $\alpha$, $f_\beta=\hat g\rest\alpha$ has
+domain $\alpha<\delta$, so
+$\pi_t\circ f_\beta=g_t\rest\alpha\in\Fam_{\delta,t}$. Thus
+$\Fam_{\delta,t}$ covers $g_t$ at $\delta$, contradicting
+$\delta\in B_t$.
+\end{proof}
+
+\topic{Step 2: extraction}
+Fix $t$ as in the claim and let $\nu=\max(\aleph_0,\cardin t)<\chi$ and
+$\theta=\nu^+\le\chi$. Each $\Fam_{\delta,t}$ has fewer than $\theta$
+members, $\lambda^\theta=\lambda$, and $D$ is $\theta^+$-complete because
+$\theta^+\le\lambda$. By the claim, the hypothesis of \lemref{extract}
+holds with $\Fam_\delta=\Fam_{\delta,t}$. Hence $\Dia_{D+S}$.
+
+For the last sentence take $D=\Cl_\lambda$, which is
+$\lambda$-complete, and recall $\Dia_{\Cl_\lambda+S}\iff\Dia_S$.
+\end{proof}
+
+Note that the code $e$ in Step 1 (for $\chi$ coordinates) and the one used
+inside \lemref{extract} in Step 2 (for $\theta$ coordinates) are
+different; both exist because $\lambda^\chi=\lambda$.
+
+\begin{corollary}\corlab{whole}
+Let $\chi$ be an uncountable cardinal. Then $\Dia_{\chi^+}$ holds if and
+only if $2^\chi=\chi^+$.
+\end{corollary}
+\begin{proof}
+One direction is \lemref{graph}. Conversely assume $2^\chi=\chi^+=\lambda$.
+If $\cf\chi>\omega$ let $S=\slice\lambda\omega$; if $\cf\chi=\omega$ then
+$\chi$ is uncountable of countable cofinality, hence $\chi>\omega_1$, and
+we let $S=\slice\lambda{\omega_1}$. In both cases $S$ is stationary
+(\lemref{slices}) and disjoint from $\slice\lambda{\cf\chi}$, so
+$\Dia_S$ holds by \thmref{successor}, and $\Dia_\lambda$ follows by
+\exref{easy}.
+\end{proof}
+
+\begin{example}\exlab{omega2}
+If $2^{\aleph_1}=\aleph_2$, then $\Dia_{\slice{\omega_2}{\omega}}$ holds,
+whatever the value of $2^{\aleph_0}$ (it may equal $\aleph_2$; it cannot be
+larger because $2^{\aleph_0}\le2^{\aleph_1}$). Here $\chi=\omega_1$ and the
+excluded cofinality is $\omega_1$. Whether
+$\Dia_{\slice{\omega_2}{\omega_1}}$ also follows is the subject of
+\secref{reals}: consistently it fails.
+\end{example}
+
+\begin{remark}\remlab{chiomega}
+The corollary is false for $\chi=\omega$: Jensen showed that CH is
+consistent with $\neg\Dia_{\omega_1}$ (see \cite[\S1]{rinot}). In the
+proof, the case $\chi=\omega$ is vacuous because all relevant stages have
+the exceptional cofinality $\omega$.
+\end{remark}

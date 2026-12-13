@@ -1,0 +1,201 @@
+\section{Complete Mathematical Audit and Mapping to the Original Paper}
+\applab{audit}
+
+This appendix records the complete line-by-line mathematical verification of Saharon Shelah,
+\emph{Diamonds}~\cite{Shelah2010Diamonds} (Shelah Publication No.~922), mapping every numbered
+definition, problem, question, claim, observation, and remark of the original manuscript (together
+with Shelah's internal TeX tags in brackets) to its verified or repaired counterpart in this
+exposition.
+
+\subsection{Classification of Verification Findings}
+\subseclab{audit-classification}
+
+Following a three-tier verification taxonomy, all discrepancies uncovered in~\cite{Shelah2010Diamonds}
+fall into three categories:
+\begin{enumerate}[label=\textbf{Category~\arabic*.},align=left,leftmargin=*]
+  \item \textbf{Minor typos, type mismatches, notation collisions, and bibliography updates:}
+    For instance, using the letter $f$ simultaneously for the global enumeration $\bar{f}$, local
+    piece functions, and target functions in Claim~2.5(2); writing undefined $X$ for $\lambda$ and
+    quantifying $\alpha < \lambda$ outside $\dom(\bar{f}) = S$ in Definition~2.4(1),(2); writing
+    $u_\alpha$ outside $\dom(\bar{u}) = S$ in Claim~2.5(2)(d),(e); writing
+    $2^{\aleph_\ell} = \aleph_\ell$ instead of $\aleph_{\ell + 1}$ and $(\ast)$ instead of
+    $(\ast\ast)$ in Claim~3.2; leaving $\kappa$ as a dangling parameter in Observation~3.4;
+    defining $\mu^{\langle \kappa \rangle_{\tr}}$ as a \emph{set} of cardinals in Definition~3.5(1)
+    while using it as a \emph{single cardinal} in Observation~3.4(e),(f) (\remref{tree-exp-type-fix});
+    and updating bibliography metadata for~\cite{Shelah2005SuperBlackBox} (published title) and~\cite{Shelah2013PcfAbelianGroups}
+    (listed as a preprint in~\cite{Shelah2010Diamonds}, published in 2013).
+  \item \textbf{Omitted proofs, unverified folklore reductions, and missing side hypotheses:}
+    All unproved assertions in~\cite{Shelah2010Diamonds}---including the set/functional/filter
+    diamond equivalences (\propref{set-func-equiv}), the bounding tuple-coding bijection
+    (\lemref{bounding-coding}), Kunen's reductions (\thmref{kunen-reduction}), the Devlin--Shelah
+    weak diamond theorem (\thmref{devlin-shelah}), downward transfer of $\kappa$-$\SNR$ and
+    reformulation via $\lambda^*_\kappa$ (\propref{snr-normalization}(b), \defref{lambda-star-kappa}),
+    the non-reflecting partition theorem (\thmref{snr-partition}), the proof that ladder
+    tail-domination refutes $\diamondsuit_S$ (\lemref{domination-kills-diamond}), and both the
+    positive $\ZFC$ tree-power theorem (\thmref{zfc-positive-star}) and the negative
+    $\Add(\lambda, \lambda^+)$ forcing argument (\thmref{cohen-kills-star})---are proved from scratch
+    in $\ZFC$. Missing technical side hypotheses (such as $\kappa > \aleph_0$ in \defref{snr},
+    $\lambda > \kappa$ in \defref{lambda-star-kappa}, the range-closure club $E_{\rng}$ and step
+    $E'_{\varepsilon + 1}$ in \thmref{bootstrapping-engine}, and the approachability/non-Mahlo
+    regimes in \thmref{cohen-kills-star}, \remref{unapproachable-open-regime}) are made explicit.
+  \item \textbf{Substantive mathematical errata (false statements or broken proof steps):}
+    While the two main theorems announced in the abstract of~\cite{Shelah2010Diamonds}
+    (Claims~2.3(1) and~2.3(2), proved here as \thmref{main-off-critical}, \corref{global-diamond},
+    and \thmref{main-critical-snr}) are \textbf{completely true in $\ZFC$}, four assertions in the
+    paper are provably false in $\ZFC$ as written (each refuted in the text with explicit
+    counterexamples and replaced by the strongest true theorem):
+    \begin{enumerate}[label=(E\arabic*),leftmargin=2.4em]
+      \item \emph{Subset normalization and downward monotonicity of $\SNR$} (\cite[Definition~2.1]{Shelah2010Diamonds}):
+        False for proper subsets $S \subsetneq S^\lambda_\kappa$ even when both $S \subseteq \lambda$
+        and $S \cap \mu \subseteq \mu$ are stationary (\remref{snr-subset-erratum}); true when
+        $S = S^\lambda_\kappa$ (\propref{snr-normalization}(b)).
+      \item \emph{General-filter critical-cofinality dichotomy, Case~2 proof steps, and partition hypothesis}
+        (\cite[Claim~2.5(3) \& Observation~2.6]{Shelah2010Diamonds}): Claim~2.5(3) fails structurally
+        for general $\lambda$-complete filters $D \supsetneq \cD_\lambda + S$ with $S \in D$ (yielding
+        $E^* \in D$ rather than a club of $\lambda$, \thmref{filter-critical-dichotomy} and
+        \remref{filter-snr-erratum}, where joint consistency of $\neg\SNR(\lambda, \kappa)$ and
+        $\neg\diamondsuit_{S_1}$ is explicitly flagged); Case~2 of its proof contains three broken
+        steps ($E_g = \emptyset$ from $\alpha < \lambda$; decoded $\dec_\varepsilon \circ f_{\alpha_2}$
+        in $\boxplus_5(b)$ breaking $\boxplus_6$--$\boxplus_7$; missing $\acc(E_g)$ and non-stationary
+        $\delta \cap S$ in $\boxplus_7$); and Observation~2.6 prints $S^\lambda_{\kappa_*}$ in place
+        of $S^\lambda_\kappa$ (\remref{obs-26-repair}).
+      \item \emph{Cohen-forcing failure of stationary-guessing $\Dl_S$}
+        (\cite[Observation~3.4(f) \& Definition~3.5(2)]{Shelah2010Diamonds}): False in $\ZFC$, both
+        because it directly contradicts \thmref{main-off-critical} at $\lambda = \aleph_2 = 2^{\aleph_0} = 2^{\aleph_1}$,
+        $S = S^{\aleph_2}_{\aleph_0}$ for \emph{every} forcing $\bbP$ satisfying 3.4(a)--(d), and
+        because $\bbP = \Add(\lambda, \lambda^+)$ actually forces $\diamondsuit_S$ and $\Dl_S$ for
+        \emph{every} stationary $S \subseteq \lambda$ (\propref{forcing-toolkit}(d)(ii),
+        \propref{obs-34f-counterexample}). Replacing $\Dl_S$ by club-guessing $\Dls_S$
+        (\defref{multi-diamonds}(4)) restores a true theorem (\thmref{cohen-kills-star}(c)).
+      \item \emph{Universal validity of $\diamondsuit^*_S$ in $\Luniv$}
+        (\cite[p.~2151]{Shelah2010Diamonds}): False at ineffable cardinals $\kappa$ in $\Luniv$
+        (\remref{ineffable-erratum}).
+    \end{enumerate}
+\end{enumerate}
+
+\subsection{Item-by-Item Mapping and Verification Table}
+\subseclab{audit-table}
+
+{\footnotesize
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\caption{Complete mapping from~\cite{Shelah2010Diamonds} to this exposition, with verification status
+and repairs.}
+\tablab{audit-mapping} \\
+\toprule
+\textbf{Original Item \newline (\cite{Shelah2010Diamonds} Tag)}
+  & \textbf{Counterpart in Exposition}
+  & \textbf{Status}
+  & \textbf{Verification Notes, Proofs Supplied, and Repairs Made} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Original Item \newline (\cite{Shelah2010Diamonds} Tag)}
+  & \textbf{Counterpart in Exposition}
+  & \textbf{Status}
+  & \textbf{Verification Notes, Proofs Supplied, and Repairs Made} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{\emph{Continued on next page}} \\
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+
+Abstract (p.~2151)
+  & Abstract; \thmref{main-off-critical}; \corref{global-diamond}; \thmref{main-critical-snr}
+  & Verified true in $\ZFC$
+  & Both main $\ZFC$ results hold in full once internal gaps in Claim~2.5 are repaired. \\
+
+Def.~1.1 \texttt{[0z.1]} \newline ($\diamondsuit_S$, set version)
+  & \defref{diamond-principles}(1); \propref{diamond-monotonicity}
+  & Verified
+  & Added club-equivalence and upward/downward monotonicity proofs. \\
+
+Def.~1.2 \texttt{[0z.4]} \newline ($\diamondsuit^*_S$ \& $\Luniv$ survey)
+  & \defref{multi-diamonds}(1); \secref{history}; \remref{ineffable-erratum}
+  & \textbf{Erratum~(E4)} in survey
+  & Definition verified; refuted unqualified claim that $\diamondsuit^*_S$ holds for all regular $\kappa > \aleph_0$ in $\Luniv$ via ineffable cardinals (\remref{ineffable-erratum}); proved Gregory--Shelah $\diamondsuit^*_S$ theorems in \thmref{zfc-positive-star}(a). \\
+
+Def.~1.3 \texttt{[d.21]} \newline (Functional $\diamondsuit_S$)
+  & \defref{diamond-principles}(2); \propref{set-func-equiv}(a)
+  & Verified + proof supplied
+  & Proved equivalence of set and functional $\diamondsuit_S$ via G\"odel's pairing bijection (\lemref{godel-pairing}). (We also proved Devlin--Shelah weak diamond $\Phi_{\chi^+}$ in \defref{weak-diamond}, \thmref{devlin-shelah}, and \remref{weak-diamond-subset-caveat}.) \\
+
+Prob.~1.4 \texttt{[0z.7]} \newline ($\diamondsuit_{S^{\chi^+}_{\cf(\chi)}}$, $\chi$ singular)
+  & \probref{critical-singular}; \defref{square-principles}; \subsecref{open-problems}
+  & Open problem verified
+  & Recorded $\square_\chi$ / $\square^*_\chi$ context and surveyed~\cite{Shelah1984DiamondsUniformization,Shelah2003SuccessorSingulars,Zeman2010DiamondGCHWeakSquare,GitikRinot2012FailureDiamond}. \\
+
+Ques.~1.5 \texttt{[0z.11]} \newline (Inaccessible $\lambda$ \& prior $\SNR$)
+  & \quesref{inaccessible-diamond}(a),(b); \thmref{kunen-reduction}(c); \subsecref{history-narrative}
+  & Verified + trivial case proved
+  & Proved triviality of $\Dl_S$ and $\Dls_S$ at strongly inaccessible $\lambda$, surveyed~\cite{CummingsDzamonjaShelah1995WeakReflection,DzamonjaShelah1996SaturatedFilters,DzamonjaShelah2003WeakReflection,Shelah2005SuperBlackBox,Shelah2013PcfAbelianGroups}, and formulated both inaccessible questions. \\
+
+Not.~1.6(1),(2) \texttt{[0z.13]} \newline ($S^\lambda_\kappa$ and $\cD_\lambda$)
+  & \defref{clubs-stationary}(6); \defref{filters}(5); \lemref{continuous-clubs}(c); \lemref{filter-basics}(a)
+  & Verified + proofs supplied
+  & Proved stationarity of $S^\lambda_\kappa$, $\lambda$-completeness of $\cD_\lambda$, and Fodor's Lemma (\thmref{fodor}). \\
+
+Def.~2.1 \texttt{[ya.1]} \newline ($\SNR(\lambda, S, \kappa)$ \& normalization note)
+  & \defref{snr}; \remref{snr-countable-trivial}; \remref{snr-blocks-reflection}; \propref{snr-normalization}; \remref{snr-subset-erratum}
+  & \textbf{Erratum~(E1)} + missing $\kappa > \aleph_0$
+  & Added omitted hypothesis $\kappa > \aleph_0$ (proving $\ZFC$ triviality at $\kappa = \aleph_0$); proved $E = \lambda$ normalization and downward monotonicity for $S = S^\lambda_\kappa$, and gave explicit counterexamples refuting both for proper stationary subsets $S \subsetneq S^\lambda_\kappa$. \\
+
+Rem.~2.2 \texttt{[ya.2]} \newline (Local $\SNR$ Fodor equivalences)
+  & \propref{snr-fodor-equiv}
+  & Verified + proof supplied
+  & Supplied complete proof of the three-way Fodor equivalence (injective on a club $\iff$ strictly increasing on a club $\iff$ unbounded image on every stationary subset of $\delta$). \\
+
+Claim~2.3(1),(2) \texttt{[ya.4]} \newline (Main Theorems)
+  & \thmref{main-off-critical}; \corref{global-diamond}; \thmref{main-critical-snr}; \exref{concrete-instances}
+  & Verified true in $\ZFC$
+  & Deduced from repaired \thmref{filter-off-critical} and \thmref{filter-critical-dichotomy} (using $D = \cD_\lambda + S$ so $E^* \in D$ yields a genuine club $\tilde{E}$ of $\lambda$), with concrete examples at $\aleph_2, \aleph_{\omega + 1}, \aleph_1$. \\
+
+Def.~2.4(1),(2) \texttt{[ya.6]} \newline ($\dom(D), D^+, D + A$, and $\diamondsuit_D$)
+  & \defref{filters}(1), (3), (4); \lemref{filter-basics}(b); \defref{diamond-principles}(3); \propref{set-func-equiv}(b)
+  & Repaired (2 minor typos) + proofs supplied
+  & Replaced undefined $X$ by $\lambda$ in~(1) and out-of-domain $\{\alpha < \lambda : g \rest \alpha = f_\alpha\}$ by $\{\alpha \in S : g \rest \alpha = f_\alpha\}$ in~(2); proved filter properties of $D + A$ ($A \in D^+$) and $\diamondsuit_{\cD_\lambda + S} \iff \diamondsuit_S$. \\
+
+Claim~2.5(1) \texttt{[ya.5(1)]} \newline (Filter diamond off $\cf(\chi)$)
+  & \lemref{cofinality-pigeonhole}; \thmref{filter-off-critical}
+  & Repaired ($\diamondsuit_D \to \diamondsuit_{D+S}$)
+  & Placed \emph{after} \thmref{bootstrapping-engine} to eliminate forward reference; handled boundary case $\chi = \aleph_0$ (vacuously true); proved \lemref{local-gch-power} and \lemref{bounding-coding}; strengthened conclusion from $\diamondsuit_D$ in proof to advertised $\diamondsuit_{D + S}$. \\
+
+Claim~2.5(2) \texttt{[ya.5(2)]} \newline (Bootstrapping engine)
+  & \thmref{bootstrapping-engine}; \remref{bootstrapping-cleanups}
+  & Repaired (2 technical gaps + notation)
+  & Intersected $S$ with the range-closure club $E_{\rng}$ so $g^*_\delta$ maps into $\delta$; repaired $\boxtimes_4(f)$ domain from $E'_\varepsilon \cap S$ to $S_0 \cap E'_{\varepsilon + 1}$; replaced overloaded $f$/$u_\alpha$ notation by pair pools $P^{(\varepsilon)}_\delta$; relaxed $\bar{f}$ surjectivity and $|U_\delta| < \mu$. \\
+
+Claim~2.5(3) \texttt{[ya.5(3)]} \newline (Critical-cofinality filter dichotomy)
+  & \thmref{filter-critical-dichotomy}; \remref{filter-snr-erratum}
+  & \textbf{Erratum~(E2)} + 4 proof repairs
+  & Showed $\SNR(\lambda, S, \kappa)$ fails structurally for general $D \supsetneq \cD_\lambda + S$ (flagging joint consistency of $\neg\SNR(\lambda,\kappa)$ and $\neg\diamondsuit_{S_1}$) and proved sharp conclusion $E^* \in D$; chose cardinal scales $\chi_\gamma \geq \kappa$ so $|U'_\delta| \leq \chi_\gamma$; concluded $\diamondsuit_D$ in Case~1; in Case~2 fixed $\alpha < \lambda \to \alpha < \beta$ in $E_g$, replaced $\dec_\varepsilon \circ f_{\alpha_2}$ by $f_{\alpha_2}$ in $\boxplus_5(b)$, and intersected $E^*$ with $\acc(E_g)$ while applying Fodor on $\acc(C_\delta)$ instead of non-stationary $\delta \cap S$. \\
+
+Obs.~2.6 \texttt{[ya.12]} \newline (Non-reflecting partition)
+  & \thmref{snr-partition}; \remref{obs-26-repair}
+  & \textbf{Erratum~(E2)} + proof supplied
+  & Corrected misprinted hypothesis $S^\lambda_{\kappa_*} \to S^\lambda_\kappa$ for all $\kappa \in (\Reg \cap \kappa_*) \setminus \{\aleph_0\}$ (refuting $S^\lambda_{\kappa_*}$ reading via counterexample at $\kappa_* = \aleph_2, \lambda = \aleph_3$) and supplied complete product-fiber proof. \\
+
+Rem.~2.7(1),(2) \texttt{[ya.14]} \& Def.~2.8 \texttt{[ya.16]} ($\lambda^*_\kappa$)
+  & \propref{snr-normalization}(b); \defref{lambda-star-kappa}; \thmref{main-critical-snr}; \thmref{snr-partition}
+  & Repaired ($\lambda > \kappa$) + proof supplied
+  & Added omitted constraint $\lambda > \kappa$ in $\lambda^*_\kappa$, proved downward transfer of $\kappa$-$\SNR$, and recorded $\lambda^*_\kappa$ reformulations of the main $\SNR$ theorems. \\
+
+Ques.~3.1 \texttt{[2b.1]}, Claim~3.2 \texttt{[2b.4]} \& untagged Rem.~3.3
+  & \lemref{domination-kills-diamond}; \thmref{s21-failure}; \corref{higher-cardinal-failure}; \remref{claim32-clarifications}
+  & Verified + proofs supplied + clarifications
+  & Proved \lemref{domination-kills-diamond} and the higher-cardinal generalization (\corref{higher-cardinal-failure}, requiring regular $\mu < \chi$ so $\mu^+ \leq \chi$); clarified Footnote~1 ($\oplus$ on $S^{\aleph_2}_{\aleph_1}$) vs.\ $\Phi_{\aleph_2}$ under $\GCH$, $\bbP_0 * \dot{\bbQ}$ vs.\ $\bbP_0 \times \bbQ$, and Easton's Lemma (proved in full); fixed $2^{\aleph_\ell} = \aleph_{\ell + 1}$, $(\ast\ast)$, and $q \in G_{\bbQ}$. \\
+
+Obs.~3.4(a)--(f) \texttt{[2b.7]} \& Rem.~3.6 \texttt{[2b.11]} \newline ($\Add(\lambda, \lambda^+)$ vs.\ $\diamondsuit^*_S, \Dl_S$)
+  & \lemref{delta-system}; \propref{forcing-toolkit}; \thmref{zfc-positive-star}; \propref{obs-34f-counterexample}; \thmref{cohen-kills-star}; \remref{unapproachable-open-regime}
+  & \textbf{Erratum~(E3)} in (f) + proofs supplied + open regime in (e)
+  & Proved positive $\ZFC$ converse (\thmref{zfc-positive-star}, validating Rem.~3.6 for 3.4(e) and $\Dls_S$ while separating 3.4(e) from 3.4(f) at inaccessible $\lambda$); gave two independent $\ZFC$ refutations of 3.4(f) and Rem.~3.6 for stationary-guessing $\Dl_S$; proved repaired $\Add(\lambda, \lambda^+)$ failure theorem for $\diamondsuit^*_S$ and $\Dls_S$ across regimes~(i)--(iii), flagging the unapproachable/Mahlo open regime. \\
+
+Def.~3.5(1),(2) \texttt{[2b.9]} \newline ($\mu^{\langle \kappa \rangle_{\tr}}$ and $\Dl_S$)
+  & \defref{tree-exp}; \remref{tree-exp-type-fix}; \exref{tree-exp-examples}; \lemref{singular-tree-exp}; \defref{multi-diamonds}(3),(4); \thmref{kunen-reduction}(b),(c)
+  & Repaired (type \& $\Dls_S$) + proofs supplied
+  & Resolved set-vs.-cardinal definition of $\mu^{\langle \kappa \rangle_{\tr}}$ via $\sup \operatorname{Tr}(\mu, \kappa)$; distinguished $\Dl_S$ from $\Dls_S$; proved $\Dl_S \iff \diamondsuit_S$ on $\chi^+$, triviality at strongly inaccessible $\lambda$, and singular tree-power collapse (\lemref{singular-tree-exp}). \\
+\end{longtable}
+}

@@ -1,0 +1,193 @@
+\section{Turning fragments into one guess}\seclab{extract}
+A whole initial segment may be too expensive to put on a short list.
+Instead, allow fragments of different lengths. We need arbitrarily long
+correct fragments at the same stage, even if other fragments there
+contradict each other. To make precise how often this must happen, we
+allow a choice of which sets count as large.
+
+\subsection{Filters and restrictions}
+\begin{definition}\deflab{filter}
+A \emphi{filter} $D$ on $I$ contains $I$, excludes $\varnothing$, is
+closed upwards under inclusion in $I$, and is closed under finite
+intersections. Its members are \emphi{large}. It is $\tau$-\emphi{complete}
+if intersections of fewer than $\tau$ members are large. Write
+\[
+ D^+=\Set{S\subseteq I}{I\setminus S\notin D},\qquad
+ D+S=\Set{B\subseteq I}{B\cup(I\setminus S)\in D}\quad(S\in D^+).
+\]
+Members of $D^+$ are \emphi{positive}.
+\end{definition}
+
+A positive set meets every large set, since missing one would make its
+complement large. Conversely this meeting property implies positivity.
+Intersecting a positive set with a large set preserves positivity, by
+testing against each large set in turn. The operation $D+S$ makes $S$
+large. It gives a proper filter with the same completeness bounds since
+adjoining $I\setminus S$ distributes over intersections, and
+\[
+ B\in(D+S)^+\quad\Longleftrightarrow\quad B\cap S\in D^+.
+\]
+The \emphi{club filter} $\Cl_\lambda$ consists of sets containing a club.
+It is $\lambda$-complete by \lemref{clubs}, and its positive sets are
+exactly the stationary sets.
+
+\begin{definition}\deflab{fd}
+For $D$ extending $\Cl_\lambda$, write $\Dia_D$ for functional guessing
+on $\lambda$ with a $D$-positive success set for every target.
+Guesses on a positive domain suffice, by filling in defaults.
+Thus $\Dia_{D+S}$ requires positive success inside $S$, and
+$\Dia_{\Cl_\lambda+S}$ is $\Dia_S$.
+\end{definition}
+
+\subsection{Eliminating a failed prediction}
+Write $\lambda^{<\lambda}=\sup_{\nu<\lambda}\lambda^\nu$.
+If this equals $\lambda$, all functions from ordinals below $\lambda$
+to $\lambda$ fit in a list of length $\lambda$, by counting pairs.
+For any infinite cardinal $\theta<\lambda$ under this equality fix an injection
+$e:\fn\theta\lambda\to\lambda$ and coordinate readers
+$\pi_i:\lambda\to\lambda$ satisfying $\pi_i(e(z))=z(i)$ for $i<\theta$,
+using zero off the image. The readers need no order properties.
+
+\begin{lemma}\lemlab{extract}
+Suppose $\lambda^{<\lambda}=\lambda$, $\theta<\lambda$ is an infinite
+cardinal, $D\supseteq\Cl_\lambda$ is $\theta^+$-complete and $S\in D^+$.
+For each nonzero limit $\delta\in S$ let $\Fam_\delta$ have size
+$<\theta$ and consist of functions from ordinals $<\delta$ into $\lambda$.
+Suppose for each $G:\lambda\to\lambda$ the set
+\[
+ \Set{\delta\in S\text{ a nonzero limit}}
+ {\sup\Set{\alpha<\delta}{G\rest\alpha\in\Fam_\delta}=\delta}
+\]
+is $D$-positive. Then $\Dia_{D+S}$ holds.
+\end{lemma}
+\begin{proof}
+This is a family version of Shelah's argument \cite{922}. A failed
+trial makes us discard fragments that disagree with the missed target.
+We test a different coordinate at each trial.
+
+\topic{Make a trial}
+Work only at the indicated limits. At stage $i<\theta$, given earlier
+missed functions $g_j$, retain
+\[
+ V_i(\delta)=\Set{p\in\Fam_\delta}
+ {\forall j<i\quad \pi_j\circ p=g_j\rest\dom p}.
+\]
+Thus $V_0(\delta)=\Fam_\delta$ and at limits we take intersections.
+Unite the graphs of the functions $\pi_i\circ p$ for $p\in V_i(\delta)$.
+Use the union if it is a function $\delta\to\delta$, otherwise use the
+zero function. The latter rule covers conflicts, short domains and
+values outside $\delta$.
+
+\topic{Record a failure}
+If the trial is a diamond, stop. Otherwise choose $g_i$ and $B_i\in D$
+so that no $\delta\in S\cap B_i$ guesses $g_i$ correctly. At such a limit
+closed under $g_i$, if $V_{i+1}(\delta)$ has cofinal domain lengths, then
+\[
+ V_{i+1}(\delta)\subsetneq V_i(\delta).
+\]
+Indeed equality would mean all projected fragments already agreed with
+$g_i$ and covered $\delta$. Their union would be the legal, correct guess
+$g_i\rest\delta$. The loss occurs on $B_i$, which we chose \emph{after}
+making the trial. See \figref{pruning}.
+\diagram{pruning}{One trial, schematically. The dashed fragment $p$
+fails the coordinate test. Solid fragments survive, with lengths unchanged.}
+
+\topic{Count the losses}
+If every trial fails, code $G(x)=e(\seq{g_i(x):i<\theta})$.
+Meet the positive set for $G$ with $\bigcap_{i<\theta}B_i$ and the club
+of closure under every $g_i$. Completeness and \lemref{close} allow
+both restrictions. At the resulting $\delta$, every correct $G$-fragment
+survives every test, so survivors always have cofinal lengths.
+Choose one discarded fragment at each step. These are distinct because
+nothing returns, giving $\theta$ members of $\Fam_\delta$, impossible.
+This also works for singular $\theta$.
+\end{proof}
+
+\topic{The indexed version}
+Given $u_\delta\subseteq\delta$ and a list $(f_\beta)_{\beta<\lambda}$,
+use $\Fam_\delta=\Set{f_\beta}{\beta\in u_\delta,\ \dom f_\beta\in u_\delta}$.
+The number of fragments is at most $\cardin{u_\delta}$. Thus the bound
+$\theta=\sup_{\delta\in S}\cardin{u_\delta}^+<\lambda$ of Shelah's
+Claim 2.5(2) works. If $\theta\le\omega$ then all sets are finite and
+the hypothesis cannot hold at any nonzero limit. Any larger uniform
+strict bound works with the corresponding completeness. The proof
+never needs the list to be exhaustive.
+
+\section{The successor theorem}\seclab{successor}
+Put $\lambda=\chi^+=2^\chi$ for an infinite cardinal $\chi$.
+Now $\lambda^\chi=(2^\chi)^\chi=2^\chi=\lambda$ and hence
+$\lambda^{<\lambda}=\lambda$. Fix a list $(f_\beta)_{\beta<\lambda}$
+of all functions with ordinal domain below $\lambda$ and values below
+$\lambda$. For $G:\lambda\to\lambda$ set
+\[
+ r_G(\alpha)=\min\Set{\beta<\lambda}{f_\beta=G\rest\alpha}.
+\]
+Closure under $r_G$ puts an index for every proper initial segment below
+$\delta$. We must cut the number of indices down to a size for which
+\lemref{extract} applies.
+
+\subsection{Two different cofinalities}
+For each $\delta<\lambda$ fix an injection $j_\delta:\delta\to\chi$ and set
+\[
+ U_{\delta,t}=\Set{\beta<\delta}{j_\delta(\beta)<t}\qquad(t<\chi).
+\]
+These sets increase continuously to $\delta$ and have size at most
+$\cardin t$. Think of the index $\beta$ as becoming available just after
+time $j_\delta(\beta)$.
+
+\begin{lemma}\lemlab{times}
+If $\delta$ is a limit, $\cf\delta\ne\cf\chi$, and $s:\delta\to\chi$,
+then for some $t<\chi$, $\Set{\alpha<\delta}{s(\alpha)<t}$ is unbounded.
+\end{lemma}
+\begin{proof}
+If $\cf\delta<\cf\chi$, restrict to a cofinal sequence of length
+$\cf\delta$. Its times have a strict upper bound below $\chi$.
+If $\cf\chi<\cf\delta$, take a cofinal sequence of times of length
+$\cf\chi$. The corresponding sets cover $\delta$. Were they all bounded,
+their bounds would have a common bound below $\delta$.
+\end{proof}
+Equality really matters. For $\delta=\chi$ take $s(\alpha)=\alpha$.
+
+\begin{theorem}\thmlab{successor}
+Suppose $\lambda=\chi^+=2^\chi$, $D$ is a $\lambda$-complete filter
+extending $\Cl_\lambda$, and $S\in D^+$ with $\cf\delta\ne\cf\chi$ throughout
+$S$. Then $\Dia_{D+S}$ holds.
+\end{theorem}
+\begin{proof}
+The case $\chi=\omega$ is empty because the limits below $\omega_1$
+form a club of cofinality $\omega$. Assume $\chi>\omega$. Use $e,\pi_t$
+with $\theta=\chi$. Trial $t<\chi$ offers at each limit $\delta\in S$
+\[
+ \Fam_{\delta,t}=\Set{\pi_t\circ f_\beta}
+ {\beta\in U_{\delta,t},\ \dom f_\beta<\delta}.
+\]
+We need \emph{one} $t$ giving cofinal fragments on a positive set for
+\emph{every} target. If none works, pick for each $t$ a target $g_t$
+and $B_t\in D$ on which the fragments fail to reach cofinally high
+at limits in $S$. Form $G(x)=e(\seq{g_t(x):t<\chi})$.
+Choose a limit $\delta\in S\cap\bigcap_{t<\chi}B_t$ closed under $r_G$,
+using $\lambda$-completeness and \lemref{close}.
+
+Apply \lemref{times} to $s(\alpha)=j_\delta(r_G(\alpha))$.
+For the resulting $t$, unboundedly many $\alpha<\delta$ have
+$r_G(\alpha)\in U_{\delta,t}$, so
+$\pi_t\circ f_{r_G(\alpha)}=g_t\rest\alpha$ is offered there.
+This contradicts $\delta\in B_t$. Fix a successful trial.
+With $\nu=\max(\omega,\cardin t)<\chi$, the families have size
+$<\theta=\nu^+\le\chi$, and $\theta^+\le\lambda$.
+Apply \lemref{extract}.
+\end{proof}
+
+\begin{corollary}
+For uncountable $\chi$, $\Dia_{\chi^+}$ is equivalent to $\CH{\chi}$.
+Under this equality every stationary subset of $\chi^+$ avoiding
+$\slice{\chi^+}{\cf\chi}$ carries diamond.
+\end{corollary}
+\begin{proof}
+Use $D=\Cl_\lambda$. For the whole cardinal choose the stationary slice
+of cofinality $\omega$ if $\cf\chi>\omega$, and $\omega_1$ otherwise
+(in the second case $\chi>\omega_1$). Extend guesses upwards. The reverse
+implication is \lemref{graph}.
+\end{proof}
+In particular $2^{\aleph_1}=\aleph_2$ suffices at cofinality $\omega$
+on $\omega_2$, whatever the value of $2^\omega$.

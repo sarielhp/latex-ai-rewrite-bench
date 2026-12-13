@@ -1,0 +1,263 @@
+\section{Forcing and a filter counterexample}\seclab{forcing}
+We want a model with two features. A small cardinal retains an
+obstruction to increasing functions. Far above it one stationary set
+loses diamond. The key to combining these demands is to change large
+sets while keeping short sequences unchanged.
+
+\subsection{How to read a forcing proof}
+In a ground universe $V$ fix a preorder $P$ of \emphi{conditions}.
+The relation $\le$ is reflexive and transitive, with $q\le p$ meaning
+that $q$ gives at least as much information as $p$. Distinct descriptions
+may extend each other. Identifying mutually extending conditions gives
+a partial order. Adjoin a weakest condition $1$ if needed.
+Two conditions are
+\emphi{compatible} when they have a common extension. A set is
+\emphi{dense} if every condition can be strengthened into it and
+\emphi{open} if it contains all strengthenings of its members.
+
+A \emphi{generic filter} $G$ contains weaker conditions, contains a
+common extension for every pair of its members, and meets each dense
+set from $V$. Below $p\in G$ this works for sets dense below $p$ too,
+by adjoining the conditions incompatible with $p$.
+For instance, finite partial maps $\omega\to2$ ordered by extension
+add a \emphi{Cohen real}. The union is total since each position can
+be filled, and new since a fresh position can be made to disagree
+with any given old real.
+
+\topic{External foundations}
+We take the forcing and generic extension theorems of ZFC as given,
+in the framework of Jech \cite{jech}. A \emphi{name} $\dot X$ is a
+set of pairs of earlier names and conditions. Its value is
+\[
+ \dot X^G=\Set{\dot y^G}{(\dot y,p)\in\dot X,\ p\in G}.
+\]
+For instance, in the finite-map example the set of positions
+carrying ones has a name containing the pair $(\check n,p)$
+whenever $p(n)=1$. Here $\check n$ is the canonical name for $n$,
+obtained recursively from the names of its elements paired with $1$.
+Evaluation retains $n$ exactly when the generic real has a one there.
+
+The universe $V[G]$ of such values satisfies ZFC, contains $V$ and
+has the same ordinals. We suppress canonical names for old objects.
+For each formula the relation $p\Vdash\varphi$ is definable in $V$
+and asserts truth in every generic extension through $p$. It persists
+under strengthening. Conversely every truth about named objects in
+the extension is forced by a member of $G$. A forced existential
+assertion has a witness name. We also use names defined by cases.
+For example, to use one name when $p\in G$ and another otherwise,
+restrict the pairs of the first name to common strengthenings of
+their conditions with $p$. In the second name use strengthenings
+incompatible with $p$. Unite these sets of pairs. This works since
+the generic meets the dense set of conditions extending $p$ or
+incompatible with $p$, and is directed. Statements about consistency are relative
+to a starting model with the indicated hypotheses.
+
+\topic{Two moves}
+First, below any condition forcing membership in a fixed ground set,
+decisions of the exact value are dense. Otherwise a generic through a
+countercondition would realize a value without a condition deciding it.
+The same reasoning works for ordinal names. Second, to force success
+on a stationary set it suffices, below every condition naming a club,
+to force a single hit by further extension. A condition naming a
+disjoint club would contradict that move.
+
+\topic{Products and iterations}
+In $P\times Q$ extend both entries. In $P*\dot Q$ the second entry
+is a name for a condition in an order evaluated after $P$.
+A pair $(p,\dot q)$ must satisfy $p\Vdash\dot q\in\dot Q$, where
+$\dot Q$ also denotes the name for the underlying set. We require
+\[
+ (p',\dot q')\le(p,\dot q)
+ \quad\Longleftrightarrow\quad
+ p'\le p\text{ and } p'\Vdash\dot q'\le\dot q.
+\]
+To keep the iteration a set, use a fixed set of second names containing
+all the names paired with conditions in $\dot Q$. This suffices because
+any name forced to be a member can, after strengthening, be identified
+with one of these names by evaluation and the truth lemma.
+
+We may enlarge the set of names in advance. For subsets of a fixed
+ground set $X$, including graphs, allow every relation on $X\times P$,
+using canonical names for the elements of $X$. If $p$ forces that
+$\dot Y\subseteq X$, the pairs $(\check x,r)$ with $x\in X$, $r\le p$
+and $r\Vdash x\in\dot Y$ represent $\dot Y$ below $p$ by the truth
+lemma and directedness. This representation keeps $p$ fixed.
+
+We use the iteration theorem that generics
+amount to first taking a $P$-generic and then a $\dot Q$-generic over
+the resulting model. For a fixed ground order $Q$ the pairs with a
+decided second entry are dense, giving the product. Passing to a dense
+suborder leaves the extension unchanged. A generic restricts to such
+a suborder cofinally below its members by density below each member,
+and is recovered by upward closure. Conversely each dense open set
+restricts to a dense set in the suborder.
+
+\subsection{Preserving sizes and short sequences}
+\begin{definition}\deflab{cc}
+An \emphi{antichain} consists of mutually incompatible conditions.
+The $\tau$-\emphi{chain condition} means every antichain has size
+$<\tau$. For $\tau=\omega_1$ this is the countable chain condition
+(ccc). A forcing is $<\tau$-\emphi{closed} if every decreasing chain
+of length less than $\tau$ has a common extension.
+In particular, \emphi{countably closed} means $<\omega_1$-closed.
+\end{definition}
+
+\begin{lemma}\lemlab{names}
+For regular infinite $\tau$, the $\tau$-chain condition preserves
+cardinals and cofinalities at least $\tau$. Closure under chains of
+length $<\tau$ prevents new sequences of ordinals of length $<\tau$.
+\end{lemma}
+\begin{proof}
+For each ordinal decision below $p$, well-order the deciding conditions
+and retain a condition exactly when it is incompatible with all those
+retained earlier. The resulting antichain is maximal below $p$ by
+density of decisions. Its extensions are dense there, so its $<\tau$
+answers cover all possibilities.
+
+For a proposed surjection $\nu\to\gamma$ onto an old cardinal
+$\gamma\ge\tau$ with $\nu<\gamma$, unite the answer sets for the
+$\nu$ positions. The union has size below $\gamma$ by regularity
+for $\gamma=\tau$, and by \lemref{count} for $\gamma>\tau$.
+For a proposed shorter cofinal map use the same calculation with
+$\gamma$ the old cofinality of the target. Fewer than $\gamma$ answers
+cannot be cofinal, and old cofinal maps remain available.
+For the closure assertion strengthen successively to decide the terms,
+taking common extensions at limits including the end. Conditions
+deciding the entire sequence are dense.
+\end{proof}
+
+Consequently ccc preserves all infinite cardinals and cofinalities.
+Absence of new sequences of length $<\tau$ preserves cardinals and
+cofinalities through $\tau$, since any collapse or drop would supply
+a new shorter map. For subsets of an ordinal, keep for each possible
+member just the conditions on a deciding antichain that force membership.
+The resulting \emphi{nice name} is a relation on positions and
+conditions. We may use a dense presentation when counting such names.
+
+\begin{lemma}\lemlab{ccclub}
+For regular uncountable $\lambda$, both the $\lambda$-chain condition
+and $<\lambda$-closure separately preserve stationary subsets of $\lambda$.
+In the first case every new club contains a ground club.
+\end{lemma}
+\begin{proof}
+Below a condition naming a club, take names for points above each
+$i<\lambda$. In the first case choose strict bounds on all possible
+values at each $i$ as in \lemref{names}. The ground club of limits
+closed under the bounds is forced into the club by closure.
+In the second case successively decide the points in a decreasing
+sequence of conditions, taking lower bounds at limits $<\lambda$.
+Meet the old stationary set at a limit $\delta$ closed under the
+chosen values. The lower bound at $\delta$ forces the hit, since
+the values chosen before $\delta$ are cofinal there.
+\end{proof}
+
+\subsection{A common chain-condition argument}
+For a condition with many coordinates, its \emphi{support} records
+where it gives information. For instance, for a finite partial map
+the support can be its domain. Outside that domain it makes no
+demands. A restriction below $\gamma$ keeps the data on coordinates
+less than $\gamma$. The next argument only needs a bound on the
+number of restrictions and a rule for merging two conditions.
+
+\begin{lemma}\lemlab{merge}
+Let $\sigma$ be regular uncountable and $\zeta<\sigma$ infinite
+regular. Suppose conditions in a dense order have supports in $\sigma$
+of size $<\zeta$. For each $\gamma<\sigma$ there are $<\sigma$
+possible restrictions below $\gamma$. Assume two conditions with the
+same restriction below $\gamma$ and disjoint supports above or at
+$\gamma$ are compatible. Then the forcing has the $\sigma$-chain
+condition.
+\end{lemma}
+\begin{proof}
+Strengthen a putative antichain to the dense order and list $\sigma$
+members as $p_i$, with supports $U_i$. Close $j$ under the function
+sending $i$ to a strict bound for $U_i$. Then $U_i\subseteq j$ whenever
+$i<j$. At such $j$ of cofinality $\zeta$ the set $U_j\cap j$ has
+a strict bound below $j$. By \lemref{press} fix a common bound
+$\gamma$ on stationarily many indices. This gives $\sigma$ indices
+by regularity, so two of them $i<j$ have the same restriction below
+$\gamma$. Now $U_i\cap U_j\subseteq U_j\cap j\subseteq\gamma$.
+The assumed compatibility contradicts the antichain.
+\end{proof}
+
+\subsection{Concentrating the filter above weak reflection}
+We use one further external theorem here. In the form of Shelah
+\cite{186} given by Rinot \cite{rinot}, suppose $\chi$ is strong
+limit singular, $\lambda=\chi^+=2^\chi$, and
+$T\subseteq\slice\lambda{\cf\chi}$ is stationary and reflects at no ordinal below $\lambda$.
+There is a $\lambda^+$-chain-condition forcing which adds no ordinal
+sequences of length $<\lambda$, keeps $T$ stationary and forces
+$\neg\Dia_T$. These are all the properties needed.
+
+\begin{theorem}\thmlab{filtercounter}
+Suppose there are regular $\omega<\kappa<\mu$ with
+$\neg\SNR(\mu,\kappa)$. There is a forcing extension in which
+$\lambda=\chi^+=2^\chi$, $\kappa=\cf\chi<\chi$, and for
+$S=\slice\lambda\kappa$ some $\lambda$-complete filter $D$
+extending $\Cl_\lambda$ satisfies
+\[
+         S\in D,\qquad \neg\Dia_D,\qquad
+         \neg\SNR(\lambda,S,\kappa).
+\]
+\end{theorem}
+\begin{proof}
+By \secref{reflection} a full witness high up would restrict to one at $\mu$.
+We therefore preserve all short sequences at $\mu$.
+
+\stage{First fix the arithmetic}
+Take $\chi_0=\mu^+$, put $\chi_{i+1}=2^{\chi_i}$ and take suprema
+at limits up to $\kappa$. Then $\chi=\chi_\kappa$ has cofinality
+$\kappa$ by \lemref{cofinal}, and $2^\nu<\chi$ follows by taking
+$i<\kappa$ with $\nu<\chi_i$. Put $\lambda=\chi^+$.
+To arrange the desired equality, if necessary force with partial
+maps $\lambda\to\Pow(\chi)^V$ of size $<\lambda$ ordered by extension.
+Any given argument can be filled and any desired value can be placed
+at a fresh argument. This gives a total surjection. Unions give
+$<\lambda$-closure, so \lemref{names} preserves all subsets of $\chi$
+and cardinals through $\lambda$. Cantor's inequality now gives equality.
+
+\stage{Plant a stationary set without reflection}
+Use binary strings of successor length below $\lambda$, ordered by
+extension. Put ones only in $S$. At each ordinal of uncountable
+cofinality through the length require a club below it missing all
+ones. Padding with zeros works since at newly tested limits the old
+ones are bounded. There are at most $\lambda\cdot 2^\chi=\lambda$
+conditions, hence the $\lambda^+$-chain condition holds.
+
+To decide a sequence of length $<\lambda$ keep a zero at the last
+position of each constructed string. Start by appending a zero.
+At successors decide the next entry and append a fresh zero. At a
+limit, including a limit end, take the union and place a zero exactly
+at its length. Mark only the terminal zero chosen at each step. The markers $z_i$
+increase strictly. At a limit step $j$ the new marker is
+\[
+ z_j=\sup_{i<j}(z_i+1)=\sup_{i<j}z_i<\lambda.
+\]
+Thus the markers form a continuous sequence. If $z_j$ has uncountable
+cofinality, the earlier markers form a club there by \lemref{transfer}.
+Every lower limit was tested earlier.
+This proves validity at every step and yields a decision of the
+entire sequence.
+
+The set $T$ of generic ones cannot reflect below $\lambda$.
+The lengths are unbounded, earlier clubs remain clubs and cofinalities
+are preserved.
+To see stationarity, run the same recursion for $\kappa$ steps,
+each successor forcing a point of a given club name above the old
+length and placing the new zero still higher. At the final step only,
+put a one at the union length. This position has cofinality $\kappa$,
+is forced into the club by closure, and still has the earlier zero
+markers as a disjoint club below it. This proves the required hit.
+
+\topic{Concentrate the filter}
+The two preliminary steps preserved cardinals through $\lambda$
+and added no subsets of $\chi$ or of smaller ordinals. Thus $\chi$
+is still strong limit and the equality arranged in the first step
+still holds. Apply the external theorem to $T$. Its forcing
+preserves these facts as well. In the final model $D=\Cl_\lambda+T$ is
+$\lambda$-complete, $S\in D$, and $\Dia_D$ is just $\Dia_T$.
+No step added a function $\mu\to\kappa$ or a club in any ordinal
+at most $\mu$. Thus weak reflection at $\mu$ survives and excludes
+a full witness at $\lambda$. This refutes the unrestricted upgrade
+of \thmref{rank} relative to the starting assumption.
+\end{proof}

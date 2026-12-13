@@ -1,0 +1,724 @@
+\section{Uniformization at \texorpdfstring{$\omega_2$}{omega 2}}\seclab{uniform}
+
+\begin{overview}
+We build a ladder system on $\slice{\omega_2}{\omega_1}$ with the
+uniformization property, by an iteration of length $\omega_3$: one
+coordinate adds the ladders, and each later coordinate adds a uniformizer
+for one coloring, by approximations of length $<\omega_2$. The difficulty
+appears when we take a union of $\omega_1$ increasingly long
+approximations. Its length $\delta$ has cofinality $\omega_1$, and the
+union must already agree with the coloring on a tail of the ladder
+$A_\delta$. We may choose the ladder $A_\delta$ ourselves, but the
+colors on it are names that depend on the generic objects of all earlier
+coordinates, so we do not know them while we build the approximations.
+We use a diamond sequence on $\omega_1$ to \emph{guess} the colors at
+each step, record the guesses, and at the end keep, at each coordinate,
+only the approximations whose guesses turned out to be right. Diamond
+guarantees that there are unboundedly many of them. Deciding the colors
+requires a second layer of the same construction, and an induction that
+descends along the coordinates shows that $\omega$ layers suffice.
+\end{overview}
+
+The result is due to Shelah; Steinhorn and King \cite{sk} present his
+proof for the full slice, and Shelah \cite[entry C3]{abstracts} describes
+the iteration. The distinction from uniformizing \emph{every} ladder system on a
+stationary part of the slice with stationary remainder is important
+\cite{587,rinot}. The proof below is a self-contained version for a
+single ladder system on the whole slice, keeping track of the size of
+the forcing.
+
+\begin{theorem}\thmlab{uniform}
+Assume $2^{\aleph_0}=\aleph_1$, $2^{\aleph_1}=\aleph_2$ and
+$2^{\aleph_2}=\aleph_3$. There is a forcing notion with a countably closed
+dense subset of size $\aleph_3$ which preserves all cardinals and
+cofinalities and the three equalities, and which adds a ladder system on
+$\slice{\omega_2}{\omega_1}$ with the uniformization property for
+$\omega_1$ colors (\defref{ladder}).
+\end{theorem}
+
+The forcing is a two-step iteration: first we add a diamond sequence on
+$\omega_1$ (\secref{udiamond}), then we perform the main iteration
+(\secref{uiteration}--\secref{ubook}). The hypothesis
+$2^{\aleph_0}=\aleph_1$ is used only in the first step; it cannot be
+avoided there, since $\Dia_{\omega_1}$ implies $2^{\aleph_0}=\aleph_1$
+(\lemref{graph}). The hypothesis $2^{\aleph_1}=\aleph_2$ gives
+$\aleph_2^{\aleph_1}=\aleph_2$, which bounds the number of
+approximations, and $2^{\aleph_2}=\aleph_3$ gives
+$\aleph_3^{\aleph_2}=\aleph_3$, which bounds the number of names that
+have to be handled.
+
+\subsection{Preparing diamond on \texorpdfstring{$\omega_1$}{omega 1}}\seclab{udiamond}
+\begin{lemma}\lemlab{diaforce}
+Assume $2^{\aleph_0}=\aleph_1$. Let $\mathbb D$ be the set of sequences
+$\seq{Y_i:i<\gamma}$ with $\gamma<\omega_1$ and $Y_i\subseteq i$, ordered
+by end-extension. Then $\mathbb D$ is countably closed, has size $\aleph_1$
+and the $\aleph_2$-c.c., preserves all cardinals and cofinalities and the
+values of $2^{\aleph_0},2^{\aleph_1},2^{\aleph_2}$, and the union of the
+generic is a $\Dia_{\omega_1}$-sequence.
+\end{lemma}
+\begin{proof}
+The union of a countable chain of conditions is a condition, so $\mathbb
+D$ is countably closed. For each $\gamma<\omega_1$ there are at most
+$(2^{\aleph_0})^{\aleph_0}=\aleph_1$ conditions of length $\gamma$, so
+$\cardin{\mathbb D}=\aleph_1$, and antichains have size $\le\aleph_1$. By
+\lemref{preserve}, $\mathbb D$ adds no countable sequences of ordinals and
+preserves all cardinals and cofinalities. No reals are added, so
+$2^{\aleph_0}=\aleph_1$ still holds. By \lemref{nice} (with
+$\pi=\aleph_1$ and $\tau=\aleph_2$, so
+$\pi^{<\tau}=\aleph_1^{\aleph_1}=2^{\aleph_1}$) we get
+$2^{\aleph_1}\le(2^{\aleph_1})^{\aleph_1}=2^{\aleph_1}$ and
+$2^{\aleph_2}\le(2^{\aleph_1})^{\aleph_2}=2^{\aleph_2}$ in the extension
+(computing the right-hand sides in the ground model); the reverse
+inequalities are trivial.
+
+Let $\dot X$ be a name for a subset of $\omega_1$, $\dot C$ a name for a
+club, and $p_0\in\mathbb D$. Recursively choose $p_{n+1}\le p_n$ and
+ordinals $y_n$ such that $\lh(p_n)<y_n<\lh(p_{n+1})$, $p_{n+1}\forces
+\check y_n\in\dot C$, and $p_{n+1}$ decides $\dot X\cap\lh(p_n)$ (a
+countable set, hence in the ground model, so \lemref{decide} applies). Let
+$i=\sup_n\lh(p_n)=\sup_ny_n$ and $p_\omega=\bigcup_np_n$, of length $i$.
+Then $p_\omega$ forces $i\in\dot C$ and decides $\dot X\cap i$ to be some
+$X_i$. The condition $p_\omega\concat\seq{X_i}$ forces $Y_i=\dot X\cap i$
+and $i\in\dot C$. So the set of $i$ with $Y_i=X\cap i$ is stationary for
+every $X$ in the extension.
+\end{proof}
+
+From now on we work in the extension $V_1$ by $\mathbb D$. In $V_1$ we
+have a $\Dia_{\omega_1}$-sequence $\seq{Y_i:i<\omega_1}$, and
+$2^{\aleph_0}=\aleph_1$, $2^{\aleph_1}=\aleph_2$, $2^{\aleph_2}=\aleph_3$.
+In particular
+\[
+ \aleph_2^{\aleph_1}=(2^{\aleph_1})^{\aleph_1}=\aleph_2
+ \qquad\text{and}\qquad
+ \aleph_3^{\aleph_2}=(2^{\aleph_2})^{\aleph_2}=\aleph_3 .
+\]
+Let $S=\slice{\omega_2}{\omega_1}$, computed in $V_1$. We call sets and
+functions in $V_1$ \emph{ground} objects.
+
+\subsection{The iteration}\seclab{uiteration}
+\begin{definition}\deflab{iteration}
+\emph{Coordinate $0$.} Let $\QQ_0$ be the set of \emph{ladder segments}:
+functions $a$ with domain $S\cap\gamma$ for some $\gamma<\omega_2$ (the
+\emph{length} $\lh(a)=\gamma$) such that each $a(\beta)$ is a cofinal
+subset of $\beta$ of order type $\omega_1$; ordered by extension. We
+regard the length $\gamma$ as part of the condition (formally $\QQ_0$
+consists of pairs $(\gamma,a)$, and extension requires the length not to
+decrease), since $S\cap\gamma$ does not determine $\gamma$.
+
+\emph{Coordinate $\xi>0$.} Suppose $\PP_\xi$ has been defined and that
+$\bar c^\xi=\seq{c^\xi_\beta:\beta\in S}$ is a $\PP_\xi$-name for a
+coloring, $c^\xi_\beta:A_\beta\to\omega_1$, of the ladder system
+$\seq{A_\beta:\beta\in S}$ added at coordinate $0$. Let $\dot\QQ_\xi$ be a
+$\PP_\xi$-name for the set of \emph{strings} $w:\gamma\to\omega_1$ with
+$\gamma<\omega_2$ such that
+\begin{equation}\eqlab{validstring}
+ \text{for every }\beta\in S\text{ with }\beta\le\gamma,\quad
+ w(x)=c^\xi_\beta(x)\text{ for all but boundedly many }x\in A_\beta,
+\end{equation}
+ordered by extension. (Note the case $\beta=\gamma$: a string whose length
+is a point of $S$ must already uniformize the ladder at that point.)
+
+\emph{The iteration.} A condition of $\PP_\alpha$ ($\alpha\le\omega_3$) is
+a function $p$ whose domain, the \emph{support} $\supp p$, is a subset of
+$\alpha$ of size at most $\aleph_1$, such that $p(0)\in\QQ_0$ if
+$0\in\supp p$, and for $\xi\in\supp p\setminus\{0\}$, $p(\xi)$ is a
+$\PP_\xi$-name with $p\rest\xi\forces p(\xi)\in\dot\QQ_\xi$, where
+$p\rest\xi$ is the restriction of $p$ to $\supp p\cap\xi$. Coordinates
+outside the support are read as the weakest condition (the empty ladder
+segment or the empty string). We set $q\le p$ iff $\supp q\supseteq\supp
+p$, $q(0)$ extends $p(0)$, and $q\rest\xi\forces q(\xi)\le p(\xi)$ for every
+$\xi\in\supp p\setminus\{0\}$.
+\end{definition}
+
+This is a standard iteration with supports of size $\le\aleph_1$ (see
+\cite[Ch.~16]{jech}); $\PP_0$ is trivial and $\PP_1\cong\QQ_0$. The
+names $\bar c^\xi$ will be chosen in \secref{ubook} by a bookkeeping
+argument; until then they are arbitrary, and everything we prove holds for
+every choice. We tacitly restrict the names $p(\xi)$ to a fixed set of
+names large enough to name every element of $\dot\QQ_\xi$, so that
+$\PP_\alpha$ is a set.
+
+\begin{lemma}[restriction and lifting]\lemlab{restrict}
+Let $\beta\le\alpha\le\omega_3$.
+\begin{enumerate}[label=(\alph*)]
+\item If $p\in\PP_\alpha$ then $p\rest\beta\in\PP_\beta$; if $q\le p$ then
+ $q\rest\beta\le p\rest\beta$.
+\item If $r\in\PP_\beta$ and $r\le p\rest\beta$, then
+ $r\cup p\rest[\beta,\alpha)\in\PP_\alpha$ and it extends $p$. Hence
+ $p\mapsto p\rest\beta$ is a projection (\defref{projection}).
+\item If $G$ is $\PP_\alpha$-generic, then
+ $G_\beta=\Set{p\rest\beta}{p\in G}$ is $\PP_\beta$-generic, and a
+ $\PP_\beta$-name has the same value under $G$ and under $G_\beta$.
+\item If $p\forces_{\PP_\alpha}\varphi$, where $\varphi$ mentions only
+ $\PP_\beta$-names, then $p\rest\beta\forces_{\PP_\beta}\varphi$.
+\item If $\xi<\alpha$ is a positive coordinate, $p\in\PP_\alpha$, and
+ $\dot{\mathcal E}$ is a $\PP_\xi$-name for a dense subset of $\dot\QQ_\xi$,
+ then there is $p'\le p$ with $p'\rest\xi=p\rest\xi$ and
+ $p'\rest\xi\forces p'(\xi)\in\dot{\mathcal E}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) and (b) follow by induction on the coordinates, since the
+requirements on a coordinate $\xi$ only involve the restriction to $\xi$:
+in (b), the restriction of $r\cup p\rest[\beta,\alpha)$ to any
+$\xi\ge\beta$ extends $p\rest\xi$, so it still forces $p(\xi)\in\dot\QQ_\xi$.
+(c) is \lemref{projection}(a) together with the definition of the value of
+a name (conditions with support in $\beta$ lie in $G$ iff they lie in
+$G_\beta$: if $s\ge p\rest\beta$ with $p\in G$, then $s$, read as a
+condition of $\PP_\alpha$, is weaker than $p$ and so lies in $G$). (d) Otherwise some $r\le p\rest\beta$ forces $\neg\varphi$
+over $\PP_\beta$. By (b), $r'=r\cup p\rest[\beta,\alpha)\le p$. For a
+$\PP_\alpha$-generic $G\ni r'$, $G_\beta\ni r$, so $\neg\varphi$ holds in
+$V_1[G_\beta]$, and by (c) also in $V_1[G]$, contradicting $p\forces\varphi$.
+(e) By fullness (\factref{forcing}(d)) there is a $\PP_\xi$-name
+$\dot w$ with $p\rest\xi\forces$ ``$\dot w\in\dot{\mathcal E}$ and $\dot w\le
+p(\xi)$''; replace $p(\xi)$ by $\dot w$.
+\end{proof}
+
+By (c) and (e), if $G$ is $\PP_\alpha$-generic then for each positive
+$\xi<\alpha$ the set $\Set{p(\xi)^{G_\xi}}{p\in G}$ is a generic filter on
+$\QQ_\xi=\dot\QQ_\xi^{G_\xi}$ over $V_1[G_\xi]$.
+
+\subsection{The local extension rule and closure}\seclab{ulocal}
+\begin{lemma}[local extension rule]\lemlab{localext}
+Let $\xi>0$ and suppose that $\PP_\xi$ adds no new countable sequences of
+ordinals. Work in $V_1[G_\xi]$. Let $w\in\QQ_\xi$ have length $\gamma$, let
+$\gamma<\gamma'<\omega_2$, and let $e$ be a countable partial function from
+$[\gamma,\gamma')$ to $\omega_1$ (the \emph{prescriptions}). Then there is
+$w'\in\QQ_\xi$ of length $\gamma'$ that extends both $w$ and $e$.
+\end{lemma}
+\begin{proof}
+Every $\beta\in S$ still has cofinality $\omega_1$, because a countable
+cofinal subset of $\beta$ would be a new countable sequence. Hence every
+countable subset of such a $\beta$ is bounded in $\beta$.
+
+The ladders that $w$ does not yet have to handle are those with
+$\gamma<\beta\le\gamma'$. Since $\cardin{\gamma'}\le\aleph_1$, we can list
+them as $\seq{\beta_\nu:\nu<\theta}$ with $\theta\le\omega_1$, so that each
+$\beta_\nu$ has only countably many predecessors in the list. For
+$\beta\ne\beta'$ in $S$, say $\beta<\beta'$, the set $A_\beta\cap A_{\beta'}$
+is countable: it lies in $A_{\beta'}\cap\beta$, a proper initial segment
+of the order type $\omega_1$ set $A_{\beta'}$. For each $\nu$ the set
+\[
+ B_\nu=(A_{\beta_\nu}\cap\dom e)\ \cup
+ \bigcup_{\nu'<\nu}(A_{\beta_\nu}\cap A_{\beta_{\nu'}})
+\]
+is a countable subset of $\beta_\nu$, hence bounded in $\beta_\nu$; as also
+$\gamma<\beta_\nu$, there is $b_\nu$ with $\gamma\le b_\nu<\beta_\nu$ and
+$B_\nu\subseteq b_\nu$. The \emph{tails}
+$A_{\beta_\nu}\setminus(b_\nu+1)$ are pairwise disjoint (a later tail avoids
+all earlier ladders), avoid $\gamma$, and avoid $\dom e$. Let $w'$ agree with
+$w$ below $\gamma$, with $e$ on $\dom e$, with $c^\xi_{\beta_\nu}$ on the
+$\nu$-th tail, and be $0$ elsewhere below $\gamma'$; see \figref{ladders}.
+Then $w'$ satisfies \eqrefx{validstring}: ladders at $\beta\le\gamma$ are
+handled by $w$, and the others by their tails.
+\end{proof}
+
+\diagram[.84]{ladders}{The local extension rule. Hollow points of each new
+ladder $A_{\beta_n}$ are discarded (below $\gamma$, or on an earlier
+ladder of the list; dotted lines join common points); on the remaining
+pairwise disjoint tails (filled) the new string copies the coloring.}
+
+\begin{lemma}[countable closure]\lemlab{uclosure}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\QQ_0$ is $<\omega_2$-closed.
+\item Let $\xi>0$. If $\PP_\xi$ adds no new countable sequences of
+ ordinals, then $\PP_\xi$ forces that $\dot\QQ_\xi$ is countably closed:
+ the union of a decreasing sequence of strings of countable length
+ $\theta<\omega_1$ (that is, a chain of $\theta$ strings) is a string in
+ $\QQ_\xi$.
+\item If $\PP_\xi$ adds no new countable sequences of ordinals for every
+ positive $\xi<\alpha$, then $\PP_\alpha$ is countably closed. More
+ precisely, if $\seq{p_n:n<\theta}$, $\theta<\omega_1$, is decreasing, then
+ the condition $p^*$ with $\supp p^*=\bigcup_n\supp p_n$, $p^*(0)=\bigcup_n
+ p_n(0)$, and $p^*(\xi)$ a name for $\bigcup_np_n(\xi)$ (over the $n$ with
+ $\xi\in\supp p_n$) is a lower bound.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) A union of fewer than $\aleph_2$ ladder segments in a chain is a
+ladder segment: its domain is $S\cap\gamma$ for the supremum $\gamma$ of the
+lengths, and no ladder is required at $\gamma$ itself.
+
+(b) Let $w$ be the union of a countable chain in $\QQ_\xi$, of length
+$\gamma$. If $\gamma$ is attained by a member of the chain there is
+nothing to prove. Otherwise $\gamma$ has countable cofinality in
+$V_1[G_\xi]$, and therefore also in $V_1$ (no new countable sequences), so
+$\gamma\notin S$. Every $\beta\in S$ with $\beta\le\gamma$ thus satisfies
+$\beta<\gamma$, so $\beta$ is at most the length of some member of the
+chain, which handles $A_\beta$.
+
+(c) The support of $p^*$ has size $\le\aleph_1$. By induction on $\xi$ we
+show that $p^*\rest\xi$ is a condition below every $p_n\rest\xi$. At
+limits this is immediate from the coordinatewise definitions. At a positive
+coordinate $\xi$, the condition $p^*\rest\xi$ extends every
+$p_{n'}\rest\xi$, which forces $p_{n'}(\xi)\le p_n(\xi)$ for $n<n'$; so
+$p^*\rest\xi$ forces that the strings $p_n(\xi)$ form a decreasing sequence
+in $\dot\QQ_\xi$, whose union is a condition by (b). Coordinate $0$ is (a).
+\end{proof}
+
+\subsection{The induction}\seclab{uinduction}
+Call a condition $t\in\PP_\alpha$ \emph{determined} if for every positive
+$\xi\in\supp t$ the name $t(\xi)$ is the canonical name $\check w$ of a
+ground string $w$. Let $\mathfrak D_\alpha$ be the set of determined
+conditions in $\PP_\alpha$.
+
+\begin{proposition}\proplab{uinduction}
+For every $\alpha\le\omega_3$:
+\begin{enumerate}[label=(\Alph*)]
+\item $\PP_\alpha$ adds no new sequences of ordinals of length $\omega_1$
+ (hence none of length $\le\omega_1$);
+\item $\mathfrak D_\alpha$ is dense in $\PP_\alpha$, and
+ $\cardin{\mathfrak D_\alpha}\le\aleph_2$ if $\alpha<\omega_3$, while
+ $\cardin{\mathfrak D_{\omega_3}}\le\aleph_3$.
+\end{enumerate}
+\end{proposition}
+
+The proof occupies \secref{uround}--\secref{ucount}. We fix
+$\alpha$ and assume (A) and (B) for all $\alpha'<\alpha$ (for $\alpha=0$
+there is nothing to prove). By (A) for the positive $\xi<\alpha$ and
+\lemref{preserve}(d), each $\PP_\xi$ preserves $\omega_1$, $\omega_2$ and
+all cofinalities $\le\omega_2$; in particular \lemref{localext} and
+\lemref{uclosure}(b) apply at every positive $\xi<\alpha$, and $\PP_\alpha$
+is countably closed by \lemref{uclosure}(c). Also every string in
+$V_1[G_\xi]$, being a set of $\le\aleph_1$ ordered pairs of ordinals, is a
+ground string.
+
+\subsection{One round}\seclab{uround}
+The basic step builds, from a condition $p$ and $\aleph_1$ names, a
+stronger condition $q$ that decides the names ``once enough colors are
+known''.
+
+\begin{lemma}[one round]\lemlab{round}
+Let $p\in\PP_\alpha$ and let $\seq{\dot y_k:k<\omega_1}$ be
+$\PP_\alpha$-names for ordinals. There are $q\le p$, a set
+$F\subseteq\alpha\setminus\{0\}$ of size $\le\aleph_1$ with
+$\supp q\subseteq\{0\}\cup F$, and an ordinal $\delta\in S$ such that $q(0)$
+has length $\delta+1$, so that $q(0)$ determines the ladder
+$A_\delta=\Set{x_k}{k<\omega_1}$ (listed increasingly), with the
+following properties. For $\eta\in F$, the \emph{row}
+$\eta$ consists of the $\PP_\eta$-names $c^\eta_\delta(x_k)$, $k<\omega_1$.
+\begin{enumerate}[label=(\roman*)]
+\item (Deciding the input.) Let $\gamma\le\alpha$ and $t\le q$. If $t\rest\gamma$
+ decides every entry of every row $\eta\in F\cap\gamma$, then $t\rest\gamma$ decides every
+ $\dot y_k$ that is a $\PP_\gamma$-name.
+\item (Deciding $q$.) Let $\xi\in F$ and $t\le q$. If $t\rest\xi$ decides
+ every entry of every row $\eta\in F\cap(\xi+1)$, then $t\rest\xi$ decides $q(\xi)$ as a
+ ground string.
+\end{enumerate}
+\end{lemma}
+
+The rest of this subsection proves \lemref{round}. We construct, by
+recursion on $i<\omega_1$, countable sets $F_i$, guesses $m_i$, conditions
+$r_i\le p$, and ordinals $x_i<\omega_2$.
+
+\topic{Active coordinates}
+Fix an enumeration of $\supp p\setminus\{0\}$ in order type $\le\omega_1$,
+and, once $r_j$ is built, an enumeration of $\supp r_j\setminus\{0\}$ in
+order type $\le\omega_1$. Let $F_i$ consist of the first $i$ entries of
+the enumeration for $p$ and of the first $i$ entries of the enumerations
+for each $r_j$, $j<i$ (all entries if there are fewer). The coordinates in
+$F_i$ are \emph{active} at step $i$. Thus $F_i$ is countable, it depends
+only on $p$ and on the $r_j$ with $j<i$, $F_i\subseteq F_{i'}$ for $i<i'$,
+$F_0=\varnothing$, and $F_i=\bigcup_{j<i}F_j$ for limit $i$ (an entry with
+indices below $i$ appears already at a step below $i$). Every coordinate of
+$\supp p$ or of some $\supp r_j$ other than $0$ eventually becomes active
+and stays active. Let $F=\bigcup_{i<\omega_1}F_i$.
+
+Fix a bijection $\pr^{(3)}:\omega_1^3\to\omega_1$ and a bijection
+$\pr:\omega_1\times\omega_1\to\omega_1$. When a coordinate $\eta$ first
+becomes active, i.e.\ $\eta\in F_{i+1}\setminus F_i$, give it the
+\emph{label} $\operatorname{lab}(\eta)=\pr(i,n)$, where $n$ is its position
+in a fixed enumeration of the countable set $F_{i+1}\setminus F_i$. Labels
+are distinct, and the labels of $F_i$ are bounded below $\omega_1$.
+
+\topic{Guessed matrices}
+At step $i$ decode $Y_i$ into a \emph{guessed matrix}
+$m_i:F_i\times i\to\omega_1$: let $m_i(\eta,k)$ be the unique $v$ with
+$\pr^{(3)}(\operatorname{lab}(\eta),k,v)\in Y_i$ if there is exactly one, and $0$
+otherwise. Note that $m_i$ depends only on $Y_i$ and $F_i$, so it is
+available at step $i$ before $r_i$ is built. The idea is that $m_i(\eta,k)$
+guesses the color $c^\eta_\delta(x_k)$, before $\delta$ is known.
+
+\begin{claim}[guessing]\clmlab{guess}
+After the construction is complete: for every ground function
+$m:F\times\omega_1\to\omega_1$, the set $\Set{i<\omega_1}{m_i=m\rest(F_i\times i)}$
+is stationary in $\omega_1$.
+\end{claim}
+\begin{proof}
+Let $X=\Set{\pr^{(3)}(\operatorname{lab}(\eta),k,m(\eta,k))}{\eta\in F,\ k<\omega_1}$.
+Let $E$ be the club of limit ordinals $i<\omega_1$ closed under $\pr^{(3)}$, its
+inverse coordinates, the map $j\mapsto\sup\Set{\operatorname{lab}(\eta)+1}{\eta\in F_j}$,
+and the map $(\ell,k)\mapsto m(\eta,k)$ for the $\eta$ with label $\ell$
+(and $0$ if there is none). By $\Dia_{\omega_1}$ the set of $i\in E$ with
+$Y_i=X\cap i$ is stationary. For such $i$ and $(\eta,k)\in F_i\times i$:
+$\eta\in F_j$ for some $j<i$ (as $i$ is a limit), so
+$\operatorname{lab}(\eta)<i$, then $m(\eta,k)<i$ and
+$\pr^{(3)}(\operatorname{lab}(\eta),k,m(\eta,k))<i$, so this code lies in $Y_i$;
+and it is the only code in $Y_i$ with first two coordinates
+$(\operatorname{lab}(\eta),k)$ because $X$ is the code of a function. Thus
+$m_i(\eta,k)=m(\eta,k)$.
+\end{proof}
+
+\topic{Agreement}
+For $j<i$ and $\xi<\alpha$ say that \emph{$j$ agrees with $i$ through
+$\xi$} if $m_j(\eta,k)=m_i(\eta,k)$ for all $\eta\in F_j$ with
+$\eta\le\xi$ and all $k<j$. This is a ground fact. Agreement through $\xi$
+implies agreement through every $\eta\le\xi$; agreement through $0$ holds
+always, since $0\notin F$. If $j<j'<i$ both agree with $i$ through $\xi$,
+then $j$ agrees with $j'$ through $\xi$ (as $F_j\subseteq F_{j'}$ and
+$j<j'$).
+
+\topic{The requirements}
+At step $i$ we build $r_i\in\PP_\alpha$ and then choose $x_i$ so that:
+\begin{enumerate}[label=(R\arabic*)]
+\item $r_i\le p$, $r_i(0)$ extends $r_j(0)$ for all $j<i$, and for every
+ positive $\xi<\alpha$ and every $j<i$ that agrees with $i$ through $\xi$,
+ $r_i\rest\xi\forces r_i(\xi)\le r_j(\xi)$.
+\item $\lh(r_i(0))$ is strictly between every $x_k$ ($k<i$) and $x_i$.
+ For every $\xi\in F_i$, $r_i\rest\xi$ decides $r_i(\xi)$ to be a ground
+ string $w_{i,\xi}$ with $x_k<\lh(w_{i,\xi})<x_i$ for all $k<i$.
+\item For $\xi\in F_i$ and $k<i$: if some $j\le k$ with $\xi\in F_j$ agrees
+ with $i$ through $\xi$, then $w_{i,\xi}(x_k)=m_i(\xi,k)$.
+\item $r_i$ decides $\dot y_k$ for every $k<i$.
+\end{enumerate}
+The ordinals $x_i$ will be strictly increasing. Requirement (R3) writes the
+guessed colors into the strings, at the points $x_k$ that will become the
+ladder $A_\delta$.
+
+\begin{claim}[consistency of the prescriptions]\clmlab{consistent}
+Suppose $r_j,x_j$ satisfy (R1)--(R4) for all $j<i$. Let $\xi<\alpha$ be a
+positive coordinate and let
+$J$ be the set of $j<i$ that agree with $i$ through $\xi$. Let $r$ be a
+condition extending $r_j\rest\xi$ for all $j\in J$. Then $r$ forces that the
+strings $r_j(\xi)$, $j\in J$, together with $p(\xi)$, form a chain. If
+$k<i$ is such that some $j\le k$ in $J$ has $\xi\in F_j$, and $u$ is the
+union of this chain, then $r$ forces ``if $x_k\in\dom u$ then
+$u(x_k)=m_i(\xi,k)$''.
+\end{claim}
+\begin{proof}
+For $j<j'$ in $J$, $j$ agrees with $j'$ through $\xi$, so by (R1) at step
+$j'$, $r_{j'}\rest\xi$ forces $r_{j'}(\xi)\le r_j(\xi)$; and every $r_j(\xi)$
+extends $p(\xi)$ since $r_j\le p$. As $r$ extends all $r_j\rest\xi$, it
+forces all this.
+
+Fix $k$ and a witness $j\le k$ with $j\in J$ and $\xi\in F_j$. By (R2),
+$w_{j,\xi}$ has length $<x_j\le x_k$, and $p(\xi)\subseteq w_{j,\xi}$. Let
+$l\in J$; we show that if $x_k\in\dom r_l(\xi)$ then the value there is
+$m_i(\xi,k)$. There are four cases.
+\begin{itemize}
+\item $l<j$: then $l$ agrees with $j$ through $\xi$, so by (R1) at step
+ $j$, $r_l(\xi)\subseteq w_{j,\xi}$, whose length is $<x_k$. (This covers
+ steps $l$ at which $\xi$ was not yet active.)
+\item $l=j$: the length of $w_{j,\xi}$ is $<x_k$.
+\item $j<l\le k$: then $\xi\in F_j\subseteq F_l$, and by (R2) the length of
+ $w_{l,\xi}$ is $<x_l\le x_k$.
+\item $l>k$: then $\xi\in F_l$, $j\le k<l$, and $j$ agrees with $l$ through
+ $\xi$. So (R3) at step $l$ (with witness $j$) gives
+ $w_{l,\xi}(x_k)=m_l(\xi,k)$, which equals $m_i(\xi,k)$ because $l$ agrees
+ with $i$ through $\xi$, $\xi\in F_l$ and $k<l$.
+\end{itemize}
+So only the last case puts $x_k$ into the domain, with the right value.
+\end{proof}
+
+\begin{claim}[a step is possible]\clmlab{step}
+If $r_j,x_j$ ($j<i$) satisfy (R1)--(R4), then $r_i$ and $x_i$ can be chosen.
+\end{claim}
+\begin{proof}
+Let $\bar x=\sup_{k<i}(x_k+1)<\omega_2$. First define a condition $r'$ by
+recursion on the coordinates in $Z=\{0\}\cup\supp p\cup F_i\cup\bigcup_{j<i}\supp r_j$,
+a set of size $\le\aleph_1$.
+\begin{itemize}
+\item $r'(0)$ is the union of $p(0)$ and the chain $\seq{r_j(0):j<i}$
+ (a chain by (R1); its union is a segment by \lemref{uclosure}(a)),
+ extended to a length $\ge\bar x$ by adding arbitrary ladders at the points
+ of $S$ in the new interval.
+\item For positive $\xi\in Z$, suppose $r'\rest\xi$ is defined and extends
+ $r_j\rest\xi$ for every $j<i$ agreeing with $i$ through $\xi$. (This holds
+ by induction: such $j$ agree with $i$ through every $\eta<\xi$, and the
+ construction at $\eta$ below makes $r'(\eta)$ extend $r_j(\eta)$.) Let $u$
+ be the union from \clmref{consistent}, a string in $\dot\QQ_\xi$ by
+ \lemref{uclosure}(b). If $\xi\notin F_i$ let $r'(\xi)$ be (a name for)
+ $u$. If $\xi\in F_i$, let $r'(\xi)$ be a name for an extension of $u$ to
+ length $\max(\bar x,\lh(u)+1)$ that obeys the prescriptions $x_k\mapsto m_i(\xi,k)$
+ for the $k$ as in (R3) with $x_k\ge\lh(u)$ (\lemref{localext}).
+\end{itemize}
+By \clmref{consistent}, $r'$ satisfies (R1) and (R3) (with $w_{i,\xi}$ read as
+$r'(\xi)$), and the lengths at active coordinates and at $0$ are $\ge\bar x$.
+Both properties persist when $r'$ is strengthened.
+
+Next strengthen $r'$ to decide $\dot y_k$ for the countably many $k<i$,
+one after another, using \lemref{decide} and countable closure. Then make
+the active strings decided: in round $n<\omega$, for each of the countably
+many $\xi\in F_i$ in turn, strengthen the current condition $r^{(n)}$ below
+$\xi$ (and lift by \lemref{restrict}(b)) so that its restriction to $\xi$
+decides the string $r^{(n)}(\xi)$, say as $w^n_\xi$, which is a ground string by (A) for $\xi$;
+let $r^{(n+1)}$ be a lower bound of these countably many strengthenings. Let
+$r_i$ be the lower bound of the $r^{(n)}$ given by \lemref{uclosure}(c).
+For $\xi\in F_i$, $r_i\rest\xi$ forces $r^{(n)}(\xi)=w^n_\xi$ for every
+$n$, so it forces $r_i(\xi)=\bigcup_nw^n_\xi=:w_{i,\xi}$, a ground string.
+
+Finally choose $x_i<\omega_2$ above $\lh(r_i(0))$ and all $\lh(w_{i,\xi})$,
+$\xi\in F_i$ (countably many ordinals below the regular $\omega_2$).
+\end{proof}
+
+\topic{Installing the ladder}
+Let $\delta=\sup_{i<\omega_1}x_i$. The $x_i$ increase strictly, so
+$\cf\delta=\omega_1$ and $\delta\in S$. By (R1) the segments $r_i(0)$ form
+a chain, and by (R2) their lengths are cofinal in $\delta$. Let $q(0)$ be
+their union together with the new ladder
+\[
+ A_\delta=\Set{x_i}{i<\omega_1}
+\]
+at $\delta$, a ladder segment of length $\delta+1$. Write $x_k$ for the
+$k$-th element of $A_\delta$, as in the statement of \lemref{round}.
+
+\topic{The matched condition}
+We define $q(\xi)$ for $\xi\in F$, by recursion on $\xi$. Let $G_\xi$ be
+$\PP_\xi$-generic with $q\rest\xi\in G_\xi$. In $V_1[G_\xi]$ define the
+\emph{actual matrix up to $\xi$}:
+\[
+ \bar m^\xi(\eta,k)=c^\eta_\delta(x_k)\quad(\eta\in F,\ \eta\le\xi,\ k<\omega_1),
+ \qquad \bar m^\xi(\eta,k)=0\quad(\eta\in F,\ \eta>\xi).
+\]
+It is an $\aleph_1$-sequence of ordinals, so by (A) for $\xi$ it is a ground
+function. Say that $i$ \emph{matches through $\xi$} if $m_i(\eta,k)=\bar
+m^\xi(\eta,k)$ for all $\eta\in F_i$ with $\eta\le\xi$ and all $k<i$. By
+\clmref{guess}, unboundedly many $i$ match through $\xi$; for large $i$
+also $\xi\in F_i$. Since $\bar m^\xi$ and $\bar m^\eta$ agree on the rows
+$\le\eta$, matching through $\xi$ implies matching through every
+$\eta\le\xi$. Let
+\begin{equation}\eqlab{matched}
+ q(\xi)=\bigcup\Set{w_{i,\xi}}{\xi\in F_i\text{ and }i\text{ matches through }\xi}.
+\end{equation}
+(Formally $q(\xi)$ is a $\PP_\xi$-name for this set, defined as the empty
+string when $q\rest\xi\notin G_\xi$.) If $i$ and $i'>i$ both match through
+$\xi$, then $i$ agrees with $i'$ through $\xi$, since both equal the actual
+matrix on the relevant rectangle.
+
+\begin{claim}[membership]\clmlab{member}
+For every $\xi\le\alpha$: $q\rest\xi$ is a condition, $q\rest\xi\le
+p\rest\xi$, and whenever $t\le q\rest\xi$ forces that $i$ matches through
+$\eta$ for every $\eta\in F\cap\xi$, then $t\le r_i\rest\xi$. Consequently, if
+$q\rest\xi\in G_\xi$ and $i$ matches through every $\eta\in F\cap\xi$ in
+$V_1[G_\xi]$, then $r_i\rest\xi\in G_\xi$.
+\end{claim}
+\begin{proof}
+By induction on $\xi$. The consequence follows from the main statement and
+the truth lemma: some $t\in G_\xi$ below $q\rest\xi$ forces the matching,
+and $t\le r_i\rest\xi$ puts $r_i\rest\xi$ into the filter $G_\xi$.
+
+For the main statement at $\xi$ we check each coordinate $\eta<\xi$ in
+$\{0\}\cup F$; the other coordinates are trivial in $p$, in all $r_i$ and in
+$q$, since all positive support coordinates become active. Coordinate $0$:
+$q(0)$ extends $p(0)$ and every $r_i(0)$. Let $\eta\in F$, $\eta<\xi$. By
+\lemref{restrict}(d), $t\rest\eta$ forces that $i$ matches through every
+$\eta'\in F\cap\eta$ and through $\eta$ itself (these statements only mention
+$\PP_\eta$-names), so by the induction hypothesis $t\rest\eta\le r_i\rest\eta$.
+
+\emph{Validity of $q(\eta)$.} Let $G_\eta\ni q\rest\eta$ be generic and let
+$I$ be the set of $i'$ with $\eta\in F_{i'}$ that match through $\eta$; it
+is unbounded. For $i'\in I$, the induction hypothesis gives
+$r_{i'}\rest\eta\in G_\eta$, so $r_{i'}(\eta)$ is evaluated as $w_{i',\eta}$.
+For $i'<i''$ in $I$, $i'$ agrees with $i''$ through $\eta$, so (R1) gives
+$w_{i',\eta}\subseteq w_{i'',\eta}$. Thus \eqrefx{matched} is the union of a
+chain, a string of length $\delta$ by (R2), and it extends $p(\eta)$. It
+satisfies \eqrefx{validstring} at every $\beta\in S$ below $\delta$, which
+is below the length of some $w_{i',\eta}$. At $\beta=\delta$: let
+$j=\min I$; for $k\ge j$ choose $i'\in I$ with $i'>k$; then $j\le k$,
+$\eta\in F_j$, and $j$ agrees with $i'$ through $\eta$, so (R3) at step
+$i'$ gives $w_{i',\eta}(x_k)=m_{i'}(\eta,k)=c^\eta_\delta(x_k)$. So
+$q(\eta)$ equals $c^\eta_\delta$ on $A_\delta$ above $x_j$. Hence
+$q\rest\eta\forces q(\eta)\in\dot\QQ_\eta$ and $q(\eta)\le p(\eta)$.
+
+\emph{Extension of $r_i(\eta)$.} Let $G_\eta\ni t\rest\eta$ be generic; in
+$V_1[G_\eta]$, $i$ matches through $\eta$. If $\eta\in F_i$, then
+$w_{i,\eta}$ is one of the strings in \eqrefx{matched}, and $t\rest\eta\le
+r_i\rest\eta$ evaluates $r_i(\eta)$ as $w_{i,\eta}$; so $r_i(\eta)\subseteq
+q(\eta)\subseteq t(\eta)$. If $\eta\notin F_i$, choose $i'\in I$ with
+$i'>i$. Then $i$ agrees with $i'$ through $\eta$, $r_{i'}\rest\eta\in G_\eta$
+(as above), and (R1) at step $i'$ gives $r_i(\eta)\subseteq w_{i',\eta}\subseteq
+q(\eta)\subseteq t(\eta)$. In both cases $t\rest\eta\forces t(\eta)\le r_i(\eta)$.
+
+At limit $\xi$ nothing more is needed, since all requirements are
+coordinatewise. The support of $q$ is $\{0\}\cup F$, of size $\le\aleph_1$.
+\end{proof}
+
+\begin{proof}[Proof of \lemref{round}]
+By \clmref{member} with $\xi=\alpha$, $q\in\PP_\alpha$ and $q\le p$.
+
+(i) Let $t\le q$ and let $t\rest\gamma$ decide every entry of the rows
+$\eta\in F\cap\gamma$.
+Let $m$ be the ground matrix with these decided values on the rows in
+$F\cap\gamma$ and $0$ elsewhere. Given $k$ such that $\dot y_k$ is a
+$\PP_\gamma$-name, \clmref{guess} gives $i>k$ with $m_i=m\rest(F_i\times i)$.
+Then $t\rest\gamma$ forces that $i$ matches through every
+$\eta\in F\cap\gamma$, so
+$t\rest\gamma\le r_i\rest\gamma$ by \clmref{member}. By (R4) $r_i$ decides
+$\dot y_k$, and by \lemref{restrict}(d) so does $r_i\rest\gamma$, hence so
+does $t\rest\gamma$.
+
+(ii) If $t\rest\xi$ decides every entry of the rows $\eta\in F\cap(\xi+1)$,
+it decides the
+ground matrix $\bar m^\xi$, hence the set of $i$ matching through $\xi$, and
+so it forces $q(\xi)$ to be the union \eqrefx{matched} of the ground strings
+$w_{i,\xi}$ over a ground set of indices.
+\end{proof}
+
+\subsection{Repeating the round}\seclab{urepeat}
+\begin{lemma}\lemlab{rounds}
+For every $p\in\PP_\alpha$ and every $\PP_\alpha$-name $\dot y$ for a
+function from $\omega_1$ to the ordinals there is a determined $t\le p$
+deciding $\dot y$. Hence (A) and the density part of (B) hold for $\alpha$.
+\end{lemma}
+\begin{proof}
+Apply \lemref{round} to $p$ and the names $\dot y(k)$, $k<\omega_1$; call
+the result round $0$, with condition $q_0$, set $F^0$, ladder point
+$\delta_0$ and ladder points $x^0_k$. Given round $n$, apply
+\lemref{round} to $q_n$ and the $\aleph_1$ names
+\[
+ c^\eta_{\delta_n}(x^n_k)\qquad(\eta\in F^n,\ k<\omega_1),
+\]
+the rows of round $n$, re-indexed by $\omega_1$; each of them is a
+$\PP_\eta$-name (read as $0$ outside $q_n$, which does not matter since all
+later conditions lie below $q_n$). Call the result
+round $n+1$. Let $t$ be a lower bound of the decreasing sequence
+$\seq{q_n:n<\omega}$ (\lemref{uclosure}(c)).
+
+\emph{Claim: for every $\xi<\alpha$ and every $n$ with $\xi\in F^n$,
+$t\rest\xi$ decides row $\xi$ of round $n$.} By induction on $\xi$. Fix
+$\xi$ and $n$ with $\xi\in F^n$. By the induction hypothesis, for every
+$\eta\in F^{n+1}\cap\xi$ the condition $t\rest\eta$ (hence $t\rest\xi$)
+decides row $\eta$ of round $n+1$. Apply \lemref{round}(i) for round $n+1$
+with $\gamma=\xi$ (note $t\le q_{n+1}$): $t\rest\xi$ decides every input
+name of round $n+1$ that is a $\PP_\xi$-name, in particular all entries
+of row $\xi$ of round $n$. The induction does not need a last round; the
+dependencies point to smaller coordinates (\figref{rounds}).
+
+Now apply \lemref{round}(i) for round $0$ with $\gamma=\alpha$: by the
+claim, $t$ decides all rows of round $0$, so it decides every $\dot y(k)$.
+
+Finally, $t$ is equivalent to a determined condition. Its support is
+contained in $\{0\}\cup\bigcup_nF^n$, $t(0)$ is a ground ladder segment, and
+for positive $\xi$ in the support, $t(\xi)$ is a name for
+$\bigcup_nq_n(\xi)$. By the claim, $t\rest\xi$ decides all rows $\eta\le\xi$
+of every round in which they occur, so by \lemref{round}(ii) it decides every
+$q_n(\xi)$ as a ground string, and hence $t(\xi)$ as a ground string $w$.
+Replacing each $t(\xi)$ by $\check w$ gives a determined condition
+$t'\le t$ (by induction on the coordinates).
+\end{proof}
+
+\diagram[.8]{rounds}{Row $\xi$ of round $n$ is decided using the rows
+$\eta<\xi$ of round $n+1$ (arrows). Following the arrows backwards, the
+coordinate decreases, so the descending induction terminates.}
+
+\subsection{Counting and the chain condition}\seclab{ucount}
+\begin{lemma}\lemlab{ucount}
+$\cardin{\mathfrak D_\alpha}\le\aleph_2$ for $\alpha<\omega_3$, and
+$\cardin{\mathfrak D_{\omega_3}}\le\aleph_3$. Moreover $\PP_{\omega_3}$ has the
+$\aleph_3$-c.c., and the union of a countable decreasing chain in
+$\mathfrak D_\alpha$ (as in \lemref{uclosure}(c)) is in $\mathfrak D_\alpha$.
+\end{lemma}
+\begin{proof}
+A ground string is a function from some $\gamma<\omega_2$ to $\omega_1$;
+there are at most $\aleph_2\cdot\aleph_1^{\aleph_1}=\aleph_2$ of them. A ladder
+segment is a function from a set of size $\le\aleph_1$ into the set $[\omega_2]^{\aleph_1}$ of subsets of $\omega_2$ of size $\aleph_1$;
+there are at most $\aleph_2\cdot(\aleph_2^{\aleph_1})^{\aleph_1}=\aleph_2$. For
+$\alpha<\omega_3$ there are at most $\cardin\alpha^{\aleph_1}\le\aleph_2^{\aleph_1}=\aleph_2$
+possible supports, and on each support at most $\aleph_2^{\aleph_1}=\aleph_2$
+assignments of strings. For $\alpha=\omega_3$ every support is bounded in
+$\omega_3$, so $\mathfrak D_{\omega_3}=\bigcup_{\alpha<\omega_3}\mathfrak D_\alpha$
+has size $\le\aleph_3$. The lower bound of a countable chain of determined
+conditions is determined if, as we may, $p^*(\xi)$ is taken to be $\check w$
+for the union $w$ of the ground strings, which is a string forced valid by
+\lemref{uclosure}(b).
+
+For the chain condition it suffices, by density, to consider conditions
+$t_\zeta\in\mathfrak D_{\omega_3}$, $\zeta<\omega_3$. On the club of
+$\zeta<\omega_3$ such that $\supp t_{\zeta'}\subseteq\zeta$ for all
+$\zeta'<\zeta$, consider the stationary set of points of cofinality
+$\omega_2$. There $\supp t_\zeta\cap\zeta$ has size $\le\aleph_1$ and is
+bounded below $\zeta$; by Fodor's lemma the bound is a constant $\gamma$
+on a stationary set $Z$. There are at most $\aleph_2$ possible restrictions
+$t_\zeta\rest\gamma$, so two indices $\zeta'<\zeta$ in $Z$ have the same
+restriction. Their supports meet only below $\gamma$, where they agree.
+Their union is a condition extending both: by induction on the
+coordinates, its restriction to each $\xi$ extends both restrictions, and
+at each coordinate its entry is the entry of one of them (validity of a
+canonical name of a ground string only depends on the restriction).
+\end{proof}
+
+Together, \lemref{rounds} and \lemref{ucount} complete the proof of
+\propref{uinduction}. Consequently $\PP_{\omega_3}$ adds no new sequences
+of ordinals of length $\le\omega_1$, preserves all cardinals and
+cofinalities ($\le\omega_2$ by (A) and \lemref{preserve}(d), $\ge\omega_3$
+by the chain condition), keeps $2^{\aleph_0}=\aleph_1$ and
+$2^{\aleph_1}=\aleph_2$ (no new subsets of $\omega_1$), and keeps
+$2^{\aleph_2}=\aleph_3$ by \lemref{nice} with
+$\pi=\tau=\aleph_3$: $2^{\aleph_2}\le(\aleph_3^{\aleph_2})^{\aleph_2}=\aleph_3$.
+In particular $S$ is still $\slice{\omega_2}{\omega_1}$ in the extension.
+
+\subsection{Bookkeeping}\seclab{ubook}
+So far the coloring names $\bar c^\xi$ were arbitrary. We now choose them
+so that every coloring in the final model is handled.
+
+Fix a bijection $h:\omega_3\to\omega_3\times\omega_3$ such that the first
+coordinate of $h(\xi)$ is at most $\xi$ (for instance, let $h^{-1}$ be the G\"odel pairing
+$\omega_3\times\omega_3\to\omega_3$, which satisfies
+$h^{-1}(\gamma,\zeta)\ge\max(\gamma,\zeta)$). When $\PP_\gamma$ ($\gamma\ge1$) has been defined, fix an
+enumeration $\seq{\dot X_{\gamma,\zeta}:\zeta<\omega_3}$ of all nice
+$\PP_\gamma$-names (\lemref{nice}) for subsets of $\omega_2$ built from
+antichains in $\mathfrak D_\gamma$; there are at most
+$(2^{\aleph_2})^{\aleph_2}=\aleph_3$ of them by \lemref{ucount}. At a
+successor stage $\xi+1$ with $h(\xi)=(\gamma,\zeta)$ and $\gamma\ge1$, let
+$\bar c^{\xi+1}$ be the coloring coded by $\dot X_{\gamma,\zeta}$ (coding the
+triples $(\beta,x,c_\beta(x))$ by a fixed bijection $\omega_2^3\to\omega_2$) if this code describes a coloring of the generic ladder system,
+and the all-zero coloring otherwise; a $\PP_\gamma$-name is also a
+$\PP_{\xi+1}$-name by \lemref{restrict}(c). At all other stages use the
+all-zero coloring. This recursion is legitimate because
+\propref{uinduction} holds for every choice of the earlier names.
+
+Let $\bar c$ be a coloring in the final model $V_1[G]$, coded by
+$X\subseteq\omega_2$. By the $\aleph_3$-c.c.\ and density of $\mathfrak
+D_{\omega_3}$, $X$ has a nice name built from $\aleph_2$ antichains in
+$\mathfrak D_{\omega_3}$, each of size $\le\aleph_2$. Their supports are
+bounded by some $\gamma<\omega_3$, $\gamma\ge1$; conditions of
+$\mathfrak D_{\omega_3}$ with support in $\gamma$ are members of $\mathfrak
+D_\gamma$, and incompatibility in $\PP_\gamma$ and $\PP_{\omega_3}$ coincides
+(\lemref{restrict}(b)), so the name is one of the
+$\dot X_{\gamma,\zeta}$, and $X\in V_1[G_\gamma]$, where it already codes a
+coloring of the same ladder system. At the stage $\xi+1$ with
+$h(\xi)=(\gamma,\zeta)$ the generic filter on $\QQ_{\xi+1}$ consists of
+strings that are compatible, and by \lemref{localext} (applied with no
+prescriptions) it contains strings of every length below $\omega_2$. Its
+union $f:\omega_2\to\omega_1$ uniformizes $\bar c$: for $\beta\in S$, some
+string in the filter has length $\ge\beta$ and satisfies
+\eqrefx{validstring} at $\beta$. The ladder system itself, the union of the
+generic filter on $\QQ_0$, is total by a density argument, since every ladder segment can be extended
+to any length by adding arbitrary ladders.
+
+\subsection{Combining the two steps}\seclab{ucombine}
+\begin{proof}[Proof of \thmref{uniform}]
+Force with $\mathbb D$ and then with $\PP_{\omega_3}$ (as defined in
+$V_1$ with the bookkeeping above). By \lemref{diaforce} and the
+consequences of \propref{uinduction}, the two-step iteration preserves all
+cardinals, cofinalities and the three equalities, and by the bookkeeping the
+generic ladder system on $\slice{\omega_2}{\omega_1}$ has the
+uniformization property for $\omega_1$ colors.
+
+\emph{A countably closed dense subset of size $\aleph_3$.} In $V_1$ fix an
+enumeration of $\mathfrak D_{\omega_3}$ of length $\omega_3$, and let $\dot
+e$ be a $\mathbb D$-name for it. Consider the pairs $(s,\dot e(\check\zeta))$
+with $s\in\mathbb D$ and $\zeta<\omega_3$; there are $\aleph_1\cdot\aleph_3=\aleph_3$
+of them. They are dense in $\mathbb D*\dot\PP_{\omega_3}$: given $(s,\dot p)$,
+by density of $\mathfrak D_{\omega_3}$ and fullness there is a name $\dot t$
+for a determined condition below $\dot p$, and the index $\zeta$ of $\dot t$
+in the enumeration can be decided by some $s'\le s$ (\lemref{decide}); then
+$(s',\dot e(\check\zeta))\le(s,\dot p)$. They are countably closed: given a
+decreasing sequence $(s_n,\dot e(\check\zeta_n))$, $n<\omega$, let $s$ be a
+lower bound of the $s_n$. It forces that $\seq{\dot e(\zeta_n)}$ is
+decreasing in $\mathfrak D_{\omega_3}$, so it forces that the union of this
+chain is a determined lower bound (\lemref{ucount}); strengthen $s$ to some
+$s'$ deciding its index $\zeta$. Then $(s',\dot e(\check\zeta))$ is a lower
+bound. The same argument works for chains of any countable length.
+\end{proof}

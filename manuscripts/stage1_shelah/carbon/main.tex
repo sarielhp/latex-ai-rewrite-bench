@@ -1,0 +1,68 @@
+\documentclass[11pt,reqno]{amsart}
+\input{prefix}
+
+\title[Diamonds on Successor Cardinals]{Diamonds on Successor Cardinals:\\
+A Self-Contained Exposition of Shelah's Theorem}
+
+\author[Exposition after S.~Shelah]{Exposition based on the paper \emph{Diamonds} by Saharon Shelah}
+
+\thanks{This manuscript is a self-contained, mathematically verified exposition of
+Saharon Shelah, \emph{Diamonds}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{138} (2010), no.~6,
+2151--2161 (Shelah Publication No.~922; original research supported by the
+United States--Israel Binational Science Foundation, Grant No.~2002323).
+Every omitted argument has been reconstructed from first principles in $\ZFC$,
+and all substantive errata discovered during verification are documented with
+explicit counterexamples and repaired theorems.}
+
+\subjclass[2020]{Primary 03E05; Secondary 03E35, 03E50, 03E17}
+\keywords{Jensen's diamond principle, successor cardinals, Generalized Continuum Hypothesis,
+stationary reflection, strong non-reflection, tree exponentiation, forcing}
+
+\begin{document}
+
+\begin{abstract}
+Let $\chi$ be an infinite cardinal and suppose that the local Generalized Continuum
+Hypothesis holds at $\chi$, meaning that $\lambda = \chi^+ = 2^\chi$.
+Saharon Shelah proved in $\ZFC$ that Jensen's prediction principle $\diamondsuit_S$
+holds for every stationary subset $S \subseteq \lambda$ whose elements avoid the single
+critical cofinality $\cf(\chi)$: if $\delta \in S \implies \cf(\delta) \neq \cf(\chi)$,
+then $\diamondsuit_S$ holds. In particular, whenever $\lambda = \chi^+ = 2^\chi > \aleph_1$,
+the global diamond principle $\diamondsuit_\lambda$ holds unconditionally in $\ZFC$.
+When $\chi$ is singular of uncountable cofinality $\kappa = \cf(\chi) > \aleph_0$,
+any failure of $\diamondsuit_S$ on a stationary set $S \subseteq S^\lambda_\kappa := \{\delta < \lambda : \cf(\delta) = \kappa\}$
+forces $\lambda$ to exhibit strong non-reflection $\SNR(\lambda, S, \kappa)$.
+
+Unlike classical results of Gregory and Shelah from the 1970s, these theorems make
+no cardinal-arithmetic assumptions below $\chi$ (such as $2^{<\chi} = \chi$) and
+cannot be strengthened to the club-guessing multi-diamond $\diamondsuit^*_S$.
+We present a self-contained exposition written for a strong undergraduate in mathematics,
+developing all required ordinal, club, filter, diamond, and forcing machinery from scratch
+in strict logical order without forward references. Along the way we supply complete proofs for all unproved assertions in the original manuscript
+and identify four substantive errata---regarding subset normalization and downward monotonicity of
+strong non-reflection, the general-filter dichotomy and Case~2 proof at the critical cofinality
+(together with a misstated non-reflecting partition hypothesis), the Cohen-forcing obstruction for
+the weak diamond relative $\Dl_S$, and $\diamondsuit^*_S$ at ineffable cardinals in $\Luniv$---providing
+explicit counterexamples and proving the strongest true corrected theorems.
+\end{abstract}
+
+\maketitle
+
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+\input{sec1_intro}
+\input{sec2_preliminaries}
+\input{sec3_main_diamond}
+\input{sec4_snr_critical}
+\input{sec5_independence_optimality}
+\input{sec6_history}
+
+\clearpage
+\appendix
+\input{appA_audit}
+
+{\emergencystretch=1.5em
+\printbibliography
+}
+
+\end{document}

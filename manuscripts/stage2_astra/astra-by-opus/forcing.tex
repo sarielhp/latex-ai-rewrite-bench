@@ -1,0 +1,405 @@
+\section{A primer on forcing}\seclab{forcing}
+
+\begin{overview}
+The remaining results are consistency results: they show that certain
+statements cannot be proved in ZFC by exhibiting \emph{forcing
+extensions} in which they fail. This section states the facts about
+forcing that we use, in the exact form used. The two foundational
+theorems (existence of generic extensions and the forcing theorem) are
+quoted from Jech \cite{jech}; everything else is proved, or is an
+explicitly identified result from the literature. A reader willing to
+take forcing as a black box only needs the statements in boxes of the
+form ``Lemma/Fact'' below.
+\end{overview}
+
+\subsection{Posets, generic filters and names}
+A \emphi{forcing notion} is a partially ordered set $(\PP,\le)$ with a
+largest element $\mathbf 1$. Its elements are \emphi{conditions}; $q\le p$
+means that $q$ is \emphi{stronger} (carries more information). Two
+conditions are \emphi{compatible} if they have a common extension and
+\emphi{incompatible} (written $p\perp q$) otherwise. A set $\mathcal D\subseteq\PP$ is
+\emphi{dense} (below $p$) if every condition (below $p$) has an extension
+in $\mathcal D$, and \emphi{open} if it is closed downwards. A filter
+$G\subseteq\PP$ is \emphi{$V$-generic} if it meets every dense set that
+belongs to the ground universe $V$.
+
+\begin{example}[one Cohen real]\exlab{cohen}
+Let $\PP$ be the set of finite partial functions from $\omega$ to
+$2=\{0,1\}$, ordered by reverse inclusion. For a generic $G$, the union
+$c=\bigcup G$ is a total function $\omega\to2$, because for each $n$ the
+conditions with $n$ in their domain form a dense set. For any $x\in V$,
+$x:\omega\to2$, the conditions that disagree with $x$ somewhere form a
+dense set, so $c\notin V$: forcing has added a new real.
+\end{example}
+
+\begin{fact}[generic extensions and the forcing theorem {\cite[Ch.~14]{jech}}]\factlab{forcing}
+Let $\PP\in V$ be a forcing notion.
+\begin{enumerate}[label=(\alph*)]
+\item There are $\PP$-\emphi{names}, defined in $V$ by recursion as sets of
+ pairs $(\sigma,p)$ of earlier names and conditions. For a generic $G$ the
+ value $\dot a^G$ of a name is $\Set{\sigma^G}{(\sigma,p)\in\dot a,\ p\in G}$.
+ The \emphi{generic extension} $V[G]=\Set{\dot a^G}{\dot a\text{ a name}}$ is a
+ model of ZFC containing $V$ and $G$, with the same ordinals as $V$.
+ Every $x\in V$ has a canonical name $\check x$ with $\check x^G=x$.
+ Names are usually written with a dot, as in $\dot a$ or $\dot f$.
+\item For each formula $\varphi$ the \emphi{forcing relation}
+ $p\forces\varphi(\dot a_1,\dots,\dot a_n)$ is definable in $V$, and
+ $p\forces\varphi$ holds iff $\varphi(\dot a_1^G,\dots,\dot a_n^G)$ holds in
+ $V[G]$ for every generic $G$ containing $p$.
+\item (Truth lemma) If $\varphi(\dot a_1^G,\dots)$ holds in $V[G]$, then
+ some $p\in G$ forces $\varphi(\dot a_1,\dots)$.
+\item (Fullness) If $p\forces\exists x\,\varphi(x)$, then there is a name
+ $\sigma$ with $p\forces\varphi(\sigma)$.
+\end{enumerate}
+\end{fact}
+
+As usual, ``there is a forcing extension in which $\varphi$ holds'' means
+that the consistency of ZFC together with the stated hypotheses implies
+the consistency of ZFC together with $\varphi$; the standard metamathematics
+is explained in \cite[Ch.~14]{jech}. We say that $p$ \emphi{decides}
+$\varphi$ if $p\forces\varphi$ or $p\forces\neg\varphi$, and that $p$
+decides a name $\dot a$ (for an element of $V$) if $p\forces\dot a=\check x$
+for some $x\in V$.
+
+\begin{lemma}[deciding]\lemlab{decide}
+If $p\forces$ ``$\dot a\in\check X$'' for some $X\in V$, then the conditions
+deciding $\dot a$ are dense below $p$. If moreover $p\forces$ ``$\dot a$ is
+a sequence $\seq{\dot a_i:i<\nu}$ of elements of $\check X$'', then for each
+$i$ the conditions deciding $\dot a_i$ are dense below $p$.
+\end{lemma}
+\begin{proof}
+For $q\le p$, take a generic $G\ni q$; then $\dot a^G=x$ for some $x\in X$,
+and by the truth lemma some $r\in G$ forces $\dot a=\check x$; a common
+extension of $r$ and $q$ in $G$ decides $\dot a$. (The ``take a generic''
+step can be replaced by a purely combinatorial argument inside $V$; see
+\cite[Ch.~14]{jech}.) The second claim is the first one applied to $\dot a_i$.
+\end{proof}
+
+\subsection{Chain conditions and closure}
+\begin{definition}\deflab{cc}
+An \emphi{antichain} is a set of pairwise incompatible conditions.
+For a regular cardinal $\tau$, $\PP$ has the \emphi{$\tau$-chain
+condition} ($\tau$-c.c.) if every antichain has size $<\tau$; the
+$\aleph_1$-c.c.\ is called the \emphi{countable chain condition} (ccc).
+$\PP$ is \emphi{$<\tau$-closed} if every decreasing sequence
+$\seq{p_i:i<\gamma}$ with $\gamma<\tau$ has a lower bound; $<\aleph_1$-closed
+is called \emphi{countably closed}. $\PP$ adds \emphi{no new sequences
+of length $<\tau$} if every function from an ordinal $\gamma<\tau$ to
+the ordinals that lies in $V[G]$ already lies in $V$.
+\end{definition}
+
+Every maximal antichain below $p$ can be found by a greedy
+well-ordered construction, and if $\mathcal D$ is dense below $p$, a
+maximal antichain contained in $\mathcal D$ is \emphi{maximal below $p$}:
+every $q\le p$ is compatible with one of its members. A generic filter
+containing $p$ meets every maximal antichain below $p$ (the set of
+conditions extending a member of the antichain or incompatible with $p$
+is dense).
+
+\begin{lemma}[preservation]\lemlab{preserve}
+Let $\tau$ be a regular cardinal.
+\begin{enumerate}[label=(\alph*)]
+\item If $\PP$ has the $\tau$-c.c.\ and $p\forces\sigma\in\check X$, then
+ there is $W\subseteq X$ in $V$ with $\cardin W<\tau$ and
+ $p\forces\sigma\in\check W$.
+\item If $\PP$ has the $\tau$-c.c., then $\PP$ preserves all cardinals
+ $\ge\tau$ and the cofinalities of all ordinals whose cofinality is
+ $\ge\tau$.
+\item If $\PP$ is $<\tau$-closed, it adds no new sequences of length
+ $<\tau$.
+\item If $\PP$ adds no new sequences of length $<\tau$, then it preserves
+ all cardinals $\le\tau$ and all cofinalities $\le\tau$; in particular
+ every regular cardinal $\le\tau$ remains regular.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Choose a maximal antichain $\mathcal A$ below $p$ of conditions
+deciding $\sigma$ (\lemref{decide}), and let $W$ be the set of decided
+values. Any generic $G\ni p$ meets $\mathcal A$, so $\sigma^G\in W$.
+
+(b) Let $\gamma\ge\tau$ be a regular cardinal of $V$ and suppose some
+condition forces that $\dot f:\check\nu\to\check\gamma$ has unbounded
+range, where $\nu<\gamma$. By (a) each value $\dot f(i)$ lies in a set
+$W_i\in V$ of size $<\tau\le\gamma$. The union $\bigcup_{i<\nu}W_i$ has
+size $<\gamma$ (by regularity of $\gamma$ if $\gamma=\tau$, and by
+\lemref{arith}(a) if $\gamma>\tau$), so it is bounded in $\gamma$, a
+contradiction. Thus regular cardinals $\ge\tau$ stay regular, hence
+remain cardinals; singular cardinals are limits of regular ones (their
+successors), so they are preserved too. For an ordinal $\alpha$ with
+$\cf\alpha=\gamma\ge\tau$, a cofinal map from $\gamma$ to $\alpha$ in $V$
+remains cofinal, so the new cofinality is $\cf^{V[G]}\gamma=\gamma$.
+
+(c) Let $p\forces\dot f:\check\gamma\to\mathrm{Ord}$ with $\gamma<\tau$.
+Build a decreasing sequence $p_0=p\ge p_1\ge\dots$ of length $\gamma+1$,
+where $p_{i+1}$ decides $\dot f(i)$ (\lemref{decide}) and at limits
+$p_j$ is a lower bound of the earlier conditions. The last condition
+decides all of $\dot f$. Such conditions are dense below every $p$, so
+$\dot f^G\in V$.
+
+(d) A collapse of a cardinal $\mu\le\tau$ onto a smaller ordinal, or a
+cofinal map witnessing that a cofinality $\le\tau$ has decreased, would
+be a new sequence of length $<\tau$.
+\end{proof}
+
+In particular ccc forcing preserves all cardinals and cofinalities, and
+countably closed forcing adds no new countable sequences of ordinals and
+so preserves $\omega_1$.
+
+\subsection{Nice names and counting subsets}
+\begin{lemma}[nice names]\lemlab{nice}
+Suppose $\PP$ has a dense subset $\PP_0$ of size $\le\pi$ (an infinite
+cardinal) and has the $\tau$-c.c. Let $\nu$ be a cardinal. Then every
+subset of $\nu$ in $V[G]$ is $\sigma^G$ for a \emphi{nice name} $\sigma$
+of the form $\bigcup_{\alpha<\nu}\{\check\alpha\}\times\mathcal
+A_\alpha$, where each $\mathcal A_\alpha\subseteq\PP_0$ is an antichain.
+Consequently, in $V[G]$,
+\[
+ 2^\nu\le\bigl(\pi^{<\tau}\bigr)^\nu\quad\text{(computed in }V).
+\]
+\end{lemma}
+\begin{proof}
+Let $\dot X$ be a name for a subset of $\nu$. For each $\alpha<\nu$ let
+$\mathcal A_\alpha\subseteq\PP_0$ be an antichain that is maximal among
+antichains consisting of conditions in $\PP_0$ forcing
+$\check\alpha\in\dot X$, and let $\sigma$ be the corresponding nice name.
+Let $G$ be generic. If $\alpha\in\sigma^G$, some $a\in\mathcal A_\alpha$
+lies in $G$ and forces $\check\alpha\in\dot X$, so $\alpha\in\dot X^G$.
+Conversely let $\alpha\in\dot X^G$, and let $p\in G$ force
+$\check\alpha\in\dot X$. The set of $q\in\PP_0$ that either extend a
+member of $\mathcal A_\alpha$ or are incompatible with all of its members
+is dense, so $G$ contains such a $q$. If $q$ were incompatible with all
+members of $\mathcal A_\alpha$, a common extension of $p$ and $q$ in $G$,
+strengthened into $\PP_0$, would force $\check\alpha\in\dot X$ and could
+be added to $\mathcal A_\alpha$, contradicting maximality. So $q$ extends
+some $a\in\mathcal A_\alpha$, which lies in $G$, and $\alpha\in\sigma^G$.
+Each $\mathcal A_\alpha$ is a subset of $\PP_0$ of size $<\tau$; there are
+at most $\pi^{<\tau}$ of these, and a nice name is a $\nu$-sequence of them.
+\end{proof}
+
+\subsection{\texorpdfstring{$\Delta$}{Delta}-systems and Cohen reals}
+\begin{lemma}[$\Delta$-system lemma for finite sets]\lemlab{delta}
+Every uncountable family $\mathcal B$ of finite sets has an uncountable
+subfamily $\mathcal B'$ and a finite set $r$ (the \emph{root}) with
+$a\cap b=r$ for all distinct $a,b\in\mathcal B'$.
+\end{lemma}
+\begin{proof}
+Thinning out, we may assume all members have the same size $n$, and we
+induct on $n$ (allowing families indexed with repetitions). For $n=0$
+take $r=\varnothing$. Let $n>0$. If some point $x$ belongs to
+uncountably many members, apply the induction hypothesis to
+$\Set{a\setminus\{x\}}{x\in a\in\mathcal B}$ and add $x$ to the root.
+Otherwise every point lies in only countably many members, and we choose
+$\omega_1$ pairwise disjoint members recursively: at each step the
+countably many points used so far lie in only countably many members,
+which we avoid. Then $r=\varnothing$.
+\end{proof}
+
+\begin{definition}\deflab{cohenforcing}
+For a set $I$ let $\CC_I$ be the set of finite partial functions from
+$I\times\omega$ to $2$, ordered by reverse inclusion. For an ordinal
+$\eta$ we write $\CC_\eta$. A generic adds, for each $i\in I$, a
+\emph{Cohen real} (row) $c_i:\omega\to2$, $c_i(n)=(\bigcup G)(i,n)$.
+\end{definition}
+
+\begin{lemma}\lemlab{cohen}
+$\CC_I$ has the ccc, and so does every finite power $\CC_I^n$. The rows
+$c_i$ are pairwise distinct and not in $V$. If $\cardin I=\Lambda$ is
+infinite then $\cardin{\CC_I}=\Lambda$, and in $V[G]$, for every infinite
+cardinal $\nu$,
+\[
+ 2^\nu\le(\Lambda^{\aleph_0})^\nu=\Lambda^{\nu}\quad\text{(computed in }V).
+\]
+\end{lemma}
+\begin{proof}
+Given uncountably many conditions, apply \lemref{delta} to their domains,
+and then (there being only finitely many functions on the root) find
+uncountably many with the same restriction to the root; any two of these
+have a common extension, their union. For $\CC_I^n$ use the union of the
+$n$ domains, tagged by the factor. Rows are distinct and new by density
+(\exref{cohen}). The size computation is \lemref{arith}(a), and the bound
+on $2^\nu$ is \lemref{nice} with $\pi=\Lambda$, $\tau=\aleph_1$.
+\end{proof}
+
+\subsection{Products and two-step iterations}
+For forcing notions $\PP,\QQ\in V$ the \emphi{product} $\PP\times\QQ$ is
+ordered coordinatewise.
+
+\begin{fact}[product lemma {\cite[Lemma 15.9]{jech}}]\factlab{product}
+$G\times H$ is $V$-generic for $\PP\times\QQ$ iff $G$ is $V$-generic for
+$\PP$ and $H$ is $V[G]$-generic for $\QQ$. Then $V[G\times H]=V[G][H]=V[H][G]$.
+\end{fact}
+
+\begin{lemma}\lemlab{productcc}
+If $\PP\times\QQ$ has the $\tau$-c.c., then $\PP$ forces that $\QQ$ has
+the $\tau$-c.c.
+\end{lemma}
+\begin{proof}
+Suppose $p\forces$ ``$\seq{\dot q_\xi:\xi<\tau}$ is an antichain in
+$\check\QQ$''. For each $\xi$ choose $p_\xi\le p$ and $q_\xi\in\QQ$ with
+$p_\xi\forces\dot q_\xi=\check q_\xi$ (\lemref{decide}). The pairs
+$(p_\xi,q_\xi)$ form an antichain in $\PP\times\QQ$: if $(r,s)$ extended
+both $(p_\xi,q_\xi)$ and $(p_\eta,q_\eta)$ with $\xi\ne\eta$, then $r\le p$
+would force $\dot q_\xi=\check q_\xi$ and $\dot q_\eta=\check q_\eta$,
+which are compatible (witnessed by $s$), although $p$ forces them to be
+incompatible. This contradicts the $\tau$-c.c.\ of $\PP\times\QQ$.
+\end{proof}
+
+A \emphi{two-step iteration} $\PP*\dot\QQ$, where $\dot\QQ$ is a
+$\PP$-name for a forcing notion, consists of pairs $(p,\dot q)$ with
+$p\in\PP$ and $p\forces\dot q\in\dot\QQ$, ordered by $(p',\dot q')\le
+(p,\dot q)$ iff $p'\le p$ and $p'\forces\dot q'\le\dot q$. Its generic
+filters correspond to pairs $(G,H)$ with $G$ generic for $\PP$ over $V$
+and $H$ generic for $\dot\QQ^G$ over $V[G]$ \cite[Ch.~16]{jech}. If
+$\QQ\in V$, then $\PP*\check\QQ$ contains $\PP\times\QQ$ as a dense
+subset (strengthen $p$ to decide the second coordinate). If $\PP$ is
+countably closed and $\PP$ forces that $\dot\QQ$ is countably closed, then
+$\PP*\dot\QQ$ is countably closed (take a lower bound in the first
+coordinate, and a name for a lower bound in the second).
+
+\subsection{Projections and quotients}
+\begin{definition}\deflab{projection}
+A map $\varpi:\PP\to\QQ$ is a \emphi{projection} if it is order
+preserving, $\varpi(\mathbf 1)=\mathbf 1$, and for every $p\in\PP$ and
+every $q'\le\varpi(p)$ there is $p'\le p$ with $\varpi(p')\le q'$.
+\end{definition}
+
+\begin{lemma}\lemlab{projection}
+Let $\varpi:\PP\to\QQ$ be a projection and $G$ a $V$-generic filter on
+$\PP$.
+\begin{enumerate}[label=(\alph*)]
+\item The upward closure $H$ of $\varpi[G]$ in $\QQ$ is $V$-generic for
+ $\QQ$, and $V[H]\subseteq V[G]$.
+\item In $V[H]$ let $\PP/H=\Set{p\in\PP}{\varpi(p)\in H}$ (the
+ \emphi{quotient}). Then $G$ is $V[H]$-generic for $\PP/H$, and
+ $V[G]=V[H][G]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\mathcal D\subseteq\QQ$ be dense open. The set
+$\Set{p}{\varpi(p)\in\mathcal D}$ is dense in $\PP$: given $p$, extend
+$\varpi(p)$ into $\mathcal D$ and lift by the projection property. So
+$G$ meets it, and $H$ meets $\mathcal D$. Filter properties are
+inherited because $\varpi$ is order preserving.
+
+(b) It suffices to meet dense \emph{open} subsets of $\PP/H$ (the
+downward closure of a dense set is dense open, and meeting it means
+meeting the original set by upward closure of $G$). So let
+$\mathcal D\in V[H]$ be dense open in $\PP/H$, with a $\QQ$-name
+$\dot{\mathcal D}$, and let $q_0\in H$ force ``$\dot{\mathcal D}$ is dense
+open in $\check\PP/\dot H$''. Let $\mathcal E$ be the set of $p\in\PP$
+such that either $\varpi(p)\perp q_0$, or $\varpi(p)\le q_0$ and
+$\varpi(p)\forces\check p\in\dot{\mathcal D}$.
+
+\emph{$\mathcal E$ is dense in $\PP$.} Let $p\in\PP$; if $\varpi(p)\perp q_0$
+we are done. Otherwise lift a common extension of $\varpi(p)$ and $q_0$
+to some $p_1\le p$ with $\varpi(p_1)\le q_0$. Since $\varpi(p_1)$ forces
+$\check p_1\in\check\PP/\dot H$, it forces that some member of
+$\dot{\mathcal D}$ extends $\check p_1$; so there are $q_2\le\varpi(p_1)$
+and $p_2\le p_1$ with $q_2\forces\check p_2\in\dot{\mathcal D}$. As
+$q_2$ forces $\varpi(p_2)\in\dot H$, $q_2$ is compatible with $\varpi(p_2)$;
+let $q_3$ extend both, and lift to $p_3\le p_2$ with $\varpi(p_3)\le q_3$.
+Then $\varpi(p_3)$ forces $\check p_2\in\dot{\mathcal D}$ and
+$\check p_3\in\check\PP/\dot H$, hence $\check p_3\in\dot{\mathcal D}$ by
+openness. So $p_3\in\mathcal E$ and $p_3\le p$.
+
+$\mathcal E\in V$, so $G$ meets it at some $p^*$. Then $\varpi(p^*)\in H$ is
+compatible with $q_0\in H$, so the first alternative in $\mathcal E$
+fails, $\varpi(p^*)\le q_0$, and
+$\varpi(p^*)\forces\check p^*\in\dot{\mathcal D}$, giving $p^*\in\mathcal D$.
+Clearly $G\subseteq\PP/H$ is a filter there. Finally $H\in V[G]$ and
+$G\in V[H][G]$, so $V[G]=V[H][G]$.
+\end{proof}
+
+\subsection{Preserving stationary sets}
+\begin{lemma}\lemlab{statpres}
+Let $\lambda$ be regular uncountable and $T\subseteq\lambda$ stationary in $V$.
+\begin{enumerate}[label=(\alph*)]
+\item A club of $\lambda$ in $V$ remains a club in $V[G]$ (provided
+ $\lambda$ remains regular). Hence if a set in $V$ is stationary in
+ $V[G]$, it was stationary in $V$.
+\item If $\PP$ is $<\lambda$-closed, $T$ remains stationary.
+\item If $\PP$ has the $\lambda$-c.c., $T$ remains stationary.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Closedness and unboundedness are absolute.
+
+(b) Let $p\forces$ ``$\dot C$ is a club''. Build a decreasing sequence
+$\seq{p_i:i<\lambda}$ below $p$ and ordinals $y_i$: $p_{i+1}\le p_i$
+forces $\check y_i\in\dot C$ with $y_i>i$ and $y_i>y_k$ for $k<i$; at
+limits take lower bounds (possible since the chains are shorter than
+$\lambda$). The set of limits $\delta<\lambda$ closed under $i\mapsto y_i$
+is a club in $V$, so it contains some $\delta\in T$. Then the lower bound
+$p_\delta$ forces that $\dot C$ contains the points $y_i$ ($i<\delta$),
+which are cofinal in $\delta$, so $p_\delta\forces\check\delta\in\dot C$.
+
+(c) Let $p\forces$ ``$\dot C$ is a club''. For $\gamma<\lambda$ the least
+element of $\dot C$ above $\gamma$ is forced (below $p$) to lie in a set of
+fewer than $\lambda$ ordinals by \lemref{preserve}(a); let $F(\gamma)<\lambda$
+bound them. The club of limits closed under $F$ is forced by $p$ to be
+contained in $\dot C$ (it consists of limits of points of $\dot C$), and
+it meets $T$.
+\end{proof}
+
+\subsection{Fresh subsets}
+\begin{definition}\deflab{fresh}
+Let $N\subseteq N'$ be models of ZFC with the same ordinals and let $\nu$
+be an ordinal. A set $X\subseteq\nu$ in $N'$ is \emphi{fresh} over $N$ if
+$X\notin N$ but $X\cap\alpha\in N$ for every $\alpha<\nu$.
+\end{definition}
+
+\begin{lemma}\lemlab{freshcompose}
+If $N\subseteq N_1\subseteq N_2$ and neither $N_1$ over $N$ nor $N_2$ over
+$N_1$ has a fresh subset of $\nu$, then neither does $N_2$ over $N$.
+Moreover, if $N_2\subseteq N_3$ and $N_3$ has no fresh subset of $\nu$
+over $N$, then neither has $N_2$.
+\end{lemma}
+\begin{proof}
+Let $X\in N_2$ have all initial segments in $N\subseteq N_1$. Then $X$ is
+not fresh over $N_1$, so $X\in N_1$, and it is not fresh over $N$, so
+$X\in N$. The second statement is clear, since a fresh subset in $N_2$ is
+also one in $N_3$.
+\end{proof}
+
+\begin{lemma}\lemlab{freshcc}
+Let $\nu$ be a limit ordinal with $\cf\nu=\theta$, and suppose $\RR\times\RR$
+has the $\theta$-c.c. Then $\RR$ adds no fresh subset of $\nu$.
+\end{lemma}
+\begin{proof}
+Suppose $r\forces$ ``$\dot X\subseteq\nu$ is fresh''. Fix a cofinal
+sequence in $\nu$ of length $\theta$. We build, for $\zeta<\theta$,
+ordinals $\alpha_\zeta<\beta_\zeta<\nu$ and conditions
+$r^0_\zeta,r^1_\zeta\le r$ as follows. Let $\alpha_\zeta$ be above all
+$\beta_{\zeta'}$, $\zeta'<\zeta$, and above the $\zeta$-th term of the cofinal
+sequence; this is below $\nu$ since $\zeta<\cf\nu$. Since $\dot X\cap\alpha_\zeta$
+is forced to be in $V$, some $r_\zeta\le r$ decides it, say as $a_\zeta$.
+If all extensions of $r_\zeta$ that decide some $\dot X\cap\beta$
+($\beta<\nu$) decided it the same way, $r_\zeta$ would force $\dot X$ to
+equal a set in $V$, contrary to freshness. So there are $\beta_\zeta\in
+(\alpha_\zeta,\nu)$ and $r^0_\zeta,r^1_\zeta\le r_\zeta$ deciding
+$\dot X\cap\beta_\zeta$ differently.
+
+For $\zeta<\zeta'$, both $r^0_{\zeta'}$ and $r^1_{\zeta'}$ extend $r_{\zeta'}$,
+which decides $\dot X\cap\beta_\zeta$ as $a_{\zeta'}\cap\beta_\zeta$ because
+$\beta_\zeta<\alpha_{\zeta'}$. For some $e\in\{0,1\}$, $r^e_\zeta$ decides
+$\dot X\cap\beta_\zeta$ differently from $r_{\zeta'}$, so $r^e_\zeta\perp r^e_{\zeta'}$. Hence the
+pairs $(r^0_\zeta,r^1_\zeta)$, $\zeta<\theta$, form an antichain of size
+$\theta$ in $\RR\times\RR$, a contradiction.
+\end{proof}
+
+The second tool is a lemma of Hamkins. It says that a small nontrivial forcing
+followed by a closed one adds no fresh subsets of ordinals of large
+cofinality; the small forcing must come first, since for instance
+adding a subset of $\omega_1$ with countable conditions adds a fresh
+subset of $\omega_1$.
+
+\begin{fact}[Hamkins' Key Lemma {\cite[Lemma~1.1]{hamkins}}]\factlab{hamkins}
+Let $\CC$ be the forcing adding one Cohen real and let $\dot\QQ$ be a
+$\CC$-name for a countably closed forcing notion. Then $\CC*\dot\QQ$
+adds no fresh subset of any ordinal $\nu$ with $\cf\nu>\omega$ in $V$.
+\end{fact}
+
+\noindent(Hamkins' lemma is more general: a nontrivial forcing of size $\beta$
+followed by a $\le\beta$-closed one adds no fresh subsets of ordinals of
+cofinality $>\beta$; later versions \cite{gapforcing} allow strategic
+closure. We use only $\beta=\omega$.)

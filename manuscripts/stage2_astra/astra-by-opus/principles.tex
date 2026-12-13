@@ -1,0 +1,288 @@
+\section{Guessing principles}\seclab{principles}
+
+\begin{overview}
+A \emph{guessing principle} at a regular cardinal $\lambda$ provides, for
+each stage $\delta<\lambda$ in some set $S$, a guess (or a short list of
+guesses) about an unknown object below $\delta$. It requires that every
+possible object be guessed correctly ``often''. Two parameters
+distinguish the principles in this paper: \emph{how many} guesses are
+allowed at a stage (one, at most $\cardin\delta$, or fewer than
+$\lambda$), and \emph{how often} they must be right (on a stationary set,
+or on all of $S$ except a nonstationary set). This section defines the
+four principles, proves the equivalences between their set and function
+forms, and proves Kunen's reduction of lists to single guesses.
+\end{overview}
+
+Throughout, $\lambda$ is a regular uncountable cardinal and
+$S\subseteq\lambda$ is stationary.
+
+\subsection{Diamond}
+\begin{definition}[diamond]\deflab{diamond}
+$\Dia_S$ asserts that there are sets $Y_\delta\subseteq\delta$
+($\delta\in S$) such that for every $X\subseteq\lambda$ the set
+\[
+ \Set{\delta\in S}{Y_\delta=X\cap\delta}
+\]
+is stationary. We write $\Dia_\lambda$ for $\Dia_S$ with
+$S=\lambda$. The \emphi{functional form} of $\Dia_S$ uses functions
+$d_\delta:\delta\to\delta$ ($\delta\in S$) and requires that for every
+$g:\lambda\to\lambda$ the set $\Set{\delta\in S}{d_\delta=g\rest\delta}$
+is stationary.
+\end{definition}
+
+Think of $X$ as an unknown subset of $\lambda$ that is revealed one
+ordinal at a time; at stage $\delta$ the predictor announces $Y_\delta$
+as its guess for what has been revealed so far. Diamond says that a
+single prediction scheme is right at stationarily many stages, whatever
+$X$ is.
+
+\begin{example}\exlab{easy}
+Restriction and padding. If $S\subseteq S'$ are stationary and $\Dia_S$
+holds, then $\Dia_{S'}$ holds: use the same guesses on $S$ and arbitrary
+ones on $S'\setminus S$. In particular $\Dia_S$ for some stationary
+$S\subseteq\lambda$ implies $\Dia_\lambda$.
+\end{example}
+
+\topic{Coding pairs}
+Fix once and for all a bijection $\pr:\lambda\times\lambda\to\lambda$
+(\lemref{arith}(a)) and let $\pr_0,\pr_1:\lambda\to\lambda$ be its two
+inverse coordinates, so $\pr(\pr_0(z),\pr_1(z))=z$. For $g:\lambda\to\lambda$
+let
+\[
+ X_g=\Set{\pr(x,g(x))}{x<\lambda}\subseteq\lambda ,
+\]
+the coded graph of $g$. For a set $Y\subseteq\delta$ define its
+\emphi{decoding} $\operatorname{dec}_\delta(Y)$ to be the function
+$\Set{(\pr_0(z),\pr_1(z))}{z\in Y}$ if this is a function from $\delta$ to
+$\delta$, and the constant function $0$ on $\delta$ otherwise.
+
+\begin{lemma}[decoding on a club]\lemlab{decode}
+For every $g:\lambda\to\lambda$ there is a club $C_g$ such that for all
+$\delta\in C_g$ and all $Y\subseteq\delta$:
+\[
+ Y=X_g\cap\delta\quad\Longrightarrow\quad \operatorname{dec}_\delta(Y)=g\rest\delta .
+\]
+\end{lemma}
+\begin{proof}
+Let $C_g$ be the club of nonzero limits closed under $\pr$, $\pr_0$,
+$\pr_1$ and $g$ (\lemref{close}(a)). For $\delta\in C_g$ and $x<\delta$
+we have $g(x)<\delta$ and $\pr(x,g(x))<\delta$; and if $\pr(x,y)<\delta$
+then $x,y<\delta$. Hence $X_g\cap\delta$ is exactly the coded graph of
+$g\rest\delta$, which decodes to $g\rest\delta:\delta\to\delta$.
+\end{proof}
+
+\begin{lemma}\lemlab{graph}
+The set form and the functional form of $\Dia_S$ are equivalent. If
+$\lambda=\chi^+$ and $\Dia_\lambda$ holds, then $2^\chi=\chi^+$.
+\end{lemma}
+\begin{proof}
+Functional to set form: given $d_\delta$, let $Y_\delta=d_\delta^{-1}[\{1\}]$.
+For $X\subseteq\lambda$ apply the hypothesis to its characteristic function
+$g=\mathbf 1_X$ (a function into $2\subseteq\lambda$); whenever
+$d_\delta=g\rest\delta$ we get $Y_\delta=X\cap\delta$.
+
+Set to functional form: given $Y_\delta$, let
+$d_\delta=\operatorname{dec}_\delta(Y_\delta)$. For $g$, the set
+$\Set{\delta\in S}{Y_\delta=X_g\cap\delta}$ is stationary; intersected
+with $C_g$ it stays stationary (\lemref{clubs}(c)), and there
+$d_\delta=g\rest\delta$ by \lemref{decode}.
+
+For the last claim, let $X\subseteq\chi$. Some $\delta>\chi$ has
+$Y_\delta=X\cap\delta=X$, since stationary sets are unbounded. So
+$X\mapsto$ (least such $\delta$) is an injection of $\Pow(\chi)$ into
+$\lambda$, giving $2^\chi\le\chi^+$; Cantor gives the reverse.
+\end{proof}
+
+\subsection{Lists of guesses}
+We now allow several guesses per stage.
+
+\begin{definition}[diamond-star]\deflab{star}
+$\Star_S$ asserts that there are families $\mathcal Y_\delta\subseteq
+\Pow(\delta)$ with $\cardin{\mathcal Y_\delta}\le\cardin\delta$
+($\delta\in S$) such that for every $X\subseteq\lambda$ there is a club
+$C$ with $X\cap\delta\in\mathcal Y_\delta$ for \emph{all}
+$\delta\in S\cap C$.
+\end{definition}
+
+\begin{definition}[list principles]\deflab{list}
+$\Dl_S$ asserts that there are families $\mathcal W_\delta$ of functions
+$\delta\to\delta$, with $\cardin{\mathcal W_\delta}<\lambda$
+($\delta\in S$), such that for every $g:\lambda\to\lambda$ the set
+$\Set{\delta\in S}{g\rest\delta\in\mathcal W_\delta}$ is stationary.
+
+The \emphi{starred list principle} $\DlStar_S$ asks for families of the
+same kind with the stronger requirement
+\[
+ \forall g:\lambda\to\lambda\quad
+ \exists C\subseteq\lambda\text{ club}\quad
+ \forall\delta\in S\cap C\quad g\rest\delta\in\mathcal W_\delta.
+\]
+The families are fixed in advance; only the club depends on $g$.
+\end{definition}
+
+The principle $\Dl_S$ is from Shelah's manuscript \cite{922}; the
+starred variant follows Shelah \cite{898}. The two conditions ``$S\cap C$
+for some club $C$'' and ``stationary'' are the two notions of ``often''
+from the overview: the first says that the set of failures inside $S$ is
+nonstationary, the second only that the set of successes is stationary.
+
+\begin{lemma}[set and function forms]\lemlab{forms}
+Each of $\Star_S$, $\Dl_S$, $\DlStar_S$ is equivalent to the version in
+which the other kind of object is guessed (subsets of $\delta$ instead
+of functions, or vice versa), with the same bound on the size of the
+lists.
+\end{lemma}
+\begin{proof}
+From function lists to set lists replace each function $d$ by
+$d^{-1}[\{1\}]$ and apply the hypothesis to characteristic functions, as
+in \lemref{graph}. From set lists to function lists replace each set $Y$
+by $\operatorname{dec}_\delta(Y)$; for a target $g$ use the target $X_g$
+and intersect its success set (stationary, or containing $S\cap C$ for a
+club $C$) with the club $C_g$ of \lemref{decode}. Neither replacement
+increases the size of a list.
+\end{proof}
+
+\begin{lemma}[elementary implications]\lemlab{implications}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\Dia_S\Rightarrow\Dl_S$ and $\Star_S\Rightarrow\DlStar_S\Rightarrow\Dl_S$.
+\item If $\lambda=\chi^+$, then $\Star_S\iff\DlStar_S$.
+\item If $\lambda$ is strongly inaccessible, then $\DlStar_S$ holds.
+\item The restriction of a witness for $\Star_S$ or $\DlStar_S$ to a
+ stationary $S'\subseteq S$ witnesses the same principle on $S'$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Singletons are lists of size $1<\lambda$. A list of size
+$\le\cardin\delta$ has size $<\lambda$. If $S\cap C$ is contained in the
+success set, the success set is stationary by \lemref{clubs}(c).
+
+(b) For $\delta\ge\chi$ we have $\cardin\delta=\chi$, so ``size
+$<\lambda$'' and ``size $\le\cardin\delta$'' coincide. Given a
+$\DlStar_S$ witness, replace the lists at $\delta<\chi$ by empty lists
+and intersect each club with $[\chi,\lambda)$.
+
+(c) Let $\mathcal W_\delta$ consist of \emph{all} functions $\delta\to\delta$.
+For infinite $\delta$ there are $2^{\cardin\delta}<\lambda$ of them, and
+for finite $\delta$ finitely many. Every $g$ satisfies
+$g\rest\delta\in\mathcal W_\delta$ whenever $\delta$ is closed under $g$,
+which happens on a club.
+
+(d) Immediate from the definitions.
+\end{proof}
+
+\subsection{Kunen's reduction}
+The next lemma shows that, as far as \emph{stationary} success is
+concerned, a list of at most $\cardin\delta$ guesses is no better than a
+single guess.
+
+\begin{lemma}[Kunen]\lemlab{kunen}
+Suppose there are families $\mathcal W_\delta$ of functions
+$\delta\to\delta$ with $\cardin{\mathcal W_\delta}\le\cardin\delta$
+($\delta\in S$) such that for every $g:\lambda\to\lambda$ the set
+$\Set{\delta\in S}{g\rest\delta\in\mathcal W_\delta}$ is stationary.
+Then $\Dia_S$ holds. Consequently $\Star_S\Rightarrow\Dia_S$, and if
+$\lambda=\chi^+$ then $\Dl_S\iff\Dia_S$.
+\end{lemma}
+\begin{proof}
+\emph{Idea.} Enumerate each list as $\seq{w_{\delta,i}:i<\delta}$. For a
+fixed position $i$, ``always use the $i$-th entry'' is a single-guess
+scheme. If each of these $\lambda$ schemes fails for its own target
+$g_i$, we glue all the $g_i$ into one target $\hat g$, using the $i$-th
+column of $\hat g$ to store $g_i$. A list success for $\hat g$ at a
+suitable $\delta$ is the $i$-th entry for some $i<\delta$, and reading
+off the $i$-th column produces a success of scheme $i$ for $g_i$.
+
+\emph{Details.} We may restrict attention to infinite $\delta$ (the
+finite ones form a nonstationary set). For each infinite $\delta\in S$,
+write $\mathcal W_\delta=\Set{w_{\delta,i}}{i<\delta}$, repeating entries
+if necessary, and using the constant zero function if
+$\mathcal W_\delta=\varnothing$. For $i<\lambda$ define a single-guess
+scheme $d^i$: for $\delta\in S$ with $\delta>i$ closed under $\pr$, let
+$d^i_\delta(x)=w_{\delta,i}(\pr(i,x))$ for $x<\delta$; elsewhere let
+$d^i_\delta$ be constantly zero. Each $d^i_\delta$ maps $\delta$ to
+$\delta$.
+
+Suppose that no $d^i$ witnesses the functional form of $\Dia_S$. Then
+for every $i<\lambda$ there are $g_i:\lambda\to\lambda$ and a club $C_i$
+such that $d^i_\delta\ne g_i\rest\delta$ for all $\delta\in S\cap C_i$.
+Define $\hat g:\lambda\to\lambda$ by $\hat g(\pr(i,x))=g_i(x)$. By
+hypothesis there is $\delta\in S$ with $\hat g\rest\delta\in\mathcal
+W_\delta$ that also lies in the club
+\[
+ \triangle_{i<\lambda}C_i\ \cap\ \Set{\delta}{\delta\text{ is an infinite
+ limit closed under }\pr}
+\]
+(\lemref{close}). Write $\hat g\rest\delta=w_{\delta,i}$ with $i<\delta$.
+Then $\delta\in C_i$, $\delta>i$ and $\delta$ is closed under $\pr$, so for
+every $x<\delta$,
+\[
+ d^i_\delta(x)=w_{\delta,i}(\pr(i,x))=\hat g(\pr(i,x))=g_i(x),
+\]
+i.e.\ $d^i_\delta=g_i\rest\delta$ with $\delta\in S\cap C_i$, a
+contradiction.
+
+For the consequences: a $\Star_S$ witness gives, via \lemref{forms}, lists
+of at most $\cardin\delta$ functions with success on $S\cap C$, which is
+stationary. If $\lambda=\chi^+$, a $\Dl_S$ witness has lists of size
+$\le\chi=\cardin\delta$ for $\delta\ge\chi$; discard the stages below
+$\chi$. The converse $\Dia_S\Rightarrow\Dl_S$ is
+\lemref{implications}(a).
+\end{proof}
+
+\subsection{Summary of the principles}
+\tabref{principles} lists the four principles in their set forms, and
+\figref{implications} shows the implications proved so far.
+
+\begin{table}[htbp]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{.92\linewidth}{@{}l l Y@{}}
+\toprule
+Principle & Size of the list at $\delta$ & Required success set for each $X\subseteq\lambda$\\
+\midrule
+$\Dia_S$ & one guess & stationary\\
+$\Dl_S$ & $<\lambda$ & stationary\\
+$\Star_S$ & $\le\cardin\delta$ & contains $S\cap C$ for a club $C$\\
+$\DlStar_S$ & $<\lambda$ & contains $S\cap C$ for a club $C$\\
+\bottomrule
+\end{tabularx}
+\caption{The four guessing principles on a stationary $S\subseteq\lambda$.
+The success set of $X$ is $\Set{\delta\in S}{X\cap\delta\text{ is on the
+list at }\delta}$.}
+\tablab{principles}
+\end{table}
+
+\diagram[.8]{implications}{Implications between the principles on a
+stationary $S\subseteq\lambda$. Solid arrows hold in ZFC
+(\lemref{implications}, \lemref{kunen}). At a successor
+$\lambda=\chi^+$ the two dashed equivalences also hold, so there are
+only two principles: $\Dia_S\equiv\Dl_S$ and $\Star_S\equiv\DlStar_S$.}
+
+\begin{remark}\remlab{inaccessible}
+At a strongly inaccessible $\lambda$ the picture is different: the list
+of \emph{all} subsets of $\delta$ has size $2^{\cardin\delta}<\lambda$
+but more than $\cardin\delta$, so $\DlStar_S$ holds trivially
+(\lemref{implications}(c)) while $\Star_S$ is a genuine statement.
+\end{remark}
+
+\subsection{Guessing relative to a filter}
+Finally we let a filter decide what ``often'' means.
+
+\begin{definition}\deflab{fd}
+Let $D$ be a filter on $\lambda$ extending the club filter $\Cl_\lambda$.
+$\Dia_D$ asserts that there are $d_\delta:\delta\to\delta$
+($\delta<\lambda$) such that for every $g:\lambda\to\lambda$ the set
+$\Set{\delta<\lambda}{d_\delta=g\rest\delta}$ is $D$-positive.
+\end{definition}
+
+It does not matter whether guesses are given at all $\delta<\lambda$ or
+only on a $D$-positive set $S$ (fill in zero functions elsewhere; by
+\lemref{filter}(b), a set is $(D+S)$-positive iff its intersection with
+$S$ is $D$-positive). In particular, for stationary $S$,
+\[
+ \Dia_{\Cl_\lambda+S}\iff\Dia_S ,
+\]
+and in general $\Dia_{D+S}$ says that every target is guessed on a
+$D$-positive subset of $S$. A larger filter has fewer positive sets, so
+$\Dia_D$ becomes \emph{harder} as $D$ grows.

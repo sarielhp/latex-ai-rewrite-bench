@@ -1,0 +1,220 @@
+\section{Historical Survey, Comparison Table, and Open Problems}\seclab{history}
+
+Two overarching themes organize the history of diamond principles:
+\begin{enumerate}[label=\arabic*.]
+  \item \emph{Club guessing versus stationary guessing:} demanding that a fixed list of
+        guesses succeed on a whole \emph{club} ($\Star_S$ or $\DlStar_S$) is far more
+        restrictive than demanding stationary success ($\Dia_S$ or $\Dl_S$).
+  \item \emph{Full slices versus arbitrary stationary sets:} guessing on a prescribed
+        stationary subset $S \subseteq \slice{\lambda}{\kappa}$ can be strictly harder
+        than guessing on the full slice $\slice{\lambda}{\kappa}$.
+\end{enumerate}
+
+\subsection{From constructibility to pure cardinal arithmetic}
+Gödel's constructible universe $L$ is the inner model built by starting with $\varnothing$,
+taking all first-order definable subsets with parameters at each successor ordinal, and
+taking unions at limit ordinals; the axiom $V = L$ asserts that every set appears in this
+hierarchy. In his foundational 1972 fine-structure paper~\cite{jensen1972}, Jensen proved
+that $V = L$ implies $\Dia_S$ and $\Star_S$ on every stationary subset $S \subseteq \chi^+$
+at every successor cardinal $\chi^+$ (see also Devlin~\cite{devlin1979} and
+Rinot~\cite{rinot}). At $\omega_1$, Jensen also proved that the Continuum Hypothesis
+$2^\omega = \omega_1$ alone does \emph{not} imply $\Dia_{\omega_1}$ (see~\cite{rinot});
+thus the uncountability hypothesis $\chi > \omega$ in \corref{successor} is sharp.
+
+\topic{Two auxiliary terms}
+Recall the beth hierarchy $\beth_0 = \omega$, $\beth_{n+1} = 2^{\beth_n}$, and
+$\beth_\omega = \sup_{n<\omega} \beth_n$. For a singular cardinal $\chi$, the
+\emphi{weak square principle} $\square^*_\chi$ asserts that for every limit ordinal
+$\delta < \chi^+$ there is a nonempty family $\mathcal{C}_\delta$ of at most $\chi$
+clubs of $\delta$, each of order type at most $\chi$, satisfying coherence: whenever
+$C \in \mathcal{C}_\delta$ and $\beta \in \acc(C)$, we have $C \cap \beta \in \mathcal{C}_\beta$.
+(The one-club version $\cardin{\mathcal{C}_\delta} = 1$ is Jensen's square principle
+$\square_\chi$.)
+
+\topic{Direct proofs of the classical arithmetic bounds for $\Star$}
+Long before \thmref{successor}, Gregory~\cite{gregory} and Shelah~\cite{108} derived the
+stronger club-guessing principle $\Star_{\slice{\lambda}{\kappa}}$ from stronger power-set
+hypotheses. Both follow directly from \lemref{paths}:
+\begin{proposition}[Gregory~\cite{gregory} and Shelah~\cite{108} via tree powers]\proplab{classical_bounds}
+Let $\chi$ be an infinite cardinal, $\lambda = \chi^+ = 2^\chi$, and $\kappa < \chi$ an
+infinite regular cardinal.
+\begin{enumerate}[label=(\roman*)]
+  \item (Gregory~\cite{gregory}) If $\chi^\kappa = \chi$, then $\Star_{\slice{\lambda}{\kappa}}$ holds.
+  \item (Shelah~\cite{108}) If $\chi$ is singular, $\cf\chi < \kappa < \chi$, and
+        $\mu^\kappa \le \chi$ for every cardinal $\mu < \chi$, then
+        $\Star_{\slice{\lambda}{\kappa}}$ holds.
+  \item In particular, under GCH, $\Star_{\slice{\lambda}{\kappa}}$ holds for every
+        infinite regular $\kappa < \chi$ with $\kappa \neq \cf\chi$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Discard the bounded set $\slice{\lambda}{\kappa} \cap \chi$; every remaining
+$\delta \in \slice{\lambda}{\kappa} \setminus \chi$ has $\cardin{\delta} = \chi$. By
+\lemref{paths}, it suffices to prove $\tr(\chi, \kappa) = \chi$, since then
+$\cardin{L_\delta} \le \chi = \cardin{\delta}$ and the sets $L_\delta$ directly witness
+$\Star_{\slice{\lambda}{\kappa}}$.
+
+(i) $\tr(\chi, \kappa) \le \chi^\kappa = \chi$.
+
+(ii) Let $T \subseteq \fn{<\kappa}{\chi}$ be a tree with $\cardin{T} \le \chi$. Enumerate $T$ in order type $\le \chi$ and express $T = \bigcup_{i < \cf\chi} T_i$ as an
+increasing union of sets of cardinality $\le \mu_i < \chi$, where
+$\mu_i = \max(\omega, \chi_i)$ along a cofinal sequence $\seq{\chi_i : i < \cf\chi}$ in
+$\chi$ (note $\mu_i < \chi$ because $\chi$ is singular, hence uncountable). For each branch
+$b \in [T]$, its $\kappa$ nodes $\Set{b \rest \alpha}{\alpha < \kappa}$ are covered by
+$\bigcup_{i < \cf\chi} T_i$. Because $\kappa$ is regular and $\cf\chi < \kappa$, there
+exists $i(b) < \cf\chi$ such that $H_b = \Set{\alpha < \kappa}{b \rest \alpha \in T_{i(b)}}$
+is cofinal in $\kappa$. Record $b$ by the function $r_b : \kappa \to T_{i(b)} \cup \{\bot\}$
+sending $\alpha \mapsto b \rest \alpha$ for $\alpha \in H_b$ and $\bot$ otherwise. Since
+$b = \bigcup_{\alpha \in H_b} r_b(\alpha)$, the map $b \mapsto (i(b), r_b)$ is injective.
+For each fixed $i < \cf\chi$, there are at most $(\mu_i + 1)^\kappa = \mu_i^\kappa \le \chi$
+records, so $\cardin{[T]} \le \cf\chi \cdot \chi = \chi$. Thus $\tr(\chi, \kappa) = \chi$.
+
+(iii) Under GCH, for any infinite cardinals $\mu, \kappa < \chi$, putting
+$\nu = \max(\mu, \kappa) < \chi$ gives
+$\mu^\kappa \le \nu^\nu = 2^\nu = \nu^+ \le \chi$. If $\kappa < \cf\chi$, every function
+$\kappa \to \chi$ has bounded range below some $\mu < \chi$, so
+$\chi^\kappa = \sum_{\mu<\chi} \mu^\kappa \le \chi$, and (i) applies. If
+$\cf\chi < \kappa < \chi$ (so $\chi$ is singular), (ii) applies directly.
+\end{proof}
+
+\topic{Large predecessors and reflection at singulars}
+Above $\beth_\omega$, Shelah's Revised GCH theorem~\cite{460} yields an eventual club-guessing
+result without assuming GCH: in the formulation surveyed by Rinot~\cite{rinot}, above an
+uncountable strong limit $\theta \le \chi$ and for all sufficiently large regular
+$\kappa < \theta$, there exists a family $\mathcal{C} \subseteq [\chi]^\kappa$ of size
+$\chi$ such that every $\kappa$-subset of $\chi$ contains some member of $\mathcal{C}$.
+Identifying any tree $T$ of size $\le \chi$ with a subset of $\chi$, each branch $b \in [T]$
+contains some $B \in \mathcal{C}$ of size $\kappa$ (hence cofinal in $\kappa$), so
+$b = \bigcup B$ is uniquely determined by $B$, yielding $\tr(\chi, \kappa) = \chi$ and
+hence $\Star_{\slice{\lambda}{\kappa}}$. Using further pcf/black-box methods~\cite{829},
+Shelah obtained ordinary diamond for all but finitely many regular $\kappa < \beth_\omega$
+whenever $\chi \ge \beth_\omega$ and $\CH{\chi}$. \thmref{successor}~\cite{922} removes
+\emph{all} size thresholds for ordinary $\Dia_S$ away from the single critical cofinality
+$\cf\chi$, while \exref{readings} demonstrates why weakening $\Star_S$ to $\Dia_S$ is
+essential when $2^\omega = 2^{\aleph_1} = \aleph_2$.
+
+At the critical cofinality $\kappa = \cf\chi$ of a singular cardinal $\chi$, Shelah~\cite{186}
+proved that under $\CH{\chi}$ and $\square^*_\chi$ for a strong limit singular $\chi$,
+every stationary $S \subseteq \slice{\chi^+}{\cf\chi}$ that reflects stationarily often
+carries $\Dia_S$; Zeman~\cite{zeman} removed the strong limit hypothesis (see~\cite{rinot}).
+Since the \emph{full} critical slice $\slice{\chi^+}{\cf\chi}$ reflects at every
+$\delta \in \slice{\chi^+}{(\cf\chi)^+}$ (a stationary set when $\chi$ is singular),
+$\CH{\chi} + \square^*_\chi$ implies $\Dia_{\slice{\chi^+}{\cf\chi}}$. Conversely,
+Gitik and Rinot~\cite{gitik} proved (relative to a supercompact cardinal) that GCH is
+consistent with $\neg\Dia_S$ for a stationary subset $S \subseteq \slice{\aleph_{\omega+1}}{\omega}$
+that reflects stationarily often (leaving room for guesses elsewhere on the full slice).
+Shelah~\cite{667} also studies weaker equality patterns along sequences.
+
+\subsection{Structured comparison of prior results and main theorems}
+\tabref{comparison} summarizes how the classical results compare with the main theorems
+proved in Sections~\ref{sec:successor}--\ref{sec:mitchell}. Throughout the arithmetic rows,
+$\lambda = \chi^+ = 2^\chi$ and $\kappa < \lambda$ is infinite regular.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}L{.23\linewidth} Y L{.31\linewidth}@{}}
+\toprule
+Source / Result & Setting and hypotheses & Conclusion\\
+\midrule
+Jensen~\cite{jensen1972,rinot} & $V = L$, any infinite $\chi$ &
+$\Star_S$ on every stationary $S \subseteq \chi^+$\\
+Jensen~\cite{rinot} & Con($\CH{\omega} + \neg\Dia_{\omega_1}$) &
+$\chi > \omega$ is necessary in \corref{successor}\\
+Gregory~\cite{gregory} (\propref{classical_bounds}) & $\chi^\kappa = \chi$ &
+$\Star_{\slice{\lambda}{\kappa}}$\\
+Shelah~\cite{108} (\propref{classical_bounds}) & $\chi$ singular, $\cf\chi < \kappa < \chi$, $\forall\mu<\chi\ (\mu^\kappa \le \chi)$ &
+$\Star_{\slice{\lambda}{\kappa}}$\\
+Shelah~\cite{460,829} & $\chi \ge \beth_\omega$, $\CH{\chi}$ &
+$\Dia_{\slice{\lambda}{\kappa}}$ for all but finitely many regular $\kappa < \beth_\omega$\\
+Zeman~\cite{zeman} (after~\cite{186}) & $\chi$ singular, $\CH{\chi} + \square^*_\chi$, $S \subseteq \slice{\lambda}{\cf\chi}$ reflects stationarily often &
+$\Dia_S$ (hence $\Dia_{\slice{\lambda}{\cf\chi}}$)\\
+Gitik--Rinot~\cite{gitik} & Large cardinals + GCH &
+Con($\neg\Dia_S$) for a reflecting stationary $S \subseteq \slice{\aleph_{\omega+1}}{\omega}$\\
+\midrule
+\thmref{successor} (\cite{922}) & $\chi > \omega$, $\CH{\chi}$, $S \in \Filt^+$ disjoint from $\slice{\lambda}{\cf\chi}$ &
+$\Dia_{\Filt+S}$; in particular $\Dia_{\chi^+} \iff \CH{\chi}$\\
+\thmref{rank} (\cite{922}) & $\chi$ singular, $\omega < \kappa = \cf\chi < \chi$, $\CH{\chi}$, $\neg\Dia_{\Filt+S}$ &
+$h : \lambda \to \kappa$ strictly increasing on clubs below $S \cap B$ ($B \in \Filt$); $\neg\Dia_S \implies \SNR(\lambda, S, \kappa)$\\
+\thmref{filtercounter} & $\neg\SNR(\mu, \kappa)$ ($\omega < \kappa < \mu$ regular) &
+Con($S \in \Filt \land \neg\Dia_{\Filt} \land \neg\SNR(\lambda, S, \kappa)$)\\
+\thmref{uniform}, \thmref{reals} & Local GCH up to $\omega_2$ &
+Con($2^\omega = 2^{\aleph_1} = \aleph_2 \land \Dia_{\slice{\omega_2}{\omega}} \land \neg\Dia_{\slice{\omega_2}{\omega_1}}$)\\
+\thmref{fresh}, \thmref{criterion}, \exref{readings} & $\lambda^{<\lambda} = \lambda$, $\PP = \Add(\lambda, \lambda^+)$ &
+$\Dia_S$ everywhere; exact $\cardin{L_\delta}$ test for $\Star_S, \DlStar_S$; refutes printed $\neg\Dl_S$\\
+\thmref{prepare} & $\lambda^{<\lambda} = \lambda$, club prep $\QQ$ then $\Add(\lambda, \lambda^+)$ &
+$\neg\DlStar_S, \neg\Star_S$ on all stationary $S \subseteq \bigcup_{\kappa \in \mathcal{K}} \slice{\lambda}{\kappa}$\\
+\thmref{miss} & Mahlo cardinal $\Omega$ &
+Con($\tr(\aleph_1,\omega_1)=\aleph_2$ yet $\Star_S, \DlStar_S$ survive $\Add(\omega_2, \omega_3)$ on stationary $S \subseteq \slice{\omega_2}{\omega_1}$)\\
+\bottomrule
+\end{tabularx}
+\caption{Summary of classical diamond theorems and the main results established in this paper.}\tablab{comparison}
+\end{table}
+
+\subsection{The inaccessible boundary and ineffable cardinals}
+At successor cardinals, the two list-size bounds ``$\le \cardin{\delta}$'' and ``$<\lambda$''
+coincide on a club (\exref{inaccessible_list}), collapsing $\Dl_S \iff \Dia_S$ and
+$\DlStar_S \iff \Star_S$. At a regular limit cardinal $\lambda$, the two bounds diverge at
+every infinite $\delta < \lambda$: for example, at a strongly inaccessible $\lambda$,
+$\DlStar_S$ holds trivially (\exref{inaccessible_list}) while $\Star_S$ can fail.
+
+\topic{Ineffable cardinals in $L$}
+A regular uncountable cardinal $\lambda$ is \emphi{ineffable} if for every sequence
+$\seq{X_\delta : \delta < \lambda}$ with $X_\delta \subseteq \delta$, there exists a single
+subset $X \subseteq \lambda$ such that $\Set{\delta < \lambda}{X \cap \delta = X_\delta}$
+is stationary in $\lambda$. At any ineffable cardinal $\lambda$, $\Star_\lambda$ \emph{must
+fail}: given any proposed $\Star_\lambda$-lists $\seq{\mathcal{A}_\delta : \delta < \lambda}$
+with $\cardin{\mathcal{A}_\delta} \le \cardin{\delta}$, Cantor's theorem gives
+$\cardin{\mathcal{A}_\delta} < 2^{\cardin{\delta}} = \cardin{\Pow(\delta)}$ at every
+infinite $\delta < \lambda$, so choose $X_\delta \in \Pow(\delta) \setminus \mathcal{A}_\delta$
+(and $X_\delta = \varnothing$ for finite $\delta$). Ineffability then produces
+$X \subseteq \lambda$ with $X \cap \delta = X_\delta \notin \mathcal{A}_\delta$ on a
+stationary subset of $[\omega, \lambda)$, contradicting club success! Thus, conditional on
+the existence of an ineffable cardinal in $L$, the unrestricted claim that $V = L$ implies
+$\Star_\lambda$ at every regular uncountable cardinal fails. The exact characterization of
+Jensen and Kunen in $L$, reported by Hellsten~\cite{hellsten}, is that $\Star_\lambda$
+holds precisely at the \emph{non-ineffable} regular uncountable cardinals (and restriction
+then yields $\Star_S$ on every stationary subset).
+
+\topic{Failure of weak diamond and positive criteria at inaccessibles}
+Question~1.5 of Shelah~\cite{922} asks what prediction principles ZFC implies at strongly
+inaccessible cardinals. A universal ordinary diamond conclusion is blocked by consistency
+results: \emphi{weak diamond} asks, for every $2$-coloring of $\fn{<\lambda}{2}$, for a
+guessing function predicting the color of $f \rest \delta$ stationarily often for every
+$f \in \fn{\lambda}{2}$ (which follows immediately from $\Dia_\lambda$). Ben-Neria, Garti,
+and Hayut~\cite{weak} proved (relative to large cardinals) that even weak diamond can fail
+at a strongly inaccessible cardinal. On the positive side, at any weakly inaccessible
+cardinal $\lambda$ with $\lambda^{<\lambda} = \lambda$, \lemref{paths} gives a concrete
+sufficient condition: if $\tr(\cardin{\delta}, \cf\delta) < \lambda$ on the infinite
+limits of a club relative to $S$, then the accessible-path lists $L_\delta$ directly
+witness $\DlStar_S$. Related prediction principles on restricted domains are studied by
+Shelah~\cite{775,898}.
+
+\subsection{Main open problems}
+We conclude by recording the primary unresolved problems emerging from this theory:
+\begin{enumerate}[label=\textbf{Problem \arabic*.}]
+  \item \textbf{The full critical slice at successors of singulars~\cite{922,rinot,note}.}
+        For a singular cardinal $\chi$ (for instance $\chi = \aleph_\omega$ or
+        $\chi = \aleph_{\omega_1}$), does $\CH{\chi}$ imply
+        $\Dia_{\slice{\chi^+}{\cf\chi}}$? What if one assumes full GCH? By \thmref{rank},
+        any counterexample with $\cf\chi > \omega$ must also satisfy full strong
+        non-reflection $\SNR(\chi^+, \cf\chi)$ (conversely, weak reflection
+        $\neg\SNR(\chi^+, \cf\chi)$ forces $\Dia_{\slice{\chi^+}{\cf\chi}}$!). For
+        consistency studies of weak reflection and its first failure points, see
+        Džamonja--Shelah~\cite{545,691} and Cummings--Džamonja--Shelah~\cite{571}.
+  \item \textbf{Weakly inaccessible non-strong-limit cardinals (\remref{limit_exact}).}
+        Suppose $\lambda$ is weakly inaccessible (not a strong limit) with
+        $\lambda^{<\lambda} = \lambda$, and $\kappa < \lambda$ is an infinite regular
+        cardinal outside $\mathcal{K}$ (no tree of height $\kappa$ and size $<\lambda$ has
+        $\lambda$ branches), yet $\tr(\cardin{\delta}, \kappa) > \cardin{\delta}$ on a
+        stationary $S \subseteq \slice{\lambda}{\kappa}$. Does there always exist a
+        $<\lambda$-sequence-preserving, cardinal-preserving forcing destroying $\Star_S$?
+  \item \textbf{Unattained tree-power suprema at limit cardinals.} Is it consistent to have
+        a weakly inaccessible cardinal $\lambda$ with $\lambda^{<\lambda} = \lambda$ and
+        infinite regular $\kappa \le \mu < \lambda$ such that $\tr(\mu, \kappa) = \lambda$,
+        yet \emph{no} single tree $T \subseteq \fn{<\kappa}{\mu}$ of size $\le \mu$ has
+        $\lambda$ branches? By \remref{limit_exact}, such a configuration would refute the
+        starred Observation~3.4(f) on $\slice{\lambda}{\kappa} \setminus \mu$ for every
+        bounded-sequence-preserving forcing.
+\end{enumerate}

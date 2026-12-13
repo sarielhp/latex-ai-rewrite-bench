@@ -1,0 +1,2757 @@
+\documentclass[11pt]{article}
+\input{prefix}
+\addbibresource{references.bib}
+
+\title{Diamonds from Cardinal Arithmetic:\\
+    A Self-Contained Exposition of Shelah's Theorem}
+\author{Exposition of Saharon Shelah's \emph{Diamonds} \cite{Sh:922}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+    We present a self-contained, verified exposition of Saharon Shelah's
+    theorem on Jensen's diamond principle at successor cardinals
+    \cite{Sh:922}. The main theorem establishes in $\ZFC$ that whenever
+    $\lambda = \chi^+ = 2^\chi$ and $S \subseteq \Set{\delta < \lambda}{\cf(\delta) \neq \cf(\chi)}$
+    is stationary, the diamond principle $\Diam_S$ holds. In particular,
+    $\Diam_\lambda$ holds for every successor cardinal $\lambda = \chi^+ = 2^\chi > \aleph_1$,
+    in stark contrast to $\aleph_1$, where $\CH$ does not imply $\Diam_{\aleph_1}$.
+    When $\chi$ is singular of uncountable cofinality $\kappa = \cf(\chi)$ and
+    $S \subseteq \Set{\delta < \lambda}{\cf(\delta) = \kappa}$ is stationary,
+    we establish the dichotomy that either $\Diam_S$ holds or $\lambda$ has
+    strong non-reflection on $S$ in $\kappa$. We also give complete proofs of
+    sharpness results via forcing, clarify the historical context and known
+    literature, and document several minor gaps and two substantive errata
+    corrected relative to the original manuscript.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Historical Survey}
+\seclab{intro}%
+%
+\subsection{What Is a Diamond Principle?}
+\seclab{what-is-diamond}%
+%
+In combinatorial set theory, one often builds an uncountable mathematical
+object---such as a Suslin tree, an unusual topological space, or a non-free
+Whitehead group---in $\lambda$ transfinite stages, where $\lambda$ is a
+regular uncountable cardinal. At each stage $\delta < \lambda$, the
+construction must anticipate and defeat every possible ``global obstacle''
+$A \subseteq \lambda$ while seeing only the initial segment $A \cap \delta$.
+Because there are $2^\lambda$ global subsets $A \subseteq \lambda$, a naive
+diagonalization of length $\lambda$ cannot enumerate them all.
+
+Jensen \cite{Jen72} resolved this impasse by formulating the
+\emph{diamond principle} $\Diam_S$ on a stationary subset $S \subseteq \lambda$.
+Informally, $\Diam_S$ provides a single fixed ``oracle'' sequence
+$\langle A_\delta : \delta \in S \rangle$ with $A_\delta \subseteq \delta$
+that correctly guesses the initial segment $A \cap \delta$ for
+\emph{stationarily many} stages $\delta \in S$, no matter which global set
+$A \subseteq \lambda$ is chosen in advance. (Precise definitions of stationary
+sets, cofinality, and all diamond variants appear in \secref{prelims}.)
+
+\paragraph{Why cardinal arithmetic is necessary.}
+Before asking when a diamond principle holds, notice an immediate cardinality
+obstruction. Suppose $\lambda = \chi^+$ is the successor of an infinite
+cardinal $\chi$ and $\Diam_\lambda$ holds, witnessed by
+$\langle A_\delta : \delta < \lambda \rangle$. For every subset
+$X \subseteq \chi$, the stationary set
+$\Set{\delta < \lambda}{X \cap \delta = A_\delta}$ is unbounded in $\lambda$,
+so it contains at least one ordinal $\delta \ge \chi$. At that ordinal,
+$X = X \cap \delta = A_\delta$. Thus every subset of $\chi$ appears among the
+$\lambda$ sets $\Set{A_\delta}{\delta < \lambda}$, which forces
+\[
+    2^\chi \le \lambda = \chi^+.
+\]
+Since Cantor's theorem gives $2^\chi \ge \chi^+$, the principle
+$\Diam_{\chi^+}$ necessarily implies the cardinal arithmetic equation
+$2^\chi = \chi^+$.
+
+\paragraph{The surprise at higher successor cardinals.}
+For the first uncountable cardinal $\lambda = \aleph_1$ (where $\chi = \aleph_0$),
+this necessary condition is the Continuum Hypothesis ($\CH$),
+$2^{\aleph_0} = \aleph_1$. Jensen proved that $\CH$ is \emph{not} sufficient:
+there are models of $\ZFC + \CH$ in which $\Diam_{\aleph_1}$ fails (see
+Devlin and Johnsbr{\aa}ten \cite{DevJoh74}). For decades, set theorists asked
+whether the same independence holds at larger successor cardinals
+$\lambda = \chi^+ > \aleph_1$, or whether $2^\chi = \chi^+$ alone forces
+$\Diam_{\chi^+}$ in $\ZFC$.
+
+In a landmark paper, Shelah \cite{Sh:922} settled this question in the
+affirmative with an elementary, purely combinatorial proof. At every successor
+cardinal $\lambda = \chi^+ > \aleph_1$, the single equation $2^\chi = \chi^+$
+\emph{does} imply $\Diam_\lambda$ in $\ZFC$---and, more sharply, it implies
+$\Diam_S$ on every stationary set $S \subseteq \lambda$ whose elements avoid
+the cofinality of $\chi$.
+
+\subsection{Overview of Main Results}
+\seclab{overview}%
+%
+Throughout the paper, for regular cardinals $\kappa < \lambda$, we write
+\[
+    S^\lambda_\kappa := \Set{\delta < \lambda}{\cf(\delta) = \kappa}.
+\]
+This exposition develops and proves four groups of results from Shelah
+\cite{Sh:922}, keeping every intermediate step self-contained.
+
+\paragraph{1. The Bootstrapping Engine (\secref{bootstrap}).}
+The heart of the proof is an abstract upgrade theorem (\thmref{bootstrapping}).
+Suppose $\lambda = \lambda^{<\lambda}$ is regular uncountable and $D$ is a
+sufficiently complete filter extending the club filter on $\lambda$. Rather
+than constructing a diamond sequence directly, it suffices to supply at each
+$\delta \in S \in D^+$ a small ``guessing pool'' $u_\delta \subseteq \delta$
+of size strictly less than some fixed cardinal $\chi < \lambda$ such that, for
+every function $g : \lambda \to \lambda$, there are $D$-positively many
+$\delta \in S$ where $u_\delta$ indexes arbitrarily long \emph{proper initial
+segments} of $g \rest \delta$. A transfinite pruning argument of length
+strictly less than $\chi$ upgrades these local pools into a genuine
+$D$-diamond sequence on $S$. Presenting this bootstrapping theorem before the
+main theorem eliminates the forward reference present in the original paper.
+
+\paragraph{2. Diamond on Successor Cardinals (\secref{main-thm}).}
+Assuming $\lambda = \chi^+ = 2^\chi$ and a $\lambda$-complete filter $D$
+extending the club filter on $\lambda$, \thmref{filter-diamond} establishes
+$\Diam_{D+S}$ for every $S \in D^+$ satisfying $\cf(\delta) \neq \cf(\chi)$
+for all $\delta \in S$. The proof packs $\chi$ putative counterexamples into a
+single function via a coding bijection $\cd : {}^\chi \lambda \to \lambda$ and
+applies an elementary cofinality separation principle (\lemref{cof-sep}) to
+build the small guessing pools required by \thmref{bootstrapping}. Taking $D$
+to be the club filter yields \corref{main-diamond}: $\Diam_S$ holds for every
+stationary $S \subseteq \Set{\delta < \lambda}{\cf(\delta) \neq \cf(\chi)}$,
+and consequently $\Diam_\lambda$ holds whenever
+$\lambda = \chi^+ = 2^\chi > \aleph_1$.
+
+\paragraph{3. The Singular-Cofinality Dichotomy (\secref{snr}).}
+When $\chi$ is a singular cardinal of uncountable cofinality
+$\kappa = \cf(\chi) < \chi$ and $\lambda = \chi^+ = 2^\chi$, the excluded
+stratum $S^\lambda_\kappa$ is still stationary. \thmref{filter-dichotomy} and
+\corref{snr-dichotomy} prove that for every stationary
+$S \subseteq S^\lambda_\kappa$, either $\Diam_S$ holds or $\lambda$ satisfies
+\emph{strong non-reflection} on $S$ in $\kappa$, written $\SNR(\lambda, S, \kappa)$:
+there is a coloring $h : \lambda \to \kappa$ and a club $E \subseteq \lambda$
+such that $h$ is strictly increasing on a club of every $\delta \in S \cap E$.
+We also establish the resulting partition of $S^\lambda_{<\kappa_*}$ into
+non-reflecting sets (\propref{snr-partition}).
+
+\paragraph{4. Sharpness via Forcing and Errata (\secref{sharpness}).}
+To show that neither the cofinality exclusion $\cf(\delta) \neq \cf(\chi)$ nor
+the strength of the conclusion ($\Diam_S$ versus $\Diam^*_S$) can be improved
+in $\ZFC$, \secref{sharpness} develops two forcing results:
+\begin{itemize}[leftmargin=2em]
+    \item Starting from $\GCH$, \thmref{failure-s21} constructs a
+          cardinal-preserving forcing extension satisfying
+          $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ in which
+          $\Diam_{S^{\aleph_2}_{\aleph_1}}$ fails, even though
+          $\Diam_{S^{\aleph_2}_{\aleph_0}}$ holds by \corref{main-diamond}.
+    \item Adding $\lambda^+$ many $\lambda$-Cohen subsets via
+          $\Add(\lambda, \lambda^+)$ preserves cardinals, cofinalities, and
+          bounded subsets of $\lambda$, while destroying the stronger
+          club-guessing principles $\Diam^*_S$ and $\Dls_S$ under tree-power
+          hypotheses (\thmref{cohen-failure}).
+\end{itemize}
+During our verification of the original manuscript of Shelah \cite{Sh:922}, we found and
+resolved several minor typographical gaps together with two substantive
+mathematical errata: a filter-restriction oversight in Claim~2.5(3) (resolved
+in \thmref{filter-dichotomy} and \remref{filter-snr-counterexample}), and a
+false claim in Observation~3.4(f) regarding the stationary principle $\Dl_S$
+(refuted in \propref{dl-preservation} and corrected to the club-guessing
+principle $\Dls_S$ in \thmref{cohen-failure}). \appref{audit} tabulates the
+complete audit against the source manuscript.
+
+\subsection{Survey of Known Literature and Open Problems}
+\seclab{literature}%
+%
+To situate Shelah's theorem within combinatorial set theory, we trace the main
+milestones connecting cardinal arithmetic, constructibility, and diamond
+principles. \tabref{lit-summary} summarizes the principal results.
+
+\paragraph{Constructibility and independence at $\aleph_1$.}
+Jensen \cite{Jen72} introduced $\Diam_S$, its club-guessing strengthening
+$\Diam^*_S$, and the square principle $\square_\chi$, proving that all of
+them hold in G{\"o}del's constructible universe $\bfL$ for every regular
+uncountable cardinal $\lambda$ and every stationary $S \subseteq \lambda$.
+Jensen also proved that $\Diam_{\aleph_1}$ implies the existence of an
+$\aleph_1$-Suslin tree, whereas $\CH$ alone is consistent with the Suslin
+Hypothesis and hence does not imply $\Diam_{\aleph_1}$ (Devlin and
+Johnsbr{\aa}ten \cite{DevJoh74}). Kunen \cite{Kun80} proved that the
+apparently weaker principle $\Diam^-_S$ (which guesses initial segments
+stationarily often using families $\cA_\delta$ of size at most
+$\cardin{\delta}$) is equivalent to $\Diam_S$; hence
+$\Diam^*_S \implies \Diam^-_S \iff \Diam_S$, and
+$\Diam^*_{S_2} \implies \Diam^*_{S_1}$ whenever $S_1 \subseteq S_2$ are
+stationary. We give a self-contained proof of Kunen's equivalence in
+\propref{kunen}.
+
+\paragraph{Weak diamond and cardinal arithmetic gaps.}
+Devlin and Shelah \cite{DevSh78} introduced the \emph{weak diamond} principle
+$\Phi$ on $\aleph_1$ (guessing $2$-colorings of the binary tree
+${}^{<\omega_1} 2$) and proved that $\Phi$ is equivalent in $\ZFC$ to the
+strict cardinal inequality $2^{\aleph_0} < 2^{\aleph_1}$. Thus weak diamond is
+provable purely from cardinal arithmetic even at $\aleph_1$, whereas full
+$\Diam_{\aleph_1}$ is independent of $\CH$.
+
+\paragraph{Earlier $\ZFC$ diamonds at higher successor cardinals.}
+The first $\ZFC$ derivations of full diamond principles from cardinal
+arithmetic were obtained by Gregory \cite{Gre76} and extended by Shelah
+\cite{Sh:108}. Assuming $\lambda = \chi^+ = 2^\chi$ and a regular cardinal
+$\kappa < \lambda$ with $\kappa \neq \cf(\chi)$, they proved that
+$\Diam^*_{S^\lambda_\kappa}$ holds under $\GCH$, or more generally whenever
+either $\chi^\kappa = \chi$ or both $\cf(\chi) < \kappa$ and
+$\cardin{\alpha}^\kappa < \chi$ for all $\alpha < \chi$. Note that Gregory
+\cite{Gre76} and Shelah \cite{Sh:108} obtain the stronger conclusion
+$\Diam^*_{S^\lambda_\kappa}$ (which yields $\Diam_S$ for every stationary
+$S \subseteq S^\lambda_\kappa$), but at the cost of extra exponentiation
+assumptions on $\chi$. As \thmref{cohen-failure} shows, dropping those extra
+assumptions genuinely prevents $\Diam^*_S$ from being provable in $\ZFC$:
+Shelah's \thmref{filter-diamond} achieves $\Diam_S$ under $2^\chi = \chi^+$
+alone precisely by bypassing $\Diam^*_S$.
+
+\paragraph{Revised GCH, strong limits, and middle diamonds.}
+Using pcf theory, Shelah \cite{Sh:460} showed that failures of $\Diam^*$ above
+a strong limit cardinal are severely restricted: if $\mu > \aleph_0$ is a
+strong limit cardinal and $\lambda = \chi^+ = 2^\chi > \mu$, then the set of
+regular cardinals $\kappa < \mu$ for which $\Diam^*_{S^\lambda_\kappa}$ fails
+is bounded in $\mu$. Shelah \cite{Sh:829} sharpened this bound, proving that
+there is a \emph{finite} exception set $\mathfrak{d} \subseteq \Reg \cap \mu$
+such that $\Diam_{S^\lambda_\kappa}$ holds for every
+$\kappa \in (\Reg \cap \mu) \setminus \mathfrak{d}$, and even $\Diam^*_S$ holds
+for ``good'' stationary subsets $S \subseteq S^\lambda_\kappa$. Related weaker
+diamond principles at other regular cardinals, including weakly inaccessible
+cardinals $\lambda = \lambda^{<\lambda} = 2^\mu$, were developed by Shelah
+\cite{Sh:775,Sh:829,Sh:898}. Comprehensive modern surveys of this landscape
+were written by Eisworth \cite{Eis10} and Rinot \cite{Rin11}.
+
+\paragraph{The excluded cofinality $\kappa = \cf(\chi)$ and reflection.}
+When $\chi$ is regular and $\lambda = \chi^+$, the excluded stratum
+$S^\lambda_\chi$ genuinely resists $\ZFC$ proofs: Shelah \cite{Sh:186,Sh:587}
+showed that $\Diam_{S^\lambda_\chi}$ can fail even under $\GCH$, and
+\thmref{failure-s21} extends this to $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$.
+When $\chi$ is singular of cofinality $\kappa = \cf(\chi)$ and $\GCH$ holds,
+Shelah \cite{Sh:186,Sh:667} showed that one can force a non-reflecting
+stationary set $S \subseteq S^{\chi^+}_\kappa$ for which $\Diam_S$ fails while
+preserving cardinals, cofinalities, and $\GCH$. Conversely, under Jensen's
+square principle $\square_\chi$ (which supplies coherent clubs
+$\langle C_\delta : \delta < \chi^+, \, \delta \text{ limit} \rangle$ with
+$\cardin{C_\delta} < \chi$ whenever $\cf(\delta) < \chi$ and
+$C_\gamma = C_\delta \cap \gamma$ at limit points $\gamma \in C_\delta$),
+Shelah \cite{Sh:186} proved that $\Diam_{S^\lambda_\kappa}$ holds, and in fact
+$\Diam_S$ holds for every stationary $S \subseteq S^\lambda_\kappa$ that
+reflects at stationarily many ordinals below $\lambda$. On strong and weak
+non-reflection principles and their consistency, see Cummings \etal
+\cite{CDSh:571} and D{\v z}amonja and Shelah \cite{DjSh:545,DjSh:691}.
+
+\begin{table}[t]
+    \tablab{lit-summary}%
+    %
+    \centering
+    \footnotesize
+    \begin{tabular}{@{}
+        >{\raggedright\arraybackslash}p{0.23\textwidth}
+        >{\raggedright\arraybackslash}p{0.185\textwidth}
+        >{\raggedright\arraybackslash}p{0.23\textwidth}
+        >{\raggedright\arraybackslash}p{0.255\textwidth}@{}}
+        \toprule
+        Reference & Cardinal setting & Hypothesis & Conclusion \\
+        \midrule
+        Jensen \cite{Jen72} & Regular $\lambda > \aleph_0$ & $\bfV = \bfL$ & $\Diam^*_S$ for all stat.\ $S \subseteq \lambda$ \\
+        Devlin--Johnsbr{\aa}ten \cite{DevJoh74} & $\lambda = \aleph_1$ & $\CH$ & $\Diam_{\aleph_1}$ is independent \\
+        Gregory \cite{Gre76}, Shelah \cite{Sh:108} & $\lambda = \chi^+ = 2^\chi$ & $\GCH$ (or $\chi^\kappa = \chi$), $\kappa \neq \cf(\chi)$ & $\Diam^*_{S^\lambda_\kappa}$ \\
+        Devlin--Shelah \cite{DevSh78} & $\lambda = \aleph_1$ & $2^{\aleph_0} < 2^{\aleph_1}$ & Weak diamond $\Phi$ ($\iff$) \\
+        Shelah \cite{Sh:186,Sh:587} & $\lambda = \chi^+$ ($\chi$ reg.) & $\GCH$ & $\neg\Diam_{S^\lambda_\chi}$ consistent \\
+        Shelah \cite{Sh:186,Sh:667} & $\lambda = \chi^+$ ($\chi$ sing.) & $\GCH$ & $\neg\Diam_S$ cons.\ for some $S \subseteq S^\lambda_{\cf(\chi)}$ \\
+        Shelah \cite{Sh:186} & $\lambda = \chi^+ = 2^\chi$ ($\chi$ sing.) & $\square_\chi$ & $\Diam_{S^\lambda_{\cf(\chi)}}$ \\
+        Shelah \cite{Sh:460,Sh:829} & $\lambda = \chi^+ = 2^\chi > \mu$ & $\mu$ strong limit & $\Diam_{S^\lambda_\kappa}$ off a finite $\mathfrak{d} \subseteq \Reg \cap \mu$ \\
+        Shelah \cite{Sh:922} (\secref{main-thm}) & $\lambda = \chi^+ = 2^\chi$ & $S \subseteq \lambda \setminus S^\lambda_{\cf(\chi)}$ stat. & $\Diam_S$ (and $\Diam_\lambda$ for $\lambda > \aleph_1$) \\
+        Shelah \cite{Sh:922} (\secref{snr}) & $\lambda = \chi^+ = 2^\chi$ & $\aleph_0 < \kappa = \cf(\chi) < \chi$ & $\Diam_S$ or $\SNR(\lambda, S, \kappa)$ \\
+        \bottomrule
+    \end{tabular}
+    \tabcaption{Overview of major results linking cardinal arithmetic and diamond principles.}
+\end{table}
+
+\paragraph{Open problems.}
+Two prominent questions highlighted by Shelah \cite{Sh:922} remain open in
+full generality.
+
+\begin{problem}
+    \problab{singular-full}%
+    %
+    Suppose $\chi$ is a singular cardinal and $\lambda = \chi^+ = 2^\chi$.
+    Does $\Diam_{S^\lambda_{\cf(\chi)}}$ hold in $\ZFC$ (even assuming $\GCH$)?
+\end{problem}
+
+\begin{problem}
+    \problab{inaccessible}%
+    %
+    Can any nontrivial diamond principle be proved in $\ZFC$ at a strongly
+    inaccessible cardinal $\lambda$?
+\end{problem}
+
+Note that in \probref{singular-full}, the failure forced by Shelah
+\cite{Sh:186,Sh:667} occurs on a \emph{non-reflecting} stationary subset
+$S \subsetneq S^\lambda_{\cf(\chi)}$, leaving open whether diamond can fail
+on the \emph{entire} stratum $S^\lambda_{\cf(\chi)}$. For
+\probref{inaccessible}, D{\v z}amonja and Shelah \cite{DjSh:545} showed that
+the failure of strong non-reflection helps obtain diamond-like principles at
+inaccessible cardinals, paralleling \corref{snr-dichotomy}.
+
+\section{Self-Contained Set-Theoretic Preliminaries}
+\seclab{prelims}%
+%
+This section gathers all definitions and auxiliary lemmas needed for the
+proofs in \secref{bootstrap} through \secref{snr}. A reader already
+comfortable with clubs, stationary sets, Fodor's lemma, and diamond principles
+may skim the statements and proceed directly to \secref{coding-tools}.
+
+\subsection{Ordinals, Cardinals, and Cofinality}
+\seclab{ordinals-cofinality}%
+%
+We work in $\ZFC$ and follow standard von Neumann conventions (see Kunen
+\cite{Kun80} or Jech \cite{Jec03}): every ordinal $\alpha$ is the set of all
+ordinals strictly less than $\alpha$, so $\beta < \alpha$ and
+$\beta \in \alpha$ are synonymous, and $\alpha \subseteq \beta$ means
+$\alpha \le \beta$. A nonzero ordinal $\delta$ is a \emphi{limit ordinal} if
+it has no immediate predecessor, i.e., $\delta = \sup\Set{\alpha}{\alpha < \delta}$;
+we write $\Lim(\lambda)$ for the set of limit ordinals strictly below $\lambda$.
+For any set $X$, we denote its cardinality by $\cardin{X}$, and for sets $X$
+and $Y$, we write ${}^X Y$ for the set of all functions from $X$ into $Y$. If
+$f$ is a function and $Z \subseteq \dom(f)$, then $f \rest Z$ denotes the
+restriction of $f$ to $Z$.
+
+A \emphi{cardinal} is an initial ordinal, i.e., an ordinal $\kappa$ with
+$\cardin{\alpha} < \kappa$ for every $\alpha < \kappa$. The smallest cardinal
+strictly larger than a cardinal $\chi$ is its \emphi{successor cardinal}
+$\chi^+$. For infinite cardinals $\kappa$ and $\lambda$, we write
+\[
+    \lambda^{<\kappa} := \sum_{\mu < \kappa} \lambda^\mu
+    = \cardin{\bigcup_{\beta < \kappa} {}^\beta \lambda}.
+\]
+The following elementary arithmetic calculation will be used repeatedly.
+
+\begin{lemma}
+    \lemlab{card-arith}%
+    %
+    If $\chi$ is an infinite cardinal and $\lambda = \chi^+ = 2^\chi$, then
+    $\lambda^{<\lambda} = \lambda$, and in particular $\lambda^\chi = \lambda$.
+\end{lemma}
+
+\begin{proof}
+    Every cardinal $\mu < \lambda$ satisfies $\mu \le \chi$. Using
+    $\lambda = 2^\chi$ and standard cardinal exponentiation,
+    \[
+        \lambda \le \lambda^\mu \le \lambda^\chi = (2^\chi)^\chi
+        = 2^{\chi \cdot \chi} = 2^\chi = \lambda.
+    \]
+    Hence $\lambda^\mu = \lambda$ for every nonzero cardinal $\mu < \lambda$,
+    and summing over all $\mu < \lambda$ gives
+    $\lambda^{<\lambda} = \sum_{\mu < \lambda} \lambda^\mu \le \lambda \cdot \lambda = \lambda$.
+    The reverse inequality $\lambda \le \lambda^{<\lambda}$ is immediate.
+\end{proof}
+
+\begin{definition}
+    \deflab{cofinality}%
+    %
+    Let $\delta$ be a limit ordinal. A subset $B \subseteq \delta$ is
+    \emphi{unbounded} (or \emphi{cofinal}) in $\delta$ if
+    $\sup(B) = \delta$, meaning that for every $\alpha < \delta$ there exists
+    $\beta \in B$ with $\alpha \le \beta$. The \emphi{cofinality} of $\delta$,
+    denoted $\cf(\delta)$, is the smallest ordinal $\theta$ for which there
+    exists an unbounded subset $B \subseteq \delta$ of order type $\theta$
+    (equivalently, the smallest cardinality of an unbounded subset of $\delta$).
+    An infinite cardinal $\lambda$ is \emphi{regular} if $\cf(\lambda) = \lambda$,
+    and \emphi{singular} if $\cf(\lambda) < \lambda$. We write $\Reg$ for the
+    class of infinite regular cardinals.
+\end{definition}
+
+Every infinite successor cardinal $\chi^+$ is regular (because a union of at
+most $\chi$ sets each of size at most $\chi$ has size at most $\chi < \chi^+$),
+and $\cf(\delta)$ is always a regular cardinal for every limit ordinal $\delta$.
+For regular cardinals $\kappa < \lambda$, we define the cofinality strata
+\[
+    S^\lambda_\kappa := \Set{\delta < \lambda}{\cf(\delta) = \kappa}
+    \qquad \text{and} \qquad
+    S^\lambda_{<\kappa} := \Set{\delta < \lambda}{\aleph_0 \le \cf(\delta) < \kappa}.
+\]
+The next elementary lemma captures the exact mechanism by which the hypothesis
+$\cf(\delta) \neq \cf(\chi)$ operates in Shelah's main theorem.
+
+\begin{lemma}
+    \lemlab{cof-sep}%
+    %
+    Let $\delta$ and $\chi$ be limit ordinals with $\cf(\delta) \neq \cf(\chi)$.
+    For every function $\phi : \delta \to \chi$, there exists an ordinal
+    $\varepsilon < \chi$ such that the set
+    \[
+        B := \Set{\alpha < \delta}{\phi(\alpha) < \varepsilon}
+    \]
+    is unbounded in $\delta$.
+\end{lemma}
+
+\begin{proof}
+    Since $\cf(\delta) \neq \cf(\chi)$, there are two cases.
+
+    \emph{Case 1: $\cf(\delta) < \cf(\chi)$.}
+    Choose an unbounded subset $W \subseteq \delta$ with
+    $\cardin{W} = \cf(\delta)$. Then the image $\phi[W] \subseteq \chi$ has
+    cardinality at most $\cardin{W} = \cf(\delta) < \cf(\chi)$. By the
+    definition of cofinality, $\phi[W]$ cannot be unbounded in $\chi$, so
+    there exists $\varepsilon < \chi$ strictly greater than every element of
+    $\phi[W]$. Consequently $W \subseteq B$, and hence $B$ is unbounded in
+    $\delta$.
+
+    \emph{Case 2: $\cf(\delta) > \cf(\chi)$.}
+    Choose a sequence $\langle \zeta_i : i < \cf(\chi) \rangle$ unbounded in
+    $\chi$. For each $i < \cf(\chi)$, set
+    $B_i := \Set{\alpha < \delta}{\phi(\alpha) < \zeta_i}$. Because every
+    ordinal $\phi(\alpha) < \chi$ lies below some $\zeta_i$, we have
+    $\delta = \bigcup_{i < \cf(\chi)} B_i$. Suppose toward a contradiction
+    that every $B_i$ is bounded in $\delta$, so $\beta_i := \sup(B_i) < \delta$
+    for each $i < \cf(\chi)$. Then
+    $\sup\Set{\beta_i}{i < \cf(\chi)} = \sup\left(\bigcup_{i < \cf(\chi)} B_i\right) = \delta$,
+    so $\Set{\beta_i}{i < \cf(\chi)}$ is an unbounded subset of $\delta$ of
+    cardinality at most $\cf(\chi) < \cf(\delta)$, contradicting the
+    definition of $\cf(\delta)$. Therefore some $B_i$ is unbounded in
+    $\delta$, and setting $\varepsilon := \zeta_i < \chi$ yields the lemma.
+\end{proof}
+
+\subsection{Clubs, Stationary Sets, and Fodor's Lemma}
+\seclab{clubs-stationary}%
+%
+Let $\delta$ be a limit ordinal of uncountable cofinality, $\cf(\delta) > \aleph_0$.
+(The primary case is a regular uncountable cardinal $\delta = \lambda$.)
+
+\begin{definition}
+    \deflab{club-stat}%
+    %
+    A subset $C \subseteq \delta$ is \emphi{closed} in $\delta$ if for every
+    nonempty bounded subset $X \subseteq C$, we have $\sup(X) \in C$ whenever
+    $\sup(X) < \delta$. A subset $C \subseteq \delta$ is a \emphi{club}
+    (closed and unbounded subset) of $\delta$ if $C$ is both closed in $\delta$
+    and unbounded in $\delta$. For any set $C \subseteq \delta$, its set of
+    \emphi{accumulation points} (or limit points) is
+    \[
+        \acc(C) := \Set{\gamma \in \delta}{\gamma \text{ is a limit ordinal and } \sup(C \cap \gamma) = \gamma}.
+    \]
+    A subset $S \subseteq \delta$ is \emphi{stationary} in $\delta$ if
+    $S \cap C \neq \emptyset$ for every club $C \subseteq \delta$. If
+    $S \subseteq \lambda$ is stationary in a regular uncountable cardinal
+    $\lambda$ and $\delta < \lambda$ satisfies $\cf(\delta) > \aleph_0$, we
+    say that $S$ \emphi{reflects at $\delta$} if $S \cap \delta$ is stationary
+    in $\delta$.
+\end{definition}
+
+When $C \subseteq \delta$ is a club, $\acc(C)$ is again a club of $\delta$.
+Indeed, if $\langle \gamma_i : i < \cf(\delta) \rangle$ enumerates a cofinal
+subset of $C$ in strictly increasing order, then the suprema of its limit
+initial segments lie in $\acc(C)$ and are unbounded in $\delta$, while
+$\acc(C)$ is closed directly from the definition. In particular,
+$\Lim(\lambda) = \acc(\lambda)$ is a club of $\lambda$. We next recall the
+fundamental closure properties of clubs.
+
+\begin{lemma}
+    \lemlab{club-props}%
+    %
+    Let $\lambda$ be a regular uncountable cardinal.
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item \emph{Small intersections:} If $\theta < \lambda$ and
+              $\langle C_i : i < \theta \rangle$ is a sequence of clubs of
+              $\lambda$, then $\bigcap_{i < \theta} C_i$ is a club of $\lambda$.
+        \item \emph{Diagonal intersections:} If
+              $\langle C_\alpha : \alpha < \lambda \rangle$ is a sequence of
+              clubs of $\lambda$, then its \emphi{diagonal intersection}
+              \[
+                  \triangle_{\alpha < \lambda} C_\alpha
+                  := \Set{\delta < \lambda}{\forall \alpha < \delta, \; \delta \in C_\alpha}
+              \]
+              is a club of $\lambda$.
+        \item \emph{Closure clubs:} For every function $h : \lambda \to \lambda$,
+              the set of closure points
+              \[
+                  E_h := \Set{\delta \in \Lim(\lambda)}{\forall \alpha < \delta, \; h(\alpha) < \delta}
+              \]
+              is a club of $\lambda$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    We verify each part in turn.
+
+    \emph{(a)} Closedness is immediate because any intersection of closed sets
+    is closed. For unboundedness, fix $\beta_0 < \lambda$. Define an
+    increasing sequence $\langle \beta_n : n < \omega \rangle$ below $\lambda$
+    recursively: given $\beta_n < \lambda$, for each $i < \theta$ choose
+    $\gamma_{n,i} \in C_i$ with $\gamma_{n,i} > \beta_n$, and set
+    $\beta_{n+1} := \sup\Set{\gamma_{n,i}}{i < \theta}$. Because
+    $\theta < \lambda$ and $\lambda$ is regular, $\beta_{n+1} < \lambda$. Let
+    $\delta := \sup_{n < \omega} \beta_n$; since $\lambda > \aleph_0$ is
+    regular, $\delta < \lambda$. For every $i < \theta$, the elements
+    $\gamma_{n,i} \in C_i$ satisfy $\beta_n < \gamma_{n,i} \le \beta_{n+1}$,
+    so $\sup_{n < \omega} \gamma_{n,i} = \delta$. Since $C_i$ is closed,
+    $\delta \in C_i$ for all $i < \theta$, hence
+    $\delta \in \bigcap_{i < \theta} C_i$ with $\delta > \beta_0$.
+
+    \emph{(b)} Write $C := \triangle_{\alpha < \lambda} C_\alpha$. To verify
+    closedness, let $X \subseteq C$ be nonempty with $\delta := \sup(X) < \lambda$,
+    and fix $\alpha < \delta$. Choose $\eta_0 \in X$ with $\alpha < \eta_0$.
+    For every $\eta \in X$ with $\eta \ge \eta_0$, we have $\alpha < \eta$ and
+    $\eta \in C$, so $\eta \in C_\alpha$. Since $C_\alpha$ is closed and
+    $\sup\Set{\eta \in X}{\eta \ge \eta_0} = \delta$, it follows that
+    $\delta \in C_\alpha$. As $\alpha < \delta$ was arbitrary, $\delta \in C$.
+
+    To verify unboundedness, fix $\beta_0 < \lambda$. Define
+    $\langle \beta_n : n < \omega \rangle$ recursively: given $\beta_n < \lambda$,
+    by part~(a) the set $\bigcap_{\alpha < \beta_n} C_\alpha$ is a club of
+    $\lambda$, so we may choose $\beta_{n+1} \in \bigcap_{\alpha < \beta_n} C_\alpha$
+    with $\beta_{n+1} > \beta_n$. Let $\delta := \sup_{n < \omega} \beta_n < \lambda$.
+    For any $\alpha < \delta$, pick $n_0 < \omega$ with $\alpha < \beta_{n_0}$.
+    Then $\beta_{n+1} \in C_\alpha$ for every $n \ge n_0$, so by closedness of
+    $C_\alpha$ we have $\delta \in C_\alpha$. Thus $\delta \in C$ and
+    $\delta > \beta_0$.
+
+    \emph{(c)} If $X \subseteq E_h$ is nonempty with $\delta := \sup(X) < \lambda$,
+    then $\delta$ is a limit ordinal (as every element of $X$ is a limit
+    ordinal), and any $\alpha < \delta$ lies below some $\eta \in X$, whence
+    $h(\alpha) < \eta \le \delta$; thus $E_h$ is closed. For unboundedness,
+    given $\beta_0 < \lambda$, set
+    $\beta_{n+1} := \max\bigl(\beta_n + 1, \, \sup\Set{h(\alpha) + 1}{\alpha < \beta_n}\bigr)$,
+    which is strictly below $\lambda$ by regularity of $\lambda$. Then
+    $\delta := \sup_{n < \omega} \beta_n \in E_h$ satisfies $\delta > \beta_0$.
+\end{proof}
+
+A similar closure-club argument shows that for every regular cardinal
+$\kappa < \lambda$, the cofinality stratum $S^\lambda_\kappa$ is stationary in
+$\lambda$: given any club $C \subseteq \lambda$, its strictly increasing
+enumeration $\langle \eta_i : i < \lambda \rangle$ satisfies
+$\eta_\kappa = \sup_{i < \kappa} \eta_i \in C \cap S^\lambda_\kappa$.
+
+The single most useful tool for analyzing stationary sets is Fodor's
+pressing-down lemma \cite{Fod56}. A function $f : S \to \lambda$ is called
+\emphi{regressive} if $f(\delta) < \delta$ for every nonzero $\delta \in S$.
+
+\begin{theorem}
+    \thmlab{fodor}%
+    %
+    Let $\lambda$ be a regular uncountable cardinal, let $S \subseteq \lambda$
+    be stationary, and let $f : S \to \lambda$ be regressive. Then there
+    exists an ordinal $\gamma < \lambda$ such that
+    $\Set{\delta \in S}{f(\delta) = \gamma}$ is stationary in $\lambda$.
+\end{theorem}
+
+\begin{proof}
+    Suppose toward a contradiction that for every $\gamma < \lambda$, the set
+    $S_\gamma := \Set{\delta \in S}{f(\delta) = \gamma}$ is nonstationary.
+    Then for each $\gamma < \lambda$ there exists a club $C_\gamma \subseteq \lambda$
+    disjoint from $S_\gamma$. By \lemref{club-props}~(b), the diagonal
+    intersection $C := \triangle_{\gamma < \lambda} C_\gamma$ is a club of
+    $\lambda$, and $C \setminus \{0\}$ is also a club of $\lambda$. Because
+    $S$ is stationary, there exists a nonzero ordinal
+    $\delta \in S \cap (C \setminus \{0\})$. Set $\gamma := f(\delta)$. Since
+    $f$ is regressive, $\gamma < \delta$. By the definition of diagonal
+    intersection, $\delta \in C$ and $\gamma < \delta$ imply
+    $\delta \in C_\gamma$, contradicting $C_\gamma \cap S_\gamma = \emptyset$
+    and $\delta \in S_\gamma$.
+\end{proof}
+
+We also record a standard consequence of \lemref{club-props}~(a) for
+partitioning stationary sets: if $\delta$ is a limit ordinal with
+$\cf(\delta) = \kappa > \aleph_0$ and a stationary set $T \subseteq \delta$ is
+written as $T = \bigcup_{i < \theta} T_i$ with $\theta < \kappa$, then at
+least one piece $T_i$ is stationary in $\delta$. Indeed, if every $T_i$ were
+disjoint from a club $C_i \subseteq \delta$, then transferring to $\kappa$ via
+a strictly increasing continuous cofinal map $\eta : \kappa \to \delta$ and
+applying \lemref{club-props}~(a) shows that $\bigcap_{i < \theta} C_i$ is a
+club of $\delta$ disjoint from $T$, a contradiction.
+
+\subsection{Filters and Completeness}
+\seclab{filters}%
+%
+Shelah \cite{Sh:922} states the core theorems not only for the club filter,
+but for arbitrary sufficiently complete filters extending it.
+
+\begin{definition}
+    \deflab{filter}%
+    %
+    Let $I$ be a nonempty set and let $\mu$ be an infinite cardinal. A
+    \emphi{filter} on $I$ is a family $D \subseteq \cP(I)$ such that:
+    \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+        \item $I \in D$ and $\emptyset \notin D$;
+        \item if $X, Y \in D$, then $X \cap Y \in D$;
+        \item if $X \in D$ and $X \subseteq Y \subseteq I$, then $Y \in D$.
+    \end{enumerate}
+    A filter $D$ is \emphi{$\mu$-complete} if $\bigcap_{i < \theta} X_i \in D$
+    for every $\theta < \mu$ and every sequence $\langle X_i : i < \theta \rangle$
+    of elements of $D$. A subset $S \subseteq I$ is \emphi{$D$-positive} if
+    $I \setminus S \notin D$ (equivalently, $S \cap X \neq \emptyset$ for
+    every $X \in D$). We denote the collection of $D$-positive subsets of $I$
+    by $D^+$. For any $S \subseteq I$, we define
+    \[
+        D + S := \Set{B \subseteq I}{B \cup (I \setminus S) \in D}
+        = \Set{B \subseteq I}{\exists X \in D, \; X \cap S \subseteq B}.
+    \]
+\end{definition}
+
+For a regular uncountable cardinal $\lambda$, the \emphi{club filter} on
+$\lambda$ is
+\[
+    \cD_\lambda := \Set{X \subseteq \lambda}{X \text{ contains a club of } \lambda}.
+\]
+By \lemref{club-props}~(a), $\cD_\lambda$ is a $\lambda$-complete filter on
+$\lambda$, and its positive sets $\cD_\lambda^+$ are precisely the stationary
+subsets of $\lambda$. We collect the basic properties of $D + S$.
+
+\begin{lemma}
+    \lemlab{filter-plus}%
+    %
+    Let $D$ be a $\mu$-complete filter on $I$, and let $S \in D^+$. Then:
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item $D + S$ is a $\mu$-complete filter on $I$ extending $D$ with
+              $S \in D + S$.
+        \item For every $B \subseteq I$, we have $B \in (D + S)^+$ if and only
+              if $B \cap S \in D^+$.
+        \item If $S' \subseteq S$ satisfies $S' \in D^+$, then
+              $D + S \subseteq D + S'$, and $(D + S')^+ \subseteq (D + S)^+$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \emph{(a)} Clearly $I \in D + S$ and $S \in D + S$ (as
+    $S \cup (I \setminus S) = I \in D$). If $\emptyset \in D + S$, then
+    $I \setminus S \in D$, contradicting $S \in D^+$. Upward closure is
+    immediate. For $\mu$-completeness, let $\theta < \mu$ and
+    $\langle B_i : i < \theta \rangle$ lie in $D + S$. Then
+    $B_i \cup (I \setminus S) \in D$ for all $i < \theta$, so by
+    $\mu$-completeness of $D$,
+    \[
+        \left(\bigcap_{i < \theta} B_i\right) \cup (I \setminus S)
+        = \bigcap_{i < \theta} \bigl(B_i \cup (I \setminus S)\bigr) \in D,
+    \]
+    whence $\bigcap_{i < \theta} B_i \in D + S$.
+
+    \emph{(b)} We have $B \in (D + S)^+$ if and only if
+    $(I \setminus B) \notin D + S$, which means
+    $(I \setminus B) \cup (I \setminus S) = I \setminus (B \cap S) \notin D$,
+    i.e., $B \cap S \in D^+$.
+
+    \emph{(c)} If $B \in D + S$, then
+    $B \cup (I \setminus S) \subseteq B \cup (I \setminus S')$, so
+    $B \in D + S'$. The reverse inclusion for positive sets follows directly.
+\end{proof}
+
+\subsection{Diamond Principles and Their Equivalences}
+\seclab{diamond-defs}%
+%
+We now give the formal definitions of the diamond principles used throughout
+the paper and prove their standard equivalences.
+
+\begin{definition}
+    \deflab{diamonds}%
+    %
+    Let $\lambda$ be a regular uncountable cardinal and let $S \subseteq \lambda$
+    be stationary.
+    \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+        \item The \emphi{diamond principle} $\Diam_S$ (set version) holds if
+              there is a sequence $\langle A_\delta : \delta \in S \rangle$
+              with $A_\delta \subseteq \delta$ for every $\delta \in S$ such
+              that for every $A \subseteq \lambda$, the set
+              $\Set{\delta \in S}{A \cap \delta = A_\delta}$ is stationary in
+              $\lambda$. When $S = \lambda$, we write $\Diam_\lambda$.
+        \item The \emphi{functional diamond principle} $\Diam_S^{\mathrm{fun}}$
+              holds if there is a sequence $\langle g_\delta : \delta \in S \rangle$
+              with $g_\delta \in {}^\delta \delta$ for every $\delta \in S$
+              such that for every $g \in {}^\lambda \lambda$, the set
+              $\Set{\delta \in S}{g \rest \delta = g_\delta}$ is stationary in
+              $\lambda$.
+        \item Let $D$ be a filter on $\lambda$ extending the club filter
+              $\cD_\lambda$. The \emphi{filter diamond principle} $\Diam_D$
+              holds if there exist a set $S \in D^+$ and a sequence
+              $\langle g_\delta : \delta \in S \rangle$ with
+              $g_\delta \in {}^\delta \delta$ such that for every
+              $g \in {}^\lambda \lambda$, the set
+              $\Set{\delta \in S}{g \rest \delta = g_\delta}$ belongs to $D^+$.
+        \item The principle $\Diam^-_S$ holds if there is a sequence
+              $\langle \cA_\delta : \delta \in S \rangle$ with
+              $\cA_\delta \subseteq \cP(\delta)$ and
+              $\cardin{\cA_\delta} \le \max(\aleph_0, \cardin{\delta})$ for
+              every $\delta \in S$, such that for every $A \subseteq \lambda$,
+              the set $\Set{\delta \in S}{A \cap \delta \in \cA_\delta}$ is
+              stationary in $\lambda$.
+        \item The \emphi{diamond-star principle} $\Diam^*_S$ holds if there is
+              a sequence $\langle \cA_\delta : \delta \in S \rangle$ with
+              $\cA_\delta \subseteq \cP(\delta)$ and
+              $\cardin{\cA_\delta} \le \max(\aleph_0, \cardin{\delta})$ for
+              every $\delta \in S$, such that for every $A \subseteq \lambda$,
+              there exists a club $C \subseteq \lambda$ with
+              $A \cap \delta \in \cA_\delta$ for every $\delta \in S \cap C$.
+    \end{enumerate}
+\end{definition}
+
+Note that for a stationary $S \subseteq \lambda$, the set of ordinals
+$\delta < \lambda$ with $\delta \ge \omega$ is a club, so replacing
+$\max(\aleph_0, \cardin{\delta})$ by $\cardin{\delta}$ affects only a bounded
+(hence nonstationary) set of finite ordinals. By \lemref{filter-plus}~(b),
+for stationary $S \subseteq \lambda$, the functional diamond principle
+$\Diam_S^{\mathrm{fun}}$ is identical to $\Diam_{\cD_\lambda + S}$: if
+$\langle g_\delta : \delta \in S' \rangle$ witnesses $\Diam_{\cD_\lambda + S}$
+with $S' \in (\cD_\lambda + S)^+$, then extending the restriction
+$\langle g_\delta : \delta \in S' \cap S \rangle$ arbitrarily to all of $S$
+witnesses $\Diam_S^{\mathrm{fun}}$. Similarly, if $S_1 \subseteq S_2$ are
+stationary subsets of $\lambda$, then $\Diam_{S_1} \implies \Diam_{S_2}$
+(by extending the guessing sequence arbitrarily on $S_2 \setminus S_1$), and in
+particular $\Diam_S \implies \Diam_\lambda$. By contrast, $\Diam^*_S$ is
+monotonic in the \emph{opposite} direction: $\Diam^*_{S_2} \implies \Diam^*_{S_1}$
+whenever $S_1 \subseteq S_2$ are stationary, simply by restricting the
+sequence to $S_1$.
+
+We next prove that the set version and functional version of diamond are
+equivalent for every filter extending $\cD_\lambda$, so we may freely use the
+functional formulation in the proofs of \secref{bootstrap} through \secref{snr}.
+
+\begin{lemma}
+    \lemlab{set-fun-equiv}%
+    %
+    Let $\lambda$ be a regular uncountable cardinal and let $D$ be a filter on
+    $\lambda$ extending $\cD_\lambda$. Then $\Diam_D$ holds if and only if
+    there exist $S \in D^+$ and $\langle A_\delta : \delta \in S \rangle$ with
+    $A_\delta \subseteq \delta$ such that
+    $\Set{\delta \in S}{A \cap \delta = A_\delta} \in D^+$ for every
+    $A \subseteq \lambda$. In particular, $\Diam_S \iff \Diam_S^{\mathrm{fun}}$
+    for every stationary $S \subseteq \lambda$.
+\end{lemma}
+
+\begin{proof}
+    \emph{Functional $\implies$ set.}
+    Suppose $\langle g_\delta : \delta \in S \rangle$ witnesses $\Diam_D$. For
+    each $\delta \in S$, define $A_\delta := \Set{\alpha < \delta}{g_\delta(\alpha) = 1}$.
+    Given any $A \subseteq \lambda$, let $g : \lambda \to \{0, 1\} \subseteq \lambda$
+    be the indicator function of $A$. Whenever $\delta \in S$ satisfies
+    $g \rest \delta = g_\delta$, we immediately obtain $A \cap \delta = A_\delta$.
+    Hence $\Set{\delta \in S}{A \cap \delta = A_\delta} \supseteq \Set{\delta \in S}{g \rest \delta = g_\delta} \in D^+$.
+
+    \emph{Set $\implies$ functional.}
+    Suppose $\langle A_\delta : \delta \in S \rangle$ is a set-version
+    $D$-diamond sequence with $S \in D^+$. Fix a bijection
+    $\pi : \lambda \times \lambda \to \lambda$. For each $\alpha < \lambda$,
+    let $m(\alpha) := \sup\Set{\pi(\beta, \gamma) + 1}{\beta, \gamma \le \alpha}$,
+    and let $m'(\alpha)$ be the supremum of
+    $\max(\beta, \gamma) + 1$ over all $(\beta, \gamma) = \pi^{-1}(\xi)$ with
+    $\xi \le \alpha$. By \lemref{club-props}~(c), the set
+    $E_\pi := E_m \cap E_{m'}$ is a club of $\lambda$, and every
+    $\delta \in E_\pi$ satisfies $\pi[\delta \times \delta] = \delta$. Since
+    $E_\pi \in \cD_\lambda \subseteq D$, the set $S' := S \cap E_\pi$ belongs
+    to $D^+$.
+
+    For each $\delta \in S'$, examine the subset
+    $R_\delta := \pi^{-1}[A_\delta] \subseteq \delta \times \delta$. If
+    $R_\delta$ is the graph of a function from $\delta$ into $\delta$, let
+    $g_\delta \in {}^\delta \delta$ be that function; otherwise let $g_\delta$
+    be the constant zero function on $\delta$. Now fix any
+    $g \in {}^\lambda \lambda$, and encode its graph as
+    $A := \Set{\pi(\alpha, g(\alpha))}{\alpha < \lambda} \subseteq \lambda$.
+    By \lemref{club-props}~(c), the set $E_g := \Set{\delta \in \Lim(\lambda)}{g[\delta] \subseteq \delta}$
+    is a club of $\lambda$, so $E_g \cap E_\pi \in D$. Because
+    $T := \Set{\delta \in S}{A \cap \delta = A_\delta}$ belongs to $D^+$, the
+    intersection $T \cap E_g \cap E_\pi$ also belongs to $D^+$ (otherwise its
+    complement would lie in $D$, forcing $\lambda \setminus T \in D$). For
+    every $\delta \in T \cap E_g \cap E_\pi$, we have $\delta \in S'$ and
+    \[
+        R_\delta = \pi^{-1}[A_\delta] = \pi^{-1}[A \cap \delta]
+        = \pi^{-1}[A] \cap (\delta \times \delta)
+        = \Set{(\alpha, g(\alpha))}{\alpha < \delta},
+    \]
+    where the last equality uses $g[\delta] \subseteq \delta$. Thus
+    $g_\delta = g \rest \delta$ for every $\delta \in T \cap E_g \cap E_\pi \in D^+$.
+\end{proof}
+
+To round out the comparison between $\Diam^*_S$, $\Diam^-_S$, and $\Diam_S$
+from \secref{literature}, we include a short proof of Kunen's theorem
+\cite{Kun80}.
+
+\begin{proposition}
+    \proplab{kunen}%
+    %
+    Let $\lambda$ be a regular uncountable cardinal and let $S \subseteq \lambda$
+    be stationary. Then $\Diam^*_S \implies \Diam^-_S \iff \Diam_S$.
+\end{proposition}
+
+\begin{proof}
+    The implications $\Diam^*_S \implies \Diam^-_S$ and
+    $\Diam_S \implies \Diam^-_S$ are immediate from \defref{diamonds}. It
+    remains to prove $\Diam^-_S \implies \Diam_S$.
+
+    Assume $\Diam^-_S$ holds, witnessed by $\langle \cA_\delta : \delta \in S \rangle$.
+    Without loss of generality (intersecting $S$ with the club
+    $\lambda \setminus \omega$), every $\delta \in S$ is infinite, so
+    $1 \le \cardin{\cA_\delta} \le \cardin{\delta}$. Fix a bijection
+    $\pi : \lambda \times \lambda \to \lambda$ and its closure club
+    $E_\pi := \Set{\delta \in \Lim(\lambda)}{\pi[\delta \times \delta] = \delta}$,
+    as in the proof of \lemref{set-fun-equiv}. For each
+    $\delta \in S' := S \cap E_\pi$, enumerate $\cA_\delta$ (allowing
+    repetitions, and assuming without loss of generality that $\cA_\delta \neq \emptyset$)
+    as $\langle B_{\delta, \xi} : \xi < \delta \rangle$. For each $\xi < \lambda$
+    and each $\delta \in S'$ with $\xi < \delta$, define the $\xi$-th slice
+    \[
+        C_{\delta, \xi} := \Set{\alpha < \delta}{\pi(\xi, \alpha) \in B_{\delta, \xi}} \subseteq \delta.
+    \]
+    We claim that for at least one $\xi < \lambda$, the sequence
+    $\langle C_{\delta, \xi} : \delta \in S' \setminus (\xi + 1) \rangle$
+    extends to a $\Diam_S$-sequence.
+
+    Suppose toward a contradiction that no $\xi < \lambda$ works. Then for
+    each $\xi < \lambda$, there exist a subset $X_\xi \subseteq \lambda$ and
+    a club $E_\xi \subseteq \lambda$ such that
+    $X_\xi \cap \delta \neq C_{\delta, \xi}$ for every
+    $\delta \in S' \cap E_\xi$ with $\delta > \xi$. Combine all $X_\xi$ into
+    one set
+    \[
+        X := \Set{\pi(\xi, \alpha)}{\xi < \lambda, \; \alpha \in X_\xi} \subseteq \lambda.
+    \]
+    By \lemref{club-props}~(b), $E := E_\pi \cap \triangle_{\xi < \lambda} E_\xi$
+    is a club of $\lambda$. Since $\langle \cA_\delta : \delta \in S \rangle$
+    witnesses $\Diam^-_S$, there exists $\delta \in S \cap E$ such that
+    $X \cap \delta \in \cA_\delta$. Then $\delta \in S'$, so
+    $X \cap \delta = B_{\delta, \xi}$ for some $\xi < \delta$. Because
+    $\delta \in \triangle_{\zeta < \lambda} E_\zeta$ and $\xi < \delta$, we
+    have $\delta \in E_\xi$. On the other hand, since $\delta \in E_\pi$ and
+    $\xi < \delta$, for every $\alpha < \delta$ we have $\pi(\xi, \alpha) < \delta$,
+    so
+    \[
+        \alpha \in C_{\delta, \xi}
+        \iff \pi(\xi, \alpha) \in B_{\delta, \xi} = X \cap \delta
+        \iff \alpha \in X_\xi.
+    \]
+    Thus $C_{\delta, \xi} = X_\xi \cap \delta$, contradicting
+    $\delta \in S' \cap E_\xi$ and $\delta > \xi$. Therefore some
+    $\xi < \lambda$ gives a $\Diam_S$-sequence.
+\end{proof}
+
+\subsection{Auxiliary Coding Tools}
+\seclab{coding-tools}%
+%
+Two lightweight combinatorial tools appear throughout Shelah's arguments: a
+coding bijection for $\chi$-sequences of ordinals below $\lambda$ whose codes
+never shrink below their coordinate suprema, and a $\subseteq$-increasing
+exhaustion of every ordinal $\alpha < \chi^+$ by sets of size less than
+$\chi$. We construct both explicitly.
+
+\begin{lemma}
+    \lemlab{coding}%
+    %
+    Let $\lambda$ be a regular uncountable cardinal and let $\chi < \lambda$
+    be an infinite cardinal satisfying $\lambda^\chi = \lambda$. Then there
+    exist a bijection $\cd : {}^\chi \lambda \to \lambda$ and coordinate
+    projections $\cd_\varepsilon : \lambda \to \lambda$ (for
+    $\varepsilon < \chi$) such that for every
+    $\bar\alpha = \langle \alpha_\varepsilon : \varepsilon < \chi \rangle \in {}^\chi \lambda$:
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item $\cd(\bar\alpha) \ge \sup\Set{\alpha_\varepsilon}{\varepsilon < \chi}$,
+              and equivalently $\cd_\varepsilon(\gamma) \le \gamma$ for every
+              $\gamma < \lambda$ and every $\varepsilon < \chi$;
+        \item $\cd_\varepsilon(\cd(\bar\alpha)) = \alpha_\varepsilon$ for
+              every $\varepsilon < \chi$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    Since $\cardin{{}^\chi \lambda} = \lambda^\chi = \lambda$, fix an
+    enumeration $\langle \bar\alpha_\xi : \xi < \lambda \rangle$ of
+    ${}^\chi \lambda$. Because $\chi < \lambda$ and $\lambda$ is regular,
+    $\sup(\bar\alpha_\xi) := \sup\Set{\bar\alpha_\xi(\varepsilon)}{\varepsilon < \chi} < \lambda$
+    for every $\xi < \lambda$. We construct the inverse bijection
+    $\phi : \lambda \to {}^\chi \lambda$ by transfinite recursion on
+    $\beta < \lambda$: define $\phi(\beta) := \bar\alpha_\xi$, where
+    $\xi < \lambda$ is the \emph{least} ordinal such that
+    $\bar\alpha_\xi \notin \Set{\phi(\eta)}{\eta < \beta}$ and
+    $\sup(\bar\alpha_\xi) \le \beta$.
+
+    To see that such a $\xi$ exists at every step $\beta < \lambda$, consider
+    the sequence $\bar\sigma_\beta \in {}^\chi \lambda$ defined by
+    $\bar\sigma_\beta(0) = \beta$ and $\bar\sigma_\beta(\varepsilon) = 0$ for
+    all nonzero $\varepsilon < \chi$. Then $\sup(\bar\sigma_\beta) = \beta$,
+    whereas every earlier choice $\phi(\eta)$ ($\eta < \beta$) satisfies
+    $\sup(\phi(\eta)) \le \eta < \beta$. Hence
+    $\bar\sigma_\beta \notin \Set{\phi(\eta)}{\eta < \beta}$, so the
+    candidate set at stage $\beta$ is always nonempty.
+
+    By construction, $\phi$ is injective and $\sup(\phi(\beta)) \le \beta$ for
+    all $\beta < \lambda$. To verify surjectivity, fix any $\xi < \lambda$ and
+    let $\gamma := \sup(\bar\alpha_\xi) < \lambda$. At each stage
+    $\beta \ge \gamma$ before $\bar\alpha_\xi$ is selected, the minimality of
+    the chosen index forces $\phi(\beta) = \bar\alpha_{\xi'}$ for some
+    $\xi' < \xi$. Because $\phi$ is injective, there can be at most
+    $\cardin{\xi}$ such stages. Since $\lambda$ is a cardinal and
+    $\gamma + \cardin{\xi} + 1 < \lambda$, the sequence $\bar\alpha_\xi$ must
+    be selected at some stage $\beta < \lambda$.
+
+    Finally, set $\cd := \phi^{-1} : {}^\chi \lambda \to \lambda$, and for
+    each $\varepsilon < \chi$ define $\cd_\varepsilon(\gamma) := \phi(\gamma)(\varepsilon)$.
+    Then $\cd_\varepsilon(\cd(\bar\alpha)) = \phi(\phi^{-1}(\bar\alpha))(\varepsilon) = \alpha_\varepsilon$,
+    and $\sup(\bar\alpha) = \sup(\phi(\cd(\bar\alpha))) \le \cd(\bar\alpha)$,
+    which immediately implies $\cd_\varepsilon(\gamma) \le \sup(\phi(\gamma)) \le \gamma$.
+\end{proof}
+
+\begin{lemma}
+    \lemlab{exhaustions}%
+    %
+    Let $\chi$ be an infinite cardinal and let $\lambda = \chi^+$. For every
+    ordinal $\alpha < \lambda$, there exists a sequence
+    $\langle u_{\alpha, \varepsilon} : \varepsilon < \chi \rangle$ of subsets
+    of $\alpha$ that is $\subseteq$-increasing, continuous at limit ordinals,
+    and satisfies $\bigcup_{\varepsilon < \chi} u_{\alpha, \varepsilon} = \alpha$
+    and $\cardin{u_{\alpha, \varepsilon}} \le \cardin{\varepsilon} < \chi$ for
+    every $\varepsilon < \chi$.
+\end{lemma}
+
+\begin{proof}
+    Since $\alpha < \chi^+$, we have $\cardin{\alpha} \le \chi$, so there
+    exists an injective map $j_\alpha : \alpha \to \chi$. For each
+    $\varepsilon < \chi$, set
+    \[
+        u_{\alpha, \varepsilon} := \Set{\gamma < \alpha}{j_\alpha(\gamma) < \varepsilon}.
+    \]
+    This sequence is clearly $\subseteq$-increasing and continuous at limit
+    ordinals $\varepsilon < \chi$. Because $j_\alpha(\gamma) < \chi$ for every
+    $\gamma < \alpha$, the union over all $\varepsilon < \chi$ equals
+    $\alpha$. Finally, $j_\alpha$ injects $u_{\alpha, \varepsilon}$ into
+    $\varepsilon$, so $\cardin{u_{\alpha, \varepsilon}} \le \cardin{\varepsilon} < \chi$.
+\end{proof}
+
+\section{The Bootstrapping Engine: From Guessing Pools to Diamond}
+\seclab{bootstrap}%
+%
+In this section we prove the central combinatorial engine of Shelah
+\cite{Sh:922}, which upgrades a weak ``partial-segment guessing pool'' into a
+full diamond sequence.
+
+\paragraph{Intuition behind the proof.}
+Suppose that at each ordinal $\delta \in S$, instead of a single diamond guess
+$g^*_\delta : \delta \to \delta$, we possess only a small set of indices
+$u_\delta \subseteq \delta$ of cardinality strictly less than $\chi$ (where
+$\chi < \lambda$). Imagine that $u_\delta$ acts as a \emph{local pool}
+indexing partial functions from a global list
+$\langle f_\beta : \beta < \lambda \rangle$: for any target function
+$g \in {}^\lambda \lambda$, there are $D$-positively many $\delta \in S$ at
+which $u_\delta$ contains indices of \emph{arbitrarily long proper initial
+segments} $g \rest \alpha$ ($\alpha \in u_\delta$).
+
+How can we upgrade this scattered collection of partial guesses into one
+coherent function $g^*_\delta : \delta \to \delta$? We play a transfinite
+pruning game of length at most $\chi$. Using the coding bijection $\cd$ of
+\lemref{coding}, every partial function $f_\beta$ simultaneously encodes
+$\chi$ decoded partial functions $f^2_{\beta, \zeta} = \cd_\zeta \circ f_\beta$
+($\zeta < \chi$). At stage $\varepsilon < \chi$, we maintain for each
+$\delta \in S$ the subset $v^\varepsilon_\delta$ of surviving pairs
+$(\alpha, \beta) \in u_\delta \times u_\delta$ (with $\dom(f_\beta) = \alpha$)
+whose decoded predictions matched all previously chosen adversarial functions
+$g_\zeta$ ($\zeta < \varepsilon$). Look at the family $\cF_\delta$ of
+coordinate-$\varepsilon$ predictions coming from $v^\varepsilon_\delta$:
+\begin{itemize}[leftmargin=2em]
+    \item If $\cF_\delta$ contains two incompatible functions, then \emph{any}
+          next adversarial function $g_\varepsilon$ eliminates at least one of
+          them, strictly shrinking $v^\varepsilon_\delta$.
+    \item If all functions in $\cF_\delta$ are compatible, either their union
+          has bounded domain strictly below $\delta$ (so $\delta$ can no longer
+          support unbounded surviving guesses), or their union glues into a
+          well-defined function $g^*_\delta : \delta \to \delta$.
+\end{itemize}
+If the glued functions $\langle g^*_\delta \rangle$ already form a diamond
+sequence, we win immediately. Otherwise, a single counterexample $g_\varepsilon$
+eliminates at least one surviving pair at every $\delta$ where gluing
+succeeded. Because the initial pool of pairs has cardinality strictly less
+than $\chi$, this strict shrinking cannot persist for all $\chi$ stages:
+coding all $\chi$ counterexamples into one function $g$ and applying the
+guessing-pool hypothesis yields a point $\delta$ with unboundedly many pairs
+surviving every stage, forcing a strictly decreasing chain of subsets of
+length $\chi$ inside a set of size less than $\chi$---a contradiction!
+\figref{bootstrapping} depicts both the nested pruning of $v^\varepsilon_\delta$
+and the three-way partition at the halting stage.
+
+\begin{figure}[t]
+    \figlab{bootstrapping}%
+    %
+    \centering
+    \includegraphics[width=0.95\textwidth]{figs/bootstrapping.pdf}
+    \figcaption{Illustration of \thmref{bootstrapping}. (a) At each stage
+        $\varepsilon < \chi$, the surviving pairs $v^\varepsilon_\delta \subseteq P_\delta$
+        shrink strictly inside a pool of size $\cardin{P_\delta} < \chi$.
+        (b) At the halting stage $\varepsilon$, $S_*$ splits into $S^*_1$
+        (incompatible predictions), $S^*_2$ (bounded domains), and $S^*_3$
+        (compatible unbounded predictions gluing into $g^*_\delta$).}
+\end{figure}
+
+We now state and prove the Bootstrapping Theorem cleanly. (Note two repairs
+relative to Claim~2.5(2) of Shelah \cite{Sh:922}: we intersect with a range-closure
+club $E_{\mathrm{cl}}$ so every glued function maps into $\delta$, and we
+correct the typo $E'_\varepsilon \to E_\varepsilon$ in the inductive shrinking
+clause.)
+
+\begin{theorem}
+    \thmlab{bootstrapping}%
+    %
+    Let $\lambda$ be a regular uncountable cardinal and let $\chi < \lambda$
+    be an infinite cardinal. Assume:
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item \condlab{boot-arith}%
+              $\lambda^\chi = \lambda$ (which holds in particular whenever
+              $\lambda^{<\lambda} = \lambda$);
+        \item \condlab{boot-list}%
+              $\bar f = \langle f_\beta : \beta < \lambda \rangle$ is a
+              sequence of functions in $\bigcup_{\alpha < \lambda} {}^\alpha \lambda$;
+        \item \condlab{boot-filter}%
+              $D$ is a $\chi^+$-complete filter on $\lambda$ extending the
+              club filter $\cD_\lambda$;
+        \item \condlab{boot-S}%
+              $S \in D^+$;
+        \item \condlab{boot-u}%
+              $\bar u = \langle u_\delta : \delta \in S \rangle$ satisfies
+              $u_\delta \subseteq \delta$ and $\cardin{u_\delta} < \chi$ for
+              every $\delta \in S$;
+        \item \condlab{boot-guess}%
+              for every $g \in {}^\lambda \lambda$, the set
+              \[
+                  S_g := \Set{\delta \in S}{\delta = \sup\Set{\alpha \in u_\delta}{\exists \beta \in u_\delta, \; g \rest \alpha = f_\beta}}
+              \]
+              belongs to $D^+$.
+    \end{enumerate}
+    Then $\Diam_{D+S}$ holds (and hence $\Diam_D$ holds).
+\end{theorem}
+
+\begin{proof}
+    By hypothesis~\condref{boot-arith} and \lemref{coding}, fix a bijection
+    $\cd : {}^\chi \lambda \to \lambda$ and coordinate projections
+    $\cd_\zeta : \lambda \to \lambda$ ($\zeta < \chi$) satisfying
+    $\cd_\zeta(\cd(\bar\alpha)) = \alpha_\zeta$ and
+    $\cd_\zeta(\gamma) \le \gamma$ for all $\gamma < \lambda$. For each
+    $\beta < \lambda$ and $\zeta < \chi$, define the decoded function
+    $f^2_{\beta, \zeta} : \dom(f_\beta) \to \lambda$ by
+    \[
+        f^2_{\beta, \zeta}(\gamma) := \cd_\zeta(f_\beta(\gamma))
+        \qquad (\gamma \in \dom(f_\beta)).
+    \]
+    To ensure that all decoded functions indexed below $\delta$ take values
+    strictly below $\delta$, consider the function $\psi : \lambda \to \lambda$
+    defined by $\psi(\beta) := \max\bigl(\dom(f_\beta), \, \sup(\rng(f_\beta)) + 1\bigr)$
+    (well-defined because $\dom(f_\beta) < \lambda$ and $\lambda$ is regular).
+    By \lemref{club-props}~(c), the closure club
+    \[
+        E_{\mathrm{cl}} := \Set{\delta \in \Lim(\lambda)}{\forall \beta < \delta, \; \psi(\beta) < \delta}
+    \]
+    belongs to $\cD_\lambda \subseteq D$. For every $\delta \in E_{\mathrm{cl}}$,
+    every $\beta < \delta$, and every $\zeta < \chi$, we have
+    $\dom(f^2_{\beta, \zeta}) = \dom(f_\beta) < \delta$ and
+    $\rng(f^2_{\beta, \zeta}) \subseteq \delta$ (using
+    $\cd_\zeta(\gamma) \le \gamma < \delta$).
+
+    For each $\delta \in S$, define the local pool of domain-index pairs
+    \[
+        P_\delta := \Set{(\alpha, \beta) \in u_\delta \times u_\delta}{\dom(f_\beta) = \alpha}.
+    \]
+    Because $\chi$ is an infinite cardinal and $\cardin{u_\delta} < \chi$ by
+    \condref{boot-u}, we have
+    \[
+        \cardin{P_\delta} \le \cardin{u_\delta \times u_\delta} < \chi
+        \qquad \text{for every } \delta \in S.
+    \]
+
+    We attempt to construct by transfinite recursion on $\varepsilon < \chi$ a
+    sequence of pairs $\langle (g_\varepsilon, E_\varepsilon) : \varepsilon < \chi \rangle$
+    with auxiliary objects $E'_\varepsilon$ and
+    $\bar v_\varepsilon = \langle v^\varepsilon_\delta : \delta \in S \cap E'_\varepsilon \rangle$
+    defined from $\langle (g_\zeta, E_\zeta) : \zeta < \varepsilon \rangle$ as
+    follows. Put
+    \[
+        E'_\varepsilon := E_{\mathrm{cl}} \cap \bigcap_{\zeta < \varepsilon} E_\zeta
+    \]
+    (so $E'_0 = E_{\mathrm{cl}}$), and for every $\delta \in S \cap E'_\varepsilon$,
+    define the set of pairs surviving stage $\varepsilon$ by
+    \[
+        v^\varepsilon_\delta := \Set{(\alpha, \beta) \in P_\delta}{\forall \zeta < \varepsilon, \; g_\zeta \rest \alpha = f^2_{\beta, \zeta}}.
+    \]
+    Notice that $v^0_\delta = P_\delta$, the sequence
+    $\langle v^\zeta_\delta : \zeta \le \varepsilon \rangle$ is automatically
+    $\subseteq$-decreasing, and
+    $v^\varepsilon_\delta = \bigcap_{\zeta < \varepsilon} v^\zeta_\delta$ at
+    limit stages $\varepsilon$. At stage $\varepsilon < \chi$, we require the
+    chosen pair $(g_\varepsilon, E_\varepsilon)$ to satisfy:
+    \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+        \item \condlab{rec-g}%
+              $g_\varepsilon \in {}^\lambda \lambda$;
+        \item \condlab{rec-E}%
+              $E_\varepsilon \in D$ and $E_\varepsilon \subseteq E'_\varepsilon$
+              (so $\langle E_\zeta : \zeta \le \varepsilon \rangle$ is
+              $\subseteq$-decreasing);
+        \item \condlab{rec-shrink}%
+              for every $\delta \in S \cap E_\varepsilon$, either
+              \[
+                  v^{\varepsilon+1}_\delta \subsetneq v^\varepsilon_\delta
+                  \qquad \text{or} \qquad
+                  \sup\Set{\alpha}{(\alpha, \beta) \in v^{\varepsilon+1}_\delta} < \delta,
+              \]
+              where $v^{\varepsilon+1}_\delta := \Set{(\alpha, \beta) \in v^\varepsilon_\delta}{g_\varepsilon \rest \alpha = f^2_{\beta, \varepsilon}}$.
+    \end{enumerate}
+
+    We split the remainder of the proof into two claims.
+
+    \begin{claim}
+        \clmlab{boot-halts}%
+        %
+        The recursion cannot continue through all stages $\varepsilon < \chi$.
+    \end{claim}
+
+    \begin{proof}[Proof of \clmref{boot-halts}]
+        Assume toward a contradiction that
+        $\langle (g_\varepsilon, E_\varepsilon) : \varepsilon < \chi \rangle$
+        is successfully constructed for all $\varepsilon < \chi$. Set
+        \[
+            E := E_{\mathrm{cl}} \cap \bigcap_{\varepsilon < \chi} E_\varepsilon.
+        \]
+        Because $D$ is $\chi^+$-complete by \condref{boot-filter} and each
+        $E_\varepsilon \in D$, we have $E \in D$. Combine all $\chi$ functions
+        $g_\varepsilon$ into a single coded function $g \in {}^\lambda \lambda$
+        by setting
+        \[
+            g(\gamma) := \cd\bigl(\langle g_\varepsilon(\gamma) : \varepsilon < \chi \rangle\bigr)
+            \qquad (\gamma < \lambda).
+        \]
+        By hypothesis~\condref{boot-guess}, the set $S_g$ belongs to $D^+$.
+        Since $E \in D$, the intersection $S_g \cap E$ is nonempty; fix an
+        ordinal $\delta \in S_g \cap E$.
+
+        Because $\delta \in S_g$, the set
+        \[
+            B := \Set{\alpha \in u_\delta}{\exists \beta \in u_\delta, \; f_\beta = g \rest \alpha}
+        \]
+        satisfies $\sup(B) = \delta$. For each $\alpha \in B$, choose an index
+        $\beta_\alpha \in u_\delta$ such that $f_{\beta_\alpha} = g \rest \alpha$.
+        Then $(\alpha, \beta_\alpha) \in P_\delta$, and for every
+        $\zeta < \chi$ and every $\gamma < \alpha$,
+        \[
+            f^2_{\beta_\alpha, \zeta}(\gamma)
+            = \cd_\zeta\bigl(f_{\beta_\alpha}(\gamma)\bigr)
+            = \cd_\zeta\bigl(g(\gamma)\bigr)
+            = g_\zeta(\gamma),
+        \]
+        so $f^2_{\beta_\alpha, \zeta} = g_\zeta \rest \alpha$. Consequently,
+        $(\alpha, \beta_\alpha) \in v^\varepsilon_\delta$ for every
+        $\alpha \in B$ and every $\varepsilon < \chi$. It follows that for
+        every $\varepsilon < \chi$,
+        \[
+            \sup\Set{\alpha}{(\alpha, \beta) \in v^{\varepsilon+1}_\delta}
+            \ge \sup(B) = \delta.
+        \]
+        Thus the second alternative in~\condref{rec-shrink} never occurs at
+        $\delta$. Since $\delta \in E \subseteq E_\varepsilon$ for every
+        $\varepsilon < \chi$, condition~\condref{rec-shrink} forces
+        $v^{\varepsilon+1}_\delta \subsetneq v^\varepsilon_\delta$ for every
+        $\varepsilon < \chi$. Picking an element
+        $x_\varepsilon \in v^\varepsilon_\delta \setminus v^{\varepsilon+1}_\delta$
+        for each $\varepsilon < \chi$ yields $\chi$ pairwise distinct elements
+        of $v^0_\delta = P_\delta$ (because $\langle v^\varepsilon_\delta : \varepsilon < \chi \rangle$
+        is $\subseteq$-decreasing), contradicting $\cardin{P_\delta} < \chi$.
+    \end{proof}
+
+    By \clmref{boot-halts}, let $\varepsilon < \chi$ be the least ordinal at
+    which no pair $(g_\varepsilon, E_\varepsilon)$ satisfying
+    \condref{rec-g}--\condref{rec-shrink} exists. Because $\cardin{\varepsilon} < \chi$
+    and $D$ is $\chi^+$-complete, the set
+    $E'_\varepsilon = E_{\mathrm{cl}} \cap \bigcap_{\zeta < \varepsilon} E_\zeta$
+    belongs to $D$, so $S_* := S \cap E'_\varepsilon$ belongs to $D^+$, and
+    $v^\varepsilon_\delta$ is well-defined for every $\delta \in S_*$.
+
+    For each $\delta \in S_*$, consider the family of coordinate-$\varepsilon$
+    partial predictions
+    \[
+        \cF_\delta := \Set{f^2_{\beta, \varepsilon}}{(\alpha, \beta) \in v^\varepsilon_\delta}.
+    \]
+    Because $\delta \in E'_\varepsilon \subseteq E_{\mathrm{cl}}$ and
+    $\alpha, \beta \in u_\delta \subseteq \delta$, each function in $\cF_\delta$
+    maps an ordinal $\alpha < \delta$ into $\delta$. Partition $S_*$ into
+    three disjoint sets (see \figref{bootstrapping}~(b)):
+    \begin{align*}
+        S^*_1 &:= \Set{\delta \in S_*}{\text{there exist incompatible functions } f', f'' \in \cF_\delta}, \\
+        S^*_2 &:= \Set{\delta \in S_* \setminus S^*_1}{\dom\Bigl(\bigcup \cF_\delta\Bigr) \neq \delta}, \\
+        S^*_3 &:= S_* \setminus (S^*_1 \cup S^*_2).
+    \end{align*}
+    Recall that two functions $f', f''$ are \emphi{incompatible} if there
+    exists $\gamma \in \dom(f') \cap \dom(f'')$ with $f'(\gamma) \neq f''(\gamma)$.
+    For every $\delta \in S_* \setminus S^*_1$, all functions in $\cF_\delta$
+    are pairwise compatible, so their union $\bigcup \cF_\delta$ is a
+    well-defined function whose domain is the ordinal
+    $\bigcup\Set{\alpha}{(\alpha, \beta) \in v^\varepsilon_\delta} = \sup\Set{\alpha}{(\alpha, \beta) \in v^\varepsilon_\delta} \le \delta$.
+    In particular:
+    \begin{itemize}[leftmargin=2em]
+        \item for every $\delta \in S^*_2$, we have
+              $\sup\Set{\alpha}{(\alpha, \beta) \in v^\varepsilon_\delta} < \delta$;
+        \item for every $\delta \in S^*_3$, the function
+              $g^*_\delta := \bigcup \cF_\delta$ belongs to ${}^\delta \delta$.
+    \end{itemize}
+
+    \begin{claim}
+        \clmlab{boot-wins}%
+        %
+        The set $S^*_3$ belongs to $D^+$, and
+        $\langle g^*_\delta : \delta \in S^*_3 \rangle$ witnesses $\Diam_{D+S}$.
+    \end{claim}
+
+    \begin{proof}[Proof of \clmref{boot-wins}]
+        Since $S^*_3 \subseteq S$, by \lemref{filter-plus}~(b) it suffices to
+        show that for every $g \in {}^\lambda \lambda$, the set
+        $\Set{\delta \in S^*_3}{g \rest \delta = g^*_\delta}$ belongs to $D^+$
+        (which automatically forces $S^*_3 \in D^+$).
+
+        Suppose toward a contradiction that this fails. Then either
+        $S^*_3 \notin D^+$---in which case we pick an arbitrary
+        $g \in {}^\lambda \lambda$ and set
+        $E := E'_\varepsilon \cap (\lambda \setminus S^*_3) \in D$---or
+        $S^*_3 \in D^+$ and there exist $g \in {}^\lambda \lambda$ and
+        $E_0 \in D$ disjoint from
+        $\Set{\delta \in S^*_3}{g \rest \delta = g^*_\delta}$, in which case
+        we set $E := E'_\varepsilon \cap E_0 \in D$. In both situations, we
+        have $g \in {}^\lambda \lambda$ and $E \in D$ with
+        $E \subseteq E'_\varepsilon$ such that
+        \begin{equation}
+            \eqlab{counter-g}%
+            %
+            g \rest \delta \neq g^*_\delta \qquad \text{for every } \delta \in S^*_3 \cap E.
+        \end{equation}
+
+        We check that setting $(g_\varepsilon, E_\varepsilon) := (g, E)$
+        satisfies~\condref{rec-g}--\condref{rec-shrink}, contradicting the
+        choice of $\varepsilon$. Conditions~\condref{rec-g} and~\condref{rec-E}
+        hold immediately. To verify~\condref{rec-shrink}, take any
+        $\delta \in S \cap E$. Because $E \subseteq E'_\varepsilon$, we have
+        $\delta \in S_* = S^*_1 \sqcup S^*_2 \sqcup S^*_3$, giving three cases:
+        \begin{itemize}[leftmargin=2em]
+            \item \emph{If $\delta \in S^*_1$:} Choose $(\alpha', \beta')$ and
+                  $(\alpha'', \beta'')$ in $v^\varepsilon_\delta$ such that
+                  $f^2_{\beta', \varepsilon}$ and $f^2_{\beta'', \varepsilon}$
+                  disagree at some ordinal $\gamma < \min(\alpha', \alpha'')$.
+                  Then $g$ cannot extend both functions, so at least one of
+                  the two pairs is excluded from $v^{\varepsilon+1}_\delta$;
+                  hence $v^{\varepsilon+1}_\delta \subsetneq v^\varepsilon_\delta$.
+            \item \emph{If $\delta \in S^*_2$:} Because
+                  $v^{\varepsilon+1}_\delta \subseteq v^\varepsilon_\delta$,
+                  we have
+                  \[
+                      \sup\Set{\alpha}{(\alpha, \beta) \in v^{\varepsilon+1}_\delta}
+                      \le \sup\Set{\alpha}{(\alpha, \beta) \in v^\varepsilon_\delta}
+                      < \delta.
+                  \]
+            \item \emph{If $\delta \in S^*_3$:} By~\Eqref{counter-g},
+                  $g \rest \delta \neq g^*_\delta$, so there exists
+                  $\gamma < \delta$ with $g(\gamma) \neq g^*_\delta(\gamma)$.
+                  By the definition $g^*_\delta = \bigcup \cF_\delta$, there
+                  is a pair $(\alpha, \beta) \in v^\varepsilon_\delta$ with
+                  $\gamma < \alpha$ and
+                  $f^2_{\beta, \varepsilon}(\gamma) = g^*_\delta(\gamma) \neq g(\gamma)$.
+                  Hence $g \rest \alpha \neq f^2_{\beta, \varepsilon}$, so
+                  $(\alpha, \beta) \notin v^{\varepsilon+1}_\delta$, giving
+                  $v^{\varepsilon+1}_\delta \subsetneq v^\varepsilon_\delta$.
+        \end{itemize}
+        In every case, condition~\condref{rec-shrink} holds for
+        $(g_\varepsilon, E_\varepsilon) = (g, E)$, contradicting the
+        minimality of $\varepsilon$.
+    \end{proof}
+
+    \clmref{boot-wins} completes the proof of \thmref{bootstrapping}.
+\end{proof}
+
+\section{Diamond on Successor Cardinals}
+\seclab{main-thm}%
+%
+With \thmref{bootstrapping} in hand, the proof of Shelah's main theorem
+becomes remarkably short and transparent.
+
+\paragraph{Idea of the proof.}
+Assume $\lambda = \chi^+ = 2^\chi$, and let $S \in D^+$ consist of ordinals
+whose cofinality differs from $\cf(\chi)$. For each $\delta < \lambda$,
+\lemref{exhaustions} writes $\delta$ as a $\subseteq$-increasing union
+$\bigcup_{\varepsilon < \chi} u_{\delta, \varepsilon}$ of sets of cardinality
+at most $\cardin{\varepsilon} < \chi$. We ask whether a single level
+$\varepsilon(*) < \chi$ yields small guessing pools
+$\langle u_{\delta, \varepsilon(*)} : \delta \in S \rangle$ satisfying
+hypothesis~\condref{boot-guess} of \thmref{bootstrapping}. If no level
+$\varepsilon < \chi$ works, each $\varepsilon < \chi$ has a counterexample
+$g_\varepsilon \in {}^\lambda \lambda$ defeated on some $E_\varepsilon \in D$.
+Packing all $\chi$ counterexamples into one function
+$g = \cd(\langle g_\varepsilon : \varepsilon < \chi \rangle)$ and picking an
+ordinal $\delta_* \in S \cap \bigcap_{\varepsilon < \chi} E_\varepsilon$
+closed under the index-lookup map $h_g$, we map each $\alpha < \delta_*$ to
+the least level $\varepsilon_{\delta_*, \alpha} < \chi$ whose pool
+$u_{\delta_*, \varepsilon}$ contains both $\alpha$ and $h_g(\alpha)$. Because
+$\cf(\delta_*) \neq \cf(\chi)$, \lemref{cof-sep} traps an unbounded set
+$B \subseteq \delta_*$ below a single horizontal cutoff $\varepsilon(*) < \chi$
+(see \figref{cofinality-trap}), forcing $\delta_*$ to witness the very
+guessing property excluded by $E_{\varepsilon(*)}$.
+
+\begin{figure}[t]
+    \figlab{cofinality-trap}%
+    %
+    \centering
+    \includegraphics[width=0.82\textwidth]{figs/cofinality_trap.pdf}
+    \figcaption{The cofinality trap in \thmref{filter-diamond}. Because
+        $\cf(\delta_*) \neq \cf(\chi)$, \lemref{cof-sep} finds a single cutoff
+        $\varepsilon(*) < \chi$ such that the set
+        $B = \Set{\alpha < \delta_*}{\varepsilon_{\delta_*, \alpha} < \varepsilon(*)}$
+        (blue disks) is unbounded below $\delta_*$, even if other ordinals
+        (open red circles) exceed $\varepsilon(*)$.}
+\end{figure}
+
+\begin{theorem}
+    \thmlab{filter-diamond}%
+    %
+    Assume $\lambda = \chi^+ = 2^\chi$ for an infinite cardinal $\chi$, and
+    let $D$ be a $\lambda$-complete filter on $\lambda$ extending the club
+    filter $\cD_\lambda$. If $S \in D^+$ satisfies
+    $\cf(\delta) \neq \cf(\chi)$ for every $\delta \in S$, then
+    $\Diam_{D+S}$ holds.
+\end{theorem}
+
+\begin{proof}
+    First note that we may assume $\chi > \aleph_0$: if $\chi = \aleph_0$,
+    then $\lambda = \aleph_1$ and every limit ordinal $\delta < \aleph_1$ has
+    $\cf(\delta) = \aleph_0 = \cf(\chi)$. Since $\Lim(\aleph_1) \in \cD_{\aleph_1} \subseteq D$,
+    no $S \in D^+$ can avoid $\cf(\chi)$ when $\chi = \aleph_0$, so the
+    statement is vacuous in that case.
+
+    Replacing $S$ by $S \cap \Lim(\lambda)$ (which still belongs to $D^+$
+    because $\Lim(\lambda) \in \cD_\lambda \subseteq D$, and by
+    \lemref{filter-plus}~(c) any $\Diam_{D + (S \cap \Lim(\lambda))}$-sequence
+    also witnesses $\Diam_{D+S}$), we may assume without loss of generality
+    that every $\delta \in S$ is a limit ordinal.
+
+    By \lemref{card-arith}, we have $\lambda^{<\lambda} = \lambda$ and
+    $\lambda^\chi = \lambda$. Hence
+    $\cardin{\bigcup_{\beta < \lambda} {}^\beta \lambda} = \lambda$, so we
+    may fix an enumeration $\langle f_\beta : \beta < \lambda \rangle$ of
+    $\bigcup_{\beta < \lambda} {}^\beta \lambda$. For each $\alpha < \lambda$,
+    use \lemref{exhaustions} to fix a $\subseteq$-increasing sequence
+    $\langle u_{\alpha, \varepsilon} : \varepsilon < \chi \rangle$ of subsets
+    of $\alpha$ with $\bigcup_{\varepsilon < \chi} u_{\alpha, \varepsilon} = \alpha$
+    and $\cardin{u_{\alpha, \varepsilon}} \le \cardin{\varepsilon} < \chi$ for
+    every $\varepsilon < \chi$. By \lemref{coding}, fix a bijection
+    $\cd : {}^\chi \lambda \to \lambda$ and coordinate projections
+    $\cd_\varepsilon : \lambda \to \lambda$ ($\varepsilon < \chi$) satisfying
+    $\cd_\varepsilon(\cd(\bar\alpha)) = \alpha_\varepsilon$ and
+    $\cd_\varepsilon(\gamma) \le \gamma$.
+
+    For each $g \in {}^\lambda \lambda$, define the lookup function
+    $h_g : \lambda \to \lambda$ by
+    \[
+        h_g(\alpha) := \min\Set{\beta < \lambda}{g \rest \alpha = f_\beta}
+        \qquad (\alpha < \lambda).
+    \]
+    For each $\beta < \lambda$ and $\varepsilon < \chi$, define the decoded
+    function $f^1_{\beta, \varepsilon} : \dom(f_\beta) \to \lambda$ by
+    \[
+        f^1_{\beta, \varepsilon}(\gamma) := \cd_\varepsilon\bigl(f_\beta(\gamma)\bigr)
+        \qquad (\gamma \in \dom(f_\beta)).
+    \]
+    For every $g \in {}^\lambda \lambda$ and every $\varepsilon < \chi$, set
+    \[
+        S^\varepsilon_g := \Set{\delta \in S}{\delta = \sup\Set{\alpha \in u_{\delta, \varepsilon}}{\exists \beta \in u_{\delta, \varepsilon}, \; g \rest \alpha = f^1_{\beta, \varepsilon}}}.
+    \]
+
+    \begin{claim}
+        \clmlab{good-eps}%
+        %
+        There exists an ordinal $\varepsilon(*) < \chi$ such that
+        $S^{\varepsilon(*)}_g \in D^+$ for every $g \in {}^\lambda \lambda$.
+    \end{claim}
+
+    \begin{proof}[Proof of \clmref{good-eps}]
+        Assume toward a contradiction that no such $\varepsilon(*) < \chi$
+        exists. Then for every $\varepsilon < \chi$, there exist a function
+        $g_\varepsilon \in {}^\lambda \lambda$ and a set $E_\varepsilon \in D$
+        disjoint from $S^\varepsilon_{g_\varepsilon}$. Combine these functions
+        into a single function $g \in {}^\lambda \lambda$ by setting
+        \[
+            g(\gamma) := \cd\bigl(\langle g_\varepsilon(\gamma) : \varepsilon < \chi \rangle\bigr)
+            \qquad (\gamma < \lambda).
+        \]
+        By \lemref{club-props}~(c), the closure club
+        $E_* := \Set{\delta \in \Lim(\lambda)}{\forall \alpha < \delta, \; h_g(\alpha) < \delta}$
+        belongs to $\cD_\lambda \subseteq D$. Since $D$ is $\lambda$-complete
+        and $\chi < \lambda$, the intersection
+        \[
+            E := E_* \cap \bigcap_{\varepsilon < \chi} E_\varepsilon
+        \]
+        belongs to $D$. Because $S \in D^+$, we may pick an ordinal
+        $\delta_* \in S \cap E$.
+
+        For every $\alpha < \delta_*$, since $\delta_* \in E_*$, we have both
+        $\alpha < \delta_*$ and $h_g(\alpha) < \delta_*$. Because
+        $\langle u_{\delta_*, \varepsilon} : \varepsilon < \chi \rangle$ is
+        $\subseteq$-increasing with union $\delta_*$, the ordinal
+        \[
+            \varepsilon_{\delta_*, \alpha}
+            := \min\Set{\varepsilon < \chi}{\alpha \in u_{\delta_*, \varepsilon} \text{ and } h_g(\alpha) \in u_{\delta_*, \varepsilon}}
+        \]
+        is strictly less than $\chi$, and
+        $\{\alpha, h_g(\alpha)\} \subseteq u_{\delta_*, \varepsilon}$ for
+        every $\varepsilon \in [\varepsilon_{\delta_*, \alpha}, \chi)$.
+
+        Since $\delta_* \in S$ is a limit ordinal and
+        $\cf(\delta_*) \neq \cf(\chi)$, \lemref{cof-sep} applied to the map
+        $\alpha \mapsto \varepsilon_{\delta_*, \alpha}$ from $\delta_*$ to
+        $\chi$ produces an ordinal $\varepsilon(*) < \chi$ such that
+        \[
+            B := \Set{\alpha < \delta_*}{\varepsilon_{\delta_*, \alpha} < \varepsilon(*)}
+        \]
+        is unbounded in $\delta_*$ (see \figref{cofinality-trap}). For every
+        $\alpha \in B$:
+        \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+            \item $\{\alpha, h_g(\alpha)\} \subseteq u_{\delta_*, \varepsilon(*)}$;
+            \item $f_{h_g(\alpha)} = g \rest \alpha$, so applying
+                  $\cd_{\varepsilon(*)}$ pointwise yields
+                  $f^1_{h_g(\alpha), \varepsilon(*)} = g_{\varepsilon(*)} \rest \alpha$.
+        \end{enumerate}
+        Since $\sup(B) = \delta_*$ and $\delta_* \in S$, it follows that
+        $\delta_* \in S^{\varepsilon(*)}_{g_{\varepsilon(*)}}$ (with
+        $h_g(\alpha)$ witnessing $\beta$). Yet
+        $\delta_* \in E \subseteq E_{\varepsilon(*)}$, and
+        $E_{\varepsilon(*)} \cap S^{\varepsilon(*)}_{g_{\varepsilon(*)}} = \emptyset$,
+        a contradiction.
+    \end{proof}
+
+    Fix $\varepsilon(*) < \chi$ given by \clmref{good-eps}, and define the
+    cardinal
+    \[
+        \chi_* := \max\bigl(\aleph_0, \, \cardin{\varepsilon(*)}\bigr).
+    \]
+    Because $\chi > \aleph_0$ and $\varepsilon(*) < \chi$, we have
+    $\chi_* < \chi$, and therefore the successor cardinal
+    $\tilde\chi := \chi_*^+$ satisfies $\tilde\chi \le \chi < \lambda$ and
+    $\tilde\chi^+ \le \chi^+ = \lambda$. We verify all hypotheses of
+    \thmref{bootstrapping} with $\lambda$, $\tilde\chi$, $D$, $S$,
+    $\langle f^1_{\beta, \varepsilon(*)} : \beta < \lambda \rangle$, and
+    $\langle u_{\delta, \varepsilon(*)} : \delta \in S \rangle$ playing the
+    roles of $\lambda$, $\chi$, $D$, $S$, $\bar f$, and $\bar u$:
+    \begin{itemize}[leftmargin=2em]
+        \item \condref{boot-arith}: Since $\tilde\chi \le \chi < \lambda$ and
+              $\lambda^{<\lambda} = \lambda$, we have $\lambda^{\tilde\chi} = \lambda$.
+        \item \condref{boot-list}: Each $f^1_{\beta, \varepsilon(*)}$ belongs
+              to ${}^{\dom(f_\beta)} \lambda$ with $\dom(f_\beta) < \lambda$.
+        \item \condref{boot-filter}: Because $D$ is $\lambda$-complete and
+              $\tilde\chi^+ \le \lambda$, $D$ is $\tilde\chi^+$-complete.
+        \item \condref{boot-S} and \condref{boot-u}: $S \in D^+$, and for
+              every $\delta \in S$, we have
+              $u_{\delta, \varepsilon(*)} \subseteq \delta$ and
+              $\cardin{u_{\delta, \varepsilon(*)}} \le \cardin{\varepsilon(*)} \le \chi_* < \tilde\chi$.
+        \item \condref{boot-guess}: This holds precisely by \clmref{good-eps}.
+    \end{itemize}
+    Applying \thmref{bootstrapping} yields $\Diam_{D+S}$.
+\end{proof}
+
+Specializing \thmref{filter-diamond} to the club filter gives Shelah's main
+theorem in its headline form.
+
+\begin{corollary}
+    \corlab{main-diamond}%
+    %
+    Assume $\lambda = \chi^+ = 2^\chi$ for an infinite cardinal $\chi$.
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item If $S \subseteq \Set{\delta < \lambda}{\cf(\delta) \neq \cf(\chi)}$
+              is stationary in $\lambda$, then $\Diam_S$ holds.
+        \item If in addition $\lambda > \aleph_1$, then $\Diam_\lambda$ holds.
+    \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+    \emph{(a)} Take $D := \cD_\lambda$ in \thmref{filter-diamond}. Since
+    $\cD_\lambda$ is $\lambda$-complete and $S \in \cD_\lambda^+$, we obtain
+    $\Diam_{\cD_\lambda + S}$, which is equivalent to $\Diam_S$ by
+    \lemref{set-fun-equiv}.
+
+    \emph{(b)} Since $\lambda = \chi^+ > \aleph_1$, we have $\chi \ge \aleph_1$.
+    Choose a regular cardinal $\theta < \lambda$ with $\theta \neq \cf(\chi)$:
+    if $\cf(\chi) > \aleph_0$, set $\theta := \aleph_0$; if
+    $\cf(\chi) = \aleph_0$, then $\chi$ is singular and hence
+    $\aleph_1 < \chi < \lambda$, so set $\theta := \aleph_1$. Then
+    $S^\lambda_\theta$ is stationary in $\lambda$ and disjoint from
+    $S^\lambda_{\cf(\chi)}$. By part~(a), $\Diam_{S^\lambda_\theta}$ holds,
+    which implies $\Diam_\lambda$.
+\end{proof}
+
+\section{The Singular Cofinality Case and Strong Non-Reflection}
+\seclab{snr}%
+%
+\corref{main-diamond} covers every stationary subset of $\lambda = \chi^+ = 2^\chi$
+disjoint from $S^\lambda_{\cf(\chi)}$. When $\chi$ is singular of uncountable
+cofinality $\kappa = \cf(\chi) < \chi$, what can be proved in $\ZFC$ for a
+stationary subset $S \subseteq S^\lambda_\kappa$? In this section we introduce
+\emph{strong non-reflection} and establish Shelah's dichotomy: either
+$\Diam_S$ holds or $\lambda$ satisfies strong non-reflection on $S$ in
+$\kappa$.
+
+\subsection{Strong Non-Reflection and Its Characterizations}
+\seclab{snr-basics}%
+%
+Why is the following property called ``strong non-reflection''? Suppose a
+function $h : \lambda \to \kappa$ is strictly increasing on a club of every
+$\delta \in S \cap E$. Then the fibers $A_\xi := h^{-1}(\{\xi\})$
+($\xi < \kappa$) partition $\lambda$ into $\kappa$ pieces such that for every
+$\delta \in S \cap E$, not only does each single piece $A_\xi$ fail to reflect
+at $\delta$, but even every bounded union $\bigcup_{\xi < \gamma} A_\xi$
+($\gamma < \kappa$) fails to reflect at $\delta$!
+
+\begin{definition}
+    \deflab{snr}%
+    %
+    Let $\kappa < \lambda$ be regular cardinals with $\kappa > \aleph_0$, and
+    let $S \subseteq S^\lambda_\kappa$. We say that $\lambda$ has
+    \emphi{strong non-reflection for $S$ in $\kappa$}, written
+    $\SNR(\lambda, S, \kappa)$, if there exist a function
+    $h : \lambda \to \kappa$ and a club $E \subseteq \lambda$ such that for
+    every $\delta \in S \cap E$, there is a club $C \subseteq \delta$ on which
+    $h \rest C$ is strictly increasing. When $S = S^\lambda_\kappa$, we write
+    $\SNR(\lambda, \kappa)$ (or say that $\lambda$ has
+    \emphi{$\kappa$-$\SNR$}).
+\end{definition}
+
+The next lemma shows that at any single ordinal $\delta$ of uncountable
+cofinality $\kappa$, being strictly increasing on a club of $\delta$ has
+three natural equivalent formulations (corresponding to Remark~2.2 of
+Shelah \cite{Sh:922}).
+
+\begin{lemma}
+    \lemlab{snr-equiv}%
+    %
+    Let $\delta$ be a limit ordinal with $\cf(\delta) = \kappa > \aleph_0$,
+    and let $h$ be a function whose domain contains $\delta$ and satisfies
+    $h[\delta] \subseteq \kappa$. The following four conditions are
+    equivalent:
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item $h$ is strictly increasing on some club $C \subseteq \delta$;
+        \item $h$ is injective on some club $C \subseteq \delta$;
+        \item for every stationary subset $T \subseteq \delta$, the image
+              $h[T]$ is unbounded in $\kappa$;
+        \item $h$ is not constant on any stationary subset $T \subseteq \delta$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \emph{(a) $\implies$ (b):} Immediate, as every strictly increasing map is
+    injective.
+
+    \emph{(b) $\implies$ (c):} Let $C \subseteq \delta$ be a club on which $h$
+    is injective, and let $T \subseteq \delta$ be stationary. Then $T \cap C$
+    is unbounded in $\delta$, so $\cardin{T \cap C} \ge \cf(\delta) = \kappa$.
+    Since $h \rest C$ is injective, $\cardin{h[T \cap C]} \ge \kappa$.
+    Because $\kappa$ is a regular cardinal and $h[T \cap C] \subseteq \kappa$,
+    the set $h[T \cap C]$---and hence $h[T]$---must be unbounded in $\kappa$.
+
+    \emph{(c) $\implies$ (d):} Immediate, since a constant image is a
+    singleton, hence bounded in $\kappa$.
+
+    \emph{(d) $\implies$ (c):} Suppose $T \subseteq \delta$ is stationary and
+    $h[T]$ is bounded below some $\zeta < \kappa$. Then
+    $T = \bigcup_{\xi < \zeta} \Set{\beta \in T}{h(\beta) = \xi}$. Because
+    $\zeta < \kappa = \cf(\delta)$ and the nonstationary ideal on $\delta$ is
+    $\kappa$-complete (see the remark following \thmref{fodor}), some piece
+    $\Set{\beta \in T}{h(\beta) = \xi}$ is stationary in $\delta$,
+    contradicting~(d).
+
+    \emph{(c) $\implies$ (a):} Assume~(c). Fix a strictly increasing,
+    continuous sequence $\langle \gamma_i : i < \kappa \rangle$ cofinal in
+    $\delta$, so $C_0 := \Set{\gamma_i}{i < \kappa}$ is a club of $\delta$.
+    For each $\zeta < \kappa$, the set
+    $T_\zeta := \Set{\gamma_i \in C_0}{h(\gamma_i) < \zeta}$ has image bounded
+    by $\zeta$ in $\kappa$, so by~(c) it is nonstationary in $\delta$. Choose
+    a club $E_\zeta \subseteq \delta$ disjoint from $T_\zeta$, and pull it
+    back to a club $D_\zeta := \Set{i < \kappa}{\gamma_i \in E_\zeta}$ of
+    $\kappa$. Thus $h(\gamma_i) \ge \zeta$ for every $i \in D_\zeta$.
+
+    By \lemref{club-props}~(b) and~(c) applied on the regular uncountable
+    cardinal $\kappa$, both the diagonal intersection
+    \[
+        D_1 := \triangle_{\zeta < \kappa} D_\zeta
+        = \Set{i < \kappa}{\forall \zeta < i, \; i \in D_\zeta}
+    \]
+    and the closure club
+    \[
+        D_2 := \Set{i \in \Lim(\kappa)}{\forall j < i, \; h(\gamma_j) < i}
+    \]
+    are clubs of $\kappa$. For every $i \in D_1 \cap D_2$ and every
+    $\zeta < i$, we have $i \in D_\zeta$ and hence $h(\gamma_i) \ge \zeta$;
+    since $i$ is a limit ordinal, this yields $h(\gamma_i) \ge i$. Setting
+    $D := D_1 \cap D_2$ and $C := \Set{\gamma_i}{i \in D}$ gives a club of
+    $\delta$. For any $j < i$ in $D$, we have $h(\gamma_j) < i \le h(\gamma_i)$
+    (using $i \in D_2$ and $i \in D_1$), so $h \rest C$ is strictly increasing.
+\end{proof}
+
+When $S$ is the \emph{entire} cofinality stratum $S^\lambda_\kappa$, the club
+$E$ in \defref{snr} can always be removed, which immediately implies downward
+inheritance to smaller regular cardinals (Remark~2.9(1) of Shelah \cite{Sh:922}).
+
+\begin{lemma}
+    \lemlab{snr-club-removal}%
+    %
+    Let $\kappa < \lambda$ be regular cardinals with $\kappa > \aleph_0$.
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item If $\SNR(\lambda, \kappa)$ holds, then there exists a function
+              $h' : \lambda \to \kappa$ such that for \emph{every}
+              $\delta \in S^\lambda_\kappa$, $h'$ is strictly increasing on a
+              club of $\delta$ (that is, one may take $E = \lambda$).
+        \item Consequently, if $\SNR(\lambda, \kappa)$ holds, then
+              $\SNR(\lambda', \kappa)$ holds for every regular cardinal
+              $\lambda'$ with $\kappa < \lambda' < \lambda$.
+    \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+    \emph{(a)} Let $h : \lambda \to \kappa$ and a club $E \subseteq \lambda$
+    witness $\SNR(\lambda, \kappa)$. Let $\langle \eta_\alpha : \alpha < \lambda \rangle$
+    be the strictly increasing, continuous enumeration of $E$, and define
+    $h' : \lambda \to \kappa$ by $h'(\alpha) := h(\eta_\alpha)$. Fix any
+    $\delta \in S^\lambda_\kappa$. Because $\eta$ is strictly increasing and
+    continuous, $\eta_\delta = \sup_{\alpha < \delta} \eta_\alpha$ belongs to
+    $E$ and satisfies $\cf(\eta_\delta) = \cf(\delta) = \kappa$, so
+    $\eta_\delta \in S^\lambda_\kappa \cap E$. Hence there exists a club
+    $C \subseteq \eta_\delta$ on which $h$ is strictly increasing. Since
+    $E \cap \eta_\delta$ is also a club of $\eta_\delta$, the intersection
+    $C \cap E$ is a club of $\eta_\delta$, so its preimage
+    $C' := \Set{\alpha < \delta}{\eta_\alpha \in C \cap E}$ is a club of
+    $\delta$. For all $\alpha < \beta$ in $C'$, we have
+    $\eta_\alpha < \eta_\beta$ in $C$, hence
+    $h'(\alpha) = h(\eta_\alpha) < h(\eta_\beta) = h'(\beta)$.
+
+    \emph{(b)} Let $h' : \lambda \to \kappa$ be as in part~(a), and fix a
+    regular cardinal $\lambda' \in (\kappa, \lambda)$. Then the restriction
+    $h' \rest \lambda' : \lambda' \to \kappa$ witnesses
+    $\SNR(\lambda', \kappa)$ (with club $E = \lambda'$), because
+    $S^{\lambda'}_\kappa = S^\lambda_\kappa \cap \lambda'$.
+\end{proof}
+
+\begin{remark}
+    \remlab{club-not-removable-general-S}%
+    %
+    Note that the parenthetical remark in Definition~2.1 of Shelah \cite{Sh:922}
+    claiming ``without loss of generality $E = \lambda$'' for an
+    \emph{arbitrary} $S \subseteq S^\lambda_\kappa$ is accurate only for
+    $S = S^\lambda_\kappa$ (or after shrinking $S$ to $S \cap E$). Indeed, if
+    $\mu < \lambda$ are regular cardinals above $\kappa$ such that
+    $\SNR(\mu, \kappa)$ fails while some stationary
+    $S_0 \subseteq S^\lambda_\kappa \setminus \mu$ satisfies
+    $\SNR(\lambda, S_0, \kappa)$, then $S := S^\mu_\kappa \cup S_0$ satisfies
+    $\SNR(\lambda, S, \kappa)$ with the club $E = [\mu, \lambda)$, yet
+    $S \cap \mu = S^\mu_\kappa$ does not satisfy $\SNR(\mu, S \cap \mu, \kappa)$.
+\end{remark}
+
+By \lemref{snr-club-removal}~(b), the class of regular cardinals $\lambda > \kappa$
+having $\kappa$-$\SNR$ is downward closed, which motivates the threshold
+cardinal of Definition~2.10 of Shelah \cite{Sh:922}.
+
+\begin{definition}
+    \deflab{lambda-star}%
+    %
+    For each uncountable regular cardinal $\kappa$, define
+    \[
+        \lambda^*_\kappa := \min\Set{\lambda \in \Reg}{\lambda > \kappa \text{ and } \SNR(\lambda, \kappa) \text{ fails}},
+    \]
+    with $\lambda^*_\kappa := \infty$ if $\SNR(\lambda, \kappa)$ holds for
+    every regular cardinal $\lambda > \kappa$.
+\end{definition}
+
+\subsection{The Diamond vs.\ Strong Non-Reflection Dichotomy}
+\seclab{dichotomy}%
+%
+Now assume $\lambda = \chi^+ = 2^\chi$, where $\chi$ is singular with
+uncountable cofinality $\kappa = \cf(\chi) < \chi$. Choose a strictly
+increasing sequence of cardinals $\langle \chi_\gamma : \gamma < \kappa \rangle$
+such that $\kappa < \chi_\gamma < \chi$ for every $\gamma < \kappa$ and
+$\sup_{\gamma < \kappa} \chi_\gamma = \chi$. (Choosing $\chi_\gamma > \kappa$
+is possible because $\chi$ is a singular limit cardinal strictly above
+$\kappa$, and it simplifies both branches of the proof below.)
+
+\paragraph{Idea of the dichotomy.}
+Unlike \thmref{filter-diamond}, we can no longer use \lemref{cof-sep} directly
+at $\delta \in S^\lambda_\kappa$, because $\cf(\delta) = \kappa = \cf(\chi)$.
+Instead, we look \emph{below} $\delta$: along any club $C_\delta \subseteq \delta$
+of order type $\kappa$, every limit point $\zeta \in \acc(C_\delta)$ has
+cofinality strictly smaller than $\kappa = \cf(\chi)$! Thus \lemref{cof-sep}
+\emph{does} apply at every such $\zeta < \delta$, trapping arbitrarily long
+initial-segment guesses of a target function $g$ inside some pool
+$u_{\zeta, \chi_\gamma}$ ($\gamma < \kappa$). This sets up a sharp dichotomy
+(illustrated in \figref{dichotomy}):
+\begin{itemize}[leftmargin=2em]
+    \item \emph{Case~1 (Reflection yields diamond):} If some single index
+          $\gamma < \kappa$ works stationarily often below $D$-positively many
+          $\delta \in S$ for every $g \in {}^\lambda \lambda$, then we pool
+          the local sets $u_{\zeta, \chi_\gamma}$ along $C_\delta$ into
+          $u_\delta := \bigcup_{\zeta \in C_\delta} u_{\zeta, \chi_\gamma}$.
+          Because $\cardin{C_\delta} = \kappa \le \chi_\gamma$ and
+          $\cardin{u_{\zeta, \chi_\gamma}} \le \chi_\gamma$, the pooled set
+          $u_\delta$ still has size at most $\chi_\gamma < \chi$, allowing
+          \thmref{bootstrapping} to produce a diamond sequence!
+    \item \emph{Case~2 (Uniform failure yields $\SNR$):} If every
+          $\gamma < \kappa$ admits a counterexample $(g_\gamma, E_\gamma)$, we
+          pack all $\kappa$ counterexamples into one coded function $g$ and
+          define $h(\beta) < \kappa$ to be the least $\gamma < \kappa$ whose
+          pool $u_{\beta, \chi_\gamma}$ captures unboundedly many initial
+          segments of $g \rest \beta$. If $h$ remained bounded by some
+          $\gamma_0 < \kappa$ on a stationary subset $T \subseteq \delta$,
+          decoding coordinate $\gamma_0$ would contradict the counterexample
+          choice $E_{\gamma_0}$; thus by \lemref{snr-equiv}, $h$ must climb
+          strictly on a club of $\delta$.
+\end{itemize}
+
+\begin{figure}[t]
+    \figlab{dichotomy}%
+    %
+    \centering
+    \includegraphics[width=0.95\textwidth]{figs/dichotomy.pdf}
+    \figcaption{The dichotomy in \thmref{filter-dichotomy} for
+        $\delta \in S^\lambda_\kappa$. (a) Case~1: stationarily many
+        $\zeta_i \in C_\delta \cap S_\gamma[g]$ contribute local pools
+        $u_{\zeta_i, \chi_\gamma}$ whose union $u_\delta$ reaches $\delta$
+        with size at most $\chi_\gamma < \chi$. (b) Case~2: $h : \delta \to \kappa$
+        cannot stay below any ceiling $\gamma_0 < \kappa$ on a stationary set,
+        so $h$ is strictly increasing on a club $C \subseteq \delta$.}
+\end{figure}
+
+We now prove the filter version of this dichotomy. Note a subtle correction to
+Claim~2.5(3) of Shelah \cite{Sh:922}: for a general filter $D$ extending $\cD_\lambda$
+with $S \in D$, Case~2 yields a set $S' \subseteq S$ in $D$ (not necessarily
+$S \cap E$ for a club $E$) satisfying $\SNR(\lambda, S', \kappa)$; when
+$D = \cD_\lambda + S$, this immediately implies $\SNR(\lambda, S, \kappa)$
+(\corref{snr-dichotomy}). See \remref{filter-snr-counterexample} below.
+
+\begin{theorem}
+    \thmlab{filter-dichotomy}%
+    %
+    Assume $\lambda = \chi^+ = 2^\chi$, where $\chi$ is singular with
+    $\aleph_0 < \kappa = \cf(\chi) < \chi$. Let $S \subseteq S^\lambda_\kappa$
+    be stationary, and let $D$ be a $\lambda$-complete filter on $\lambda$
+    extending $\cD_\lambda$ with $S \in D$. If $\Diam_D$ fails, then there
+    exists a set $S' \subseteq S$ with $S' \in D$ such that
+    $\SNR(\lambda, S', \kappa)$ holds (with club $E = \lambda$).
+\end{theorem}
+
+\begin{proof}
+    As in the proof of \thmref{filter-diamond}, by \lemref{card-arith},
+    \lemref{coding}, and \lemref{exhaustions}, fix:
+    \begin{itemize}[leftmargin=2em]
+        \item an enumeration $\langle f_\beta : \beta < \lambda \rangle$ of
+              $\bigcup_{\alpha < \lambda} {}^\alpha \lambda$;
+        \item for each $\alpha < \lambda$, a $\subseteq$-increasing sequence
+              $\langle u_{\alpha, \varepsilon} : \varepsilon < \chi \rangle$
+              with union $\alpha$ and
+              $\cardin{u_{\alpha, \varepsilon}} \le \cardin{\varepsilon} < \chi$;
+        \item a bijection $\cd : {}^\chi \lambda \to \lambda$ and coordinate
+              projections $\cd_\varepsilon : \lambda \to \lambda$
+              ($\varepsilon < \chi$) with $\cd_\varepsilon(\cd(\bar\alpha)) = \alpha_\varepsilon$
+              and $\cd_\varepsilon(\eta) \le \eta$;
+        \item the decoded functions $f^1_{\beta, \varepsilon} := \cd_\varepsilon \circ f_\beta$
+              for $\beta < \lambda$ and $\varepsilon < \chi$;
+        \item the lookup function $h_g(\alpha) := \min\Set{\beta < \lambda}{g \rest \alpha = f_\beta}$
+              for $g \in {}^\lambda \lambda$.
+    \end{itemize}
+    Fix a strictly increasing sequence of cardinals
+    $\langle \chi_\gamma : \gamma < \kappa \rangle$ with
+    $\kappa < \chi_\gamma < \chi$ and $\sup_{\gamma < \kappa} \chi_\gamma = \chi$.
+
+    For every $\gamma < \kappa$ and every $g \in {}^\lambda \lambda$, define
+    the set of lower-cofinality ordinals at which $u_{\zeta, \chi_\gamma}$
+    captures unboundedly many initial segments of $g \rest \zeta$:
+    \begin{multline*}
+        S_\gamma[g] := \Bigl\{\,\zeta < \lambda \;\Big|\;
+            \cf(\zeta) \in [\aleph_0, \kappa), \;
+            \sup(u_{\zeta, \chi_\gamma}) = \zeta, \text{ and } \\
+            \zeta = \sup\Set{\alpha \in u_{\zeta, \chi_\gamma}}{\exists \beta \in u_{\zeta, \chi_\gamma}, \; \exists \varepsilon < \chi_\gamma, \; g \rest \alpha = f^1_{\beta, \varepsilon}}
+        \,\Bigr\}.
+    \end{multline*}
+    For each $\gamma < \kappa$, consider the following statement:
+    \begin{equation}
+        \eqlab{gamma-question}%
+        %
+        \forall g \in {}^\lambda \lambda, \quad
+        \Set{\delta \in S}{S_\gamma[g] \cap \delta \text{ is stationary in } \delta} \in D^+.
+    \end{equation}
+    We split the proof into two cases according to whether
+    \Eqref{gamma-question} holds for some $\gamma < \kappa$.
+
+    \paragraph{Case 1: \Eqref{gamma-question} holds for some $\gamma < \kappa$.}
+    We will prove that $\Diam_D$ holds, contradicting our assumption. Fix a
+    witness $\gamma < \kappa$. For each $\delta \in S \subseteq S^\lambda_\kappa$,
+    choose a club $C_\delta \subseteq \delta$ of order type $\kappa$, and
+    define the pooled set
+    \[
+        u_\delta := \bigcup_{\zeta \in C_\delta} u_{\zeta, \chi_\gamma} \subseteq \delta.
+    \]
+    Because $\cardin{C_\delta} = \kappa < \chi_\gamma$ and
+    $\cardin{u_{\zeta, \chi_\gamma}} \le \chi_\gamma$ for each $\zeta \in C_\delta$,
+    we have
+    \[
+        \cardin{u_\delta} \le \kappa \cdot \chi_\gamma = \chi_\gamma < \chi.
+    \]
+
+    We first check that for every $g \in {}^\lambda \lambda$, there are
+    $D$-positively many $\delta \in S$ satisfying
+    \begin{equation}
+        \eqlab{case1-pool}%
+        %
+        \delta = \sup\Set{\alpha \in u_\delta}{\exists \beta \in u_\delta, \; \exists \varepsilon < \chi_\gamma, \; g \rest \alpha = f^1_{\beta, \varepsilon}}.
+    \end{equation}
+    Fix $g \in {}^\lambda \lambda$. By~\Eqref{gamma-question}, the set
+    $S' := \Set{\delta \in S}{S_\gamma[g] \cap \delta \text{ is stationary in } \delta}$
+    belongs to $D^+$. Take any $\delta \in S'$. Because $C_\delta$ is a club
+    of $\delta$ and $S_\gamma[g] \cap \delta$ is stationary in $\delta$, the
+    intersection $C_\delta \cap S_\gamma[g]$ is stationary---hence
+    unbounded---in $\delta$. For every $\zeta \in C_\delta \cap S_\gamma[g]$,
+    we have $u_{\zeta, \chi_\gamma} \subseteq u_\delta$ (as $\zeta \in C_\delta$),
+    and since $\zeta \in S_\gamma[g]$,
+    \begin{align*}
+        \zeta
+        &= \sup\Set{\alpha \in u_{\zeta, \chi_\gamma}}{\exists \beta \in u_{\zeta, \chi_\gamma}, \; \exists \varepsilon < \chi_\gamma, \; g \rest \alpha = f^1_{\beta, \varepsilon}} \\
+        &\le \sup\Set{\alpha \in u_\delta}{\exists \beta \in u_\delta, \; \exists \varepsilon < \chi_\gamma, \; g \rest \alpha = f^1_{\beta, \varepsilon}}.
+    \end{align*}
+    Taking the supremum over all $\zeta \in C_\delta \cap S_\gamma[g]$ yields
+    \Eqref{case1-pool}.
+
+    Next, to eliminate the extra quantifier $\exists \varepsilon < \chi_\gamma$
+    so we can invoke \thmref{bootstrapping}, absorb the index pair
+    $(\beta, \varepsilon) \in \lambda \times \chi_\gamma$ into a single
+    ordinal via ordinal arithmetic: $\eta = \chi_\gamma \cdot \beta + \varepsilon$.
+    Define the club of ordinals closed under this pairing:
+    \[
+        C_{\mathrm{mult}} := \Set{\delta \in \Lim(\lambda)}{\forall \beta < \delta, \; \forall \varepsilon < \chi_\gamma, \; \chi_\gamma \cdot \beta + \varepsilon < \delta}.
+    \]
+    (By \lemref{club-props}~(c) applied to
+    $\beta \mapsto \chi_\gamma \cdot \beta + \chi_\gamma < \lambda$, the set
+    $C_{\mathrm{mult}}$ is a club of $\lambda$, hence lies in $D$.) Set
+    $S_1 := S \cap C_{\mathrm{mult}} \in D$. For every $\eta < \lambda$,
+    write $\eta$ uniquely as $\eta = \chi_\gamma \cdot \beta + \varepsilon$
+    with $\beta < \lambda$ and $\varepsilon < \chi_\gamma$, and set
+    \[
+        f'_\eta := f^1_{\beta, \varepsilon}.
+    \]
+    For every $\delta \in S_1$, define
+    \[
+        u'_\delta := u_\delta \cup \Set{\chi_\gamma \cdot \beta + \varepsilon}{\beta \in u_\delta, \; \varepsilon < \chi_\gamma}.
+    \]
+    Because $\delta \in C_{\mathrm{mult}}$ and $u_\delta \subseteq \delta$, we
+    have $u'_\delta \subseteq \delta$, and its cardinality satisfies
+    $\cardin{u'_\delta} \le \chi_\gamma + \chi_\gamma \cdot \chi_\gamma = \chi_\gamma < \chi_\gamma^+ \le \chi < \lambda$.
+    Moreover, by~\Eqref{case1-pool} and $C_{\mathrm{mult}} \in D$, for every
+    $g \in {}^\lambda \lambda$ the set
+    $\Set{\delta \in S_1}{\delta = \sup\Set{\alpha \in u'_\delta}{\exists \eta \in u'_\delta, \; g \rest \alpha = f'_\eta}}$
+    belongs to $D^+$. Since $\tilde\chi := \chi_\gamma^+$ satisfies
+    $\tilde\chi \le \chi < \lambda$ and $\tilde\chi^+ \le \chi^+ = \lambda$
+    (so $D$ is $\tilde\chi^+$-complete and $\lambda^{\tilde\chi} = \lambda$),
+    \thmref{bootstrapping} applied to $\lambda$, $\tilde\chi$, $D$, $S_1$,
+    $\langle f'_\eta : \eta < \lambda \rangle$, and
+    $\langle u'_\delta : \delta \in S_1 \rangle$ yields $\Diam_D$,
+    contradicting our hypothesis that $\Diam_D$ fails.
+
+    \paragraph{Case 2: \Eqref{gamma-question} fails for every $\gamma < \kappa$.}
+    For each $\gamma < \kappa$, choose a function $g_\gamma \in {}^\lambda \lambda$
+    and a set $E_\gamma \in D$ such that
+    \begin{equation}
+        \eqlab{case2-E}%
+        %
+        S_\gamma[g_\gamma] \cap \delta \text{ is nonstationary in } \delta
+        \qquad \text{for every } \delta \in S \cap E_\gamma.
+    \end{equation}
+    Combine the $\kappa$ functions $\langle g_\gamma : \gamma < \kappa \rangle$
+    into a single function $g \in {}^\lambda \lambda$ by padding with zeros on
+    coordinates in $[\kappa, \chi)$:
+    \[
+        g(\alpha) := \cd\bigl(\langle \tilde g_\varepsilon(\alpha) : \varepsilon < \chi \rangle\bigr),
+        \qquad \text{where }
+        \tilde g_\varepsilon(\alpha) :=
+        \begin{cases}
+            g_\varepsilon(\alpha) & \text{if } \varepsilon < \kappa, \\
+            0 & \text{if } \kappa \le \varepsilon < \chi.
+        \end{cases}
+    \]
+    Thus $\cd_\gamma(g(\alpha)) = g_\gamma(\alpha)$ for every $\gamma < \kappa$
+    and $\alpha < \lambda$. By \lemref{club-props}~(c), the closure club
+    \[
+        E_g := \Set{\beta \in \Lim(\lambda)}{\forall \alpha < \beta, \; h_g(\alpha) < \beta}
+    \]
+    is a club of $\lambda$, and hence its accumulation set $\acc(E_g)$ is also
+    a club of $\lambda$. Because $D$ is $\lambda$-complete and $\kappa < \lambda$,
+    the set
+    \[
+        E := \acc(E_g) \cap \bigcap_{\gamma < \kappa} E_\gamma
+    \]
+    belongs to $D$, and therefore $S' := S \cap E$ belongs to $D$ (since
+    $S \in D$).
+
+    We now define the coloring $h : \lambda \to \kappa$ as follows: for each
+    $\beta < \lambda$,
+    \begin{itemize}[leftmargin=2em]
+        \item if $\cf(\beta) \notin [\aleph_0, \kappa)$ or $\beta \notin E_g$,
+              set $h(\beta) := 0$;
+        \item otherwise (when $\beta \in E_g$ and $\cf(\beta) \in [\aleph_0, \kappa)$),
+              set
+              \begin{equation}
+                  \eqlab{def-h}%
+                  %
+                  h(\beta) := \min\Set{\gamma < \kappa}{\beta = \sup\Set{\alpha_1 \in u_{\beta, \chi_\gamma}}{\exists \alpha_2 \in u_{\beta, \chi_\gamma}, \; g \rest \alpha_1 = f_{\alpha_2}}}.
+              \end{equation}
+    \end{itemize}
+
+    \begin{claim}
+        \clmlab{h-welldef}%
+        %
+        The function $h : \lambda \to \kappa$ is well-defined.
+    \end{claim}
+
+    \begin{proof}[Proof of \clmref{h-welldef}]
+        Fix $\beta \in E_g$ with $\cf(\beta) \in [\aleph_0, \kappa)$. Choose a
+        strictly increasing sequence $\langle \alpha_\xi : \xi < \cf(\beta) \rangle$
+        with limit $\beta$. For each $\xi < \cf(\beta)$, let
+        $\eta_\xi := h_g(\alpha_\xi)$, so $g \rest \alpha_\xi = f_{\eta_\xi}$;
+        since $\beta \in E_g$ and $\alpha_\xi < \beta$, we have
+        $\eta_\xi < \beta$. Because
+        $\langle u_{\beta, \chi_\zeta} : \zeta < \kappa \rangle$ is
+        $\subseteq$-increasing with union $\beta$, for each $\xi < \cf(\beta)$
+        there exists $\zeta_\xi < \kappa$ such that
+        $\{\alpha_\xi, \eta_\xi\} \subseteq u_{\beta, \chi_{\zeta_\xi}}$.
+        Because $\cf(\beta) < \kappa$ and $\kappa$ is regular,
+        $\zeta := \sup\Set{\zeta_\xi}{\xi < \cf(\beta)}$ is strictly less than
+        $\kappa$. Then for every $\xi < \cf(\beta)$, both $\alpha_\xi$ and
+        $\eta_\xi$ lie in $u_{\beta, \chi_\zeta}$ and satisfy
+        $g \rest \alpha_\xi = f_{\eta_\xi}$. Since
+        $\sup_{\xi < \cf(\beta)} \alpha_\xi = \beta$, the ordinal $\zeta < \kappa$
+        witnesses that the set in~\Eqref{def-h} is nonempty, so
+        $h(\beta) \le \zeta < \kappa$.
+    \end{proof}
+
+    \begin{claim}
+        \clmlab{h-increasing}%
+        %
+        For every $\delta \in S'$, there exists a club $C \subseteq \delta$
+        such that $h \rest C$ is strictly increasing.
+    \end{claim}
+
+    \begin{proof}[Proof of \clmref{h-increasing}]
+        Fix $\delta \in S' = S \cap E$, and assume toward a contradiction that
+        $h$ is not strictly increasing on any club of $\delta$. Because
+        $\cf(\delta) = \kappa > \aleph_0$, \lemref{snr-equiv} yields a
+        stationary subset $T \subseteq \delta$ and an ordinal $\gamma_0 < \kappa$
+        such that $h(\beta) \le \gamma_0$ for every $\beta \in T$.
+
+        Choose a club $C_\delta \subseteq \delta$ of order type $\kappa$.
+        Every accumulation point $\beta \in \acc(C_\delta)$ is the limit of a
+        proper initial segment of $C_\delta$, so $\cf(\beta) \in [\aleph_0, \kappa)$.
+        Moreover, since $\delta \in E \subseteq \acc(E_g)$, the set
+        $E_g \cap \delta$ is a club of $\delta$. Hence
+        $C_{\mathrm{good}} := E_g \cap \acc(C_\delta)$ is a club of $\delta$,
+        and the intersection $T' := T \cap C_{\mathrm{good}}$ is stationary in
+        $\delta$.
+
+        We claim that $T' \subseteq S_{\gamma_0}[g_{\gamma_0}]$. Fix any
+        $\beta \in T'$. Then $\beta \in E_g$ and $\cf(\beta) \in [\aleph_0, \kappa)$,
+        so $h(\beta)$ is defined by~\Eqref{def-h}, and $\gamma := h(\beta) \le \gamma_0$.
+        By~\Eqref{def-h},
+        \[
+            \beta = \sup\Set{\alpha_1 \in u_{\beta, \chi_\gamma}}{\exists \alpha_2 \in u_{\beta, \chi_\gamma}, \; g \rest \alpha_1 = f_{\alpha_2}}.
+        \]
+        Since $\gamma \le \gamma_0$, we have $\chi_\gamma \le \chi_{\gamma_0}$
+        and hence $u_{\beta, \chi_\gamma} \subseteq u_{\beta, \chi_{\gamma_0}}$,
+        which already gives $\sup(u_{\beta, \chi_{\gamma_0}}) = \beta$.
+        Furthermore, whenever $\alpha_1, \alpha_2 \in u_{\beta, \chi_\gamma} \subseteq u_{\beta, \chi_{\gamma_0}}$
+        satisfy $g \rest \alpha_1 = f_{\alpha_2}$, applying $\cd_{\gamma_0}$
+        pointwise gives
+        \[
+            g_{\gamma_0} \rest \alpha_1
+            = \cd_{\gamma_0} \circ (g \rest \alpha_1)
+            = \cd_{\gamma_0} \circ f_{\alpha_2}
+            = f^1_{\alpha_2, \gamma_0}.
+        \]
+        Since we chose $\chi_{\gamma_0} > \kappa > \gamma_0$, the index
+        $\varepsilon := \gamma_0$ satisfies $\varepsilon < \chi_{\gamma_0}$.
+        Therefore $\beta \in S_{\gamma_0}[g_{\gamma_0}]$.
+
+        As $\beta \in T'$ was arbitrary, $T' \subseteq S_{\gamma_0}[g_{\gamma_0}] \cap \delta$,
+        so $S_{\gamma_0}[g_{\gamma_0}] \cap \delta$ is stationary in $\delta$.
+        This contradicts~\Eqref{case2-E} because $\delta \in S' \subseteq S \cap E_{\gamma_0}$.
+    \end{proof}
+
+    By \clmref{h-welldef} and \clmref{h-increasing}, $h : \lambda \to \kappa$
+    witnesses $\SNR(\lambda, S', \kappa)$ with club $E = \lambda$.
+\end{proof}
+
+\begin{remark}
+    \remlab{filter-snr-counterexample}%
+    %
+    In Claim~2.5(3) of Shelah \cite{Sh:922}, the conclusion is stated as
+    $\SNR(\lambda, S, \kappa)$ for an arbitrary $\lambda$-complete filter
+    $D \supseteq \cD_\lambda$ with $S \in D$. For general $D$, however, that
+    stronger wording is false. Suppose $S = S_1 \sqcup S_2$ is a disjoint
+    union of two stationary subsets of $S^\lambda_\kappa$ such that
+    $\Diam_{S_1}$ fails (so $\SNR(\lambda, S_1, \kappa)$ holds) whereas
+    $\SNR(\lambda, S_2, \kappa)$ fails, and set $D := \cD_\lambda + S_1$.
+    Then $D$ is a $\lambda$-complete filter extending $\cD_\lambda$ with
+    $S \in D$, and $\Diam_D$ fails (since $\Diam_D \iff \Diam_{S_1}$), yet
+    $\SNR(\lambda, S, \kappa)$ fails because $S \cap E \supseteq S_2 \cap E$
+    for every club $E \subseteq \lambda$. \thmref{filter-dichotomy} states the
+    exact conclusion proved by the argument: $\SNR(\lambda, S', \kappa)$ for a
+    subset $S' \subseteq S$ belonging to $D$.
+\end{remark}
+
+When $D = \cD_\lambda + S$, every set $S' \in D$ contains $S \cap E$ for some
+club $E \subseteq \lambda$, so \thmref{filter-dichotomy} immediately recovers
+Shelah's dichotomy for stationary subsets of $S^\lambda_\kappa$ (Claim~2.3(2)
+of Shelah \cite{Sh:922}).
+
+\begin{corollary}
+    \corlab{snr-dichotomy}%
+    %
+    Assume $\lambda = \chi^+ = 2^\chi$, where $\chi$ is singular with
+    $\aleph_0 < \kappa = \cf(\chi) < \chi$, and let $S \subseteq S^\lambda_\kappa$
+    be stationary. If $\Diam_S$ fails, then $\SNR(\lambda, S, \kappa)$ holds.
+    In particular, if $\Diam_{S^\lambda_\kappa}$ fails, then
+    $\SNR(\lambda, \kappa)$ holds.
+\end{corollary}
+
+\begin{proof}
+    Apply \thmref{filter-dichotomy} to the $\lambda$-complete filter
+    $D := \cD_\lambda + S$. Because $\Diam_S$ fails, $\Diam_D$ fails, so there
+    exists $S' \subseteq S$ with $S' \in \cD_\lambda + S$ such that
+    $\SNR(\lambda, S', \kappa)$ holds via some $h : \lambda \to \kappa$. By
+    \defref{filter}, $S' \in \cD_\lambda + S$ means there exists a club
+    $E \subseteq \lambda$ with $S \cap E \subseteq S'$. Then $h$ and $E$
+    witness $\SNR(\lambda, S, \kappa)$.
+\end{proof}
+
+\subsection{Partitioning into Non-Reflecting Sets}
+\seclab{snr-partition}%
+%
+We conclude this section by giving a complete proof of Observation~2.8 of
+Shelah \cite{Sh:922}, which shows that simultaneous strong non-reflection below a
+regular cardinal $\kappa_*$ decomposes $S^\lambda_{<\kappa_*}$ (and in
+particular $S^\lambda_{\aleph_0}$) into non-reflecting pieces.
+
+\begin{proposition}
+    \proplab{snr-partition}%
+    %
+    Let $\kappa_* < \lambda$ be regular cardinals, and write
+    $R := \Reg \cap (\aleph_0, \kappa_*)$ for the set of uncountable regular
+    cardinals strictly below $\kappa_*$. Assume that $\SNR(\lambda, \kappa)$
+    holds for every $\kappa \in R$, and that
+    $\theta := \prod_{\kappa \in R} \kappa < \lambda$. Then $\lambda$---and in
+    particular $S^\lambda_{<\kappa_*}$ and $S^\lambda_{\aleph_0}$---can be
+    partitioned into at most $\theta$ subsets, none of which reflects at any
+    ordinal $\delta \in S^\lambda_{<\kappa_*}$ of uncountable cofinality.
+\end{proposition}
+
+\begin{proof}
+    For each $\kappa \in R$, apply \lemref{snr-club-removal}~(a) to choose a
+    function $h_\kappa : \lambda \to \kappa$ such that for \emph{every}
+    $\delta \in S^\lambda_\kappa$, $h_\kappa$ is strictly increasing on a club
+    of $\delta$. Combine these functions into a single product map
+    \[
+        H : \lambda \to \prod_{\kappa \in R} \kappa,
+        \qquad
+        H(\alpha) := \langle h_\kappa(\alpha) : \kappa \in R \rangle.
+    \]
+    The fibers $A_t := H^{-1}(\{t\})$ for $t \in \prod_{\kappa \in R} \kappa$
+    partition $\lambda$ into at most $\theta < \lambda$ subsets. Fix any fiber
+    $A_t$ and any ordinal $\delta \in S^\lambda_{<\kappa_*}$ with
+    $\cf(\delta) > \aleph_0$. Put $\kappa := \cf(\delta) \in R$. For every
+    $\alpha \in A_t$, we have $h_\kappa(\alpha) = t(\kappa)$, a constant.
+    Because $h_\kappa$ is strictly increasing (hence injective) on some club
+    $C \subseteq \delta$, the intersection $A_t \cap C$ contains at most one
+    element. Removing that single element (if it exists) from $C$ leaves a
+    club of $\delta$ disjoint from $A_t$, so $A_t \cap \delta$ is
+    nonstationary in $\delta$. Intersecting each $A_t$ with
+    $S^\lambda_{<\kappa_*}$ or $S^\lambda_{\aleph_0}$ gives the stated
+    partitions.
+\end{proof}
+
+Note why the hypothesis $\theta < \lambda$ is essential: since $\lambda$ is
+regular and the nonstationary ideal on $\lambda$ is $\lambda$-complete, any
+partition of a stationary set (such as $S^\lambda_{\aleph_0}$) into strictly
+fewer than $\lambda$ pieces guarantees that at least one piece is itself a
+\emph{stationary} subset of $\lambda$ that fails to reflect at every ordinal
+in $S^\lambda_{<\kappa_*}$ of uncountable cofinality.
+
+\section{Sharpness via Forcing and Errata}
+\seclab{sharpness}%
+%
+Could the main theorem (\corref{main-diamond}) be improved in $\ZFC$? There
+are two natural ways to attempt a strengthening:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+    \item Include the excluded cofinality $\cf(\delta) = \cf(\chi)$---for
+          instance, ask whether $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$
+          implies $\Diam_{S^{\aleph_2}_{\aleph_1}}$ (not only
+          $\Diam_{S^{\aleph_2}_{\aleph_0}}$).
+    \item Strengthen the conclusion from $\Diam_S$ to the club-guessing
+          principle $\Diam^*_S$.
+\end{enumerate}
+In this section we show via forcing that both strengthenings consistently
+fail. Along the way, we explain and correct an error in Observation~3.4(f) of
+Shelah \cite{Sh:922}.
+
+\subsection{A Brief Primer on Forcing Essentials}
+\seclab{forcing-primer}%
+%
+To keep this section readable for undergraduates, we briefly recall the
+forcing facts used below; full developments appear in Kunen \cite{Kun80} and
+Jech \cite{Jec03}.
+
+A \emphi{forcing notion} is a partially ordered set $(\bbP, \le)$ with a
+largest element $\mathbf{1}_\bbP$; when $q \le p$, we say $q$ is stronger than
+(or extends) $p$. Two conditions $p, q \in \bbP$ are \emphi{compatible} if
+they have a common extension $r \le p, q$, and \emphi{incompatible} otherwise.
+An \emphi{antichain} is a set of pairwise incompatible conditions. For a
+regular cardinal $\mu$, $\bbP$ satisfies the \emphi{$\mu$-chain condition}
+(\emphi{$\mu$-c.c.}) if every antichain in $\bbP$ has cardinality strictly
+less than $\mu$; the $\aleph_1$-c.c.\ is called the
+\emphi{countable chain condition} (\emphi{c.c.c.}). For a cardinal $\mu$,
+$\bbP$ is \emphi{$\mu$-closed} (also called \emphi{$\mu$-complete}) if every
+decreasing sequence $\langle p_i : i < \theta \rangle$ in $\bbP$ of length
+$\theta < \mu$ has a lower bound $q \in \bbP$ with $q \le p_i$ for all
+$i < \theta$.
+
+Given a $\bfV$-generic filter $G \subseteq \bbP$, the generic extension
+$\bfV[G]$ (also denoted $\bfV^\bbP$ when referring to properties forced by
+$\mathbf{1}_\bbP$) satisfies the following standard preservation laws:
+\begin{itemize}[leftmargin=2em]
+    \item \emph{Chain condition:} If $\bbP$ is $\mu$-c.c., then $\bbP$
+          preserves all cardinals and cofinalities $\ge \mu$. Moreover, if
+          $p \forces \fname{x} \in \check Y$ for a ground-model set $Y$, then
+          the set $\Set{y \in Y}{p \nforces \fname{x} \neq \check y}$ has
+          cardinality strictly less than $\mu$ (pick a maximal antichain
+          below $p$ deciding $\fname{x}$).
+    \item \emph{Closure:} If $\bbP$ is $\mu$-closed, then forcing with $\bbP$
+          adds no new functions $\eta : \theta \to \Ord$ with $\theta < \mu$;
+          in particular, $\bbP$ preserves all cardinals and cofinalities
+          $\le \mu$, all cardinal exponentiations below $\mu$, and (when $\mu$
+          is regular uncountable) all stationary subsets of $\mu$.
+    \item \emph{Nice names and cardinal arithmetic:} If $\bbP$ is $\mu$-c.c.\
+          and $\kappa$ is an infinite cardinal, every subset of $\kappa$ in
+          $\bfV[G]$ has a \emph{nice $\bbP$-name} determined by $\kappa$
+          antichains of $\bbP$ (each of size $< \mu$), so
+          \[
+              (2^\kappa)^{\bfV[G]} \le \bigl(\cardin{\bbP}^{<\mu}\bigr)^\kappa
+              \qquad \text{computed in } \bfV.
+          \]
+    \item \emph{Cohen forcing:} For a regular cardinal $\lambda$ and any index
+          set $I$, the forcing $\Add(\lambda, I)$ consists of all partial
+          functions $p : I \times \lambda \rightharpoonup 2$ with
+          $\cardin{\dom(p)} < \lambda$, ordered by reverse inclusion
+          ($q \le p \iff q \supseteq p$). Clearly $\Add(\lambda, I)$ is
+          $\lambda$-closed, and a generic filter $G$ produces $\cardin{I}$
+          distinct Cohen functions $c_\xi : \lambda \to 2$ ($\xi \in I$).
+\end{itemize}
+We also recall the classical \emph{$\Delta$-system lemma} (see Kunen
+\cite{Kun80}): if $\lambda = \lambda^{<\lambda}$ is regular and
+$\langle w_\xi : \xi < \lambda^+ \rangle$ is a family of sets each of
+cardinality $< \lambda$, then there exist a subset $W \subseteq \lambda^+$ of
+cardinality $\lambda^+$ and a root set $r$ of cardinality $< \lambda$ such
+that $w_\xi \cap w_\eta = r$ for all distinct $\xi, \eta \in W$.
+
+\subsection{Consistent Failure of \texorpdfstring{$\Diam_{S^{\aleph_2}_{\aleph_1}}$}{Diamond on S(aleph\_2, aleph\_1)} with \texorpdfstring{$2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$}{2\^{}aleph\_0 = 2\^{}aleph\_1 = aleph\_2}}
+\seclab{failure-s21}%
+%
+When $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, \corref{main-diamond} yields
+$\Diam_{S^{\aleph_2}_{\aleph_0}}$ because $\aleph_0 \neq \cf(\aleph_1)$. To
+show that $\Diam_{S^{\aleph_2}_{\aleph_1}}$ can nevertheless fail in the same
+regime, we first establish a combinatorial property on a ladder system that
+refutes $\Diam_{S^{\aleph_2}_{\aleph_1}}$ and is preserved by c.c.c.\ forcing.
+
+\begin{lemma}
+    \lemlab{dom-kills-diam}%
+    %
+    Let $S := S^{\aleph_2}_{\aleph_1}$, and suppose there exists a sequence
+    $\bar A = \langle A_\delta : \delta \in S \rangle$ where each $A_\delta$
+    is an unbounded subset of $\delta$ of order type $\omega_1$, satisfying:
+    \begin{equation}
+        \eqlab{dom-prop}%
+        %
+        \forall \langle f_\delta : \delta \in S \rangle \in \prod_{\delta \in S} {}^{A_\delta} \omega_1,
+        \quad \exists f \in {}^{\omega_2} \omega_1,
+        \quad \forall \delta \in S,
+        \quad \sup\Set{\alpha \in A_\delta}{f(\alpha) \le f_\delta(\alpha)} < \delta.
+    \end{equation}
+    Then $\Diam_S$ fails.
+\end{lemma}
+
+\begin{proof}
+    Assume toward a contradiction that $\Diam_S$ holds. By
+    \lemref{set-fun-equiv}, fix a functional diamond sequence
+    $\langle g_\delta : \delta \in S \rangle$ with $g_\delta \in {}^\delta \delta$.
+    For each $\delta \in S$, define $f_\delta : A_\delta \to \omega_1$ by
+    \[
+        f_\delta(\alpha) :=
+        \begin{cases}
+            g_\delta(\alpha) & \text{if } g_\delta(\alpha) < \omega_1, \\
+            0 & \text{otherwise.}
+        \end{cases}
+    \]
+    Apply~\Eqref{dom-prop} to $\langle f_\delta : \delta \in S \rangle$ to
+    obtain $f : \omega_2 \to \omega_1$ such that
+    $\sup\Set{\alpha \in A_\delta}{f(\alpha) \le f_\delta(\alpha)} < \delta$
+    for every $\delta \in S$. On the other hand, viewing
+    $f \in {}^{\omega_2} \omega_1 \subseteq {}^{\omega_2} \omega_2$, the
+    diamond property yields at least one $\delta \in S$ with
+    $g_\delta = f \rest \delta$. For this $\delta$, every $\alpha \in A_\delta$
+    satisfies $g_\delta(\alpha) = f(\alpha) < \omega_1$, so
+    $f_\delta(\alpha) = f(\alpha)$. Hence
+    $\Set{\alpha \in A_\delta}{f(\alpha) \le f_\delta(\alpha)} = A_\delta$,
+    which is unbounded in $\delta$, contradicting the choice of $f$.
+\end{proof}
+
+We now prove Claim~3.2 of Shelah \cite{Sh:922}, using as a black box the
+uniformization forcing constructed by Shelah \cite{Sh:587}.
+
+\begin{theorem}
+    \thmlab{failure-s21}%
+    %
+    Assume $\bfV \models \GCH$ (or merely $2^{\aleph_\ell} = \aleph_{\ell+1}$
+    for $\ell = 0, 1, 2$). Then there exists a forcing notion $\bbP^*$ such
+    that:
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item $\cardin{\bbP^*} = \aleph_3$;
+        \item forcing with $\bbP^*$ preserves all cardinals and cofinalities;
+        \item in $\bfV^{\bbP^*}$, we have $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$
+              and $2^{\aleph_2} = \aleph_3$;
+        \item in $\bfV^{\bbP^*}$, there is a sequence
+              $\bar A = \langle A_\delta : \delta \in S^{\aleph_2}_{\aleph_1} \rangle$
+              of unbounded subsets $A_\delta \subseteq \delta$ of order type
+              $\omega_1$ satisfying~\Eqref{dom-prop}, and hence
+              $\Diam_{S^{\aleph_2}_{\aleph_1}}$ fails.
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    By Shelah \cite{Sh:587}, starting from $2^{\aleph_\ell} = \aleph_{\ell+1}$
+    ($\ell = 0, 1, 2$), there exists an $\aleph_1$-closed, $\aleph_3$-c.c.\
+    forcing notion $\bbP$ of cardinality $\aleph_3$ that preserves all
+    cardinals and cofinalities, preserves $2^{\aleph_\ell} = \aleph_{\ell+1}$
+    for $\ell = 0, 1, 2$, and forces the existence of a ladder system
+    $\bar A = \langle A_\delta : \delta \in S \rangle$ on
+    $S := S^{\aleph_2}_{\aleph_1}$ (each $A_\delta$ unbounded in $\delta$ of
+    order type $\omega_1$) satisfying the uniformization property: for every
+    $\langle f'_\delta : \delta \in S \rangle \in \prod_{\delta \in S} {}^{A_\delta} \omega_1$,
+    there exists $f \in {}^{\omega_2} \omega_1$ such that for every
+    $\delta \in S$, the equality $f(\alpha) = f'_\delta(\alpha)$ holds for
+    all sufficiently large $\alpha \in A_\delta$. Note that this uniformization
+    property immediately implies~\Eqref{dom-prop}: given
+    $\langle f_\delta : \delta \in S \rangle$, apply uniformization to
+    $f'_\delta(\alpha) := f_\delta(\alpha) + 1 < \omega_1$ to get
+    $f(\alpha) = f_\delta(\alpha) + 1 > f_\delta(\alpha)$ on a final segment
+    of $A_\delta$.
+
+    Now let $\bbQ := \Add(\omega, \aleph_2)$ be the c.c.c.\ forcing that adds
+    $\aleph_2$ Cohen reals (more generally, any c.c.c.\ forcing of size
+    $\aleph_2$ adding $\aleph_2$ reals). Because $\bbP$ is $\aleph_1$-closed,
+    it adds no new finite partial functions, so $\bbQ^{\bfV^\bbP} = \bbQ$.
+    We show that the two-step iteration $\bbP^* := \bbP * \check\bbQ$
+    (equivalently, the product $\bbP \times \bbQ$) satisfies~(a)--(d).
+
+    \emph{Clause (a):}
+    $\cardin{\bbP \times \bbQ} = \aleph_3 \cdot \aleph_2 = \aleph_3$.
+
+    \emph{Clause (b):}
+    $\bbP$ preserves all cardinals and cofinalities by choice, and $\bbQ$ is
+    c.c.c.\ in $\bfV^\bbP$, so $\bbQ$ also preserves all cardinals and
+    cofinalities.
+
+    \emph{Clause (c):}
+    Work in $\bfV_1 := \bfV[G_\bbP]$, where $2^{\aleph_0} = \aleph_1$,
+    $2^{\aleph_1} = \aleph_2$, and $2^{\aleph_2} = \aleph_3$. First observe
+    that $\aleph_2^{\aleph_0} = \aleph_2$ in $\bfV_1$: since $\aleph_2$ is
+    regular, every countable subset of $\aleph_2$ is bounded below some
+    $\alpha < \aleph_2$, so
+    $\aleph_2^{\aleph_0} = \sum_{\alpha < \aleph_2} \cardin{\alpha}^{\aleph_0} \le \aleph_2 \cdot \aleph_1^{\aleph_0} = \aleph_2 \cdot 2^{\aleph_0} = \aleph_2$.
+    Because $\bbQ$ has cardinality $\aleph_2$, is c.c.c.\ (so
+    $\cardin{\bbQ}^{<\aleph_1} = \aleph_2^{\aleph_0} = \aleph_2$), and adds
+    $\aleph_2$ distinct reals, the nice-name bound yields in $\bfV_1[G_\bbQ]$:
+    \begin{align*}
+        \aleph_2 &\le 2^{\aleph_0} \le (\aleph_2^{\aleph_0})^{\aleph_0} = \aleph_2, \\
+        \aleph_2 = 2^{\aleph_0} &\le 2^{\aleph_1} \le (\aleph_2^{\aleph_0})^{\aleph_1} = \aleph_2^{\aleph_1} = (2^{\aleph_1})^{\aleph_1} = 2^{\aleph_1} = \aleph_2, \\
+        \aleph_3 = (2^{\aleph_2})^{\bfV_1} &\le 2^{\aleph_2} \le (\aleph_2^{\aleph_0})^{\aleph_2} = \aleph_2^{\aleph_2} = 2^{\aleph_2} = \aleph_3.
+    \end{align*}
+    Hence $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ and $2^{\aleph_2} = \aleph_3$
+    in $\bfV[G_\bbP][G_\bbQ]$.
+
+    \emph{Clause (d):}
+    Work in $\bfV_1 = \bfV[G_\bbP]$, where $\bar A = \langle A_\delta : \delta \in S \rangle$
+    satisfies~\Eqref{dom-prop}. We show that $\bar A$ continues to
+    satisfy~\Eqref{dom-prop} in $\bfV_1[G_\bbQ]$ (which refutes $\Diam_S$ by
+    \lemref{dom-kills-diam}). Suppose toward a contradiction that some
+    condition $q \in \bbQ$ and $\bbQ$-name $\fname{\bar f} = \langle \fname f_\delta : \delta \in S \rangle$
+    satisfy
+    \[
+        q \forces_\bbQ \text{``}\fname f_\delta \in {}^{A_\delta} \omega_1 \text{ for all } \delta \in S,
+        \text{ and } \fname{\bar f} \text{ is a counterexample to~\Eqref{dom-prop}.''}
+    \]
+    Working inside $\bfV_1$, for each $\delta \in S$ and each $\alpha \in A_\delta$,
+    define the set of possible values of $\fname f_\delta(\alpha)$ below $q$:
+    \[
+        g^1_\delta(\alpha) := \Set{i < \omega_1}{q \nforces_\bbQ \fname f_\delta(\alpha) \neq \check i}.
+    \]
+    Clearly $q \forces_\bbQ \forall \delta \in S \; \forall \alpha \in A_\delta, \; \fname f_\delta(\alpha) \in \check{g}^1_\delta(\alpha)$.
+    Because $\bbQ$ satisfies the c.c.c., each set $g^1_\delta(\alpha)$ is a
+    countable subset of $\omega_1$. Hence the ordinal
+    \[
+        g_\delta(\alpha) := \sup\bigl(g^1_\delta(\alpha)\bigr) + 1
+    \]
+    is strictly below $\omega_1$, so $g_\delta \in {}^{A_\delta} \omega_1$
+    lies in $\bfV_1$, and $q \forces_\bbQ \fname f_\delta(\alpha) < \check g_\delta(\alpha)$
+    for every $\delta \in S$ and $\alpha \in A_\delta$.
+
+    Apply~\Eqref{dom-prop} inside $\bfV_1$ to $\langle g_\delta : \delta \in S \rangle$:
+    there exists a function $g \in {}^{\omega_2} \omega_1$ in $\bfV_1$ such
+    that for every $\delta \in S$,
+    \[
+        \sup\Set{\alpha \in A_\delta}{g(\alpha) \le g_\delta(\alpha)} < \delta.
+    \]
+    Whenever $q \in G_\bbQ$, every $\delta \in S$ and every $\alpha \in A_\delta$
+    satisfies $f_\delta(\alpha) < g_\delta(\alpha)$, so
+    \[
+        \Set{\alpha \in A_\delta}{g(\alpha) \le f_\delta(\alpha)}
+        \subseteq \Set{\alpha \in A_\delta}{g(\alpha) \le g_\delta(\alpha)},
+    \]
+    which is bounded strictly below $\delta$. Thus $q$ forces $\check g$ to
+    witness~\Eqref{dom-prop} for $\fname{\bar f}$, contradicting the choice of
+    $q$ and $\fname{\bar f}$.
+\end{proof}
+
+\subsection{Failure of \texorpdfstring{$\Diam^*_S$}{Diamond*} in Cohen Extensions and an Erratum to Observation~3.4(f)}
+\seclab{cohen-failure}%
+%
+Finally, we examine why \corref{main-diamond} cannot be upgraded in $\ZFC$
+from $\Diam_S$ to $\Diam^*_S$. The governing cardinal invariant is the
+\emph{tree power} of Shelah \cite{Sh:775,Sh:829}.
+
+\begin{definition}
+    \deflab{trpow-dl}%
+    %
+    Let $\kappa$ be an infinite regular cardinal and let $\mu \ge \kappa$ be a
+    cardinal.
+    \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+        \item A \emphi{subtree} of ${}^{<\kappa} \mu$ is a subset
+              $T \subseteq {}^{<\kappa} \mu$ closed under initial segments. A
+              \emphi{cofinal branch} of $T$ is a function $b \in {}^\kappa \mu$
+              such that $b \rest i \in T$ for every $i < \kappa$; we write
+              $\limbr(T)$ for the set of cofinal branches of $T$. The
+              \emphi{tree power} $\trpow{\mu}{\kappa}$ is the cardinal
+              \[
+                  \trpow{\mu}{\kappa} := \sup\Set{\cardin{T} + \cardin{\limbr(T)}}{T \subseteq {}^{<\kappa} \mu \text{ is a subtree with } \cardin{T} \le \mu}.
+              \]
+              (Note that Definition~3.5(1) of Shelah \cite{Sh:922} inadvertently
+              omits the $\sup$ operator.)
+        \item Let $\lambda$ be a regular uncountable cardinal and let
+              $S \subseteq \lambda$ be stationary. The principle $\Dl_S$
+              (Definition~3.5(2) of Shelah \cite{Sh:922}) asserts the existence of a
+              sequence $\langle \cP_\delta : \delta \in S \rangle$ such that
+              $\cP_\delta \subseteq {}^\delta \delta$ with
+              $\cardin{\cP_\delta} < \lambda$ for all $\delta \in S$, and for
+              every $f \in {}^\lambda \lambda$ the set
+              $\Set{\delta \in S}{f \rest \delta \in \cP_\delta}$ is
+              \emph{stationary} in $\lambda$.
+        \item Replacing ``stationary'' by ``contains $S \cap C$ for some club
+              $C \subseteq \lambda$'' gives the club-guessing variant
+              $\Dls_S$: there exists $\langle \cP_\delta : \delta \in S \rangle$
+              with $\cP_\delta \subseteq {}^\delta \delta$ and
+              $\cardin{\cP_\delta} < \lambda$ such that for every
+              $f \in {}^\lambda \lambda$, there is a club $C \subseteq \lambda$
+              with $f \rest \delta \in \cP_\delta$ for every
+              $\delta \in S \cap C$.
+    \end{enumerate}
+\end{definition}
+
+For concrete intuition on tree powers, notice that always
+$\mu \le \trpow{\mu}{\kappa} \le \mu^\kappa$. When $\kappa = \aleph_0$, the
+full binary tree ${}^{<\omega} 2 \subseteq {}^{<\omega} \mu$ has cardinality
+$\aleph_0 \le \mu$ and $2^{\aleph_0}$ cofinal branches, so
+$\trpow{\aleph_0}{\aleph_0} = 2^{\aleph_0}$, and more generally
+$\trpow{\mu}{\kappa} = \mu^\kappa$ whenever $\mu^{<\kappa} = \mu$. On the
+other hand, for $\mu = \kappa = \aleph_1$ with $2^{\aleph_0} = \aleph_2$, an
+$\aleph_1$-tree of size $\aleph_1$ with $\aleph_2$ branches is a Kurepa tree,
+so $\trpow{\aleph_1}{\aleph_1} = \aleph_1$ is consistent even when
+$\aleph_1^{\aleph_1} = \aleph_2$.
+
+\paragraph{Erratum in Observation~3.4(f) of Shelah \cite{Sh:922}.}
+Observation~3.4(f) of Shelah \cite{Sh:922} claims that for $\lambda = \lambda^{<\lambda}$
+and $\bbP = \Add(\lambda, \lambda^+)$, the stationary principle $\Dl_S$ fails
+in $\bfV^\bbP$ for every stationary $S \subseteq S^\lambda_\kappa$ satisfying
+$\trpow{\cardin{\alpha}}{\cf(\alpha)} = \lambda$ for all $\alpha \in S$.
+As stated for the \emph{stationary} principle $\Dl_S$, this claim is
+\textbf{false}---and in fact directly contradicts \corref{main-diamond} of
+the same paper! Two explicit counterexamples make this transparent:
+\begin{itemize}[leftmargin=2em]
+    \item \emph{Counterexample 1 (via \corref{main-diamond}):} Start from a
+          model of $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, set
+          $\lambda := \aleph_2 = \lambda^{<\lambda}$, and take
+          $S := S^{\aleph_2}_{\aleph_0}$. Forcing with
+          $\bbP = \Add(\aleph_2, \aleph_3)$ adds no bounded subsets of
+          $\aleph_2$, so $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ persists in
+          $\bfV^\bbP$. For every $\alpha \in S$, we have
+          $\trpow{\cardin{\alpha}}{\aleph_0} = 2^{\aleph_0} = \aleph_2 = \lambda$.
+          Yet by \corref{main-diamond}~(a) (since $\aleph_0 \neq \cf(\aleph_1)$),
+          $\Diam_S$---and hence $\Dl_S$---must \emph{hold} in $\bfV^\bbP$.
+    \item \emph{Counterexample 2 (for $\lambda = \aleph_1$):} Assuming $\CH$,
+          $\lambda = \aleph_1 = \lambda^{<\lambda}$ and
+          $\trpow{\cardin{\alpha}}{\aleph_0} = 2^{\aleph_0} = \aleph_1 = \lambda$
+          for every $\alpha \in S^{\aleph_1}_{\aleph_0}$, yet
+          $\Add(\aleph_1, \aleph_2)$ forces $\Diam_{\aleph_1}$, hence
+          $\Dl_{S^{\aleph_1}_{\aleph_0}}$.
+\end{itemize}
+In fact, a short general argument shows that $\Add(\lambda, \lambda^+)$
+\emph{always} forces $\Diam_S$ (and therefore $\Dl_S$) for every ground-model
+stationary set $S \subseteq \lambda$.
+
+\begin{proposition}
+    \proplab{dl-preservation}%
+    %
+    Let $\lambda$ be a regular uncountable cardinal and let $S \subseteq \lambda$
+    be stationary.
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item Every $\lambda$-closed forcing notion $\bbQ$ preserves both
+              $\Diam_S$ and $\Dl_S$.
+        \item If $\lambda = \lambda^{<\lambda}$, then
+              $\bbP = \Add(\lambda, \lambda^+)$ forces $\Diam_S$ (and hence
+              $\Dl_S$) for every stationary subset $S \subseteq \lambda$ in
+              $\bfV$.
+    \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+    \emph{(a)} Suppose $\langle \cP_\delta : \delta \in S \rangle \in \bfV$
+    witnesses $\Dl_S$ (taking $\cardin{\cP_\delta} = 1$ gives the proof for
+    $\Diam_S$). Let $p \in \bbQ$, let $\fname f$ be a $\bbQ$-name for a
+    function in ${}^\lambda \lambda$, and let $\fname C$ be a $\bbQ$-name for
+    a club of $\lambda$. We build a decreasing sequence
+    $\langle p_\alpha : \alpha < \lambda \rangle$ in $\bbQ$ below $p$, a
+    function $h : \lambda \to \lambda$ in $\bfV$, and ordinals
+    $\langle \gamma_\alpha : \alpha < \lambda \rangle$ by transfinite
+    recursion: set $p_0 := p$; given $p_\alpha$, choose $p_{\alpha+1} \le p_\alpha$
+    deciding $\fname f(\alpha) = \check h(\alpha)$ and forcing some ordinal
+    $\gamma_\alpha > \alpha$ into $\fname C$; at limit ordinals
+    $\delta < \lambda$, use $\lambda$-closure of $\bbQ$ to choose a lower
+    bound $p_\delta$ of $\langle p_\alpha : \alpha < \delta \rangle$.
+
+    Then $D := \Set{\delta \in \Lim(\lambda)}{\forall \alpha < \delta, \; \gamma_\alpha < \delta}$
+    is a club of $\lambda$ in $\bfV$. Since $\langle \cP_\delta : \delta \in S \rangle$
+    witnesses $\Dl_S$ in $\bfV$, there exists $\delta \in S \cap D$ with
+    $h \rest \delta \in \cP_\delta$. By construction,
+    $p_\delta \forces \check\gamma_\alpha \in \fname C$ for all
+    $\alpha < \delta$ with $\sup_{\alpha < \delta} \gamma_\alpha = \delta$, so
+    $p_\delta \forces \check\delta \in \fname C$, and
+    $p_\delta \forces \fname f \rest \check\delta = \check h \rest \check\delta \in \check\cP_\delta$.
+    By density, $\bfV^\bbQ \models \Dl_S$.
+
+    \emph{(b)} Factor $\Add(\lambda, \lambda^+) \cong \Add(\lambda, 1) \times \Add(\lambda, \lambda^+)$.
+    Because $\lambda = \lambda^{<\lambda}$, the first factor $\Add(\lambda, 1)$
+    is forcing-equivalent to the $\lambda$-closed poset $\bbR_S$ of partial
+    sequences $\langle g_\delta : \delta \in S \cap \alpha \rangle$
+    ($\alpha < \lambda$, $g_\delta \in {}^\delta \delta$), which generically
+    adds a $\Diam_S$-sequence in $\bfV^{\Add(\lambda, 1)}$ (given $p \in \bbR_S$
+    and names $\fname f, \fname C$, build $p_\alpha$ as in~(a) to find
+    $\delta \in S$ with $p_\delta \forces \delta \in \fname C \wedge \fname f \rest \delta = h \rest \delta$,
+    and extend $p_\delta$ by setting $g_\delta := h \rest \delta$). The second
+    factor $\Add(\lambda, \lambda^+)$ is $\lambda$-closed in
+    $\bfV^{\Add(\lambda, 1)}$, so part~(a) preserves $\Diam_S$ (and hence
+    $\Dl_S$) into $\bfV^{\Add(\lambda, \lambda^+)}$.
+\end{proof}
+
+What \emph{does} fail in $\bfV^{\Add(\lambda, \lambda^+)}$ is the
+\emph{club-guessing} family of principles: $\Diam^*_S$ and $\Dls_S$! We now
+give a complete, self-contained proof of this failure (the verified version of
+Observation~3.4 of Shelah \cite{Sh:922}).
+
+\begin{theorem}
+    \thmlab{cohen-failure}%
+    %
+    Assume $\lambda = \lambda^{<\lambda}$ is a regular uncountable cardinal,
+    and let $\bbP := \Add(\lambda, \lambda^+)$. Then:
+    \begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+        \item $\cardin{\bbP} = \lambda^+$ and $\bbP$ satisfies the
+              $\lambda^+$-c.c.;
+        \item $\bbP$ is $\lambda$-closed, hence adds no new sequences
+              $\eta \in {}^{<\lambda} \Ord$;
+        \item forcing with $\bbP$ preserves all cardinals and cofinalities
+              (and preserves $\lambda = \lambda^{<\lambda}$ and
+              $\trpow{\mu}{\kappa}$ for all $\kappa \le \mu < \lambda$);
+        \item let $\kappa < \lambda$ be a regular cardinal satisfying
+              $\theta^{<\kappa} < \lambda$ for every cardinal $\theta < \lambda$
+              (which holds automatically when $\kappa = \aleph_0$, or whenever
+              $\lambda = \chi^+$ with $\chi^{<\kappa} = \chi$, e.g.\ under
+              $\GCH$ below $\lambda$). Then in $\bfV^\bbP$, for every
+              stationary subset $S \subseteq S^\lambda_\kappa$:
+              \begin{enumerate}[label=\textup{(\roman*)},leftmargin=1.8em]
+                  \item $\Diam^*_S$ fails whenever
+                        $\trpow{\cardin{\delta}}{\kappa} > \cardin{\delta}$
+                        for every $\delta \in S$ (in particular, whenever
+                        $\trpow{\mu}{\kappa} = \lambda$ for some $\mu < \lambda$);
+                  \item $\Dls_S$ fails whenever
+                        $\trpow{\cardin{\delta}}{\kappa} = \lambda$ for every
+                        $\delta \in S$.
+              \end{enumerate}
+    \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+    \emph{Clauses (a)--(c):}
+    Because $\lambda$ is regular, every subset of $\lambda^+ \times \lambda$
+    of cardinality $< \lambda$ is bounded below some $\alpha < \lambda^+$, so
+    \[
+        \cardin{\bbP}
+        = \sum_{\alpha < \lambda^+} (\cardin{\alpha} \cdot \lambda)^{<\lambda}
+        \le \lambda^+ \cdot \lambda^{<\lambda} = \lambda^+.
+    \]
+    To verify the $\lambda^+$-c.c., let $\langle p_\xi : \xi < \lambda^+ \rangle$
+    be a sequence of conditions in $\bbP$. Each $\dom(p_\xi)$ has cardinality
+    $< \lambda$. Since $\lambda = \lambda^{<\lambda}$, the $\Delta$-system
+    lemma produces a subset $W \subseteq \lambda^+$ of cardinality $\lambda^+$
+    and a root $r$ of cardinality $< \lambda$ such that
+    $\dom(p_\xi) \cap \dom(p_\eta) = r$ for all distinct $\xi, \eta \in W$.
+    Because $\cardin{{}^r 2} \le 2^{<\lambda} \le \lambda < \lambda^+$, two
+    distinct indices $\xi, \eta \in W$ satisfy $p_\xi \rest r = p_\eta \rest r$,
+    so $p_\xi \cup p_\eta \in \bbP$ is a common extension. Thus $\bbP$ is
+    $\lambda^+$-c.c.
+
+    Every decreasing sequence in $\bbP$ of length $< \lambda$ has its union in
+    $\bbP$ by regularity of $\lambda$, so $\bbP$ is $\lambda$-closed. Hence
+    $\bbP$ adds no new bounded sequences of ordinals of length $< \lambda$
+    (clause~(b)). Combining $\lambda$-closure (which preserves cardinals and
+    cofinalities $\le \lambda$) with the $\lambda^+$-c.c.\ (which preserves
+    cardinals and cofinalities $\ge \lambda^+$) gives clause~(c).
+
+    \emph{Clause (d):}
+    We prove~(i) and~(ii) together. Let $G \subseteq \bbP$ be $\bfV$-generic,
+    producing $\lambda^+$ mutually generic Cohen functions
+    $c_\xi : \lambda \to 2$ ($\xi < \lambda^+$). Suppose toward a
+    contradiction that in $\bfV[G]$, there exist a stationary set
+    $S \subseteq S^\lambda_\kappa$ and a sequence
+    $\bar\cP = \langle \cP_\delta : \delta \in S \rangle$ with
+    $\cP_\delta \subseteq {}^\delta 2$ (identifying subsets of $\delta$ with
+    their characteristic functions in ${}^\delta 2 \subseteq {}^\delta \delta$)
+    such that for every $f \in {}^\lambda 2$, there is a club $C \subseteq \lambda$
+    with $f \rest \delta \in \cP_\delta$ for all $\delta \in S \cap C$, where
+    either:
+    \begin{itemize}[leftmargin=2em]
+        \item in case~(i): $\cardin{\cP_\delta} \le \cardin{\delta} < \trpow{\cardin{\delta}}{\kappa}$
+              for all $\delta \in S$; or
+        \item in case~(ii): $\cardin{\cP_\delta} < \lambda = \trpow{\cardin{\delta}}{\kappa}$
+              for all $\delta \in S$.
+    \end{itemize}
+    In both cases, $\cardin{\cP_\delta} < \trpow{\cardin{\delta}}{\kappa}$
+    for every $\delta \in S$.
+
+    Because $\bbP$ is $\lambda$-closed, every function in ${}^\delta 2$
+    ($\delta < \lambda$) already lies in $\bfV$, and
+    $\cardin{\bigcup_{\delta < \lambda} {}^\delta 2} \le \lambda^{<\lambda} = \lambda$.
+    Hence the pair $(S, \bar\cP)$ can be coded as a single subset of
+    $\lambda$. By the $\lambda^+$-c.c.\ of $\bbP = \Add(\lambda, \lambda^+)$,
+    any $\bbP$-name for a subset of $\lambda$ depends on at most $\lambda$
+    coordinates of $\lambda^+$, so there exists $\xi_0 < \lambda^+$ such that
+    both $S$ and $\bar\cP$ belong to the intermediate model
+    $\bfV_1 := \bfV[G \rest \xi_0]$.
+
+    Consider the next Cohen function $c := c_{\xi_0} : \lambda \to 2$, which
+    is generic over $\bfV_1$ for $\bbQ := \Add(\lambda, 1) = ({}^{<\lambda} 2, \supseteq)$.
+    The remaining tail forcing $\Add(\lambda, \lambda^+ \setminus (\xi_0 + 1))$
+    is $\lambda$-closed over $\bfV_1[c]$, so it preserves stationary subsets
+    of $\lambda$. Define
+    \[
+        B := \Set{\delta \in S}{c \rest \delta \notin \cP_\delta} \in \bfV_1[c].
+    \]
+    Because $\bfV[G]$ contains a club disjoint from $B$, the set $B$ must
+    already be nonstationary in $\bfV_1[c]$. Thus there exist
+    a condition $p_0 \in \bbQ$ and a $\bbQ$-name $\fname C$ for a club of
+    $\lambda$ such that, working inside $\bfV_1$,
+    \begin{equation}
+        \eqlab{cohen-club}%
+        %
+        p_0 \forces_\bbQ \forall \delta \in \check S \cap \fname C,
+        \quad \fname c \rest \delta \in \check\cP_\delta.
+    \end{equation}
+
+    Inside $\bfV_1$, let $\Theta$ be a sufficiently large regular cardinal so
+    that $\bbQ, p_0, \fname C, S, \bar\cP \in H(\Theta)$ (the collection of
+    sets of hereditary cardinality $< \Theta$). Construct a continuous,
+    $\subseteq$-increasing chain $\langle M_\alpha : \alpha < \lambda \rangle$
+    of elementary submodels of $H(\Theta)$, each of cardinality $< \lambda$,
+    containing $\bbQ, p_0, \fname C, S, \bar\cP, \kappa$ as elements, such
+    that for every $\alpha < \lambda$:
+    \begin{itemize}[leftmargin=2em]
+        \item $M_\alpha \cap \lambda$ is an ordinal $< \lambda$, and
+              $M_\alpha \subseteq M_{\alpha+1}$ with
+              $M_\alpha \cap \lambda < M_{\alpha+1} \cap \lambda$;
+        \item ${}^{<\kappa} M_{\alpha+1} \subseteq M_{\alpha+1}$ (closure
+              under $(<\kappa)$-sequences!).
+    \end{itemize}
+    Why is this closure achievable while keeping $\cardin{M_{\alpha+1}} < \lambda$?
+    By our hypothesis $\theta^{<\kappa} < \lambda$ for every cardinal
+    $\theta < \lambda$: starting from $M_\alpha$ (of size $< \lambda$), iterate
+    Skolem hulls and $(<\kappa)$-sequence closures $\kappa$ times; at each
+    step $j < \kappa$, the cardinality stays strictly below $\lambda$, and
+    since $\kappa < \lambda$ is regular, the union after $\kappa$ steps has
+    cardinality $< \lambda$ and is closed under $(<\kappa)$-sequences! At
+    limit stages $\delta < \lambda$, take $M_\delta := \bigcup_{\alpha < \delta} M_\alpha$.
+
+    The set $E := \Set{\delta \in \Lim(\lambda)}{M_\delta \cap \lambda = \delta}$
+    is a club of $\lambda$ in $\bfV_1$. Because $S \subseteq S^\lambda_\kappa$
+    is stationary in $\bfV_1$, pick $\delta \in S \cap E$ with
+    $\delta > \max(\kappa, \dom(p_0))$. Notice two decisive properties of
+    $M_\delta$:
+    \begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+        \item $M_\delta \cap \lambda = \delta$, so every condition
+              $p \in M_\delta \cap \bbQ$ has $\dom(p) < \delta$, and conversely
+              every ordinal $< \delta$ lies in $M_\delta$.
+        \item Because $\cf(\delta) = \kappa$, every sequence of length
+              $i < \kappa$ of elements of $M_\delta = \bigcup_{\alpha < \delta} M_\alpha$
+              is contained in $M_\alpha$ for some $\alpha < \delta$, hence
+              belongs to $M_{\alpha+1} \subseteq M_\delta$! Thus
+              ${}^{<\kappa} M_\delta \subseteq M_\delta$.
+    \end{enumerate}
+
+    Since $\cardin{\cP_\delta} < \trpow{\cardin{\delta}}{\kappa}$, by
+    \defref{trpow-dl}~(1) there exists a subtree
+    $T \subseteq {}^{<\kappa} \cardin{\delta}$ with
+    $\cardin{T} \le \cardin{\delta}$ and
+    $\cardin{\limbr(T)} > \cardin{\cP_\delta}$. Fix a strictly increasing
+    sequence $\langle \gamma_i : i < \kappa \rangle$ cofinal in $\delta$.
+    We construct by recursion on the height $i < \kappa$ of nodes
+    $t \in T_i := T \cap {}^i \cardin{\delta}$ a system of conditions
+    $\langle p_t : t \in T \rangle$ in $M_\delta \cap \bbQ$ such that:
+    \begin{itemize}[leftmargin=2em]
+        \item $p_\emptyset := p_0 \in M_\delta \cap \bbQ$;
+        \item if $s \subsetneq t$ in $T$, then $p_t \le p_s$ (i.e.\ $p_t \supseteq p_s$);
+        \item for every $t \in T_i$ and distinct immediate successors
+              $t^\frown \xi \neq t^\frown \xi'$ in $T_{i+1}$, the conditions
+              $p_{t^\frown \xi}$ and $p_{t^\frown \xi'}$ are incompatible;
+        \item for every $t \in T_{i+1}$, there exists an ordinal
+              $\eta_t \in (\gamma_i, \delta)$ such that
+              $p_t \forces_\bbQ \check\eta_t \in \fname C$.
+    \end{itemize}
+
+    \emph{Successor step ($i \to i+1$):} Given $p_t \in M_\delta \cap \bbQ$
+    for $t \in T_i$, put $d := \dom(p_t) < \delta$. For each $\xi < \cardin{\delta}$
+    such that $t^\frown \xi \in T_{i+1}$, define $r_{t, \xi} \in \bbQ$ of
+    domain $d + \xi + 1 < \delta$ extending $p_t$ by setting
+    $r_{t, \xi}(d + \zeta) := 0$ for $\zeta < \xi$ and
+    $r_{t, \xi}(d + \xi) := 1$. Clearly $r_{t, \xi}$ and $r_{t, \xi'}$ are
+    incompatible for $\xi \neq \xi'$, and since $p_t, d, \xi \in M_\delta$,
+    we have $r_{t, \xi} \in M_\delta$. Because $\gamma_i \in M_\delta$,
+    $\fname C \in M_\delta$, and $\mathbf{1}_\bbQ \forces \text{``}\fname C \text{ is unbounded in } \lambda\text{''}$,
+    elementarity of $M_\delta \prec H(\Theta)$ yields a condition
+    $p_{t^\frown \xi} \in M_\delta \cap \bbQ$ extending $r_{t, \xi}$ and an
+    ordinal $\eta_{t^\frown \xi} \in M_\delta \cap \lambda = \delta$ with
+    $\eta_{t^\frown \xi} > \gamma_i$ such that
+    $p_{t^\frown \xi} \forces_\bbQ \check\eta_{t^\frown \xi} \in \fname C$.
+
+    \emph{Limit step ($i < \kappa$ limit):} For each $t \in T_i$, the
+    sequence $\langle p_{t \rest j} : j < i \rangle$ has length $i < \kappa$
+    and consists of elements of $M_\delta$. By property~(2) above, this
+    sequence belongs to $M_\delta$, so its union
+    $p_t := \bigcup_{j < i} p_{t \rest j}$ lies in $M_\delta \cap \bbQ$.
+
+    Now, for every cofinal branch $b \in \limbr(T)$, define
+    $q'_b := \bigcup_{i < \kappa} p_{b \rest i} \in \bbQ$, and extend $q'_b$
+    (by zeros if $\dom(q'_b) < \delta$) to a condition $q_b \in \bbQ$ of
+    domain exactly $\delta$. Because $q_b \le p_{b \rest (i+1)}$ forces
+    $\eta_{b \rest (i+1)} \in \fname C \cap (\gamma_i, \delta)$ for every
+    $i < \kappa$ and $\sup_{i < \kappa} \gamma_i = \delta$, we obtain
+    \[
+        q_b \forces_\bbQ \check\delta \in \fname C
+        \qquad \text{for every } b \in \limbr(T).
+    \]
+    Moreover, if $b \neq b'$ are distinct branches in $\limbr(T)$ differing
+    first at level $i < \kappa$, then $p_{b \rest (i+1)}$ and
+    $p_{b' \rest (i+1)}$ are incompatible, so $q_b \neq q_{b'}$. Therefore
+    $\Set{q_b}{b \in \limbr(T)}$ is a subset of ${}^\delta 2$ of cardinality
+    $\cardin{\limbr(T)} > \cardin{\cP_\delta}$. Choose a branch
+    $b \in \limbr(T)$ such that $q_b \notin \cP_\delta$. Then $q_b \le p_0$
+    and $q_b \forces_\bbQ \check\delta \in \check S \cap \fname C \wedge \fname c \rest \check\delta = \check q_b \notin \check\cP_\delta$,
+    contradicting~\Eqref{cohen-club}.
+\end{proof}
+
+\begin{remark}
+    \remlab{cohen-limit-case}%
+    %
+    \thmref{cohen-failure} already proves that \corref{main-diamond} cannot be
+    strengthened to $\Diam^*_S$: starting from $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$
+    and forcing with $\Add(\aleph_2, \aleph_3)$ preserves
+    $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ (so $\Diam_{S^{\aleph_2}_{\aleph_0}}$
+    holds by \corref{main-diamond}), yet by \thmref{cohen-failure}~(d) with
+    $\kappa = \aleph_0$ (where $\theta^{<\aleph_0} = \theta < \aleph_2$ holds
+    automatically and $\trpow{\aleph_0}{\aleph_0} = 2^{\aleph_0} = \aleph_2$),
+    $\Diam^*_S$ fails for every stationary $S \subseteq S^{\aleph_2}_{\aleph_0}$.
+    We explicitly note that the proof of \thmref{cohen-failure}~(d) uses the
+    closure hypothesis $(\forall \theta < \lambda)(\theta^{<\kappa} < \lambda)$
+    to ensure ${}^{<\kappa} M_\delta \subseteq M_\delta$ at limit levels of
+    the tree $T$ when $\kappa > \aleph_0$; when $\kappa > \aleph_0$ and
+    $\theta^{<\kappa} = \lambda$ for some $\theta < \lambda$, elementary
+    submodels of size $< \lambda$ cannot be closed under $(<\kappa)$-sequences,
+    so the simple embedding argument above does not apply verbatim. For
+    matching positive results showing when $\Diam^*_S$ \emph{does} hold under
+    tree-power bounds, see Shelah \cite{Sh:829}.
+\end{remark}
+
+\appendix
+
+\section{Verification Summary Against the Original Manuscript}
+\applab{audit}%
+%
+For readers comparing this exposition with Shelah's original draft
+\cite{Sh:922}, \tabref{audit} records the correspondence of results together
+with all mathematical repairs, gaps filled, and substantive errata identified
+during our verification.
+
+\begin{table}[h]
+    \tablab{audit}%
+    %
+    \centering
+    \small
+    \begin{tabular}{@{}
+        >{\raggedright\arraybackslash}p{0.21\textwidth}
+        >{\raggedright\arraybackslash}p{0.23\textwidth}
+        >{\raggedright\arraybackslash}p{0.50\textwidth}@{}}
+        \toprule
+        Shelah \cite{Sh:922} & Present paper & Verification outcome and adjustments \\
+        \midrule
+        Defs.\ 1.1, 1.2, 1.3 & \defref{diamonds}, \lemref{set-fun-equiv}, \propref{kunen} &
+            Added self-contained proofs of $\Diam_S \iff \Diam_S^{\mathrm{fun}}$
+            and Kunen's equivalence $\Diam^*_S \implies \Diam^-_S \iff \Diam_S$. \\
+        Def.\ 2.1, Rem.\ 2.2, Rem.\ 2.9 & \defref{snr}, \lemref{snr-equiv}, \lemref{snr-club-removal} &
+            Proved all $\SNR$ equivalences; clarified (\remref{club-not-removable-general-S})
+            that $E = \lambda$ is w.l.o.g.\ only for $S = S^\lambda_\kappa$, not
+            arbitrary $S \subseteq S^\lambda_\kappa$. \\
+        Claim 2.5(2) & \thmref{bootstrapping} &
+            Moved before the main theorem to remove forward reference; simplified
+            indexing using $v^\varepsilon_\delta \subseteq P_\delta$; fixed typo
+            $E'_\varepsilon \to E_\varepsilon$ in shrinking clause; added range-closure
+            club $E_{\mathrm{cl}}$; stated conclusion directly as $\Diam_{D+S}$. \\
+        Claim 2.5(1), Claim 2.3(1) & \thmref{filter-diamond}, \corref{main-diamond} &
+            Verified in full; added explicit constructions of $\cd$ (\lemref{coding}),
+            exhaustions (\lemref{exhaustions}), and cofinality separation (\lemref{cof-sep}). \\
+        Claim 2.5(3), Claim 2.3(2) & \thmref{filter-dichotomy}, \corref{snr-dichotomy} &
+            \textbf{Substantive correction:} for general $D \supsetneq \cD_\lambda + S$,
+            Case~2 yields $\SNR(\lambda, S', \kappa)$ for some $S' \in D$, not
+            $\SNR(\lambda, S, \kappa)$ (\remref{filter-snr-counterexample});
+            Claim~2.3(2) ($D = \cD_\lambda + S$) stands in full. Fixed proof bugs:
+            chose $\chi_\gamma > \kappa$, replaced ordinal divisibility with
+            $C_{\mathrm{mult}}$, fixed $h(\beta)$ to test $g \rest \alpha_1 = f_{\alpha_2}$,
+            and intersected $E$ with $\acc(E_g)$. \\
+        Obs.\ 2.8 & \propref{snr-partition} &
+            Clarified wording and supplied complete product-coloring proof. \\
+        Claim 3.2 & \thmref{failure-s21}, \lemref{dom-kills-diam} &
+            Verified in full; fixed typos ($2^{\aleph_\ell} = \aleph_{\ell+1}$ and
+            $g(\alpha) \le g_\delta(\alpha)$); added proofs of
+            \Eqref{dom-prop} $\implies \neg\Diam_S$ and nice-name cardinal arithmetic. \\
+        Obs.\ 3.4, Def.\ 3.5 & \defref{trpow-dl}, \propref{dl-preservation}, \thmref{cohen-failure} &
+            \textbf{Substantive erratum:} Obs.\ 3.4(f) is false for the stationary
+            principle $\Dl_S$ (contradicts \corref{main-diamond} and
+            \propref{dl-preservation}); added missing $\sup$ in $\trpow{\mu}{\kappa}$;
+            proved failure of the club-guessing principles $\Diam^*_S$ and $\Dls_S$
+            under $(\forall \theta < \lambda)(\theta^{<\kappa} < \lambda)$. \\
+        \bottomrule
+    \end{tabular}
+    \tabcaption{Verification audit comparing Shelah \cite{Sh:922} with the present exposition.}
+\end{table}
+
+\clearpage
+{\small\printbibliography}
+
+\end{document}

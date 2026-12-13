@@ -1,0 +1,237 @@
+\section{Ladders and the effect of adding reals}\seclab{forcing}
+At $\omega_2$, the countable-cofinality case is settled by
+\thmref{successor}. For cofinality $\omega_1$ a single function that
+eventually exceeds arbitrary local prescriptions can defeat every
+prediction scheme. The useful point is that this domination survives
+adding many new reals.
+
+\subsection{The forcing facts used here}
+Forcing builds an extension $V[G]$ of a universe $V$ of sets.
+One chooses a partially ordered set $P$ of conditions in $V$.
+Write $q\le p$ when $q$ gives more information. Conditions are
+\emphi{compatible} if they have a common extension. A set is \emphi{dense}
+if every condition has an extension in it. A generic filter $G$ contains
+weaker conditions along with stronger ones, has common extensions in $G$
+for pairs in $G$, and meets every dense set belonging to $V$.
+For example finite partial functions from $\omega$ into $2=\{0,1\}$
+ordered by extension yield a binary sequence by union, since specifying
+each position is dense. This sequence differs from any fixed old one
+because specifying a fresh disagreement is dense.
+
+\topic{External foundations}
+We use the forcing theorem and the generic extension theorem of ZFC
+as external machinery (see Jech \cite{jech}). A name $\dot x$ is a set of
+pairs of earlier names and conditions. Evaluate it recursively by keeping
+the values paired with conditions in $G$. The extension consists of
+these values, satisfies ZFC and has the same ordinals. The relation
+$p\Vdash\varphi$ is definable in the ground model for each formula and
+means that $\varphi$ holds in every generic extension through $p$.
+Every true assertion about named objects in an extension is forced by
+some member of the generic filter. A forced existential statement has a
+witness name. In particular a name forced to be an ordinal can be decided
+by strengthening any condition below the given one. These facts also
+justify arguments below a condition when a name only works there.
+For a product we can first take the generic on one factor and then a
+generic over that extension for the other ground-model factor. In an
+iteration $P*\dot Q$ the second order may instead depend on the first
+generic. Relative consistency means that a starting model with the
+indicated assumptions yields a model of the asserted conclusion, in
+the sense of forcing.
+
+\begin{definition}
+An \emphi{antichain} consists of mutually incompatible conditions.
+The $\tau$-\emphi{chain condition} means every antichain has size
+$<\tau$. For $\tau=\omega_1$ this is the countable chain condition
+(ccc). A forcing is $<\tau$-\emphi{closed} if every decreasing chain
+of length less than $\tau$ has a common extension.
+\end{definition}
+
+\begin{lemma}\lemlab{names}
+For regular infinite $\tau$, the $\tau$-chain condition preserves
+cardinals and cofinalities at least $\tau$. Closure under chains of
+length $<\tau$ prevents new sequences of ordinals of length $<\tau$.
+\end{lemma}
+\begin{proof}
+For a name for an ordinal, choose a maximal antichain of conditions
+deciding it below a condition forcing its type. Such a family is obtained
+by well-ordering the deciding conditions and adding each compatible
+with none already chosen. Its downward closure is dense there by
+decidability. Thus the possible answers lie in a ground set of size
+$<\tau$. For an alleged surjection from $\nu<\gamma$ onto a ground
+cardinal $\gamma\ge\tau$, the union of the $\nu$ answer sets has size
+$<\gamma$, by regularity if $\gamma=\tau$ and pair counting otherwise.
+For an alleged shorter cofinal map use $\gamma$ equal to the old
+cofinality. A set smaller than $\gamma$ cannot be cofinal. Old cofinal
+maps persist, so cofinality cannot increase. For the closure assertion
+decide the entries successively and take lower bounds at all limits,
+including the end. Conditions deciding the entire sequence are dense.
+\end{proof}
+In particular ccc forcing preserves all infinite cardinals and cofinalities,
+since $\omega$ stays the first infinite ordinal. For subset names one
+can record just the conditions on each deciding antichain that force
+membership. This gives a code consisting of one small set per possible
+member, called a \emphi{nice name}.
+
+\topic{Application to Claim 2.5(3)}
+We can now separate the two conclusions about filters. The idea is
+to preserve an obstruction to strong non-reflection at a small cardinal
+while destroying diamond on just one stationary set much higher up.
+
+\begin{theorem}\thmlab{filtercounter}
+Suppose there are regular $\omega<\kappa<\mu$ with
+$\neg\SNR(\mu,\kappa)$. There is a forcing extension in which
+$\lambda=\chi^+=2^\chi$, $\kappa=\cf\chi<\chi$, and for
+$S=\slice\lambda\kappa$ some $\lambda$-complete filter $D$
+extending $\Cl_\lambda$ satisfies
+\[
+         S\in D,\qquad \neg\Dia_D,\qquad
+         \neg\SNR(\lambda,S,\kappa).
+\]
+\end{theorem}
+\begin{proof}
+The starting assumption is weak reflection. For a consistency result
+from large cardinals see Džamonja and Shelah \cite{691}.
+Starting above $\mu$, iterate the power-set cardinal operation
+continuously for $\kappa$ steps. The supremum $\chi$ is strong limit
+of cofinality $\kappa$, by strict increase and regularity.
+Set $\lambda=\chi^+$. If necessary make $2^\chi=\lambda$ by forcing
+with partial maps from $\lambda$ to the old $\Pow(\chi)$ of size
+$<\lambda$, ordered by extension. The generic map is total and onto
+by density. Unions give $<\lambda$-closure, so no subsets of $\chi$
+are added and cardinals through $\lambda$ are preserved.
+
+\topic{Produce a nonreflecting set}
+Use binary strings of successor length $<\lambda$ ordered by extension.
+Allow ones only at points of $S$, and require that below each ordinal
+of uncountable cofinality up to the length, a club misses the ones.
+Padding with zeros always works. This forcing has size at most
+$2^\chi=\lambda$. To decide a sequence of length $<\lambda$,
+decide successive entries and after each decision append a zero.
+At every nonzero limit step, including a limit end, take the union
+and append a zero at its length. The positions of these terminal zeros
+increase continuously, so at a limit of uncountable cofinality their
+earlier positions give the required club. Smaller initial segments
+were already checked. This proves the same short-sequence preservation,
+and the size bound gives the $\lambda^+$-chain condition.
+
+The generic set $T$ of ones cannot reflect at any ordinal of uncountable
+cofinality below $\lambda$, since the strings reach every length.
+To meet a named club, perform $\kappa$ steps as above, each time
+forcing a point of the club above the previous length and placing the
+next terminal zero above that point. At the final union put a one
+in place of the proposed terminal zero. Its position has cofinality
+$\kappa$, belongs to the club by closure, and the earlier zeros still
+witness nonreflection there. This proves stationarity.
+
+\topic{Concentrate the filter}
+Use one external forcing theorem, Shelah \cite[Conclusion 2.10]{186}
+in the diamond formulation of Rinot \cite[Theorem 1.12]{rinot}.
+For a strong limit singular $\chi$ with $2^\chi=\chi^+$ and such a
+nonreflecting stationary $T\subseteq E^{\chi^+}_{\cf\chi}$, it gives
+a $\chi^{++}$-chain-condition forcing adding no ordinal sequences of
+length $<\chi^+$, keeping $T$ stationary and forcing $\neg\Dia_T$.
+All hypotheses hold in our intermediate model. In the final model
+take $D=\Cl_\lambda+T$. It contains $S$ and $\Dia_D$ is exactly
+$\Dia_T$ by the definition of positivity. Yet a full-slice witness
+would give one at $\mu$ by the reindexing and restriction argument of
+\secref{reflection}. No step added a function $\mu\to\kappa$ or
+a club below $\mu$, so the original obstruction persists.
+\end{proof}
+
+\subsection{A local obstruction to diamond}
+\begin{definition}\deflab{ladder}
+Let $\rho$ be uncountable regular, $\Lambda=\rho^+$, and
+$S=\slice{\Lambda}{\rho}$. A \emphi{ladder system} here assigns to
+$\delta\in S$ a cofinal $A_\delta\subseteq\delta$ of order type $\rho$.
+For every family of colorings $u_\delta:A_\delta\to\rho$ ask for one
+$u:\Lambda\to\rho$ with, for each $\delta$, a bound $b_\delta<\delta$
+such that for $x\in A_\delta$ above $b_\delta$,
+\[
+ u(x)=u_\delta(x)\quad\text{(uniformization)},\qquad\text{or}\qquad
+ u(x)>u_\delta(x)\quad\text{(strict domination)}.
+\]
+These denote two separate properties, each quantified over all families.
+\end{definition}
+
+Uniformization implies domination by uniformizing the successor colors.
+Domination precludes $\Dia_S$. Indeed, if $d_\delta$ were functional
+diamond guesses, color $x\in A_\delta$ by $d_\delta(x)$ when below $\rho$
+and zero otherwise. A global dominator $u$ is itself a target for
+diamond, and at a correct guess the colors equal $u$ everywhere on the
+ladder, contradicting strict domination.
+
+\begin{lemma}\lemlab{preserve}
+A $\rho$-chain-condition forcing preserving $\rho,\Lambda$ and their
+relevant cofinalities preserves strict domination on a fixed ladder system.
+\end{lemma}
+\begin{proof}
+Work below any condition forcing that $\seq{\dot u_\delta:\delta\in S}$
+is a coloring family. For each pair $(\delta,x)$ collect the possible
+values on a maximal deciding antichain as in \lemref{names}. The resulting
+set $W_{\delta,x}$ has size $<\rho$. Thus
+$v_\delta(x)=\sup W_{\delta,x}+1<\rho$ by regularity.
+In the ground model take one function dominating these $v_\delta$
+eventually. On the same tails it dominates every realization of the
+names. Even eventual equality with $v_\delta$ would suffice.
+\end{proof}
+
+\input{uniform}
+
+\subsection{Adding the reals}\seclab{reals}
+
+\begin{theorem}\thmlab{reals}
+Suppose a model has such a dominating system on
+$S=\slice{\omega_2}{\omega_1}$ and
+$2^{\aleph_1}=\aleph_2$, $2^{\aleph_2}=\aleph_3$.
+A ccc forcing of size $\aleph_2$ preserves cardinals and cofinalities
+and yields
+\[
+ 2^\omega=2^{\aleph_1}=\aleph_2,\qquad 2^{\aleph_2}=\aleph_3,\qquad
+ \Dia_{\slice{\omega_2}{\omega}},\qquad \neg\Dia_S .
+\]
+The same ladders witness domination. In particular, starting from
+the three equalities of \thmref{uniform}, a forcing of size $\aleph_3$
+preserving cardinals and cofinalities gives this pattern and domination.
+\end{theorem}
+\begin{proof}
+Use the finite partial maps $\omega_2\times\omega\to 2$ ordered by
+extension. There are $\aleph_2$ conditions by counting finite tuples.
+An uncountable family of finite domains of one size has an uncountable
+subfamily with fixed pairwise intersection. To prove this, induct on
+the size. If a point recurs uncountably often, restrict to those members,
+remove the point, apply induction and restore the point. Otherwise
+choose $\omega_1$ disjoint members recursively, since the earlier points
+exclude only countably many members at each step. The size-zero case
+is immediate, allowing indexed repetitions. In an alleged uncountable
+antichain first fix the domain size and then the finitely many common
+bits. Two remaining conditions have a common extension by union.
+
+The generic rows are reals and are pairwise distinct, since for any two
+rows we can force a disagreement in a fresh column. By \lemref{names}
+and the nice-name description, the number of subsets of each infinite
+$\nu\le\aleph_2$ is at most
+$(\aleph_2^{\aleph_0})^\nu=\aleph_2^\nu$. This equals $\aleph_2$
+for $\nu\le\aleph_1$ and $\aleph_3$ for $\nu=\aleph_2$ by the two
+ground equalities. The rows and old subsets supply the lower bounds.
+Use \lemref{preserve} and the obstruction above at cofinality $\omega_1$,
+and \thmref{successor} at cofinality $\omega$.
+
+\topic{Size and localization}
+Apply \thmref{uniform} first and use the implication from uniformization
+to domination. Its forcing times the finite-map forcing just used
+has size $\aleph_3$ and gives the two-step conclusion
+of Claim 3.2. Finite maps of ground ordinals are unchanged,
+so pairs with a decided second condition form a dense copy of the
+product. This argument does not identify an arbitrary name with a fixed
+ground forcing.
+\end{proof}
+
+\topic{Other cardinals}
+The same second step works for regular $\rho>\omega$ in
+\defref{ladder} if domination holds and
+$2^\rho=\Lambda$, $2^\Lambda=\Lambda^+$. Use $\Lambda$ rows.
+The finite-domain proof is unchanged, ccc implies the $\rho$-chain
+condition, and $\Lambda^\nu=(2^\rho)^\nu$ gives $\Lambda$ for
+$\omega\le\nu\le\rho$ and $\Lambda^+$ for $\nu=\Lambda$.
+The uncountability condition matters, since countably many possible
+colors need not be bounded in $\omega$.

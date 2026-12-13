@@ -1,0 +1,99 @@
+% Preamble for the expository rewrite of Shelah, "Diamonds" (Sh:922).
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  % XeLaTeX/LuaLaTeX: default TU-encoded Latin Modern
+\fi
+\usepackage{amsmath,amssymb,amsthm,mathrsfs}
+\usepackage{mathtools}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[backend=biber,style=alphabetic,maxbibnames=6,giveninits=true,doi=true,url=false,eprint=true,safeinputenc]{biblatex}
+\addbibresource{references.bib}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setcounter{biburllcpenalty}{100}
+\appto{\bibsetup}{\emergencystretch=1.5em}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!40!black,urlcolor=blue!60!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks
+
+% ------------------------------------------------------------------
+% Theorem environments (one shared counter, numbered within sections)
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{convention}[theorem]{Convention}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{erratum}[theorem]{Erratum}
+
+\newenvironment{overview}{\par\smallskip\noindent\textit{Idea of the proof.}\ }{\par\smallskip}
+
+% ------------------------------------------------------------------
+% Typed references
+\newcommand{\secref}[1]{Section~\ref{sec:#1}}
+\newcommand{\appref}[1]{Appendix~\ref{app:#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\propref}[1]{Proposition~\ref{prop:#1}}
+\newcommand{\corref}[1]{Corollary~\ref{cor:#1}}
+\newcommand{\clmref}[1]{Claim~\ref{clm:#1}}
+\newcommand{\defref}[1]{Definition~\ref{def:#1}}
+\newcommand{\remref}[1]{Remark~\ref{rem:#1}}
+\newcommand{\exref}[1]{Example~\ref{ex:#1}}
+\newcommand{\factref}[1]{Fact~\ref{fact:#1}}
+\newcommand{\figref}[1]{Figure~\ref{fig:#1}}
+\newcommand{\tabref}[1]{Table~\ref{tab:#1}}
+\newcommand{\probref}[1]{Problem~\ref{prob:#1}}
+\newcommand{\errref}[1]{Erratum~\ref{err:#1}}
+\newcommand{\itemref}[1]{(\ref{#1})}
+
+% ------------------------------------------------------------------
+% Mathematical notation
+\newcommand{\rest}{\mathord{\restriction}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\acc}{\operatorname{acc}}
+\newcommand{\Lim}{\mathrm{Lim}}
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\cd}{\mathrm{cd}}
+\newcommand{\SNR}{\mathrm{SNR}}
+\newcommand{\Add}{\mathrm{Add}}
+\newcommand{\Dl}{(\mathrm{D}\ell)}
+\newcommand{\Cl}{\mathcal{D}}          % club filter
+\newcommand{\Fb}{\mathcal{F}}          % bounded functions
+\newcommand{\Ac}{\mathcal{A}}
+\newcommand{\Pc}{\mathcal{P}}
+\newcommand{\Hc}{\mathcal{H}}
+\newcommand{\dia}{\diamondsuit}
+\newcommand{\Sk}[2]{S^{#1}_{#2}}      % S^lambda_kappa
+\newcommand{\pos}[1]{#1^{+}}
+\newcommand{\Vg}[1]{\mathbf{V}[#1]}
+\newcommand{\V}{\mathbf{V}}
+\newcommand{\Lc}{\mathbf{L}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Sh}[1]{\textup{Sh:#1}}
+\newcommand{\orig}[1]{\textup{[#1]}}  % label in the original paper
+\newcommand{\Iff}{\Longleftrightarrow}
+\newcommand{\GCH}{\mathrm{GCH}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\name}[1]{\dot{#1}}

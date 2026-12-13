@@ -1,0 +1,113 @@
+% Shared packages, theorem environments, reference helpers, and paper macros.
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{xcolor}
+\usepackage{xspace}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[backend=biber,style=alphabetic,maxbibnames=6]{biblatex}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+
+% Theorem environments (plain style, numbered within sections).
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Definition emphasis from ~/papers/styles/sariel.sty; preserve the index hook.
+\definecolor{blue25emph}{rgb}{0, 0, 11}
+\newcommand{\emphic}[2]{\textcolor{blue25emph}{\textbf{\emph{#1}}}\index{#2}}
+\newcommand{\emphi}[1]{\emphic{#1}{#1}}
+\newcommand{\etal}{\textit{et~al.}\xspace}
+
+% Typed labels and references.
+\newcommand{\typedref}[2]{\hyperref[#2]{#1~\ref*{#2}}}
+\newcommand{\thmlab}[1]{\label{thm:#1}}
+\newcommand{\thmref}[1]{\typedref{Theorem}{thm:#1}}
+\newcommand{\lemlab}[1]{\label{lem:#1}}
+\newcommand{\lemref}[1]{\typedref{Lemma}{lem:#1}}
+\newcommand{\proplab}[1]{\label{prop:#1}}
+\newcommand{\propref}[1]{\typedref{Proposition}{prop:#1}}
+\newcommand{\corlab}[1]{\label{cor:#1}}
+\newcommand{\corref}[1]{\typedref{Corollary}{cor:#1}}
+\newcommand{\clmlab}[1]{\label{clm:#1}}
+\newcommand{\clmref}[1]{\typedref{Claim}{clm:#1}}
+\newcommand{\deflab}[1]{\label{def:#1}}
+\newcommand{\defref}[1]{\typedref{Definition}{def:#1}}
+\newcommand{\remlab}[1]{\label{rem:#1}}
+\newcommand{\remref}[1]{\typedref{Remark}{rem:#1}}
+\newcommand{\problab}[1]{\label{prob:#1}}
+\newcommand{\probref}[1]{\typedref{Problem}{prob:#1}}
+\newcommand{\seclab}[1]{\label{sec:#1}}
+\newcommand{\secref}[1]{\typedref{Section}{sec:#1}}
+\newcommand{\applab}[1]{\label{app:#1}}
+\newcommand{\appref}[1]{\typedref{Appendix}{app:#1}}
+\newcommand{\eqlab}[1]{\label{eq:#1}}
+\newcommand{\Eqref}[1]{\hyperref[eq:#1]{Eq.~(\ref*{eq:#1})}}
+\newcommand{\condlab}[1]{\label{cond:#1}}
+\newcommand{\condref}[1]{\hyperref[cond:#1]{\ref*{cond:#1}}}
+% Deferred figure and table label placement after \caption.
+\newcommand{\figlab}[1]{\def\pendingfiglabel{fig:#1}}
+\newcommand{\figcaption}[1]{\caption{#1}\label{\pendingfiglabel}}
+\newcommand{\figref}[1]{\typedref{Figure}{fig:#1}}
+\newcommand{\tablab}[1]{\def\pendingtablabel{tab:#1}}
+\newcommand{\tabcaption}[1]{\caption{#1}\label{\pendingtablabel}}
+\newcommand{\tabref}[1]{\typedref{Table}{tab:#1}}
+
+% Set-theoretic notation and operators.
+\newcommand{\Set}[2]{\left\{\,#1 \;\middle|\; #2\,\right\}}
+\newcommand{\cardin}[1]{\lvert #1 \rvert}
+\newcommand{\rest}{\mathord{\restriction}}
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\rng}{\operatorname{rng}}
+\newcommand{\acc}{\operatorname{acc}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Lim}{\operatorname{Lim}}
+\newcommand{\Ord}{\operatorname{Ord}}
+\newcommand{\Add}{\operatorname{Add}}
+\newcommand{\SNR}{\operatorname{SNR}}
+\newcommand{\cd}{\operatorname{cd}}
+\newcommand{\limbr}{\operatorname{lim}}
+\newcommand{\Dl}{(D\ell)}
+\newcommand{\Dls}{(D\ell)^*}
+\newcommand{\trpow}[2]{#1^{\langle #2 \rangle_{\mathrm{tr}}}}
+
+% Standard calligraphic, blackboard, and boldface letters.
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bbR}{\mathbb{R}}
+\newcommand{\bfL}{\mathbf{L}}
+\newcommand{\bfV}{\mathbf{V}}
+
+% Forcing names (dot/undertilde).
+\newcommand{\fname}[1]{\dot{#1}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nforces}{\nVdash}
+
+% Diamond and square shortcuts.
+\newcommand{\Diam}{\diamondsuit}
+\newcommand{\GCH}{\mathrm{GCH}}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\ZFC}{\mathrm{ZFC}}

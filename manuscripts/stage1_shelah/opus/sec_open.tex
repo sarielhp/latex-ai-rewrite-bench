@@ -1,0 +1,78 @@
+% ====================================================================
+\section{Open problems}\label{sec:open}
+
+\begin{problem}[\orig{1.4}]\label{prob:singular}
+Let $\chi$ be singular and $\lambda=\chi^+=2^\chi$; one may even assume $\GCH$.
+Does $\dia_{S^\lambda_{\cf(\chi)}}$ hold?
+\end{problem}
+
+What is known:
+\begin{itemize}
+\item Diamond can consistently fail on \emph{some} stationary
+  $S\subseteq S^\lambda_{\cf(\chi)}$.  If $\GCH$ holds and $\cf(\chi)<\chi$, one can force a
+  non-reflecting stationary $S\subseteq S^\lambda_{\cf(\chi)}$ with $\neg\dia_S$,
+  preserving cardinals, cofinalities and $\GCH$ \cite{Sh186,Sh667}.  Gitik and Rinot
+  \cite{GiRi12} obtained, from a supercompact cardinal, a model of $\GCH$ in which
+  diamond fails on a stationary subset of $S^{\aleph_{\omega+1}}_{\aleph_0}$ that
+  reflects stationarily often.
+\item Positive results hold for sets that reflect stationarily often, under
+  square-like hypotheses: \cite[\S3]{Sh186} for strong limit $\chi$ with a
+  square; Zeman \cite{Zem10}, assuming only $\square^*_\chi$; and Rinot
+  \cite{Rin10}, assuming the weaker principle $\mathrm{SAP}_\chi$.  The
+  original paper states this as ``$\square_\chi$ implies $\dia_S$ for every
+  $S\subseteq S^\lambda_{\cf\chi}$ that reflects stationarily'', citing \cite[\S3]{Sh186}.
+  That reference assumes $\chi$ strong limit.
+\item By \corref{dichotomy-club}, if $\cf(\chi)>\aleph_0$, any counterexample
+  $S$ must satisfy $\SNR(\lambda,S,\cf(\chi))$.  For $S=S^\lambda_{\cf(\chi)}$ this
+  means $\lambda<\lambda^*_{\cf(\chi)}$.
+\item Rinot's survey \cite{Rin11} lists the problem as open, and notes that
+  it would follow from a positive answer to a question about the
+  approachability ideal at cofinality $\cf(\chi)$.  Du \cite{Du19} moved the
+  Gitik--Rinot failure on a reflecting set down to $\chi=\aleph_{\omega^2}$ and
+  still lists the problem as open.  A search of the later literature citing
+  \cite{GiRi12} and \cite{Rin11}, up to the end of 2026, found no resolution.
+\end{itemize}
+
+\begin{problem}[\orig{1.5}]\label{prob:inaccessible}
+Is there a $\mathrm{ZFC}$ theorem asserting some diamond-type principle at a
+strongly inaccessible $\lambda$, perhaps under $\GCH$?
+\end{problem}
+
+In a weak sense the answer is yes.  Ben-Neria, Garti and Hayut
+\cite{BGH19} study the weak diamond $\Phi_\lambda$ of Devlin and Shelah, in which at each
+$\delta$ only one bit depending on $f\rest\delta$ has to be predicted, and the still
+weaker principle $\Psi_\lambda$.  They show that $\Psi_\lambda$ is equivalent to
+$2^{<\lambda}<2^\lambda$, so it holds at every strongly inaccessible $\lambda$.  The weak
+diamond $\Phi_\lambda$, however, can fail there.  Also $\Dl_S$ holds trivially at
+strongly inaccessible $\lambda$ (see the discussion after \defref{tree-power}).
+The failure of strong non-reflection helps here \cite{DjSh545}, in parallel
+with \thmref{dichotomy}.  For weakly inaccessible $\lambda=\lambda^{<\lambda}=2^\mu$,
+weaker relatives of diamond, such as ``middle diamond'' and
+$\Dl_S$ (\defref{tree-power}), are obtained in \cite{Sh775,Sh898}.  The full
+failure of $\dia_\lambda$ at an inaccessible is consistent (Woodin, unpublished;
+\cite{BeNe19,Gol22}), but only in models where $\GCH$ fails.  Whether
+$\neg\dia_\lambda$ at an inaccessible is consistent with $\GCH$ is listed as open by
+Golshani \cite{Gol22} and by Ben-Neria and Zhang \cite{BNZ22}; we found no
+later resolution.  Under $\GCH$, diamond can fail on \emph{some} stationary
+subset of an inaccessible, by results of Shelah and of Gitik (see
+\cite{BNZ22}).
+
+\begin{problem}\label{prob:audit}
+The following questions arose from our audit of \cite{Sh922}.
+\begin{enumerate}
+\item In the setting of \thmref{dichotomy}, does $\neg\dia_D$ imply
+  $\SNR(\lambda,S,\kappa)$ for the whole set $S\in D$, rather than for some
+  $S\cap E$ with $E\in D$?  This is the original Claim~\orig{2.5(3)} as stated,
+  for every $\lambda$-complete filter $D$ extending the club filter
+  (\errref{dichotomy}).
+\item For $S\subsetneq S^\lambda_\kappa$, does $\SNR(\lambda,S,\kappa)$ imply that it is
+  witnessed with $E=\lambda$ (\remref{snr-general-S})?
+\item Does clause (e) of Observation~\orig{3.4} hold in the regime left open
+  by \remref{e-status}?  For instance, let $\lambda=\aleph_2=2^{\aleph_0}=2^{\aleph_1}$,
+  $\kappa=\aleph_1$, and suppose that $\V^{\Add(\aleph_2,\aleph_3)}$ has a Kurepa tree, i.e.\ a
+  tree of height $\omega_1$ with countable levels and more than $\aleph_1$
+  cofinal branches; it witnesses $\aleph_1^{\langle\aleph_1\rangle_\tr}>\aleph_1$.  Does
+  $\dia^*_S$ fail there for every stationary $S\subseteq S^{\aleph_2}_{\aleph_1}$, including
+  those with no stationary subset of approachable points?
+\end{enumerate}
+\end{problem}

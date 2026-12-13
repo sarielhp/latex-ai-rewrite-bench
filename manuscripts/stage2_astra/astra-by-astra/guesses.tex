@@ -1,0 +1,118 @@
+\section{One guess or a list?}\seclab{guess}
+Fix stationary $S\subseteq\lambda$. There are two independent choices.
+How much can we write at stage $\delta\in S$? How often must the right
+answer occur? A single set $X\subseteq\lambda$ is the target throughout
+a test. All guesses are fixed before the test starts.
+
+\begin{definition}\deflab{diamond}
+A \emphi{diamond} $\Dia_S$ consists of sets $A_\delta\subseteq\delta$
+for $\delta\in S$ such that
+\[
+  \forall X\subseteq\lambda\quad\forall C\subseteq\lambda\text{ club}
+  \quad\exists\delta\in S\cap C\quad A_\delta=X\cap\delta.
+\]
+We also use $\Dia_S$ for the assertion that such guesses exist.
+Functional diamond guesses $d_\delta:\delta\to\delta$ and tests
+all $g:\lambda\to\lambda$ for equality $d_\delta=g\rest\delta$
+stationarily often on $S$.
+\end{definition}
+Suppose $S\subseteq T\subseteq\lambda$. Extending guesses arbitrarily
+to $T$ gives $\Dia_S\Rightarrow\Dia_T$. For the reverse implication
+it suffices that $T\cap C\subseteq S$ for some fixed club $C$.
+Indeed, restrict the guesses to $S$. Each stationary set of successes
+on $T$ still meets every club after intersection with $C$.
+For example, at $\omega_1$ we can discard zero and the successor
+stages, since the limits form a club.
+
+\begin{lemma}\lemlab{graph}
+The two versions are equivalent and at $\lambda=\chi^+$ imply
+$2^\chi=\chi^+$.
+\end{lemma}
+\begin{proof}
+Take inverse images of $1$ under functional guesses and test on
+characteristic functions. In reverse, fix a bijection
+$b:\lambda\times\lambda\to\lambda$ and encode $g$ by
+$\Set{b(x,g(x))}{x<\lambda}$. For club many $\delta$, the pairing,
+its two inverse coordinates and $g$ preserve $\delta$ by \lemref{close}.
+Thus the part of the code below $\delta$ decodes to exactly the graph
+of $g\rest\delta$. Decode each guess, defaulting to the zero map
+(empty at zero) for an invalid graph. Intersecting with the closure
+club preserves stationary success. Finally every subset of $\chi$
+must occur as $A_\delta\cap\chi$ for some $\delta>\chi$. Count the
+guesses and use Cantor's inequality.
+\end{proof}
+
+\subsection{Changing the quantifiers}
+\begin{definition}\deflab{star}
+For \emphi{diamond-star} $\Star_S$, use lists
+$\mathcal A_\delta\subseteq\Pow(\delta)$ of size at most $\cardin\delta$.
+Require
+\[
+ \forall X\subseteq\lambda\quad\exists C\subseteq\lambda\text{ club}
+ \quad\forall\delta\in S\cap C\quad X\cap\delta\in\mathcal A_\delta.
+\]
+\end{definition}
+\begin{definition}\deflab{list}
+For $\Dl_S$ choose $\mathcal B_\delta\subseteq\fn\delta\delta$
+of size $<\lambda$ for each $\delta\in S$. For each $g:\lambda\to\lambda$
+require $g\rest\delta\in\mathcal B_\delta$ stationarily often on $S$.
+\end{definition}
+\begin{definition}\deflab{starlist}
+For $\DlStar_S$ choose lists $\mathcal B_\delta\subseteq\fn\delta\delta$
+of size $<\lambda$ for $\delta\in S$. For each $g:\lambda\to\lambda$
+require a club $C$ such that $g\rest\delta\in\mathcal B_\delta$
+throughout $S\cap C$.
+\end{definition}
+
+Apply the conversions in \lemref{graph} to each entry. List sizes
+cannot increase, and the extra closure club works for either test.
+Thus we may use subsets throughout, as in Shelah \cite{898} for
+the two list principles.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Principle & Capacity at $\delta$ & Success for each target\\\midrule
+$\Dia_S$ & One & Stationary\\
+$\Dl_S$ & $<\lambda$ & Stationary\\
+$\Star_S$ & $\le\cardin\delta$ & All of $S$ on a club\\
+$\DlStar_S$ & $<\lambda$ & All of $S$ on a club\\\bottomrule
+\end{tabular}
+\end{center}
+Both starred properties pass to every stationary subset by restriction.
+We have $\Star_S\Rightarrow\DlStar_S\Rightarrow\Dl_S$ by the size
+bounds and \lemref{clubs}. At strongly inaccessible $\lambda$ even
+all subsets fit in the last row. So do all functions, since for
+infinite $\mu=\cardin\delta$ we have $\mu^\mu\le(2^\mu)^\mu=2^\mu$.
+Closure under the target gives the club for functions.
+
+\subsection{Reading the right column}
+Suppose each list can be indexed below its own stage. The following
+argument of Kunen, discussed by Rinot \cite{rinot}, uses a separate
+column of a coded target for each possible index.
+\begin{lemma}\lemlab{kunen}
+Stationary success with at most $\cardin\delta$ entries implies
+$\Dia_S$. In particular $\Star_S\Rightarrow\Dia_S$. At a successor
+$\lambda=\chi^+$,
+\[
+ \Dl_S\iff\Dia_S,\qquad \DlStar_S\iff\Star_S.
+\]
+\end{lemma}
+\begin{proof}
+Use the functional form of each list. At infinite stages repeat
+entries, or use the zero function for empty lists, to
+obtain functions $w_{\delta,i}$ for $i<\delta$. For each fixed
+$i<\lambda$ try the predictor
+\[
+ d^i_\delta(x)=w_{\delta,i}(b(i,x))\qquad(x<\delta)
+\]
+at infinite $\delta>i$ closed under the pairing of \lemref{graph}.
+Default elsewhere. If every predictor fails, choose for each $i$ a
+target $g_i$ missed throughout $S\cap C_i$ for a club $C_i$. Combine
+them by $G(b(i,x))=g_i(x)$. Take an infinite stage of list success
+for $G$ closed under $b$ in the diagonal intersection of the $C_i$.
+The successful index $i<\delta$ gives $d^i_\delta=g_i\rest\delta$
+and $\delta\in C_i$, impossible. This also treats star since club
+success on $S$ is stationary. At successors the bounds coincide for
+$\delta\ge\chi$, and empty lists suffice below $\chi$ when converting
+to the smaller bound. Singleton lists give $\Dia_S\Rightarrow\Dl_S$.
+\end{proof}

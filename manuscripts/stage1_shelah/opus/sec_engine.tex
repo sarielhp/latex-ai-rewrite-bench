@@ -1,0 +1,194 @@
+% ====================================================================
+\section{The Engine Lemma}\label{sec:engine}
+
+This section isolates the combinatorial core of \cite{Sh922}, the original
+Claim~\orig{2.5(2)}.  It turns a weak, ``local'' guessing property into a
+genuine diamond sequence.  Both main theorems are reduced to it.
+
+\begin{lemma}[Engine Lemma]\label{lem:engine}
+Assume:
+\begin{enumerate}[label=\textup{(E\arabic*)}]
+\item\label{E1} $\lambda$ is a regular uncountable cardinal, $\theta<\lambda$ is an
+  infinite cardinal, and $\lambda^\theta=\lambda$;
+\item\label{E2} $D$ is a $\theta^+$-complete filter on $\lambda$ extending the club filter;
+\item\label{E3} $\langle f_\beta:\beta<\lambda\rangle$ is a sequence of functions,
+  each $f_\beta$ mapping some ordinal $\dom(f_\beta)<\lambda$ into~$\lambda$;
+\item\label{E4} $S\in D^+$, and $\langle w_\delta:\delta\in S\rangle$ satisfies
+  $w_\delta\subseteq\delta$ and $|w_\delta|<\theta$ (the \emph{windows});
+\item\label{E5} (local guessing) for every $g\in{}^\lambda\lambda$ the set
+  \[
+    G(g)=\Big\{\delta\in S : \delta=\sup\{\alpha\in w_\delta : f_\beta=g\rest\alpha
+      \text{ for some } \beta\in w_\delta\}\Big\}
+  \]
+  is $D$-positive.
+\end{enumerate}
+Then $\dia_D$ holds.
+\end{lemma}
+
+In words, \ref{E5} says the following.  For $D$-positively many $\delta$, the
+small window $w_\delta$ contains cofinally many points $\alpha<\delta$ together
+with an index $\beta$ of the initial segment $g\rest\alpha$.  So $w_\delta$
+``sees'' arbitrarily long initial segments of $g$ below $\delta$, but it sees
+them mixed with fewer than $\theta$ other functions, and does not know which
+ones belong to~$g$.
+
+\begin{remark}\label{rem:engine-vs-original}
+The original \orig{2.5(2)} assumes $\lambda=\lambda^{<\lambda}$, that
+$\langle f_\beta\rangle$ enumerates \emph{all} of $\Fb_\lambda$, and that
+$\theta=\sup_\delta|w_\delta|^+$, with $D$ being $\theta^+$-complete.  Our hypotheses
+are weaker.  We need $\lambda^\theta=\lambda$ only, and allow an arbitrary
+sequence of bounded functions; the latter is needed when the lemma is applied
+to strong non-reflection.  When $\theta=\sup_\delta|w_\delta|^+$, it is automatically
+uncountable: by \ref{E5}, some $\delta\in G(g)$ is a non-zero limit ordinal (the
+limits form a club), and then $w_\delta$ is unbounded in $\delta$, hence infinite.
+\end{remark}
+
+\begin{overview}
+Fix $\delta\in S$ and consider the set $P_\delta$ of pairs $(\alpha,\beta)$ in
+the window with $\dom(f_\beta)=\alpha$; it has fewer than $\theta$ elements.  At
+stage $\varepsilon<\theta$ we keep a set $V^\varepsilon_\delta\subseteq P_\delta$ of pairs
+still ``alive'', and we guess at $\delta$ the union of the functions they
+code.  If this candidate sequence is not a diamond sequence, some $g_\varepsilon$
+refutes it on a set in $D$.  The refutation kills at least one live pair at
+every refuted $\delta$, unless the live pairs no longer reach up to $\delta$.
+After $\theta$ refutations we amalgamate all the $g_\varepsilon$ into a single
+function $g$ and apply~\ref{E5} to it.  The pairs that witness \ref{E5} for $g$
+code all the $g_\varepsilon$ simultaneously, so they are never killed, and they
+reach up to $\delta$.  Hence at such $\delta$ a pair dies at every one of the
+$\theta$ stages, which is impossible in a set of size $<\theta$.
+\figref{engine} shows the bookkeeping.
+\end{overview}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figs/engine.pdf}
+  \caption{The windows $V^\varepsilon_\delta$ in the proof of \lemref{engine}.
+  Each refutation removes a pair (cross).  The filled pairs $(\alpha,\beta)$, with
+  $\alpha$ in the set $B$ of points below $\delta$ at which the amalgamated $g$ is
+  guessed inside the window, are never removed.}
+  \label{fig:engine}
+\end{figure}
+
+\begin{proof}
+Throughout the proof we fix the hypotheses \ref{E1}--\ref{E5}.
+
+\smallskip\noindent\textbf{Notation.}
+For $\delta\in S$ let
+\[
+  P_\delta=\{(\alpha,\beta)\in w_\delta\times w_\delta : \dom(f_\beta)=\alpha\}.
+\]
+Then $|P_\delta|<\theta$: if $w_\delta$ is infinite then $|w_\delta\times w_\delta|=|w_\delta|$,
+and otherwise $P_\delta$ is finite while $\theta$ is infinite.  By \ref{E1} and
+\lemref{coding} fix $\cd$ and $\cd_\varepsilon$ ($\varepsilon<\theta$), and recall
+$f^{[\varepsilon]}=\cd_\varepsilon\circ f$.  For a sequence
+$\bar g=\langle g_\zeta:\zeta<\varepsilon\rangle$ of members of ${}^\lambda\lambda$,
+of length $\varepsilon\le\theta$, and for $\delta\in S$, let
+\[
+  V_\delta(\bar g)=\{(\alpha,\beta)\in P_\delta : f_\beta^{[\zeta]}=g_\zeta\rest\alpha
+   \text{ for every } \zeta<\varepsilon\}.
+\]
+These are the pairs that are still \emph{alive} after $\bar g$.  Note that
+$V_\delta(\bar g\frown\langle g\rangle)=\{(\alpha,\beta)\in V_\delta(\bar g) :
+f_\beta^{[\varepsilon]}=g\rest\alpha\}$, where $\varepsilon$ is the length of $\bar g$.
+Write $\sigma_\delta(\bar g)=\sup\{\alpha:(\alpha,\beta)\in V_\delta(\bar g)\}$
+for how far the live pairs reach.
+
+\smallskip\noindent\textbf{The candidate sequence.}
+For $\bar g$ of length $\varepsilon<\theta$ and $\delta<\lambda$ let
+$\Hc_\delta(\bar g)=\{f_\beta^{[\varepsilon]} : (\alpha,\beta)\in V_\delta(\bar g)\}$ if
+$\delta\in S$.  Each member of $\Hc_\delta(\bar g)$ is a function from some
+$\alpha<\delta$ into $\lambda$.  Define the \emph{candidate}
+$c_\delta(\bar g)\in{}^\delta\lambda$ by
+\[
+  c_\delta(\bar g)=
+  \begin{cases}
+    \bigcup\Hc_\delta(\bar g) & \text{if } \delta\in S \text{ and } \bigcup\Hc_\delta(\bar g)
+       \text{ is a function with domain } \delta,\\
+    \text{the zero function on } \delta & \text{otherwise.}
+  \end{cases}
+\]
+
+\begin{claim}[a refutation shrinks the window]\label{clm:shrink}
+Let $\bar g$ have length $\varepsilon<\theta$, let $g\in{}^\lambda\lambda$, and let
+$\delta\in S$ with $g\rest\delta\ne c_\delta(\bar g)$.  Then
+$V_\delta(\bar g\frown\langle g\rangle)\subsetneq V_\delta(\bar g)$ or
+$\sigma_\delta(\bar g\frown\langle g\rangle)<\delta$.
+\end{claim}
+
+\begin{proof}[Proof of \clmref{shrink}]
+Write $V=V_\delta(\bar g)$, $V'=V_\delta(\bar g\frown\langle g\rangle)$ and
+$\Hc=\Hc_\delta(\bar g)$.  There are three cases.
+\begin{itemize}
+\item \emph{$\Hc$ contains two incompatible functions}
+  $f_{\beta'}^{[\varepsilon]}$, $f_{\beta''}^{[\varepsilon]}$, with $(\alpha',\beta'),(\alpha'',\beta'')\in V$.
+  Both cannot be restrictions of the single function $g$, so one of the two
+  pairs is not in $V'$, and $V'\subsetneq V$.
+\item \emph{$\Hc$ is pairwise compatible but $\bigcup\Hc$ does not have domain
+  $\delta$.}  The domain of $\bigcup\Hc$ is
+  $\bigcup\{\alpha:(\alpha,\beta)\in V\}=\sigma_\delta(\bar g)\le\delta$, so
+  $\sigma_\delta(\bar g)<\delta$, and $\sigma_\delta(\bar g\frown\langle g\rangle)\le\sigma_\delta(\bar g)<\delta$ since $V'\subseteq V$.
+\item \emph{$\bigcup\Hc$ is a function with domain $\delta$.}  Then
+  $c_\delta(\bar g)=\bigcup\Hc\neq g\rest\delta$, so there is $\xi<\delta$ with
+  $f_\beta^{[\varepsilon]}(\xi)\neq g(\xi)$ for some $(\alpha,\beta)\in V$ with $\xi<\alpha$.
+  That pair is not in $V'$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{claim}[the witnesses of local guessing survive]\label{clm:survive}
+Let $\langle g_\zeta:\zeta<\theta\rangle\subseteq{}^\lambda\lambda$, let
+$g=\cd\langle g_\zeta\rangle_\zeta$ be their amalgam, and let $\delta\in G(g)$.  Then
+$\sigma_\delta(\langle g_\zeta:\zeta<\varepsilon\rangle)=\delta$ for every $\varepsilon\le\theta$.
+\end{claim}
+
+\begin{proof}[Proof of \clmref{survive}]
+Let $B=\{\alpha\in w_\delta : f_\beta=g\rest\alpha \text{ for some } \beta\in w_\delta\}$; by
+the definition of $G(g)$, $\sup B=\delta$.  For $\alpha\in B$ choose such a
+$\beta$.  Then $\dom(f_\beta)=\alpha$, so $(\alpha,\beta)\in P_\delta$, and by
+\eqref{eq:amalgam} $f_\beta^{[\zeta]}=g_\zeta\rest\alpha$ for every $\zeta<\theta$.
+Hence $(\alpha,\beta)\in V_\delta(\langle g_\zeta:\zeta<\varepsilon\rangle)$ for every
+$\varepsilon\le\theta$, and $\sigma_\delta(\ldots)\ge\sup B=\delta$.  The reverse
+inequality holds because $w_\delta\subseteq\delta$.
+\end{proof}
+
+\smallskip\noindent\textbf{Conclusion.}
+Suppose, towards a contradiction, that $\dia_D$ fails.  Then for every $\bar g$ of
+length $<\theta$, the sequence $\langle c_\delta(\bar g):\delta<\lambda\rangle$
+does not satisfy the hypothesis of \lemref{range}.  So there are
+$g\in{}^\lambda\lambda$ and $E\in D$ with $g\rest\delta\ne c_\delta(\bar g)$ for all
+$\delta\in E$; indeed, $\{\delta : g\rest\delta=c_\delta(\bar g)\}\notin D^+$ means that
+its complement $E$ is in $D$.  Using a fixed choice function, define by
+recursion on $\varepsilon<\theta$ a function $g_\varepsilon$ and a set $E_\varepsilon\in D$ which do
+this for $\bar g_\varepsilon=\langle g_\zeta:\zeta<\varepsilon\rangle$:
+\[
+  g_\varepsilon\rest\delta\ne c_\delta(\bar g_\varepsilon) \quad\text{for every } \delta\in E_\varepsilon.
+\]
+Let $g$ be the amalgam of $\langle g_\varepsilon:\varepsilon<\theta\rangle$ and
+$E=\bigcap_{\varepsilon<\theta}E_\varepsilon$, which is in $D$ by $\theta^+$-completeness.
+By \ref{E5} and \lemref{filter}\itemref{filter:a} there is $\delta\in E\cap G(g)$; note $\delta\in S$.
+Write $V^\varepsilon_\delta=V_\delta(\bar g_\varepsilon)$.  For every $\varepsilon<\theta$ we have
+$\delta\in E_\varepsilon$, so \clmref{shrink} applies to $\bar g_\varepsilon$ and $g_\varepsilon$.  Since
+$\sigma_\delta(\bar g_{\varepsilon+1})=\delta$ by \clmref{survive}, the first alternative must hold:
+$V^{\varepsilon+1}_\delta\subsetneq V^\varepsilon_\delta$.  Pick
+$x_\varepsilon\in V^\varepsilon_\delta\setminus V^{\varepsilon+1}_\delta$.  The sequence
+$\langle V^\varepsilon_\delta\rangle_\varepsilon$ is $\subseteq$-decreasing, so for
+$\varepsilon<\varepsilon'$ we have $x_{\varepsilon'}\in V^{\varepsilon'}_\delta\subseteq V^{\varepsilon+1}_\delta\not\ni x_\varepsilon$.
+Thus $\varepsilon\mapsto x_\varepsilon$ is a one-to-one map from $\theta$ into $P_\delta$,
+contradicting $|P_\delta|<\theta$.  Hence $\dia_D$ holds.
+\end{proof}
+
+\begin{remark}\label{rem:engine-original-proof}
+The original proof proceeds by trying to build the sequence
+$\langle(g_\varepsilon,E_\varepsilon)\rangle$ with a list of requirements
+($\boxtimes_4$; its clause (f) is our refutation condition
+$g_\varepsilon\rest\delta\ne c_\delta(\bar g_\varepsilon)$).  It shows that the construction cannot run
+for $\chi$ steps ($\oplus_1$; there the number of rounds is $\chi$, playing the
+role of our $\theta$), and then analyses the stage at which it gets stuck.  Requirement
+$\boxtimes_4(f)$ is stated there for $\delta\in E'_\varepsilon=\bigcap_{\zeta<\varepsilon}E_\zeta$, but the
+final step only provides it for $\delta\in E_\varepsilon$.  With
+$E'_\varepsilon$ the induction cannot be continued; with $E_\varepsilon$ the argument is correct,
+and it is the argument given above.  The original also intersects with an
+auxiliary club $E_*$ (closure under the index function and under the domains and ranges of
+the $f_\alpha$).  This is unnecessary, except that without it the guesses
+need not lie in ${}^\delta\delta$.  We handle that point once and for all by
+\lemref{range}.
+\end{remark}

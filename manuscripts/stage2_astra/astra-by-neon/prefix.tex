@@ -1,0 +1,135 @@
+\usepackage[letterpaper,textwidth=6.1in,textheight=9in,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \setmainfont{Latin Modern Roman}
+\fi
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage{xcolor,graphicx,booktabs,tabularx,longtable,ragged2e,enumitem}
+\usepackage{xspace,fancyhdr,caption,titlesec}
+\usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,maxbibnames=6]{biblatex}
+\addbibresource{references.bib}
+
+% Color palette
+\definecolor{ink}{HTML}{1B3953}
+\definecolor{link}{HTML}{075A75}
+\definecolor{rulecol}{HTML}{B8C7D4}
+
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={Guessing Initial Segments at Successor Cardinals}]{hyperref}
+
+% Headings and typography
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{.6em}{}
+\captionsetup{font=small,labelfont={bf,color=ink},hypcap=false,labelsep=period}
+\clubpenalty=7000
+\widowpenalty=7000
+\setlength{\bibitemsep}{.55\baselineskip}
+\newcommand{\bibfontstyle}{\small\RaggedRight}
+\renewcommand*{\bibfont}{\bibfontstyle}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\renewcommand{\headrulewidth}{0.4pt}
+\raggedbottom
+\setcounter{tocdepth}{2}
+
+% Theorem environments
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+% Typed label and reference macros
+\newcommand{\typedref}[3]{\hyperref[#1:#3]{\mbox{#2~\ref*{#1:#3}}}}
+\newcommand{\seclab}[1]{\label{sec:#1}}
+\newcommand{\secref}[1]{\typedref{sec}{Section}{#1}}
+\newcommand{\applab}[1]{\label{app:#1}}
+\newcommand{\appref}[1]{\typedref{app}{Appendix}{#1}}
+\newcommand{\thmlab}[1]{\label{thm:#1}}
+\newcommand{\thmref}[1]{\typedref{thm}{Theorem}{#1}}
+\newcommand{\lemlab}[1]{\label{lem:#1}}
+\newcommand{\lemref}[1]{\typedref{lem}{Lemma}{#1}}
+\newcommand{\proplab}[1]{\label{prop:#1}}
+\newcommand{\propref}[1]{\typedref{prop}{Proposition}{#1}}
+\newcommand{\corlab}[1]{\label{cor:#1}}
+\newcommand{\corref}[1]{\typedref{cor}{Corollary}{#1}}
+\newcommand{\deflab}[1]{\label{def:#1}}
+\newcommand{\defref}[1]{\typedref{def}{Definition}{#1}}
+\newcommand{\exlab}[1]{\label{ex:#1}}
+\newcommand{\exref}[1]{\typedref{ex}{Example}{#1}}
+\newcommand{\remlab}[1]{\label{rem:#1}}
+\newcommand{\remref}[1]{\typedref{rem}{Remark}{#1}}
+\newcommand{\figlab}[1]{\label{fig:#1}}
+\newcommand{\figref}[1]{\typedref{fig}{Figure}{#1}}
+\newcommand{\tablab}[1]{\label{tab:#1}}
+\newcommand{\tabref}[1]{\typedref{tab}{Table}{#1}}
+
+% Set-theoretic and logical notation (clean, collision-free)
+\newcommand{\etal}{\textit{et~al.}\xspace}
+\newcommand{\emphi}[1]{\emph{#1}}
+\newcommand{\Set}[2]{\{#1\mid #2\}}
+\newcommand{\cardin}[1]{\lvert#1\rvert}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\Dia}{\diamondsuit}
+\newcommand{\Star}{\diamondsuit^{*}}
+\newcommand{\Dl}{(\mathsf{D}\ell)}
+\newcommand{\DlStar}{\Dl^{*}}
+\newcommand{\Cl}{\mathcal{C}}
+\newcommand{\Filt}{\mathcal{D}}
+\newcommand{\Fam}{\mathcal{F}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Add}{\operatorname{Add}}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SNR}{\operatorname{SNR}}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\acc}{acc}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\len}{len}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\fn}[2]{{}^{#1}#2}
+\newcommand{\slice}[2]{E^{#1}_{#2}}
+\newcommand{\CH}[1]{2^{#1}=#1^+}
+\newcommand{\one}{\mathbf{1}}
+
+% Forcing posets (blackboard bold to prevent collision with sets/filters)
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\DD}{\mathbb{D}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\MM}{\mathbb{M}}
+\newcommand{\CC}{\mathbb{C}}
+
+% Table helpers
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+% Paragraph topic header and figure helper
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\diagram}[3][.88]{%
+  \begin{figure}[htbp]
+    \centering
+    \includegraphics[width=#1\linewidth]{figs/#2.pdf}
+    \caption{#3}\figlab{#2}
+  \end{figure}
+}

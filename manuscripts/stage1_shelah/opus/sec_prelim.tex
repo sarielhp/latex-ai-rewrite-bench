@@ -1,0 +1,436 @@
+% ====================================================================
+\section{Preliminaries}\label{sec:prelim}
+
+This section collects the definitions and the standard facts used later,
+with proofs.  A reader who knows the basics of clubs and stationary sets can
+skim \S\S\ref{sec:prelim-clubs}--\ref{sec:prelim-filters} and go directly to
+the coding lemmas of \S\ref{sec:prelim-coding}.
+
+\subsection{Ordinals, cardinals and cofinality}\label{sec:prelim-ord}
+
+\begin{convention}\label{conv:basic}
+Ordinals are von Neumann ordinals: each ordinal is the set of smaller
+ordinals, so $\alpha<\beta$ means $\alpha\in\beta$, and a set of ordinals $X$
+has supremum $\sup X=\bigcup X$.  Cardinals are initial ordinals, and $|X|$ is
+the cardinality of $X$.  For sets $A,B$, ${}^AB$ is the set of functions from
+$A$ to $B$.  For a function $f$ and $X\subseteq\dom(f)$, $f\rest X$ is the
+restriction.  Two functions are \emph{compatible} if they agree on the
+intersection of their domains, that is, if their union is a function.  We
+write $\Lim$ for the class of non-zero limit ordinals.  The \emph{cofinality}
+$\cf(\alpha)$ of a limit ordinal $\alpha$ is the least order type of an
+unbounded subset of~$\alpha$; it is a regular cardinal.  We set $\cf(0)=0$ and
+$\cf(\alpha+1)=1$.  A cardinal $\kappa$ is \emph{regular} if
+$\cf(\kappa)=\kappa$.  For regular $\kappa<\lambda$ we write
+\[
+  S^\lambda_\kappa=\{\delta<\lambda : \cf(\delta)=\kappa\},\qquad
+  S^\lambda_{<\kappa}=\{\delta<\lambda : \aleph_0\le\cf(\delta)<\kappa\},\qquad
+  S^\lambda_{\ne\kappa}=\{\delta<\lambda : \cf(\delta)\ne\kappa\}.
+\]
+We use freely that a successor cardinal is regular, that a union of fewer
+than $\cf(\lambda)$ sets, each bounded in $\lambda$, is bounded in $\lambda$, and
+that for infinite cardinals $\mu\le\nu$ we have $\mu\cdot\nu=\nu$.
+\end{convention}
+
+\subsection{Clubs and stationary sets}\label{sec:prelim-clubs}
+
+\begin{definition}[clubs, stationary sets]\label{def:club}
+Let $\delta$ be a limit ordinal.  A set $C\subseteq\delta$ is \emph{unbounded}
+in $\delta$ if $\sup C=\delta$.  It is \emph{closed} in $\delta$ if for every limit
+$\gamma<\delta$ with $\sup(C\cap\gamma)=\gamma$ we have $\gamma\in C$.  A
+\emph{club} of $\delta$ is a closed unbounded subset of $\delta$.  When
+$\cf(\delta)>\aleph_0$, a set $T\subseteq\delta$ is \emph{stationary} in $\delta$
+if it meets every club of $\delta$.  For $C\subseteq\delta$, the set of \emph{accumulation points} of
+$C$ is $\acc(C)=\{\gamma\in\Lim\cap\delta : \sup(C\cap\gamma)=\gamma\}$.  If
+$\cf(\delta)>\aleph_0$ and $C$ is a club of $\delta$, then $\acc(C)\subseteq C$ is again a
+club of $\delta$: it is closed by definition, and above any $\gamma_0<\delta$ the
+supremum of the first $\omega$ elements of $C$ above $\gamma_0$ lies in
+$\acc(C)$, because this supremum is below $\delta$.
+A set $X\subseteq\lambda$ \emph{reflects} at $\delta<\lambda$ if
+$\cf(\delta)>\aleph_0$ and $X\cap\delta$ is stationary in~$\delta$.
+\end{definition}
+
+For example, $\Lim\cap\lambda$ is a club of every regular uncountable
+$\lambda$, and so is the set of $\delta<\lambda$ divisible by $\omega^2$.  The
+set $S^{\aleph_2}_{\aleph_0}$ is stationary in $\aleph_2$ (it meets every club
+$C$: the $\omega$-th element of $C$ has cofinality $\aleph_0$) but contains no
+club, since $S^{\aleph_2}_{\aleph_1}$ is stationary as well.
+
+\begin{lemma}[intersections of clubs]\label{lem:club-intersection}
+Let $\delta$ be a limit ordinal with $\cf(\delta)>\aleph_0$, and let
+$\langle C_\xi:\xi<\mu\rangle$ be clubs of $\delta$ with $\mu<\cf(\delta)$.
+Then $\bigcap_{\xi<\mu}C_\xi$ is a club of $\delta$.  Consequently, if
+$T$ is stationary in $\delta$ and $C$ is a club of $\delta$, then $T\cap C$ is
+stationary in $\delta$, and in particular unbounded in~$\delta$.
+\end{lemma}
+
+\begin{proof}
+Closedness of the intersection is immediate.  For unboundedness let
+$\gamma_0<\delta$.  Given $\gamma_n<\delta$, let
+$\gamma_{n+1}=\sup_{\xi<\mu}\min(C_\xi\setminus(\gamma_n+1))$.  This is a
+supremum of $\mu<\cf(\delta)$ ordinals below $\delta$, so $\gamma_{n+1}<\delta$;
+and $\gamma_{n+1}>\gamma_n$.  Let $\gamma=\sup_n\gamma_n$.  Since
+$\cf(\delta)>\aleph_0$, $\gamma<\delta$.  Each $C_\xi$ meets every interval
+$(\gamma_n,\gamma_{n+1}]$, so $\sup(C_\xi\cap\gamma)=\gamma$, and closedness gives
+$\gamma\in C_\xi$.  Hence $\gamma\in\bigcap_\xi C_\xi$ and $\gamma>\gamma_0$.
+
+For the second statement let $C'$ be any club of $\delta$.  Then $C\cap C'$ is a
+club, so $T\cap(C\cap C')\neq\emptyset$; that is, $T\cap C$ meets $C'$.  Since
+$\{\beta:\beta>\gamma_0\}\cap\delta$ contains the club $C'\setminus(\gamma_0+1)$,
+the same argument shows that $T\cap C$ has elements above every $\gamma_0<\delta$.
+\end{proof}
+
+\begin{lemma}[closure points]\label{lem:closure}
+Let $\lambda$ be a regular uncountable cardinal and $F:\lambda\to\lambda$.  Then
+\[
+  C_F=\{\delta\in\Lim\cap\lambda : F(\alpha)<\delta \text{ for all } \alpha<\delta\}
+\]
+is a club of $\lambda$.
+\end{lemma}
+
+\begin{proof}
+$C_F$ is closed: if $\delta=\sup(C_F\cap\delta)$ is a limit and $\alpha<\delta$,
+pick $\delta'\in C_F$ with $\alpha<\delta'<\delta$; then $F(\alpha)<\delta'<\delta$.
+It is unbounded: given $\alpha_0$, let $\alpha_{n+1}=\max(\alpha_n,\sup F[\alpha_n+1])+1$,
+which is $<\lambda$ by regularity.  Then $\delta=\sup_n\alpha_n<\lambda$ is a
+limit ordinal, and for $\alpha<\delta$, say $\alpha\le\alpha_n$, we have
+$F(\alpha)<\alpha_{n+1}<\delta$.
+\end{proof}
+
+\begin{lemma}[diagonal intersection]\label{lem:diagonal}
+Let $\kappa$ be a regular uncountable cardinal and $\langle C_\gamma:\gamma<\kappa\rangle$
+clubs of $\kappa$.  Then
+$\Delta_{\gamma<\kappa}C_\gamma=\{i<\kappa : i\in C_\gamma \text{ for all } \gamma<i\}$
+is a club of~$\kappa$.
+\end{lemma}
+
+\begin{proof}
+Closed: let $i<\kappa$ be a limit with $\sup(\Delta\cap i)=i$, and let
+$\gamma<i$.  Every $j\in\Delta$ with $\gamma<j<i$ lies in $C_\gamma$, so
+$i$ is a limit of points of $C_\gamma$ and $i\in C_\gamma$.  Unbounded: given $i_0$,
+let $i_{n+1}>i_n$ be an element of $\bigcap_{\gamma<i_n}C_\gamma$, which is a
+club by \lemref{club-intersection} because $|i_n|<\kappa$.  Put $i=\sup_n i_n<\kappa$.
+For $\gamma<i$ pick $n$ with $\gamma<i_n$.  Then $i_m\in C_\gamma$ for all $m>n$, so
+$i\in C_\gamma$.  Hence $i\in\Delta$.
+\end{proof}
+
+\begin{lemma}[ladders]\label{lem:ladder}
+Let $\delta$ be a limit ordinal with $\cf(\delta)=\kappa>\aleph_0$.
+\begin{enumerate}
+\item\label{ladder:a} There is a strictly increasing continuous function
+  $e:\kappa\to\delta$ with unbounded range; continuity means
+  $e(i)=\sup_{j<i}e(j)$ for limit $i$.  Its range $C=\ran(e)$ is a club of
+  $\delta$ of order type~$\kappa$.
+\item\label{ladder:b} Every $\gamma\in\acc(C)$ satisfies $\aleph_0\le\cf(\gamma)<\kappa$.
+\item\label{ladder:c} If $X$ is a club of $\kappa$, then $e[X]$ is a club of
+  $\delta$.  If $C'$ is a club of $\delta$, then $e^{-1}[C']$ is a club of $\kappa$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\itemref{ladder:a} Fix a cofinal sequence $\langle c_i:i<\kappa\rangle$ in $\delta$.
+Define $e(0)=c_0$, $e(i+1)=\max(e(i),c_i)+1$, and $e(i)=\sup_{j<i}e(j)$ for limit $i$.
+For limit $i<\kappa$ the value $e(i)$ is a supremum of fewer than $\cf(\delta)$
+ordinals below $\delta$, hence below $\delta$.  The function is strictly
+increasing and continuous, and $e(i+1)>c_i$ makes the range unbounded.  Now
+let $\gamma<\delta$ be a limit ordinal with $\sup(C\cap\gamma)=\gamma$.  The set
+$\{j<\kappa:e(j)<\gamma\}$ is an initial segment of $\kappa$, hence an ordinal
+$i\le\kappa$.  We have $i\ne\kappa$, as otherwise $\gamma\ge\sup\ran(e)=\delta$.
+Also $i$ is not a successor $j+1$, as otherwise $\sup(C\cap\gamma)=e(j)<\gamma$;
+and $i\neq0$.  So $i$ is a limit ordinal and, by continuity,
+$\gamma=\sup_{j<i}e(j)=e(i)\in C$.  Hence $C$ is closed.
+\itemref{ladder:b} If $\gamma\in\acc(C)$, the previous argument shows
+$\gamma=e(i)$ with $i<\kappa$ a limit and $e[i]$ cofinal in $\gamma$.  So
+$\cf(\gamma)=\cf(i)\le i<\kappa$, and $\cf(\gamma)\ge\aleph_0$ because $\gamma$ is a limit.
+\itemref{ladder:c} If $X$ is a club of $\kappa$, then $e[X]$ is unbounded in $\delta$.
+It is closed: if $\gamma<\delta$ is a limit of points of $e[X]$, then
+$\gamma\in\acc(C)$, so $\gamma=e(i)$ for a limit $i<\kappa$ as above; since $e$ is
+increasing, $X\cap i$ is unbounded in $i$, so $i\in X$ and $\gamma\in e[X]$.  If $C'$ is a club
+of $\delta$, then $e^{-1}[C']$ is closed by continuity of $e$.  It is
+unbounded: given $i_0$, the club $C\cap C'$ (\lemref{club-intersection})
+contains a point above $e(i_0)$, of the form $e(i)$ with $i>i_0$.
+\end{proof}
+
+\begin{lemma}[cofinality pigeonhole]\label{lem:cof-pigeonhole}
+Let $\delta$ be a limit ordinal, $\chi$ an infinite cardinal with
+$\cf(\delta)\neq\cf(\chi)$, and $\varphi:\delta\to\chi$ any function.  Then there
+is $\varepsilon<\chi$ such that $\{\alpha<\delta:\varphi(\alpha)<\varepsilon\}$ is unbounded in~$\delta$.
+\end{lemma}
+
+\begin{proof}
+Suppose not.  Then for every $\varepsilon<\chi$ the ordinal
+$b(\varepsilon)=\sup\{\alpha<\delta:\varphi(\alpha)<\varepsilon\}$ is $<\delta$.  The map
+$b:\chi\to\delta$ is non-decreasing.  Every $\alpha<\delta$ satisfies
+$\alpha\le b(\varphi(\alpha)+1)$, using that $\chi$ is a limit ordinal, so
+$\sup\ran(b)=\delta$.  We show $\cf(\delta)=\cf(\chi)$, a contradiction.
+\begin{itemize}
+\item If $\langle\varepsilon_i:i<\cf(\chi)\rangle$ is cofinal in $\chi$, then by
+  monotonicity $\langle b(\varepsilon_i)\rangle$ is cofinal in $\delta$; so
+  $\cf(\delta)\le\cf(\chi)$.
+\item If $\langle\gamma_j:j<\cf(\delta)\rangle$ is cofinal in $\delta$, let
+  $e_j=\min\{\varepsilon : b(\varepsilon)>\gamma_j\}$.  Given $\varepsilon<\chi$,
+  choose $j$ with $\gamma_j\ge b(\varepsilon)$; then $b(e_j)>\gamma_j\ge b(\varepsilon)$
+  forces $e_j>\varepsilon$.  So $\langle e_j\rangle$ is cofinal in $\chi$, and
+  $\cf(\chi)\le\cf(\delta)$. \qedhere
+\end{itemize}
+\end{proof}
+
+The proof of the Main Theorem uses the lemma in the following form: a
+function from $\delta$ to $\chi$ cannot ``escape to the top of $\chi$'' along a
+cofinal subset of $\delta$ unless $\delta$ and $\chi$ have the same cofinality.
+
+The next lemma is Remark~\orig{2.2} of the original, where it is attributed to
+Fodor's lemma without proof.  We prove it with diagonal intersections.
+
+\begin{lemma}[increasing on a club]\label{lem:incr-club}
+Let $\cf(\delta)=\kappa>\aleph_0$ and $h:\delta\to\kappa$.  The following are equivalent.
+\begin{enumerate}
+\item\label{incr:a} $h$ is one-to-one on some club of $\delta$.
+\item\label{incr:b} $h$ is strictly increasing on some club of $\delta$.
+\item\label{incr:c} $h[T]$ is unbounded in $\kappa$ for every stationary $T\subseteq\delta$.
+\item\label{incr:d} For every $\gamma<\kappa$ the set $\{\zeta<\delta : h(\zeta)\le\gamma\}$
+  is not stationary in~$\delta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\itemref{incr:b}$\Rightarrow$\itemref{incr:a} is trivial.
+\itemref{incr:a}$\Rightarrow$\itemref{incr:c}: let $h$ be one-to-one on the club
+$C$ and let $T$ be stationary.  By \lemref{club-intersection}, $T\cap C$ is
+unbounded in $\delta$, so its order type is at least $\cf(\delta)=\kappa$ and
+$|T\cap C|\ge\kappa$.  Hence $|h[T]|\ge\kappa$.  A subset of the cardinal
+$\kappa$ of size $\kappa$ is unbounded in~$\kappa$.
+\itemref{incr:c}$\Rightarrow$\itemref{incr:d}: if $T=\{\zeta:h(\zeta)\le\gamma\}$ were
+stationary, $h[T]\subseteq\gamma+1$ would be bounded.
+\itemref{incr:d}$\Rightarrow$\itemref{incr:b}: fix $e:\kappa\to\delta$ as in
+\lemref{ladder}.  For each $\gamma<\kappa$ choose a club $C_\gamma$ of $\delta$
+disjoint from $\{\zeta:h(\zeta)\le\gamma\}$, and let $X_\gamma=e^{-1}[C_\gamma]$, a club of
+$\kappa$ by \lemref{ladder}\itemref{ladder:c}.  Let $\Delta=\Delta_\gamma X_\gamma$
+(\lemref{diagonal}).  For $i\in\Delta$ and $\gamma<i$ we have
+$e(i)\in C_\gamma$, hence $h(e(i))>\gamma$; thus $h(e(i))\ge i$.  Let $K$ be the
+club of closure points of $i\mapsto h(e(i))$ in $\kappa$ (\lemref{closure}).
+For $i<j$ in $\Delta\cap K$ we get $h(e(i))<j\le h(e(j))$.  So $h$ is strictly
+increasing on $e[\Delta\cap K]$, which is a club of $\delta$ by \lemref{ladder}\itemref{ladder:c}.
+\end{proof}
+
+\subsection{Filters}\label{sec:prelim-filters}
+
+\begin{definition}[filters]\label{def:filter}
+A \emph{filter} on a regular uncountable cardinal $\lambda$ is a family
+$D\subseteq\Pc(\lambda)$ with $\lambda\in D$ and $\emptyset\notin D$, closed under
+supersets and finite intersections.  It is \emph{$\theta$-complete} if it is
+closed under intersections of fewer than $\theta$ members.  We say $D$
+\emph{extends the club filter} if every club of $\lambda$ belongs to $D$.  A set
+$X\subseteq\lambda$ is \emph{$D$-positive}, written $X\in D^+$, if
+$\lambda\setminus X\notin D$; equivalently, $X$ meets every member of $D$.  For
+$A\in D^+$ let
+\[
+  D+A=\{B\subseteq\lambda : B\cup(\lambda\setminus A)\in D\}
+     =\{B\subseteq\lambda : E\cap A\subseteq B \text{ for some } E\in D\}.
+\]
+The \emph{club filter} $\Cl_\lambda$ is the set of $X\subseteq\lambda$ that
+contain a club.
+\end{definition}
+
+\begin{lemma}[basic filter facts]\label{lem:filter}
+Let $D$ be a $\theta$-complete filter on $\lambda$.
+\begin{enumerate}
+\item\label{filter:a} If $X\in D^+$ and $E\in D$, then $X\cap E\in D^+$; in
+  particular $X\cap E\ne\emptyset$.
+\item\label{filter:b} If $A\in D^+$, then $D+A$ is a $\theta$-complete filter
+  with $D\subseteq D+A$ and $A\in D+A$, and $(D+A)^+=\{X : X\cap A\in D^+\}$.
+\item\label{filter:c} $\Cl_\lambda$ is a $\lambda$-complete filter.  Its
+  positive sets are exactly the stationary subsets of $\lambda$.  For
+  stationary $S$, the positive sets of $\Cl_\lambda+S$ are the $X$ with $X\cap S$
+  stationary, and its members are the $B$ with $B\supseteq C\cap S$ for some club~$C$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\itemref{filter:a} If $E'\in D$, then $E\cap E'\in D$ meets $X$.
+\itemref{filter:b} $\emptyset\notin D+A$ because $\lambda\setminus A\notin D$.
+Closure under supersets is clear, and
+$\bigcap_i B_i\cup(\lambda\setminus A)=\bigcap_i(B_i\cup(\lambda\setminus A))$ gives
+$\theta$-completeness.  Moreover $X\in(D+A)^+$ iff $(\lambda\setminus X)\cup(\lambda\setminus A)\notin D$
+iff $\lambda\setminus(X\cap A)\notin D$ iff $X\cap A\in D^+$.
+\itemref{filter:c} $\lambda$-completeness is \lemref{club-intersection}, and the
+rest follows from \itemref{filter:b} and the definitions.
+\end{proof}
+
+\subsection{Diamond principles}\label{sec:prelim-diamond}
+
+We use the functional formulation of diamond, generalised to filters.
+
+\begin{definition}[diamonds]\label{def:diamond}
+Let $\lambda$ be regular uncountable and $D$ a filter on $\lambda$ extending
+the club filter.
+\begin{enumerate}
+\item A \emph{$D$-diamond sequence} is a sequence $\langle f_\delta:\delta<\lambda\rangle$
+  with $f_\delta\in{}^\delta\delta$ such that for every $g\in{}^\lambda\lambda$ the
+  set $\{\delta<\lambda : g\rest\delta=f_\delta\}$ is $D$-positive.  The principle
+  $\dia_D$ says that a $D$-diamond sequence exists.
+\item For stationary $S\subseteq\lambda$, $\dia_S$ means $\dia_{\Cl_\lambda+S}$.
+  By \lemref{filter}\itemref{filter:c}, this says that there is
+  $\langle f_\delta:\delta<\lambda\rangle$, $f_\delta\in{}^\delta\delta$, such that
+  $\{\delta\in S : g\rest\delta=f_\delta\}$ is stationary for every
+  $g\in{}^\lambda\lambda$.  We write $\dia_\lambda$ for $\dia_S$ with $S=\lambda$.
+\item The \emph{set version} of $\dia_S$ asks for $\langle A_\delta:\delta\in S\rangle$
+  with $A_\delta\subseteq\delta$ such that $\{\delta\in S:A\cap\delta=A_\delta\}$
+  is stationary for every $A\subseteq\lambda$.
+\item $\dia^*_S$ asks for $\langle\Ac_\delta:\delta\in S\rangle$ with
+  $\Ac_\delta\subseteq\Pc(\delta)$ and $|\Ac_\delta|\le|\delta|$ such that for every
+  $A\subseteq\lambda$ there is a club $C$ with $A\cap\delta\in\Ac_\delta$ for all
+  $\delta\in C\cap S$.
+\end{enumerate}
+\end{definition}
+
+The values $f_\delta$ for $\delta\notin S$ play no role in $\dia_S$.  Item~(2)
+is therefore the functional version \orig{1.3} of the original, and item~(1)
+is the original \orig{2.4(2)}, rewritten with sequences indexed by all
+of~$\lambda$.
+
+\begin{example}\label{ex:diamond-trivial}
+Why must the guesses be ``correct on a stationary set'' and not merely
+``correct somewhere''?  Under $2^{<\lambda}=\lambda$ it is easy to list all
+bounded subsets of $\lambda$ as $\langle B_\delta:\delta<\lambda\rangle$, and every
+initial segment $A\cap\gamma$ then appears as some $B_\delta$.  But the index
+$\delta$ at which $A\cap\gamma$ appears need not equal $\gamma$.  Diamond
+demands that $A\cap\delta$ be guessed \emph{at $\delta$ itself}, for
+stationarily many $\delta$.  This synchronisation is what makes the principle
+strong, and it is exactly what the elimination argument of the next section
+achieves.
+\end{example}
+
+\begin{lemma}[relaxing the range]\label{lem:range}
+Let $D$ be a filter on $\lambda$ extending the club filter.  Suppose $\langle f_\delta:\delta<\lambda\rangle$ satisfies $f_\delta\in{}^\delta\lambda$,
+and $\{\delta : g\rest\delta=f_\delta\}\in D^+$ for every $g\in{}^\lambda\lambda$.  Then
+$\dia_D$ holds.
+\end{lemma}
+
+\begin{proof}
+Let $f'_\delta=f_\delta$ if $f_\delta\in{}^\delta\delta$, and let $f'_\delta$ be the
+constant function $0$ on $\delta$ otherwise.  Given $g$, the club
+$C_g$ of \lemref{closure} belongs to $D$.  For $\delta\in C_g$ we have
+$g\rest\delta\in{}^\delta\delta$, so $g\rest\delta=f_\delta$ implies
+$f'_\delta=f_\delta=g\rest\delta$.  Thus
+$\{\delta: g\rest\delta=f'_\delta\}\supseteq\{\delta : g\rest\delta=f_\delta\}\cap C_g$,
+which is $D$-positive by \lemref{filter}\itemref{filter:a}.
+\end{proof}
+
+\begin{lemma}[set and functional versions agree]\label{lem:set-functional}
+For stationary $S\subseteq\lambda$, the set version of $\dia_S$ is equivalent to $\dia_S$.
+\end{lemma}
+
+\begin{proof}
+($\Leftarrow$) Given $\langle f_\delta\rangle$, let $A_\delta=\{\xi<\delta:f_\delta(\xi)=1\}$.
+For $A\subseteq\lambda$ let $g$ be its characteristic function.  Whenever
+$g\rest\delta=f_\delta$ we have $A\cap\delta=A_\delta$.
+
+($\Rightarrow$) Fix a bijection $\pi:\lambda\times\lambda\to\lambda$.  Applying
+\lemref{closure} to $\alpha\mapsto\sup\pi[(\alpha+1)\times(\alpha+1)]+1$ and to
+$\alpha\mapsto\max(\pi^{-1}(\alpha))+1$, we obtain a club $C_\pi$ of $\lambda$ such that
+$\pi[\delta\times\delta]=\delta$ for every $\delta\in C_\pi$.  Given $\langle A_\delta\rangle$, let
+$f_\delta$ be the function whose graph is $\pi^{-1}[A_\delta]$ if $\delta\in C_\pi$ and
+$\pi^{-1}[A_\delta]$ is the graph of a function from $\delta$ to $\delta$; otherwise
+let $f_\delta$ be the zero function.  For $g\in{}^\lambda\lambda$ put
+$A=\pi[\mathrm{graph}(g)]$.  If $\delta\in C_\pi\cap C_g$, then
+$\mathrm{graph}(g)\cap(\delta\times\delta)=\mathrm{graph}(g\rest\delta)$, so
+$A\cap\delta=\pi[\mathrm{graph}(g\rest\delta)]$.  Hence $A\cap\delta=A_\delta$ implies
+$f_\delta=g\rest\delta$.  The set of such $\delta\in S$ is stationary by
+\lemref{club-intersection}.
+\end{proof}
+
+\begin{lemma}[monotonicity]\label{lem:mono}
+\begin{enumerate}
+\item If $D\subseteq D'$ are filters on $\lambda$ extending the club filter, then
+  $\dia_{D'}\Rightarrow\dia_D$.
+\item If $D$ extends the club filter and $S\subseteq S'$ are $D$-positive, then
+  $\dia_{D+S}\Rightarrow\dia_{D+S'}$.  In particular
+  $\dia_S\Rightarrow\dia_{S'}$ for stationary $S\subseteq S'\subseteq\lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) $D'\supseteq D$ implies $(D')^+\subseteq D^+$.  (2) $D+S'\subseteq D+S$, then apply~(1).
+\end{proof}
+
+\begin{remark}\label{rem:kunen}
+Kunen proved $\dia^*_S\Rightarrow\dia_S$ (see \cite{Kun80} and \cite{Rin11}).
+Clearly $\dia^*_S\Rightarrow\dia^*_{S'}$ for stationary $S'\subseteq S$.  These
+facts explain the interest of $\dia^*$, but they are not used in our proofs.
+\end{remark}
+
+\subsection{Coding lemmas}\label{sec:prelim-coding}
+
+\begin{lemma}[cardinal arithmetic]\label{lem:arith}
+If $\lambda=\chi^+=2^\chi$, then $\lambda^\chi=\lambda$ and $\lambda^{<\lambda}=\lambda$,
+where $\lambda^{<\lambda}=|\bigcup_{\nu<\lambda}{}^\nu\lambda|$.
+\end{lemma}
+
+\begin{proof}
+$\lambda^\chi=(2^\chi)^\chi=2^{\chi\cdot\chi}=2^\chi=\lambda$.  Every $\nu<\lambda$
+has $|\nu|\le\chi$, so $|{}^\nu\lambda|\le\lambda^\chi=\lambda$, and a union of
+$\lambda$ sets of size $\le\lambda$ has size $\le\lambda$.
+\end{proof}
+
+\begin{definition}[bounded functions; index function]\label{def:index}
+Let $\Fb_\lambda=\bigcup_{\beta<\lambda}{}^\beta\lambda$ be the set of functions from
+some ordinal $\beta<\lambda$ into $\lambda$.  If $\lambda^{<\lambda}=\lambda$, fix a
+surjection $\beta\mapsto f_\beta$ from $\lambda$ onto $\Fb_\lambda$.  For
+$g\in{}^\lambda\lambda$ define its \emph{index function} by
+$\iota_g(\alpha)=\min\{\beta<\lambda : f_\beta=g\rest\alpha\}$, and let
+$K_g=C_{\iota_g}$ be its club of closure points (\lemref{closure}).  Thus for
+$\delta\in K_g$ and $\alpha<\delta$, the restriction $g\rest\alpha$ has an index
+below~$\delta$.
+\end{definition}
+
+\begin{lemma}[coding $\theta$-sequences]\label{lem:coding}
+Let $\theta$ be a cardinal with $\lambda^\theta=\lambda$.  There are a bijection
+$\cd:{}^\theta\lambda\to\lambda$ and functions $\cd_\varepsilon:\lambda\to\lambda$
+($\varepsilon<\theta$) with $\cd_\varepsilon(\cd(\bar x))=x_\varepsilon$ for every
+$\bar x=\langle x_\varepsilon:\varepsilon<\theta\rangle$.  For a function $f$ with
+$\ran(f)\subseteq\lambda$ we write $f^{[\varepsilon]}=\cd_\varepsilon\circ f$.  For
+$\langle g_\varepsilon:\varepsilon<\theta\rangle\subseteq{}^\lambda\lambda$, the
+\emph{amalgam} $g=\cd\langle g_\varepsilon\rangle_\varepsilon$ is defined by
+$g(\alpha)=\cd(\langle g_\varepsilon(\alpha):\varepsilon<\theta\rangle)$.  Then
+\begin{equation}\label{eq:amalgam}
+  f=g\rest\alpha \ \Longrightarrow\ f^{[\varepsilon]}=g_\varepsilon\rest\alpha
+  \quad\text{for every } \varepsilon<\theta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take any bijection $\cd$, and set $\cd_\varepsilon(\gamma)=(\cd^{-1}(\gamma))(\varepsilon)$.
+For \eqref{eq:amalgam}: $f^{[\varepsilon]}(\xi)=\cd_\varepsilon(g(\xi))=g_\varepsilon(\xi)$ for $\xi<\alpha$.
+\end{proof}
+
+The original also requires $\cd(\bar x)\ge\sup_\varepsilon x_\varepsilon$
+(\orig{2.5}, $\circledast_4$).  That property is never needed in our arguments
+and we drop it.
+
+\begin{lemma}[filtrations]\label{lem:filtration}
+Let $\chi$ be an infinite cardinal and $\alpha<\chi^+$.  There is a sequence
+$\langle u_{\alpha,\varepsilon}:\varepsilon<\chi\rangle$ of subsets of $\alpha$ that is
+$\subseteq$-increasing and continuous ($u_{\alpha,\varepsilon}=\bigcup_{\varepsilon'<\varepsilon}u_{\alpha,\varepsilon'}$
+for limit $\varepsilon$), has union $\alpha$, and satisfies
+$|u_{\alpha,\varepsilon}|\le|\varepsilon|<\chi$.
+\end{lemma}
+
+\begin{proof}
+For $\alpha=0$ take all $u_{0,\varepsilon}=\emptyset$.  Otherwise $1\le|\alpha|\le\chi$,
+so there is a surjection $a:\chi\to\alpha$; possibly with repetitions.  Put
+$u_{\alpha,\varepsilon}=\{a(i):i<\varepsilon\}$.
+\end{proof}
+
+The repetitions matter: if $\aleph_0<|\alpha|<\chi$, the naive choice
+``$u_{\alpha,\varepsilon}=\alpha$'' would violate the size bound for small
+$\varepsilon$, as written in $\circledast_{2,\alpha}$ of the original.
+
+\begin{example}\label{ex:aleph2}
+The smallest instance of the Main Theorem is $\chi=\aleph_1$, $\lambda=\aleph_2$,
+under $2^{\aleph_1}=\aleph_2$.  Then $\lambda^{<\lambda}=\aleph_2^{\aleph_1}=\aleph_2$.
+Every $\delta<\omega_2$ is the union of an increasing continuous
+$\omega_1$-chain of countable sets $u_{\delta,\varepsilon}$, and the coding
+lemma packs $\aleph_1$ ordinals below $\omega_2$ into a single one.  The
+theorem gives $\dia_S$ for all stationary $S\subseteq S^{\aleph_2}_{\aleph_0}$,
+whether or not $\CH$ holds.
+\end{example}

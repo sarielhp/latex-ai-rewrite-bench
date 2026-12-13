@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\input{prefix}
+
+\title{Diamonds\\[0.4ex]
+  \large A self-contained exposition of Shelah's theorem\\
+  \large that $2^\chi=\chi^+$ implies $\Dia_{\chi^+}$ for uncountable~$\chi$}
+\author{An expository rewrite of the paper ``Diamonds'' by Saharon Shelah \cite{Sh:922}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+  Let $\chi$ be an infinite cardinal with $\lambda=\chi^+=2^\chi$.
+  Shelah proved that $\Dia_S$ holds for every stationary set
+  $S\subseteq\lambda$ none of whose members has cofinality $\cf(\chi)$;
+  in particular, for uncountable $\chi$, the diamond principle
+  $\Dia_{\chi^+}$ is \emph{equivalent} to $2^\chi=\chi^+$.  Earlier this
+  was known only under additional assumptions on $\chi$ or on~$S$.  This
+  is a rewritten, self-contained account of Shelah's paper for a reader
+  who knows ordinals, cardinals and cofinalities, but no further set
+  theory.  All proofs of the combinatorial results are given in full,
+  in an order in which no proof uses a later result; the two consistency results of
+  the paper are derived from clearly stated forcing facts.  Every
+  statement of the original was re-checked.  The misprints, the omitted
+  verifications, three statements that are false or unproved as
+  printed, and the few quoted results that were not re-proved are
+  documented in an appendix, together with corrected versions.
+\end{abstract}
+
+\tableofcontents
+
+\input{sec-intro}
+\input{sec-prelim}
+\input{sec-engine}
+\input{sec-main}
+\input{sec-snr}
+\input{sec-forcing}
+
+\appendix
+\input{app-audit}
+
+\printbibliography
+
+\end{document}

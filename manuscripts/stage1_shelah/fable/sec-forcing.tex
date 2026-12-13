@@ -1,0 +1,571 @@
+%======================================================================
+\section{Two consistency results}
+\seclab{forcing}
+%======================================================================
+
+The results of this section show that the main theorem cannot be
+improved in two directions.  They are proved by forcing, and, unlike the
+previous sections, this section cannot be fully self-contained.  We
+state precisely the facts about forcing that are used
+(\secref{primer}); all of them are standard and can be found
+in~\cite{Kun80} or~\cite{Jec03}.  Granting them, the arguments are
+complete, with one exception: \thmref{f:s21} rests on a deep
+consistency theorem of Shelah, which we quote (\thmref{f:unif}).
+
+\subsection{A forcing primer}
+\seclab{primer}
+
+A \emph{forcing notion} is a partially ordered set $(\bbP,\le)$ with a
+largest element; its elements are called \emph{conditions}, and
+$q\le p$ is read ``$q$ extends $p$''.  Two conditions are
+\emph{compatible} if they have a common extension; an \emph{antichain}
+is a set of pairwise incompatible conditions.  Given the universe
+$\bfV$ and a \emph{$\bbP$-generic filter} $G$ over $\bfV$, there is a
+least model $\bfV[G]$ of \textup{ZFC} that includes $\bfV$ and contains
+$G$; it has the same ordinals as~$\bfV$.  Every element of $\bfV[G]$ is
+the interpretation of a \emph{$\bbP$-name} $\dot x\in\bfV$.  For a
+condition $p$ and a statement $\varphi$ about names, $p\forces\varphi$
+(``$p$ forces $\varphi$'') means that $\varphi$ holds in $\bfV[G]$ for
+every generic $G$ containing~$p$.
+
+\begin{fact}[Forcing theorem]
+  \factlab{f:thm}
+  The relation $p\forces\varphi$ is definable in $\bfV$.  A statement
+  holds in $\bfV[G]$ if and only if it is forced by some $p\in G$.  If
+  $p\forces\varphi$ and $q\le p$, then $q\forces\varphi$; no condition
+  forces both $\varphi$ and $\neg\varphi$.  If $X\in\bfV$ and
+  $p\forces\exists x\in X\,\varphi(x)$, then there are $q\le p$ and
+  $x\in X$ with $q\forces\varphi(x)$.
+\end{fact}
+
+\begin{fact}[Chain conditions]
+  \factlab{f:cc}
+  $\bbP$ has the \emph{$\theta$-c.c.}\ if every antichain of $\bbP$ has
+  cardinality less than $\theta$; the $\aleph_1$-c.c.\ is called the
+  c.c.c.  If $\theta$ is regular and $\bbP$ has the $\theta$-c.c., then
+  every cardinal $\ge\theta$ of $\bfV$ is a cardinal of $\bfV[G]$, and
+  $\cf^{\bfV[G]}(\delta)=\cf^{\bfV}(\delta)$ whenever
+  $\cf^{\bfV}(\delta)\ge\theta$.
+\end{fact}
+
+\begin{fact}[Closure]
+  \factlab{f:closed}
+  $\bbP$ is \emph{${<}\lambda$-closed} if every sequence
+  $\seq{p_i:i<\rho}$ of conditions with $\rho<\lambda$ and
+  $p_j\le p_i$ for $i<j$ has a lower bound in $\bbP$.  In this case
+  every function in $\bfV[G]$ from an ordinal below $\lambda$ into
+  $\bfV$ belongs to $\bfV$.  Consequently cardinals and cofinalities
+  $\le\lambda$ are preserved, and $\bfV$ and $\bfV[G]$ have the same
+  bounded subsets of~$\lambda$.
+\end{fact}
+
+\begin{fact}[Products]
+  \factlab{f:prod}
+  If $G$ is $(\bbP_1\times\bbP_2)$-generic over $\bfV$, then
+  $G_1=\set{p_1:(p_1,p_2)\in G}$ is $\bbP_1$-generic over $\bfV$,
+  $G_2=\set{p_2:(p_1,p_2)\in G}$ is $\bbP_2$-generic over $\bfV[G_1]$,
+  and $\bfV[G]=\bfV[G_1][G_2]$.
+\end{fact}
+
+\begin{definition}[Cohen forcing]
+  \deflab{f:cohen}
+  For a regular cardinal $\lambda$ and a set $I$ of ordinals,
+  $\Add(\lambda,I)$ is the set of all functions $p$ with
+  $\dom(p)\subseteq I\times\lambda$, $\ran(p)\subseteq\set{0,1}$ and
+  $\card{p}<\lambda$, ordered by $q\le p$ if and only if
+  $q\supseteq p$.  If $G$ is generic, then $\bigcup G$ is a function
+  from $I\times\lambda$ to $\set{0,1}$, and for $\xi\in I$ the set
+  $\set{\beta<\lambda:(\bigcup G)(\xi,\beta)=1}$ is the \emph{$\xi$-th
+  Cohen subset of~$\lambda$}.  For $q\in\Add(\lambda,I)$ let
+  $\hgt(q)=\sup\set{\beta+1:(\zeta,\beta)\in\dom(q)}<\lambda$.
+\end{definition}
+
+\begin{fact}[Properties of Cohen forcing]
+  \factlab{f:cohen}
+  Let $\lambda$ be regular with $\lambda^{<\lambda}=\lambda$, and
+  $\bbP=\Add(\lambda,I)$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{f:cohen:cl} $\bbP$ is ${<}\lambda$-closed (the union
+    of a decreasing sequence of fewer than $\lambda$ conditions is a
+    condition) and has the $\lambda^+$-c.c.  Hence forcing with $\bbP$
+    preserves all cardinals and cofinalities, and if
+    $\card{I}=\lambda^+$ then $\card{\bbP}=\lambda^+$.
+  \item\itemlab{f:cohen:prod} If $I=I_1\cup I_2$ with
+    $I_1\cap I_2=\emptyset$, then $p\mapsto(p\rest(I_1\times\lambda),
+    p\rest(I_2\times\lambda))$ is an isomorphism of $\Add(\lambda,I)$
+    onto $\Add(\lambda,I_1)\times\Add(\lambda,I_2)$.
+  \item\itemlab{f:cohen:names} If $I=\lambda^+$ and $G$ is generic,
+    then every subset of $\lambda\times\lambda\times\lambda$ in
+    $\bfV[G]$ belongs to $\bfV[G\cap\Add(\lambda,\xi)]$ for some
+    $\xi<\lambda^+$.
+  \item\itemlab{f:cohen:omega} Let $\bbQ=\Add(\omega,\omega_2)$ and let
+    $H$ be $\bbQ$-generic over a model $W$.  Then $\bbQ$ has the
+    c.c.c.\ in $W$, $W[H]\models 2^{\aleph_0}\ge\aleph_2$, and for every
+    infinite cardinal $\theta$,
+    $(2^\theta)^{W[H]}\le(\aleph_2^{\theta})^{W}$.
+  \end{enumerate}
+\end{fact}
+
+\begin{lemma}
+  \lemlab{f:values}
+  Let $\bbQ$ be a c.c.c.\ forcing notion and $\dot\tau$ a $\bbQ$-name
+  such that every condition forces $\dot\tau<\omega_1$.  Then the set
+  of possible values
+  $\set{i<\omega_1 : q\forces\dot\tau=i \text{ for some } q\in\bbQ}$
+  is countable, and every condition forces $\dot\tau$ to belong to it.
+\end{lemma}
+
+\begin{proof}
+  For each possible value $i$ choose $q_i\forces\dot\tau=i$.  For
+  $i\ne i'$ the conditions $q_i,q_{i'}$ are incompatible, since a
+  common extension would force $\dot\tau=i$ and $\dot\tau=i'$.  So
+  $\set{q_i}$ is an antichain, hence countable.  The second statement
+  holds since the value of $\dot\tau$ in $\bfV[G]$ is forced by some
+  condition (\factref{f:thm}).
+\end{proof}
+
+\subsection{Failure of diamond on \texorpdfstring{$S^{\aleph_2}_{\aleph_1}$}{S21}}
+\seclab{s21}
+
+By the main theorem, $2^{\aleph_1}=\aleph_2$ implies
+$\Dia_{S^{\aleph_2}_{\aleph_0}}$.  The question \orig{3.1} is whether
+$2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ implies
+$\Dia_{S^{\aleph_2}_{\aleph_1}}$ as well.  The answer is negative.
+
+\begin{definition}
+  \deflab{f:ladder}
+  Let $S=S^{\aleph_2}_{\aleph_1}$.  A \emph{ladder system} on $S$ is a
+  sequence $\bar A=\seq{A_\delta:\delta\in S}$ such that $A_\delta$ is
+  an unbounded subset of $\delta$ of order type~$\omega_1$.  A
+  \emph{colouring} of $\bar A$ is a sequence
+  $\bar f=\seq{f_\delta:\delta\in S}$ with
+  $f_\delta\colon A_\delta\to\omega_1$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item $\bar A$ has the \emph{uniformization property} if for every
+    colouring $\bar f$ there is $f\colon\omega_2\to\omega_1$ such that
+    for every $\delta\in S$,
+    $\sup\set{\alpha\in A_\delta:f(\alpha)\ne f_\delta(\alpha)}<\delta$.
+  \item $\bar A$ has the \emph{domination property} if for every
+    colouring $\bar f$ there is $f\colon\omega_2\to\omega_1$ such that
+    for every $\delta\in S$,
+    $\sup\set{\alpha\in A_\delta:f(\alpha)\le f_\delta(\alpha)}<\delta$.
+  \end{enumerate}
+\end{definition}
+
+So uniformization asks for one function that agrees with every
+$f_\delta$ on a tail of $A_\delta$, and domination for one function that
+exceeds every $f_\delta$ on a tail of $A_\delta$.  (In the original,
+uniformization appears in a footnote and domination is
+property~$(**)$.)
+
+\begin{lemma}
+  \lemlab{f:dom}
+  Let $\bar A$ be a ladder system on $S=S^{\aleph_2}_{\aleph_1}$.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{f:dom:unif} If $\bar A$ has the uniformization
+    property, then it has the domination property.
+  \item\itemlab{f:dom:dia} If $\bar A$ has the domination property,
+    then $\Dia_S$ fails.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  \itemref{f:dom:unif} Given a colouring $\bar f$, apply
+  uniformization to the colouring
+  $\seq{f_\delta+1:\delta\in S}$, where
+  $(f_\delta+1)(\alpha)=f_\delta(\alpha)+1$.  The resulting $f$
+  satisfies $f(\alpha)=f_\delta(\alpha)+1>f_\delta(\alpha)$ on a tail
+  of~$A_\delta$.
+
+  \itemref{f:dom:dia} Suppose $\seq{g_\delta:\delta\in S}$ witnesses
+  $\Dia_S$.  Define a colouring by $f_\delta(\alpha)=g_\delta(\alpha)$
+  if $g_\delta(\alpha)<\omega_1$, and $f_\delta(\alpha)=0$ otherwise.
+  Let $f\colon\omega_2\to\omega_1$ be given by the domination property.
+  Since $f\in\fs{\omega_2}{\omega_2}$, there is $\delta\in S$ with
+  $f\rest\delta=g_\delta$.  Then
+  $f_\delta(\alpha)=g_\delta(\alpha)=f(\alpha)$ for every
+  $\alpha\in A_\delta$, so
+  $\set{\alpha\in A_\delta:f(\alpha)\le f_\delta(\alpha)}=A_\delta$ is
+  unbounded in $\delta$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Shelah; quoted from {\cite{Sh:922}}, see {\cite{KS80,Sh:587}}]
+  \thmlab{f:unif}
+  Assume $2^{\aleph_\ell}=\aleph_{\ell+1}$ for $\ell=0,1,2$.  There is
+  a forcing notion $\bbP$ of cardinality $\aleph_3$ such that forcing
+  with $\bbP$ preserves cardinals and cofinalities, preserves
+  $2^{\aleph_\ell}=\aleph_{\ell+1}$ for $\ell=0,1,2$, and in
+  $\bfV[G]$ there is a ladder system on $S^{\aleph_2}_{\aleph_1}$ with
+  the uniformization property.
+\end{theorem}
+
+We do not prove \thmref{f:unif}.  The consistency of GCH with
+uniformization on $S^{\aleph_2}_{\aleph_1}$ is due to Shelah and was
+first published by King and Steinhorn~\cite{KS80}; the original paper
+refers to~\cite{Sh:587} for the version stated here.  Note that in the
+model of \thmref{f:unif} the continuum hypothesis holds, so this model
+does not answer the question about
+$2^{\aleph_0}=2^{\aleph_1}=\aleph_2$.  The point of the next theorem is
+that the weaker domination property, which still kills the diamond,
+survives the addition of Cohen reals.
+
+\begin{theorem}[{\orig{3.2}}]
+  \thmlab{f:s21}
+  Assume $2^{\aleph_\ell}=\aleph_{\ell+1}$ for $\ell=0,1,2$.  Then
+  there is a forcing notion $\mathbb{R}$ such that
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item $\card{\mathbb{R}}=\aleph_3$;
+  \item forcing with $\mathbb{R}$ preserves cardinals and cofinalities;
+  \item in the extension, $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ and
+    $2^{\aleph_2}=\aleph_3$;
+  \item in the extension there is a ladder system on
+    $S=S^{\aleph_2}_{\aleph_1}$ with the domination property; hence
+    $\Dia_S$ fails there.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Let $\bbP$ be as in \thmref{f:unif}, let
+  $\bbQ=\Add(\omega,\omega_2)$, and let $\mathbb{R}=\bbP\times\bbQ$.
+  Let $G\times H$ be $\mathbb{R}$-generic over $\bfV$ and
+  $W=\bfV[G]$; by \factref{f:prod}, $H$ is $\bbQ$-generic over $W$ and
+  the extension is $W[H]$.  (The poset $\bbQ$ consists of finite
+  functions and is therefore the same in $\bfV$ and in~$W$.)
+
+  (a) $\card{\mathbb{R}}=\aleph_3\cdot\aleph_2=\aleph_3$.
+
+  (b) $\bbP$ preserves cardinals and cofinalities by \thmref{f:unif},
+  and $\bbQ$ does so over $W$ by
+  \factref{f:cohen}\itemref{f:cohen:omega} and \factref{f:cc}.
+
+  (c) In $W$ we have $2^{\aleph_\ell}=\aleph_{\ell+1}$ for
+  $\ell\le2$, hence $\aleph_2^{\aleph_0}=\aleph_2^{\aleph_1}=\aleph_2$
+  and $\aleph_2^{\aleph_2}=\aleph_3$.  By
+  \factref{f:cohen}\itemref{f:cohen:omega}, in $W[H]$ we get
+  $\aleph_2\le2^{\aleph_0}\le2^{\aleph_1}\le\aleph_2$ and
+  $2^{\aleph_2}\le\aleph_3$.
+
+  (d) Work in $W$ and let $\bar A=\seq{A_\delta:\delta\in S}$ be a
+  ladder system with the uniformization property, hence with the
+  domination property (\lemref{f:dom}\itemref{f:dom:unif}).  Since
+  cofinalities are preserved, $S$ is the same set in $W$ and $W[H]$,
+  and $\bar A$ is still a ladder system in $W[H]$.  We show that
+  $\bar A$ has the domination property in $W[H]$; then $\Dia_S$ fails
+  in $W[H]$ by \lemref{f:dom}\itemref{f:dom:dia}.
+
+  Let $\bar f=\seq{f_\delta:\delta\in S}$ be a colouring of $\bar A$ in
+  $W[H]$, and let $\dot f_\delta(\alpha)$ be $\bbQ$-names in $W$ for
+  the ordinals $f_\delta(\alpha)<\omega_1$ ($\delta\in S$,
+  $\alpha\in A_\delta$); we may choose the names so that every
+  condition forces $\dot f_\delta(\alpha)<\omega_1$.  In $W$, let
+  \[
+     g^1_\delta(\alpha)=\set{i<\omega_1 :
+       q\forces\dot f_\delta(\alpha)=i \text{ for some } q\in\bbQ} .
+  \]
+  By \lemref{f:values} this is a countable subset of $\omega_1$, so
+  $g_\delta(\alpha)=\sup(g^1_\delta(\alpha))+1<\omega_1$, and
+  $f_\delta(\alpha)\in g^1_\delta(\alpha)$, hence
+  $f_\delta(\alpha)<g_\delta(\alpha)$, holds in $W[H]$.  Now
+  $\seq{g_\delta:\delta\in S}$ is a colouring of $\bar A$ in $W$, so by
+  the domination property in $W$ there is
+  $f\colon\omega_2\to\omega_1$ in $W$ such that
+  $\sup\set{\alpha\in A_\delta:f(\alpha)\le g_\delta(\alpha)}<\delta$
+  for every $\delta\in S$.  Since $f_\delta(\alpha)<g_\delta(\alpha)$,
+  \[
+     \set{\alpha\in A_\delta:f(\alpha)\le f_\delta(\alpha)}
+     \subseteq\set{\alpha\in A_\delta:f(\alpha)\le g_\delta(\alpha)} ,
+  \]
+  so $f$ dominates the colouring $\bar f$ in $W[H]$.
+\end{proof}
+
+\begin{remark}[{\orig{3.3}}]
+  The original remarks that the same works for other cardinals: one
+  replaces $\aleph_0,\aleph_1,\aleph_2$ by $\sigma<\sigma^+<\sigma^{++}$
+  for suitable regular $\sigma$, given the corresponding
+  uniformization theorem.  We have not pursued this.
+\end{remark}
+
+\subsection{\texorpdfstring{$\Dia^*$}{Diamond-star} cannot be obtained}
+\seclab{star}
+
+Before~\cite{Sh:922}, diamonds were deduced from cardinal arithmetic by
+proving $\Dia^*_S$ (\defref{relatives}), which is stronger by
+\proref{kunen}.  The last result of the paper shows that the main
+theorem cannot be proved this way: where the following ``tree power''
+is large, $\Dia^*_S$ can fail although $\Dia_S$ holds.
+
+\begin{definition}[{\orig{3.5(1)}}]
+  \deflab{f:tree}
+  Let $\mu\ge\kappa$ be infinite cardinals with $\kappa$ regular.  A
+  \emph{$(\kappa,\mu)$-tree} is a set $T\subseteq\fs{<\kappa}{\mu}$ that
+  is closed under initial segments and satisfies $\card{T}\le\mu$.  A
+  \emph{branch} of $T$ is a function $b\in\fs{\kappa}{\mu}$ with
+  $b\rest i\in T$ for all $i<\kappa$; the set of branches is denoted
+  $[T]$.  We let
+  \[
+    \trp{\mu}{\kappa}=\sup\set{\card{[T]} : T \text{ is a }
+       (\kappa,\mu)\text{-tree}},
+    \qquad
+    \mu^{<\kappa}=\card{\fs{<\kappa}{\mu}} .
+  \]
+\end{definition}
+
+\begin{example}
+  \exmlab{f:tree}
+  Always $\mu\le\trp{\mu}{\kappa}\le\mu^\kappa$.  The full binary tree
+  $\fs{<\omega}{2}$ is an $(\aleph_0,\mu)$-tree with $2^{\aleph_0}$
+  branches, so $\trp{\mu}{\aleph_0}>\mu$ whenever $\mu<2^{\aleph_0}$.
+  If $2^{<\kappa}=\kappa$, the tree $\fs{<\kappa}{2}$ shows
+  $\trp{\kappa}{\kappa}=2^\kappa>\kappa$.  On the other hand
+  $\mu^{<\aleph_0}=\mu$ for every infinite~$\mu$.
+\end{example}
+
+\begin{theorem}[{\orig{3.4}}, with a side condition]
+  \thmlab{f:star}
+  Let $\lambda$ be a regular uncountable cardinal with
+  $\lambda^{<\lambda}=\lambda$, let $\bbP=\Add(\lambda,\lambda^+)$, and
+  let $G$ be $\bbP$-generic.
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{f:star:basic} $\bbP$ has cardinality $\lambda^+$, has
+    the $\lambda^+$-c.c., preserves cardinals and cofinalities, and
+    adds no new functions from an ordinal below $\lambda$ into the
+    ordinals.
+  \item\itemlab{f:star:fail} In $\bfV[G]$, the principle $\Dia^*_S$
+    fails for every stationary set $S$ of limit ordinals below
+    $\lambda$ such that for every $\alpha\in S$,
+    \begin{enumerate}[label=\textup{(\roman*)},nosep]
+    \item\itemlab{f:star:tree}
+      $\trp{\card{\alpha}}{\cf(\alpha)}>\card{\alpha}$, and
+    \item\itemlab{f:star:arith}
+      $\card{\alpha}^{<\cf(\alpha)}=\card{\alpha}$.
+    \end{enumerate}
+  \end{enumerate}
+\end{theorem}
+
+Condition \itemref{f:star:arith} is not in the original; see
+\remref{f:regime}.  It holds automatically when $\cf(\alpha)=\aleph_0$.
+
+\begin{corollary}
+  \corlab{f:star}
+  Assume $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ and let $G$ be
+  $\Add(\omega_2,\omega_3)$-generic.  In $\bfV[G]$, for every stationary
+  $S\subseteq S^{\aleph_2}_{\aleph_0}$ the principle $\Dia_S$ holds and
+  the principle $\Dia^*_S$ fails.
+\end{corollary}
+
+\begin{proof}
+  Here $\lambda=\aleph_2=\lambda^{<\lambda}$.  By
+  \thmref{f:star}\itemref{f:star:basic}, in $\bfV[G]$ we still have
+  $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$, so $\Dia_S$ holds by
+  \thmref{main} (with $\chi=\aleph_1$).  For infinite $\alpha\in S$ we
+  have $\cf(\alpha)=\aleph_0$ and
+  $\card{\alpha}\le\aleph_1<2^{\aleph_0}$, so \itemref{f:star:tree} and
+  \itemref{f:star:arith} hold by \exmref{f:tree}, and $\Dia^*_S$ fails
+  by \thmref{f:star}\itemref{f:star:fail}.
+\end{proof}
+
+\paragraph{Idea of the proof of \thmref{f:star}.}
+Suppose $\seq{\cA_\alpha:\alpha\in S}$ were a $\Dia^*_S$-sequence in
+the extension.  It is added by an initial part of the generic, so a
+later Cohen subset $A$ of $\lambda$ is generic over a model containing
+it.  A condition decides only a bounded part of $A$, and conditions can
+be extended in incompatible ways.  Using a tree with more than
+$\card{\alpha}$ branches as a blueprint, we build, below a suitable
+$\alpha\in S$, a tree of conditions whose more than $\card{\alpha}$
+branches give conditions that all force $\alpha$ into the club
+promised by $\Dia^*_S$, but decide $A\cap\alpha$ in pairwise different
+ways.  Since $\cA_\alpha$ has only $\card{\alpha}$ members, one of these
+conditions forces $A\cap\alpha\notin\cA_\alpha$.
+
+\begin{proof}[Proof of \thmref{f:star}]
+  \itemref{f:star:basic} is \factref{f:cohen}\itemref{f:cohen:cl}
+  together with \factref{f:closed}.
+
+  \itemref{f:star:fail} Suppose that in $\bfV[G]$ the set $S$ is as in
+  the theorem and $\seq{\cA_\alpha:\alpha\in S}$ witnesses $\Dia^*_S$.
+  Coding $S$ and enumerations of the families $\cA_\alpha$ by a subset
+  of $\lambda\times\lambda\times\lambda$, we find by
+  \factref{f:cohen}\itemref{f:cohen:names} an ordinal $\xi<\lambda^+$
+  such that $S$ and $\seq{\cA_\alpha:\alpha\in S}$ belong to
+  $\bfV_1=\bfV[G\cap\Add(\lambda,\xi)]$.  Let
+  $\bbP'=\Add(\lambda,\lambda^+\setminus\xi)$.  By
+  \factref{f:cohen}\itemref{f:cohen:prod} and \factref{f:prod},
+  $\bfV[G]=\bfV_1[G']$ for a $\bbP'$-generic $G'$ over~$\bfV_1$.  The
+  models $\bfV$, $\bfV_1$ and $\bfV[G]$ have the same functions from
+  ordinals below $\lambda$ into the ordinals (\factref{f:closed}).
+  Hence $\bbP'$ is ${<}\lambda$-closed in $\bfV_1$; a
+  $(\kappa,\mu)$-tree with $\mu<\lambda$ and its set of branches are
+  the same in the three models; and so conditions
+  \itemref{f:star:tree}, \itemref{f:star:arith} hold in $\bfV_1$.
+  Moreover $S$ is stationary in $\bfV_1$, since every club of
+  $\bfV_1$ is a club in $\bfV[G]$.
+
+  \emph{From now on we work in $\bfV_1$.}  Let $\dot A$ be the
+  $\bbP'$-name of the $\xi$-th Cohen subset of~$\lambda$.  If
+  $q\in\bbP'$ and $\set{\xi}\times\alpha\subseteq\dom(q)$, then $q$
+  forces $\dot A\cap\alpha=\set{\beta<\alpha:q(\xi,\beta)=1}$.  Since
+  $\Dia^*_S$ holds in $\bfV_1[G']$, by \factref{f:thm} there are a
+  $\bbP'$-name $\dot C$ and a condition $p$ such that
+  \begin{equation}
+    \eqlab{f:p}
+    p\forces\text{``$\dot C$ is a club of $\lambda$, and
+      $\dot A\cap\alpha\in\cA_\alpha$ for every
+      $\alpha\in\dot C\cap S$''.}
+  \end{equation}
+  We shall find $q\le p$ and $\alpha\in S$ such that $q$ forces
+  $\alpha\in\dot C$ and $\dot A\cap\alpha\notin\cA_\alpha$.  This
+  contradicts \Eqref{f:p} and proves the theorem.
+
+  \smallskip\noindent\emph{Step 1: two operations on conditions.}
+  Let $r\le p$ and $\nu,\gamma<\lambda$, and let $h=\hgt(r)$.
+  \begin{itemize}[nosep]
+  \item Let $r*(\nu,\gamma)$ be the condition extending $r$ that takes
+    the value $1$ at $(\xi,h+\nu)$ and the value $0$ at $(\xi,h+\beta)$
+    for $\beta<\nu$ and at all $(\xi,\beta)$ with $\beta<\gamma$ that
+    are not yet in the domain.  Thus
+    $\set{\xi}\times\gamma\subseteq\dom(r*(\nu,\gamma))$, and for
+    $\nu<\nu'$ the conditions $r*(\nu,\gamma)$ and $r*(\nu',\gamma')$
+    take different values at $(\xi,h+\nu)$.
+  \item Since $r$ forces that $\dot C$ is unbounded, by
+    \factref{f:thm} there are $q\le r$ and $\beta>\gamma$ with
+    $q\forces\beta\in\dot C$.  Fix such a pair and call it
+    $(r^{+\gamma},\beta(r,\gamma))$.
+  \end{itemize}
+
+  \smallskip\noindent\emph{Step 2: a closed family of conditions.}
+  By recursion on $i<\lambda$ we define sets $R_i$ of conditions below
+  $p$ with $\card{R_i}\le\card{i}+\aleph_0$, increasing with $i$, and
+  for all $j,\rho<\lambda$ with $\rho>0$ an enumeration
+  $\seq{s^{j,\rho}_\iota:\iota<N_{j,\rho}}$ of the set of all
+  decreasing sequences of length $\rho$ of members of $R_j$, where
+  $N_{j,\rho}$ is the cardinality of this set.  Let $R_0=\set{p}$ and
+  $R_i=\bigcup_{j<i}R_j$ for limit $i$.  Let $R_{i+1}$ consist of the
+  members of $R_i$ and of
+  \begin{itemize}[nosep]
+  \item $r*(\nu,\gamma)$ and $r^{+\gamma}$, for $r\in R_i$ and
+    $\nu,\gamma\le i$;
+  \item $\bigcup_{\zeta<\rho}r_\zeta$, where
+    $\seq{r_\zeta:\zeta<\rho}=s^{j,\rho}_\iota$, for
+    $j,\rho,\iota\le i$ with $0<\rho$ and $\iota<N_{j,\rho}$.
+  \end{itemize}
+  (The union of a decreasing sequence of length $\rho<\lambda$ is a
+  condition.)  Let
+  \[
+     b(i)=\sup\bigl(\set{\hgt(r)+1:r\in R_{i+1}}\cup
+        \set{\beta(r,\gamma)+1:r\in R_i,\ \gamma\le i}\bigr)<\lambda ,
+  \]
+  and let $E$ be the club of closure points of
+  $b\colon\lambda\to\lambda$.
+
+  \smallskip\noindent\emph{Step 3: the choice of $\alpha$.}
+  Fix $\alpha\in S\cap E$, and let $\kappa=\cf(\alpha)$,
+  $\mu=\card{\alpha}$ and $R=\bigcup_{i<\alpha}R_i$.  Then:
+  \begin{enumerate}[label=\textup{(R\arabic*)},nosep]
+  \item every $r\in R$ satisfies $r\le p$ and $\hgt(r)<\alpha$;
+  \item if $r\in R$ and $\nu,\gamma<\alpha$, then
+    $r*(\nu,\gamma)\in R$, $r^{+\gamma}\in R$ and
+    $\gamma<\beta(r,\gamma)<\alpha$;
+  \item the union of every decreasing sequence of members of $R$ of
+    length $\rho$ with $0<\rho<\kappa$ belongs to~$R$.
+  \end{enumerate}
+  (R1) and (R2) hold because $b(i)<\alpha$ for all $i<\alpha$.  For
+  (R3), let $s=\seq{r_\zeta:\zeta<\rho}$ be such a sequence.  As
+  $\rho<\cf(\alpha)$ there is $j<\alpha$ with all $r_\zeta\in R_j$, so
+  $s=s^{j,\rho}_\iota$ for some $\iota<N_{j,\rho}$.  Now
+  \[
+     N_{j,\rho}\le\card{R_j}^{\card{\rho}}
+       \le\card{\alpha}^{<\cf(\alpha)}=\card{\alpha}\le\alpha
+  \]
+  by condition~\itemref{f:star:arith}.  Hence $\iota<\alpha$, and the
+  union of $s$ belongs to $R_{i+1}$ for $i=\max(j,\rho,\iota)<\alpha$.
+
+  \smallskip\noindent\emph{Step 4: a tree of conditions.}
+  By condition~\itemref{f:star:tree} there is a $(\kappa,\mu)$-tree
+  $T$ with more than $\mu$ branches.  Fix an increasing sequence
+  $\seq{\alpha_i:i<\kappa}$ with supremum $\alpha$.  By recursion on
+  the length of $\eta\in T$ we define $p_\eta\in R$ such that
+  $p_{\eta'}\le p_\eta$ whenever $\eta\subseteq\eta'$:
+  \begin{itemize}[nosep]
+  \item $p_{\seq{}}=p$;
+  \item if $\eta$ has length $i$ and $\eta\concat\seq{\nu}\in T$, then
+    $p_{\eta\concat\seq{\nu}}=\bigl(p_\eta*(\nu,\alpha_i)\bigr)^{+\alpha_i}$;
+  \item if $\eta$ has limit length $i$, then
+    $p_\eta=\bigcup_{j<i}p_{\eta\rest j}$.
+  \end{itemize}
+  These conditions belong to $R$ by (R2) and (R3); note that
+  $\nu<\mu\le\alpha$.  By construction, for $\eta$ of length $i+1$:
+  \begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item $\set{\xi}\times\alpha_i\subseteq\dom(p_\eta)$;
+  \item $p_\eta\forces\beta_\eta\in\dot C$ for some $\beta_\eta$ with
+    $\alpha_i<\beta_\eta<\alpha$;
+  \item if $\eta=\eta_0\concat\seq{\nu}$ and
+    $\eta'=\eta_0\concat\seq{\nu'}$ with $\nu\ne\nu'$, then $p_\eta$
+    and $p_{\eta'}$ take different values at some $(\xi,\beta)$ with
+    $\beta<\alpha$ (by Step~1 and (R1)).
+  \end{enumerate}
+
+  \smallskip\noindent\emph{Step 5: counting.}
+  For a branch $b\in[T]$ let $q_b=\bigcup_{i<\kappa}p_{b\rest i}$, a
+  condition since $\kappa<\lambda$.  Then $q_b\le p$.  By~(2), $q_b$
+  forces that $\dot C\cap\alpha$ is unbounded in $\alpha$, and as $p$
+  forces $\dot C$ to be closed, $q_b\forces\alpha\in\dot C$.  By~(1),
+  $\set{\xi}\times\alpha\subseteq\dom(q_b)$, so
+  $q_b\forces\dot A\cap\alpha=A_b$, where
+  $A_b=\set{\beta<\alpha:q_b(\xi,\beta)=1}$.  By~(3), $A_b\ne A_{b'}$
+  for distinct branches $b,b'$.  Since $T$ has more than
+  $\mu=\card{\alpha}\ge\card{\cA_\alpha}$ branches, there is a branch
+  $b$ with $A_b\notin\cA_\alpha$.  Then $q_b\le p$ forces
+  $\alpha\in\dot C\cap S$ and $\dot A\cap\alpha=A_b\notin\cA_\alpha$,
+  as required.
+\end{proof}
+
+\begin{remark}[The side condition]
+  \remlab{f:regime}
+  Condition \itemref{f:star:arith} was used only for (R3), that is, to
+  handle nodes of $T$ of limit length.  It can be dropped when
+  $\lambda$ is strongly inaccessible: then the strong limit cardinals
+  $\alpha<\lambda$ form a club, they satisfy
+  $\alpha^{<\cf(\alpha)}=\alpha$, and $\Dia^*_S$ implies
+  $\Dia^*_{S'}$ for stationary $S'\subseteq S$.  What remains uncovered
+  is the case $\lambda=\mu^+$, $\alpha\in S$ of uncountable cofinality
+  $\kappa$ with $\mu^{<\kappa}=\mu^+$; for instance
+  $\lambda=\aleph_2=2^{\aleph_0}$ and $S\subseteq S^{\aleph_2}_{\aleph_1}$,
+  if there is an $(\aleph_1,\aleph_1)$-tree with $\aleph_2$ branches.
+  There the natural argument seems to need that the relevant $\alpha$
+  are \emph{approachable}, so that the sequences
+  $\seq{\alpha_j:j<i}$ ($i<\kappa$) can be anticipated at earlier
+  stages.  The original says only that ``the proof is straight''.  We
+  could neither prove nor refute \orig{3.4(e)} in this regime, and it
+  should be regarded as \emph{unverified} there.
+\end{remark}
+
+\begin{remark}[Clause (f) of the original]
+  \remlab{f:dl}
+  Clause \orig{3.4(f)} states that in $\bfV[G]$ the principle
+  $\Dl_S$ fails for every stationary $S\subseteq S^\lambda_\kappa$ with
+  $\trp{\card{\alpha}}{\cf(\alpha)}=\lambda$ for all $\alpha\in S$.
+  With $\Dl_S$ as defined in \orig{3.5(2)} (our \defref{relatives})
+  this is false: in the situation of \corref{f:star} every infinite
+  $\alpha\in S\subseteq S^{\aleph_2}_{\aleph_0}$ satisfies
+  $\trp{\card{\alpha}}{\aleph_0}=2^{\aleph_0}=\aleph_2=\lambda$, yet
+  $\Dia_S$ holds, and $\Dia_S$ trivially implies $\Dl_S$.  The
+  surrounding text of the original (``the restrictions in (e) and (f)
+  are best possible, i.e.\ otherwise $\Dia^*_S$ holds'') shows that the
+  club version $\Dl^*_S$ is meant.  With $\Dl^*_S$, clause (f) carries
+  no information beyond clause (e): for a successor cardinal
+  $\lambda=\mu^+$, $\Dl^*_S$ is equivalent to $\Dia^*_S$ and
+  ``$=\lambda$'' means ``$>\mu$'' (see the discussion after
+  \defref{relatives}); and if $\lambda$ is strongly inaccessible, the
+  hypothesis of (f) is never satisfied, since for $\mu<\lambda$ there are
+  at most $2^\mu<\lambda$ many $(\kappa,\mu)$-trees, each with at most
+  $2^\mu$ branches.
+\end{remark}
+
+\begin{remark}[{\orig{3.6}}]
+  \remlab{f:best}
+  The original asserts that the tree condition \itemref{f:star:tree}
+  is also necessary, i.e.\ that $\Dia^*_S$ is provable when it fails,
+  and refers to~\cite{Sh:829}.  Gregory's theorem quoted in
+  \secref{history} is the special case
+  $\chi^\kappa=\chi$.  We have not verified the general statement.
+\end{remark}

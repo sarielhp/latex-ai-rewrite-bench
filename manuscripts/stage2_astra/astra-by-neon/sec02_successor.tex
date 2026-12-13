@@ -1,0 +1,310 @@
+\section{The Fragment-Pruning Engine and Shelah's Successor Theorem}\seclab{successor}
+
+Why is it hard to build a diamond sequence at $\lambda = \chi^+$ from cardinal arithmetic
+$\CH{\chi}$ alone? Counting tells us there are only $\chi^+ = \lambda$ many functions from
+ordinals $<\lambda$ into $\lambda$, so we can list them all as $(f_\beta)_{\beta<\lambda}$.
+At a limit stage $\delta < \lambda$, closure puts the indices of all proper initial segments
+$g \rest \alpha$ ($\alpha < \delta$) below $\delta$, but there are up to $\chi$ such indices,
+and their union across all candidates has size $\chi$—too large for a single guess and not
+immediately arranged into a short list of \emph{full} functions of length $\delta$.
+
+Shelah's breakthrough~\cite{922} is to abandon guessing full initial segments at once and
+instead work with \emph{fragments} of varying lengths $<\delta$. Even if a small family
+$\Fam_\delta$ of fragments contains mutually contradictory pieces, as long as it contains
+arbitrarily long correct fragments of any target, we can extract a single diamond sequence
+by a transfinite elimination game: each failed trial guess eliminates at least one wrong
+fragment at a common stage $\delta$, and packing all failed targets into one coded function
+forces more eliminations than $\Fam_\delta$ has elements.
+
+\subsection{The fragment-pruning extraction lemma}
+Write $\lambda^{<\lambda} = \sup_{\nu<\lambda} \lambda^\nu$. When $\lambda$ is regular and
+$\lambda^{<\lambda} = \lambda$, for any infinite cardinal $\theta < \lambda$ we have
+$\cardin{\fn{\theta}{\lambda}} = \lambda^\theta \le \lambda^{<\lambda} = \lambda$, so we
+may fix an injection $e : \fn{\theta}{\lambda} \to \lambda$ together with \emphi{coordinate
+readers} $\pi_i : \lambda \to \lambda$ ($i < \theta$) satisfying
+\[
+  \pi_i\bigl(e(z)\bigr) = z(i) \qquad (z \in \fn{\theta}{\lambda},\ i < \theta),
+\]
+setting $\pi_i(y) = 0$ for $y \notin \ran(e)$. Notice that $e$ and $\pi_i$ need no order
+preservation properties whatsoever.
+
+\begin{lemma}[Fragment-pruning extraction]\lemlab{extract}
+Let $\lambda$ be a regular uncountable cardinal with $\lambda^{<\lambda} = \lambda$, let
+$\theta < \lambda$ be an infinite cardinal, let $\Filt \supseteq \Cl_\lambda$ be a
+$\theta^+$-complete filter on $\lambda$, and let $S \in \Filt^+$. Suppose that for each
+nonzero limit $\delta \in S$ we are given a family $\Fam_\delta$ of size
+$\cardin{\Fam_\delta} < \theta$ consisting of functions from ordinals strictly below
+$\delta$ into $\lambda$, such that for every $F : \lambda \to \lambda$, the set
+\[
+  A_F = \Set{\delta \in S\text{ a nonzero limit}}
+  {\sup\Set{\alpha < \delta}{F \rest \alpha \in \Fam_\delta} = \delta}
+\]
+belongs to $\Filt^+$. Then $\Dia_{\Filt+S}$ holds.
+\end{lemma}
+\begin{proof}
+Fix an injection $e : \fn{\theta}{\lambda} \to \lambda$ and coordinate readers
+$\pi_i : \lambda \to \lambda$ ($i < \theta$) as above. We attempt up to $\theta$ trials
+to produce a $\Dia_{\Filt+S}$-sequence. Each failed trial supplies a missed target
+$g_i : \lambda \to \lambda$ and a $\Filt$-large failure set $B_i \in \Filt$, which we use
+to prune away incompatible fragments in all subsequent trials.
+
+\topic{Step 1: Define the surviving fragments and trial guess at stage $i < \theta$}
+Suppose we have already recorded failed targets $g_j : \lambda \to \lambda$ for all
+$j < i$. For every nonzero limit $\delta \in S$, define the set of \emphi{surviving
+fragments} at stage $i$ by
+\[
+  V_i(\delta) = \Set{p \in \Fam_\delta}
+  {\forall j < i \quad \pi_j \circ p = g_j \rest \dom(p)}.
+\]
+Thus $V_0(\delta) = \Fam_\delta$, the sets shrink monotonically ($V_{i'}(\delta) \subseteq V_i(\delta)$
+for $i \le i'$), and $V_i(\delta) = \bigcap_{j<i} V_j(\delta)$ at limit stages.
+
+To form the $i$th trial guess $d^i_\delta : \delta \to \delta$ at a nonzero limit
+$\delta \in S$, take the union of the graphs of the projected survivors:
+\[
+  U_i(\delta) = \bigcup\Set{\pi_i \circ p}{p \in V_i(\delta)} \subseteq \delta \times \lambda.
+\]
+If $U_i(\delta)$ is the graph of a total function from $\delta$ into $\delta$, set
+$d^i_\delta = U_i(\delta)$; otherwise (if two projected fragments conflict, if their domains
+fail to cover $\delta$, or if some value is $\ge \delta$), let $d^i_\delta$ be the constant
+zero function on $\delta$. At ordinals $\delta \in \lambda$ that are not nonzero limits in
+$S$, also set $d^i_\delta$ to the constant zero function.
+
+\topic{Step 2: Record a failure and prove strict pruning}
+If $\seq{d^i_\delta : \delta < \lambda}$ witnesses $\Dia_{\Filt+S}$, stop: the lemma is
+proved. Otherwise, there exists $g_i : \lambda \to \lambda$ such that
+$\Set{\delta \in S}{d^i_\delta = g_i \rest \delta} \notin \Filt^+$. By \defref{filter},
+the complement
+\[
+  B_i = \lambda \setminus \Set{\delta \in S}{d^i_\delta = g_i \rest \delta}
+\]
+belongs to $\Filt$; hence $d^i_\delta \neq g_i \rest \delta$ for every $\delta \in S \cap B_i$.
+
+We claim that for every nonzero limit $\delta \in S \cap B_i$ closed under $g_i$, if
+$V_{i+1}(\delta)$ has cofinal domain lengths in $\delta$ (that is,
+$\sup\Set{\dom p}{p \in V_{i+1}(\delta)} = \delta$), then strict pruning occurs:
+\[
+  V_{i+1}(\delta) \subsetneq V_i(\delta).
+\]
+Indeed, if $V_{i+1}(\delta) = V_i(\delta)$, then every $p \in V_i(\delta)$ satisfies
+$\pi_i \circ p = g_i \rest \dom(p)$. Thus every graph $\pi_i \circ p$ is a subset of the
+graph of $g_i \rest \delta$, so their union $U_i(\delta)$ is a function contained in
+$g_i \rest \delta$. Moreover, its domain is
+$\bigcup_{p \in V_i(\delta)} \dom(p) = \bigcup_{p \in V_{i+1}(\delta)} \dom(p) = \delta$
+(a union of ordinals with supremum $\delta$ equals $\delta$). Since $\delta$ is closed
+under $g_i$, the range of $g_i \rest \delta$ lies inside $\delta$. Therefore
+$U_i(\delta) = g_i \rest \delta : \delta \to \delta$ is a valid total function into $\delta$,
+so our rule sets $d^i_\delta = g_i \rest \delta$, contradicting $\delta \in S \cap B_i$.
+Notice that this pruning holds specifically on the newly chosen set $B_i \in \Filt$, as
+illustrated in \figref{pruning}.
+
+\diagram[.82]{pruning}{One pruning step in \lemref{extract}. At a limit $\delta \in S \cap B_i$
+closed under $g_i$, at least one fragment $p \in V_i(\delta)$ (dashed red) must disagree
+with $g_i$ on coordinate $i$ and be eliminated, while the surviving fragments (solid blue)
+keep cofinal lengths.}
+
+\topic{Step 3: Pack all failures and count the eliminated fragments}
+Suppose for contradiction that all $\theta$ trials fail. Define $F : \lambda \to \lambda$ by
+coding all $\theta$ missed targets pointwise:
+\[
+  F(x) = e\bigl(\seq{g_i(x) : i < \theta}\bigr) \qquad (x < \lambda),
+\]
+so that $\pi_i(F(x)) = g_i(x)$ for every $i < \theta$ and $x < \lambda$.
+Because $\Filt$ is $\theta^+$-complete and $\cardin{\theta} < \theta^+$, the intersection
+$B = \bigcap_{i<\theta} B_i$ belongs to $\Filt$. Because $\theta < \lambda$, the set $C$ of
+nonzero limits $\delta < \lambda$ closed under every $g_i$ ($i < \theta$) is a club by
+\lemref{close}(i), hence belongs to $\Cl_\lambda \subseteq \Filt$. Thus $B \cap C \in \Filt$.
+
+By hypothesis, $A_F \in \Filt^+$, so $A_F \cap B \cap C \in \Filt^+$ and is therefore
+nonempty. Pick $\delta \in A_F \cap B \cap C$. For every $\alpha < \delta$ with
+$F \rest \alpha \in \Fam_\delta$ and every $i < \theta$, we have
+$\pi_j \circ (F \rest \alpha) = g_j \rest \alpha$ for all $j < i+1$, which puts
+$F \rest \alpha \in V_{i+1}(\delta)$. Because $\delta \in A_F$, these lengths $\alpha$ are
+cofinal in $\delta$, so $V_{i+1}(\delta)$ has cofinal domain lengths in $\delta$ for every
+$i < \theta$.
+
+Since $\delta \in S \cap B_i$ and $\delta$ is closed under $g_i$, Step~2 yields
+$V_{i+1}(\delta) \subsetneq V_i(\delta)$ for every $i < \theta$. Using Choice, pick one
+eliminated fragment $p_i \in V_i(\delta) \setminus V_{i+1}(\delta)$ for each $i < \theta$.
+If $i < i' < \theta$, then $V_{i'}(\delta) \subseteq V_{i+1}(\delta)$, so
+$p_{i'} \in V_{i+1}(\delta)$ while $p_i \notin V_{i+1}(\delta)$, giving $p_i \neq p_{i'}$.
+Thus $\Set{p_i}{i < \theta}$ is a subset of $\Fam_\delta$ of cardinality $\theta$,
+contradicting $\cardin{\Fam_\delta} < \theta$. (Notice that the argument works equally well
+when $\theta$ is singular.)
+\end{proof}
+
+\begin{remark}[Shelah's indexed formulation]\remlab{indexed}
+Given a fixed sequence $(f_\beta)_{\beta<\lambda}$ of partial functions and index sets
+$u_\delta \subseteq \delta$ ($\delta \in S$), setting
+$\Fam_\delta = \Set{f_\beta}{\beta \in u_\delta,\ \dom(f_\beta) \in u_\delta}$ gives
+$\cardin{\Fam_\delta} \le \cardin{u_\delta}$. Thus if
+$\theta = \sup_{\delta \in S} \cardin{u_\delta}^+ < \lambda$ and $\Filt$ is
+$\theta^+$-complete, \lemref{extract} recovers Shelah's Claim~2.5(2)~\cite{922} (and note
+that the proof never requires $(f_\beta)_{\beta<\lambda}$ to be exhaustive). If
+$\theta \le \omega$, then every $\Fam_\delta$ is finite and its domains cannot be cofinal
+in any nonzero limit $\delta$, so the hypothesis of \lemref{extract} is vacuous.
+\end{remark}
+
+\subsection{Splitting cofinalities and Shelah's successor theorem}
+We now apply \lemref{extract} to a successor cardinal $\lambda = \chi^+$ satisfying
+$\CH{\chi}$ (where $\chi$ is an infinite cardinal). First check the arithmetic hypothesis:
+by \lemref{pairs}(iii),
+\[
+  \lambda^\chi = (2^\chi)^\chi = 2^{\chi\cdot\chi} = 2^\chi = \lambda,
+\]
+and therefore $\lambda^{<\lambda} = \sup_{\nu \le \chi} \lambda^\nu = \lambda$.
+Consequently, the set of all functions from ordinals below $\lambda$ into $\lambda$ has
+size $\sum_{\alpha<\lambda} \lambda^{\cardin{\alpha}} = \lambda \cdot \lambda = \lambda$.
+Fix once and for all an enumeration $(f_\beta)_{\beta<\lambda}$ of all functions
+$f : \alpha \to \lambda$ with $\alpha < \lambda$. For any $F : \lambda \to \lambda$ and
+$\alpha < \lambda$, define the \emphi{first-appearance index}
+\[
+  r_F(\alpha) = \min\Set{\beta < \lambda}{f_\beta = F \rest \alpha}.
+\]
+On the club of nonzero limits $\delta < \lambda$ closed under $r_F$, every proper initial
+segment $F \rest \alpha$ ($\alpha < \delta$) appears at an index $r_F(\alpha) < \delta$.
+There can still be $\chi$ many indices below $\delta$, which is too large for a strict
+bound $<\chi$. To cut the family down to size strictly below $\chi$, we filter the indices
+by an auxiliary ``arrival time'' in $\chi$.
+
+For each ordinal $\delta < \lambda = \chi^+$, we have $\cardin{\delta} \le \chi$, so fix
+an injection $j_\delta : \delta \to \chi$. For each time threshold $t < \chi$, define
+\[
+  U_{\delta,t} = \Set{\beta < \delta}{j_\delta(\beta) < t}.
+\]
+Intuitively, index $\beta < \delta$ becomes available at time $j_\delta(\beta) < \chi$.
+The sets $U_{\delta,t}$ increase with $t$, cover $\delta = \bigcup_{t<\chi} U_{\delta,t}$,
+and satisfy $\cardin{U_{\delta,t}} \le \cardin{t} < \chi$ because $j_\delta$ is injective.
+
+When do unboundedly many indices $\alpha < \delta$ arrive before a \emph{single} time
+bound $t < \chi$? Precisely when the cofinalities of $\delta$ and $\chi$ disagree.
+
+\begin{lemma}[Different cofinalities bound arrival times]\lemlab{times}
+Let $\chi$ be an infinite cardinal, let $\delta$ be a nonzero limit ordinal with
+$\cf\delta \neq \cf\chi$, and let $s : \delta \to \chi$ be any function. Then there exists
+$t < \chi$ such that $\Set{\alpha < \delta}{s(\alpha) < t}$ is unbounded in $\delta$.
+\end{lemma}
+\begin{proof}
+We split into the two possible strict inequalities.
+
+\emph{Case 1: $\cf\delta < \cf\chi$.} Fix a cofinal subset $A \subseteq \delta$ of size
+$\cf\delta$. Then $s[A] \subseteq \chi$ has size $\le \cf\delta < \cf\chi$, so $s[A]$ is
+not cofinal in $\chi$. Hence $t = \sup s[A] + 1 < \chi$ (as $\chi$ is a limit ordinal), and
+$A \subseteq \Set{\alpha < \delta}{s(\alpha) < t}$ is unbounded in $\delta$.
+
+\emph{Case 2: $\cf\chi < \cf\delta$.} Fix a cofinal subset $T \subseteq \chi$ of size
+$\cf\chi$. Because every $s(\alpha) < \chi = \sup T$, we have
+$\delta = \bigcup_{t\in T} A_t$, where $A_t = \Set{\alpha < \delta}{s(\alpha) < t}$. If
+every $A_t$ were bounded in $\delta$ by some $\beta_t < \delta$, then
+$\Set{\beta_t}{t \in T}$ would have size $\le \cf\chi < \cf\delta$, so
+$\sup_{t\in T} \beta_t < \delta$ would bound $\bigcup_{t\in T} A_t = \delta$, a
+contradiction. Hence some $A_t$ ($t \in T$) is unbounded in $\delta$.
+\end{proof}
+
+\begin{example}\exlab{equal_cof_fails}
+The assumption $\cf\delta \neq \cf\chi$ in \lemref{times} cannot be dropped. Take
+$\delta = \chi$ and the identity map $s(\alpha) = \alpha$. Then for every $t < \chi$, the
+set $\Set{\alpha < \chi}{s(\alpha) < t} = t$ is bounded in $\chi$. More generally, whenever
+$\cf\delta = \cf\chi = \kappa$, pairing cofinal sequences of length $\kappa$ in $\delta$
+and $\chi$ gives a function $s : \delta \to \chi$ sending each block past the next
+threshold in $\chi$, so every sublevel set is bounded.
+\end{example}
+
+\lemref{times} gives a time $t < \chi$ that depends on both $\delta$ and the target $F$.
+To invoke \lemref{extract}, we need \emph{one single} time $t < \chi$ that works on a
+$\Filt$-positive set for \emph{every} target $g$. We achieve this by another coding
+argument across all $t < \chi$.
+
+\begin{theorem}[Shelah's successor diamond theorem~\cite{922}]\thmlab{successor}
+Let $\chi$ be an infinite cardinal with $\lambda = \chi^+ = 2^\chi$. Let
+$\Filt \supseteq \Cl_\lambda$ be a $\lambda$-complete filter on $\lambda$, and let
+$S \in \Filt^+$ satisfy $\cf\delta \neq \cf\chi$ for every $\delta \in S$. Then
+$\Dia_{\Filt+S}$ holds.
+\end{theorem}
+\begin{proof}
+If $\chi = \omega$, then $\lambda = \omega_1$ and $\cf\chi = \omega$. Every nonzero limit
+ordinal below $\omega_1$ has cofinality $\omega$, and these limits form a club in
+$\omega_1$; thus $S$ misses a club, contradicting $S \in \Filt^+$ and
+$\Cl_{\omega_1} \subseteq \Filt$. Hence the theorem holds vacuously for $\chi = \omega$.
+
+Assume now that $\chi > \omega$. Since $\lambda^{<\lambda} = \lambda$ and $\chi < \lambda$,
+fix an injection $e : \fn{\chi}{\lambda} \to \lambda$ and coordinate readers
+$\pi_t : \lambda \to \lambda$ ($t < \chi$). For each trial index $t < \chi$ and each
+nonzero limit $\delta \in S$, define the family of projected fragments
+\[
+  \Fam_{\delta,t} = \Set{\pi_t \circ f_\beta}{\beta \in U_{\delta,t},\ \dom(f_\beta) < \delta}.
+\]
+We claim that there exists a single $t < \chi$ such that for \emph{every} target
+$g : \lambda \to \lambda$, the set
+\[
+  A_{t,g} = \Set{\delta \in S\text{ a nonzero limit}}
+  {\sup\Set{\alpha < \delta}{g \rest \alpha \in \Fam_{\delta,t}} = \delta}
+\]
+belongs to $\Filt^+$.
+
+Suppose to the contrary that no $t < \chi$ works. Then for each $t < \chi$ there exist a
+target $g_t : \lambda \to \lambda$ and a set $B_t \in \Filt$ such that for every nonzero
+limit $\delta \in S \cap B_t$, the lengths $\alpha < \delta$ with
+$g_t \rest \alpha \in \Fam_{\delta,t}$ are bounded below $\delta$. Pack all $\chi$
+counterexamples into a single function $F : \lambda \to \lambda$ via
+\[
+  F(x) = e\bigl(\seq{g_t(x) : t < \chi}\bigr) \qquad (x < \lambda).
+\]
+Because $\Filt$ is $\lambda$-complete and $\chi < \lambda$, the intersection
+$B = \bigcap_{t<\chi} B_t$ belongs to $\Filt$. By \lemref{close}(i), the set $C$ of nonzero
+limits $\delta < \lambda$ closed under $r_F$ is a club, so $B \cap C \in \Filt$. Since
+$S \in \Filt^+$, pick a nonzero limit $\delta \in S \cap B \cap C$.
+
+Because $\delta \in C$, we have $r_F(\alpha) < \delta$ for every $\alpha < \delta$. Define
+$s : \delta \to \chi$ by $s(\alpha) = j_\delta(r_F(\alpha))$. Because $\delta \in S$ is a
+nonzero limit with $\cf\delta \neq \cf\chi$, \lemref{times} yields a time $t < \chi$ such
+that $A = \Set{\alpha < \delta}{s(\alpha) < t}$ is unbounded in $\delta$. For every
+$\alpha \in A$, put $\beta = r_F(\alpha) < \delta$; then $j_\delta(\beta) = s(\alpha) < t$,
+so $\beta \in U_{\delta,t}$, $\dom(f_\beta) = \alpha < \delta$, and
+\[
+  \pi_t \circ f_\beta = \pi_t \circ (F \rest \alpha) = g_t \rest \alpha \in \Fam_{\delta,t}.
+\]
+Thus $g_t \rest \alpha \in \Fam_{\delta,t}$ for unboundedly many $\alpha < \delta$,
+contradicting $\delta \in S \cap B_t$.
+
+Fix a successful $t < \chi$, and put $\nu = \max(\omega, \cardin{t}) < \chi$ and
+$\theta = \nu^+$. Since $\nu < \chi$ and $\chi$ is a cardinal, $\theta \le \chi < \lambda$,
+so $\theta^+ \le \chi^+ = \lambda$ and $\Filt$ is $\theta^+$-complete. For every nonzero
+limit $\delta \in S$,
+\[
+  \cardin{\Fam_{\delta,t}} \le \cardin{U_{\delta,t}} \le \cardin{t} \le \nu < \theta.
+\]
+Applying \lemref{extract} to $\seq{\Fam_{\delta,t}}$ with this $\theta$ yields
+$\Dia_{\Filt+S}$.
+\end{proof}
+
+\begin{corollary}[Characterization of diamond at higher successors]\corlab{successor}
+For every uncountable cardinal $\chi$, $\Dia_{\chi^+}$ is equivalent to $\CH{\chi}$. Under
+$\CH{\chi}$, every stationary $S \subseteq \chi^+$ disjoint from $\slice{\chi^+}{\cf\chi}$
+satisfies $\Dia_S$.
+\end{corollary}
+\begin{proof}
+The forward implication $\Dia_{\chi^+} \implies \CH{\chi}$ is \lemref{graph}(ii).
+Conversely, assume $\CH{\chi}$ and apply \thmref{successor} with $\Filt = \Cl_{\chi^+}$:
+every stationary $S \subseteq \chi^+ \setminus \slice{\chi^+}{\cf\chi}$ carries $\Dia_S$.
+To deduce $\Dia_{\chi^+}$ on the whole cardinal $\chi^+$, choose one stationary slice
+avoiding $\cf\chi$:
+\begin{itemize}
+  \item if $\cf\chi > \omega$, take $S = \slice{\chi^+}{\omega}$;
+  \item if $\cf\chi = \omega$, then $\chi$ is uncountable of cofinality $\omega$, hence
+        singular, so $\omega_1 < \chi < \chi^+$, and we take $S = \slice{\chi^+}{\omega_1}$.
+\end{itemize}
+By \lemref{slices}, $S$ is stationary in $\chi^+$, so $\Dia_S$ holds, and extending the
+guesses arbitrarily to $\chi^+ \setminus S$ yields $\Dia_{\chi^+}$.
+\end{proof}
+
+In particular, at $\lambda = \omega_2$, the single equality $2^{\aleph_1} = \aleph_2$
+implies $\Dia_{\slice{\omega_2}{\omega}}$ regardless of the value of $2^{\aleph_0}$.
+\figref{cofinality_landscape} summarizes how \thmref{successor} partitions the cofinality
+slices of $\lambda = \chi^+$ into guaranteed diamond slices and the single critical slice
+$\slice{\lambda}{\cf\chi}$.
+
+\diagram[.92]{cofinality_landscape}{Cofinality slices of $\lambda = \chi^+$ under $\CH{\chi}$
+(for uncountable $\chi$). By \thmref{successor}, every stationary set avoiding the single
+critical slice $\slice{\lambda}{\cf\chi}$ (red) carries $\Dia_S$; the remaining sections
+investigate what happens on the critical slice itself.}

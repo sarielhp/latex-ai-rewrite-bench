@@ -1,0 +1,241 @@
+\section{How often must a guess be right?}\seclab{clubs}
+A guess at stage $\delta$ describes everything strictly before $\delta$.
+To stop a predictor from winning just by choosing convenient stages,
+we test its successes against every closed unbounded set of stages.
+
+\subsection{Orders and sizes}
+We work in ZFC, ordinary set theory with choice. We use the well-ordering
+principle and transfinite induction and recursion. A well-order has a least
+member in every nonempty subset, so any failed induction has a first failure.
+In recursion the rule at a stage sees the entire earlier sequence. Compatible
+partial constructions fit together by union at a limit stage, and uniqueness
+follows by considering a first disagreement.
+
+Two orders have the same \emphi{order type} if an increasing bijection
+matches them. An \emphi{ordinal} is the order type of a well-order, represented by the set
+of its predecessors. Thus $\xi<\delta$ means $\xi\in\delta$.
+The successor $\xi+1$ adds $\xi$ to this set. A nonzero ordinal with no
+immediate predecessor is a \emphi{limit}. The supremum of a set of ordinals is
+their union, with $\sup\varnothing=0$. A subset of a limit $\delta$ is
+\emphi{unbounded} or \emphi{cofinal} if its supremum is $\delta$.
+Write $[x,y)$ for $\Set{\xi}{x\le\xi<y}$.
+
+A cardinal is the least ordinal of its size. Write $\cardin X$ for size,
+$\mu^+$ for the next cardinal, $\omega=\omega_0$ for the natural numbers
+in order and $\omega_{i+1}=\omega_i^+$. At a limit index take the supremum.
+We also write $\aleph_i$ for the cardinal $\omega_i$.
+Write $\fn X Y$ for all functions $X\to Y$, $f\rest X$ for restriction,
+$Y^X$ in cardinal computations for the number of such functions, and
+$\Pow(X)$ for the subsets of $X$. Characteristic functions give
+$\cardin{\Pow(X)}=2^{\cardin X}$. No map $F:X\to\Pow(X)$ is onto,
+since $\Set{x\in X}{x\notin F(x)}$ differs from $F(x)$ at $x$.
+The \emphi{generalized continuum hypothesis} (GCH) asserts
+$\CH{\mu}$ for every infinite cardinal $\mu$.
+
+\topic{Counting pairs}
+For any infinite cardinal $\mu$, $\cardin{\mu\times\mu}=\mu$.
+Induct on infinite cardinals and order pairs first by their maximum, then
+lexicographically. A pair of maximum $\gamma$ has at most
+$\cardin{\gamma+1}^2$ predecessors, finite or less than $\mu$ by induction.
+Its position is therefore below $\mu$. The diagonal gives the reverse
+bound. With choice it follows that a union of at most $\mu$ sets of size
+at most $\mu$ has size at most $\mu$. Also $(2^\mu)^\nu=2^{\mu\cdot\nu}$,
+by viewing a list of subsets as a subset of a product.
+
+\begin{definition}
+The \emphi{cofinality} $\cf\delta$ of a limit is the least cardinality of a
+cofinal subset. Put $\cf 0=0$ and $\cf(\xi+1)=1$.
+An infinite cardinal $\lambda$ is \emphi{regular} if $\cf\lambda=\lambda$
+and \emphi{singular} otherwise. Write
+\[
+ \slice{\lambda}{\kappa}=\Set{\delta<\lambda}{\cf\delta=\kappa}.
+\]
+A \emphi{limit cardinal} is an infinite cardinal that is not a successor
+cardinal. A \emphi{strong limit} $\chi$ satisfies $2^\nu<\chi$ for every cardinal
+$\nu<\chi$. An uncountable regular limit cardinal is \emphi{weakly
+inaccessible}, and is \emphi{strongly inaccessible} if also a strong limit.
+\end{definition}
+
+\topic{Why cofinalities are regular}
+Given a cofinal list of length $\kappa=\cf\delta$, choose a strictly
+increasing cofinal sequence $c:\kappa\to\delta$. At successors jump above
+the preceding value and the next prescribed entry (use entry $i$ at
+$i+1$), and at nonzero limits take suprema. Fewer than $\kappa$ steps
+cannot reach $\delta$. Such a sequence is called \emphi{continuous}.
+A shorter cofinal list in $\kappa$ would select a shorter cofinal list
+in $\delta$, proving regularity. Conversely any strictly increasing
+cofinal sequence of infinite regular length $\kappa$ gives $\cf\delta=\kappa$,
+since fewer than $\kappa$ indices cannot be cofinal and each proposed
+cofinal point can be exceeded at some index.
+
+Every infinite successor cardinal $\chi^+$ is regular. Otherwise at most
+$\chi$ ordinals of size at most $\chi$ would have union $\chi^+$.
+In contrast $\aleph_\omega=\sup_{n<\omega}\aleph_n$ is singular of
+cofinality $\omega$. For regular $\lambda$ a union of fewer than $\lambda$
+sets each of size below $\lambda$ has size below $\lambda$, by bounding
+their sizes first and then counting pairs (for $\omega$, use finite unions).
+
+\subsection{Clubs and stationary sets}
+\begin{definition}
+A subset $C$ of a limit $\delta$ is \emphi{closed} if it contains every
+nonzero limit $\beta<\delta$ with $\sup(C\cap\beta)=\beta$.
+Write $\acc(C)$ for these limit points. A \emphi{club} is a closed
+unbounded subset. A \emphi{stationary} set meets every club.
+A set $S$ \emphi{reflects} at $\delta$ if $\cf\delta>\omega$ and
+$S\cap\delta$ is stationary in $\delta$.
+\end{definition}
+
+The range of a continuous increasing cofinal sequence is club. Indeed,
+at a limit point the first index reaching or passing the point must be
+a limit, and continuity gives equality. Every stationary set is unbounded
+because final intervals are clubs.
+
+\begin{lemma}\lemlab{clubs}
+Let $\cf\delta=\kappa>\omega$. Fewer than $\kappa$ clubs of $\delta$
+have club intersection. The limit points of any unbounded subset form
+a club. A stationary set intersected with a club stays stationary.
+\end{lemma}
+\begin{proof}
+Closure of the intersection follows member by member. To get above a
+bound, pick a point above it from each club, take a bound strictly above
+all the choices, and repeat countably often. The supremum of the new
+bounds is below $\delta$ and is a limit point of every club. An empty
+intersection means all of $\delta$. For a single unbounded set the same
+countable climb supplies limit points, and a limit of limit points is
+again a limit point by the supremum test. For the last assertion intersect
+the given club with the test club before using stationarity.
+\end{proof}
+
+Henceforth $\lambda$ is regular uncountable. For every infinite regular
+$\kappa<\lambda$, $\slice{\lambda}{\kappa}$ is stationary. Given a club,
+choose $\kappa$ increasing members and take their supremum. Regularity
+keeps the supremum below $\lambda$, closure puts it in the club, and its
+cofinality is $\kappa$. At $\omega_1$ the nonzero limits themselves form
+$\slice{\omega_1}{\omega}$, a club.
+
+Closure under a function means that inputs below the given ordinal
+always give output below it. For example, closure under the successor
+function rules out a last element.
+\begin{lemma}\lemlab{close}
+For fewer than $\lambda$ functions of finite arity on $\lambda$ with
+values in $\lambda$, the nonzero limits $\delta<\lambda$ closed under
+all the functions form a club. For clubs $C_i$ of $\lambda$ ($i<\lambda$)
+their \emphi{diagonal intersection}
+$\Set{\delta<\lambda}{\forall i<\delta\ (\delta\in C_i)}$ is club.
+\end{lemma}
+\begin{proof}
+Starting above a given bound, repeatedly jump above all outputs on tuples
+below the current bound. There are fewer than $\lambda$ outputs by
+regularity and pair counting. The supremum after $\omega$ steps works,
+since every finite tuple occurs below some bound. Closure follows by
+the same finite-tuple argument. For the diagonal, start above the bound
+and choose each next point above the current $x$ in $\bigcap_{i\le x} C_i$.
+The countable supremum lies in every club required, by closure on a tail.
+At a limit point of the diagonal the same tail argument gives closure.
+\end{proof}
+
+In particular a function on a stationary subset of $\lambda$ with
+$f(\delta)<\delta$ is constant on a stationary subset
+(\emphi{Fodor's lemma}). Otherwise choose $C_i$ avoiding the fiber of $i$
+and meet the diagonal at $\delta$ in the domain. Taking $i=f(\delta)$
+gives a contradiction.
+
+\subsection{What is guessed}
+\begin{definition}\deflab{diamond}
+For stationary $S\subseteq\lambda$, \emphi{diamond} $\Dia_S$ means
+there are sets $A_\delta\subseteq\delta$ for $\delta\in S$ such that for
+each $X\subseteq\lambda$ the set $\Set{\delta\in S}{A_\delta=X\cap\delta}$
+is stationary. Its \emphi{functional form} uses guesses
+$d_\delta:\delta\to\delta$ and targets $g:\lambda\to\lambda$, with
+success when $d_\delta=g\rest\delta$.
+\end{definition}
+
+\begin{lemma}\lemlab{graph}
+The two forms are equivalent. If $\lambda=\chi^+$, either implies $\CH{\chi}$.
+\end{lemma}
+\begin{proof}
+Apply functional guesses to characteristic functions and take the
+preimages of $1$. Conversely fix a bijection $b:\lambda\times\lambda\to\lambda$
+(on ordered pairs). Code the graph of $g$ by the set of $b(x,g(x))$.
+On a club, $\delta$ is closed under $b$, both inverse coordinates and
+$g$, by \lemref{close}. Decoding below $\delta$ gives precisely the
+restricted graph. Decode each set guess this way, using the constant
+zero function if decoding fails (the empty map at zero). The club
+restriction preserves stationary success. Finally every subset of $\chi$
+occurs as $A_\delta\cap\chi$ at some $\delta>\chi$, so there are at most
+$\chi^+$ such subsets. Cantor's diagonal argument gives equality.
+\end{proof}
+
+\begin{definition}\deflab{star}
+For stationary $S$, \emphi{diamond-star} $\Star_S$ allows a family
+$\mathcal A_\delta\subseteq\Pow(\delta)$ of size at most $\cardin\delta$
+at each $\delta\in S$. For every $X\subseteq\lambda$ there must be a club
+$C$ such that $X\cap\delta\in\mathcal A_\delta$ for \emph{all}
+$\delta\in S\cap C$.
+\end{definition}
+Restricting the lists preserves this property on every stationary subset.
+Ordinary diamond transfers upwards by filling in arbitrary guesses.
+
+\begin{definition}\deflab{list}
+For stationary $S\subseteq\lambda$, the \emphi{list principle} $\Dl_S$
+gives families $\mathcal P_\delta\subseteq\fn{\delta}{\delta}$ of size
+$<\lambda$ for $\delta\in S$.
+Each $g:\lambda\to\lambda$ must have $g\rest\delta\in\mathcal P_\delta$
+at stationarily many $\delta\in S$.
+\end{definition}
+
+\begin{definition}\deflab{starlist}
+For stationary $S\subseteq\lambda$, the \emphi{starred list principle}
+$\DlStar_S$ asks for families of the same type and size as in
+\defref{list}, with the stronger requirement
+\[
+ \forall g:\lambda\to\lambda\quad
+ \exists C\subseteq\lambda\text{ club}\quad
+ \forall\delta\in S\cap C\quad g\rest\delta\in\mathcal P_\delta.
+\]
+The lists are fixed before choosing $g$. Only the club may depend on $g$.
+\end{definition}
+
+Shelah \cite{898} distinguishes these two principles using subsets.
+Passing to functions preserves both versions. Apply each function list
+to characteristic-function targets by taking the preimage of $1$ under
+each entry. In the reverse direction decode each set as in \lemref{graph}.
+The extra closure club preserves both kinds of success by \lemref{clubs}.
+Neither conversion increases a list's size.
+
+Thus $\Star_S$ implies $\DlStar_S$, which implies $\Dl_S$ since
+$S\cap C$ is stationary. At a successor $\lambda=\chi^+$ we even have
+\[
+ \DlStar_S\quad\Longleftrightarrow\quad\Star_S.
+\]
+Indeed on the club $[\chi,\lambda)$ the bounds $<\lambda$ and
+$\le\cardin\delta$ agree. Use empty lists below $\chi$.
+At a strongly inaccessible cardinal all functions fit in the
+$\DlStar_S$ lists. For infinite
+$\cardin\delta=\mu$ their number is at most $(2^\mu)^\mu=2^\mu<\lambda$,
+and finite domains cause no problem. Closure under $g$ gives club success.
+
+\begin{lemma}\lemlab{kunen}
+Stationary guessing by lists of at most $\cardin\delta$ functions implies
+$\Dia_S$. Thus $\Star_S$ implies $\Dia_S$, and at a successor $\Dl_S$
+is equivalent to $\Dia_S$.
+\end{lemma}
+\begin{proof}
+Use the pairing $b$ of \lemref{graph}. The idea of Kunen's reduction,
+as discussed by Rinot \cite{rinot}, is
+to make one target defeat all positions in the list simultaneously.
+Pad each nonempty list to length $\delta$ at infinite $\delta$, and fill
+empty lists with defaults. Write its entries as $w_{\delta,i}$, $i<\delta$.
+For each $i<\lambda$ try the guesses
+$x\mapsto w_{\delta,i}(b(i,x))$ on $\delta>i$ closed under $b$,
+using defaults elsewhere. If every trial fails, pick a missed target
+$g_i$ and a club $C_i$ avoiding its successes. Define $G(b(i,x))=g_i(x)$.
+Choose a list success for $G$ on the diagonal intersection of the $C_i$,
+at an infinite $\delta$ closed under $b$. The successful entry has some
+index $i<\delta$, forcing success for $g_i$ on $C_i$, a contradiction.
+
+For star, decode each set in the list by \lemref{graph}.
+For $\lambda=\chi^+$ discard the bounded portion below $\chi$.
+Then $<\lambda$ means at most $\chi=\cardin\delta$. Singletons prove
+the converse for $\Dl_S$.
+\end{proof}

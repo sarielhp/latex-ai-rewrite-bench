@@ -1,0 +1,897 @@
+\section{Set-Theoretical Preliminaries}
+\seclab{prelim}
+
+This section develops from first principles every set-theoretic concept and auxiliary lemma used
+in the remainder of the paper. A reader comfortable with elementary naive set theory (functions,
+bijections, equivalence relations, and the Axiom of Choice in the form of well-ordering) can read
+everything that follows without consulting external references.
+
+\subsection{Ordinals, Cardinals, Cofinality, and Tuple Coding}
+\subseclab{ordinals}
+
+A linearly ordered set $(W, <)$ is \emph{well-ordered} if every nonempty subset of $W$ has a
+least element. Following von Neumann, an \emph{ordinal} is a set $\alpha$ that is transitive
+(every element $\beta \in \alpha$ satisfies $\beta \subseteq \alpha$) and well-ordered by the
+membership relation $\in$. We write $\beta < \alpha$ interchangeably with $\beta \in \alpha$, so
+that every ordinal equals the set of all strictly smaller ordinals:
+\[
+  \alpha = \{\beta : \beta \text{ is an ordinal and } \beta < \alpha\}.
+\]
+Every well-ordered set $(W, <)$ is order-isomorphic to a unique ordinal, which we denote by
+$\otp(W, <)$ (or simply $\otp(W)$ when the ordering is inherited from the ordinals) and call the
+\emph{order type} of $W$. For any set $X$ of ordinals, its union $\bigcup X$ is again an ordinal
+and coincides with its least upper bound $\sup X$ (with $\sup \emptyset = 0$).
+
+Every nonzero ordinal $\alpha$ falls into one of two disjoint classes:
+\begin{itemize}[leftmargin=2em]
+  \item $\alpha$ is a \emph{successor ordinal} if $\alpha = \beta + 1 := \beta \cup \{\beta\}$ for
+    some ordinal $\beta$;
+  \item $\alpha$ is a \emph{limit ordinal} (written $\alpha \in \Lim$) if $\alpha > 0$ and there is
+    no $\beta$ with $\alpha = \beta + 1$---equivalently, $\alpha > 0$ and $\beta < \alpha$ implies
+    $\beta + 1 < \alpha$, so that $\alpha = \sup \alpha$.
+\end{itemize}
+The smallest finite ordinals are $0 = \emptyset$, $1 = \{0\}$, $2 = \{0, 1\}, \dots$, and the
+smallest limit ordinal is $\omega = \{0, 1, 2, \dots\}$, the set of natural numbers.
+
+Given sets $A$ and $B$, we write ${}^A B$ for the set of all functions $f \colon A \to B$. For an
+ordinal $\lambda$, we write ${}^{<\lambda} B := \bigcup_{\alpha < \lambda} {}^\alpha B$ and
+${}^{\leq \kappa} B := \bigcup_{\alpha \leq \kappa} {}^\alpha B$. If $f$ is a function and $X$ is
+a set, $f \rest X$ denotes the restriction of $f$ to $\dom(f) \cap X$, and
+$f[X] := \{f(x) : x \in \dom(f) \cap X\}$ denotes the image of $X$ under $f$.
+
+Under the Axiom of Choice, every set $X$ can be well-ordered, so there is a least ordinal
+admitting a bijection with $X$; this ordinal is the \emph{cardinality} of $X$, denoted $|X|$.
+An ordinal $\kappa$ is a \emph{cardinal} if $|\kappa| = \kappa$ (that is, $\kappa$ admits no
+bijection with any smaller ordinal $\alpha < \kappa$). The infinite cardinals are enumerated in
+strictly increasing transfinite order as
+\[
+  \aleph_0, \; \aleph_1, \; \aleph_2, \; \dots, \; \aleph_\omega, \; \aleph_{\omega + 1}, \; \dots,
+\]
+where we write $\omega_\alpha$ when viewing the $\alpha$-th infinite cardinal as an ordinal and
+$\aleph_\alpha$ when emphasizing its role as a cardinal (so $\omega = \omega_0 = \aleph_0$ as sets).
+For any cardinal $\chi$, its \emph{cardinal successor} $\chi^+$ is the smallest cardinal strictly
+greater than $\chi$; by well-ordering of cardinals, $\chi^+$ always exists, and an ordinal $\alpha$
+satisfies $\alpha < \chi^+$ if and only if $|\alpha| \leq \chi$. Note two immediate consequences of
+the definition of cardinal:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Every infinite cardinal $\kappa \geq \omega$ is a limit ordinal:} if $\kappa = \beta + 1 \geq \omega$,
+    defining $f \colon \beta + 1 \to \beta$ by $f(\beta) := 0$, $f(n) := n + 1$ for $n < \omega$,
+    and $f(\xi) := \xi$ for $\omega \leq \xi < \beta$ would yield a bijection onto $\beta < \kappa$.
+  \item \emph{For any set $\mathcal{K}$ of cardinals, $\mu := \sup \mathcal{K} = \bigcup \mathcal{K}$ is a cardinal:}
+    any bijection $g \colon \mu \xrightarrow{\;\sim\;} \alpha$ onto an ordinal $\alpha < \mu$ would
+    choose some $\kappa \in \mathcal{K}$ with $\alpha < \kappa \leq \mu$ and restrict to an injection
+    $\kappa \hookrightarrow \alpha$, forcing $|\kappa| \leq |\alpha| < \kappa$, a contradiction.
+\end{itemize}
+
+For any set $X$, we write $\cP(X) := \{Y : Y \subseteq X\}$ for its power set. For cardinals $\mu$
+and $\lambda$, cardinal addition, multiplication, and exponentiation are defined by
+$\mu + \lambda := |(\mu \times \{0\}) \cup (\lambda \times \{1\})|$,
+$\mu \cdot \lambda := |\mu \times \lambda|$, and $\lambda^\mu := |{}^\mu \lambda|$ (so
+$2^\chi = |{}^\chi 2| = |\cP(\chi)|$). More generally, for an indexed family of cardinals
+$\langle \kappa_i : i \in I \rangle$, we define $\sum_{i \in I} \kappa_i := |\bigcup_{i \in I} (\{i\} \times \kappa_i)|$
+and $\prod_{i \in I} \kappa_i := |\{f \colon I \to \bigcup_{i \in I} \kappa_i : \forall i \in I,\; f(i) \in \kappa_i\}|$;
+when $\mathcal{K}$ is a set of cardinals, we abbreviate $\prod \mathcal{K} := \prod_{\kappa \in \mathcal{K}} \kappa$
+(with $\prod \emptyset = |\{\emptyset\}| = 1$). We first construct G\"odel's canonical pairing
+bijection on ordinals, which simultaneously proves Hessenberg's theorem ($\mu \cdot \mu = \mu$ for
+every infinite cardinal $\mu$, whence $\mu + \theta = \mu \cdot \theta = \max(\mu, \theta)$ whenever
+$\mu, \theta > 0$ and at least one is infinite).
+
+\begin{lemma}[G\"odel Pairing Bijection and Hessenberg's Theorem $\mu \cdot \mu = \mu$]
+\lemlab{godel-pairing}
+There is a class bijection $\pi \colon \Ord \times \Ord \to \Ord$ such that:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item $\pi(\alpha, \beta) \geq \max(\alpha, \beta)$ for all ordinals $\alpha, \beta$; and
+  \item for every infinite cardinal $\mu$, $\pi \rest (\mu \times \mu)$ is a bijection
+    $\mu \times \mu \xrightarrow{\;\sim\;} \mu$, and in particular $\mu \cdot \mu = |\mu \times \mu| = \mu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Well-order $\Ord \times \Ord$ by setting $(\alpha', \beta') \prec (\alpha, \beta)$ if and only if
+either $\max(\alpha', \beta') < \max(\alpha, \beta)$, or $\max(\alpha', \beta') = \max(\alpha, \beta)$
+and $\alpha' < \alpha$, or both are equal and $\beta' < \beta$. Observe that $\prec$ is a well-ordering,
+and for every $(\alpha, \beta)$ with $\gamma := \max(\alpha, \beta)$, the set
+$P(\alpha, \beta) := \{(\alpha', \beta') : (\alpha', \beta') \prec (\alpha, \beta)\}$ of
+$\prec$-predecessors is a subset of $(\gamma + 1) \times (\gamma + 1)$ (with $(\gamma, \gamma)$ the
+$\prec$-maximum of $(\gamma + 1) \times (\gamma + 1)$). Define $\pi(\alpha, \beta) := \otp(P(\alpha, \beta), \prec)$.
+Both $\{(\xi, 0) : \xi < \alpha\}$ (order type $\alpha$) and $\{(0, \eta) : \eta < \beta\}$ (order
+type $\beta$) lie inside $P(\alpha, \beta)$, proving~(a).
+
+We prove~(b) by transfinite induction on the infinite cardinal $\mu$. Assume $|\nu \times \nu| = \nu$
+for every infinite cardinal $\nu < \mu$. Because $(\alpha', \beta') \prec (\alpha, \beta) \in \mu \times \mu$
+implies $\max(\alpha', \beta') \leq \max(\alpha, \beta) < \mu$, the square $\mu \times \mu$ is
+\emph{downward-closed} (an initial segment) in $(\Ord \times \Ord, \prec)$! Consequently,
+$\pi \rest (\mu \times \mu)$ coincides with the unique order-isomorphism from $(\mu \times \mu, \prec)$
+onto the \emph{ordinal} $\delta := \otp(\mu \times \mu, \prec)$. For every $(\alpha, \beta) \in \mu \times \mu$,
+setting $\gamma := \max(\alpha, \beta) < \mu$ gives $|\gamma + 1| < \mu$ (since $\mu$ is a limit
+ordinal); if $\gamma$ is finite then $|(\gamma + 1) \times (\gamma + 1)| = (\gamma + 1)^2 < \omega \leq \mu$,
+and if $\gamma \geq \omega$ then $\nu := |\gamma + 1| < \mu$ is an infinite cardinal, so the
+induction hypothesis gives $|(\gamma + 1) \times (\gamma + 1)| = |\nu \times \nu| = \nu < \mu$.
+Thus $|P(\alpha, \beta)| < \mu$, which forces $\pi(\alpha, \beta) < \mu$ for all $(\alpha, \beta) \in \mu \times \mu$,
+so $\delta = \pi[\mu \times \mu] \subseteq \mu$ (meaning $\delta \leq \mu$). Conversely, by~(a),
+$\xi \leq \pi(\xi, 0) \in \delta$ for every $\xi < \mu$, so $\mu \subseteq \delta$. Hence
+$\delta = \mu$, establishing $\pi[\mu \times \mu] = \mu$ and $|\mu \times \mu| = \mu$.
+\end{proof}
+
+Caution is needed because \emph{ordinal} addition and multiplication differ from cardinal arithmetic:
+for ordinals $\alpha$ and $\beta$, $\alpha + \beta := \otp\bigl((\{0\} \times \alpha) \cup (\{1\} \times \beta), <_{\mathrm{lex}}\bigr)$
+and $\alpha \cdot \beta := \otp(\beta \times \alpha, <_{\mathrm{lex}})$, where $<_{\mathrm{lex}}$
+compares first coordinates first and second coordinates second (so $\alpha \cdot \beta$ concatenates
+$\beta$ copies of $\alpha$: for instance, $\omega + 1 > \omega$ has $|\omega + 1| = \aleph_0$, and
+$\chi \cdot 2 = \chi + \chi > \chi$). We record the exact ordinal-arithmetic facts needed.
+
+\begin{lemma}[Ordinal Division and Cardinal Absorption]
+\lemlab{ordinal-division}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item For every ordinal $\mu > 0$ and every ordinal $\beta$, there exist unique ordinals $\alpha$
+    and $\varepsilon < \mu$ such that $\beta = \mu \cdot \alpha + \varepsilon$ in ordinal arithmetic.
+  \item Let $\mu < \chi$ be infinite cardinals. Then $\mu \cdot \chi = \chi$ in ordinal arithmetic.
+    Consequently, if $\delta = \chi \cdot \eta$ for some ordinal $\eta$, then $\mu \cdot \delta = \delta$;
+    moreover, if $\delta > 0$, then $\delta$ is a limit ordinal and
+    $\mu \cdot \alpha + \varepsilon < \delta$ for all $\alpha < \delta$ and $\varepsilon < \mu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $\xi \mapsto \mu \cdot \xi$ is strictly increasing and unbounded in the ordinals with
+$\mu \cdot 0 = 0 \leq \beta$, there is a least ordinal $\xi$ with $\mu \cdot \xi > \beta$. By
+continuity at limits ($\mu \cdot \gamma = \sup_{\zeta < \gamma} (\mu \cdot \zeta)$ for $\gamma \in \Lim$),
+$\xi$ cannot be a limit ordinal; hence $\xi = \alpha + 1$ for a unique $\alpha$, giving
+$\mu \cdot \alpha \leq \beta < \mu \cdot (\alpha + 1) = \mu \cdot \alpha + \mu$. The unique ordinal
+$\varepsilon := \otp([\mu \cdot \alpha, \beta))$ then satisfies $\varepsilon < \mu$ and
+$\beta = \mu \cdot \alpha + \varepsilon$. Uniqueness follows because $\alpha' < \alpha$ with $\varepsilon' < \mu$ gives
+$\mu \cdot \alpha' + \varepsilon' < \mu \cdot (\alpha' + 1) \leq \mu \cdot \alpha \leq \beta$,
+$\alpha' > \alpha$ gives $\mu \cdot \alpha' + \varepsilon' \geq \mu \cdot (\alpha + 1) > \beta$, and
+$\alpha' = \alpha$ forces $\varepsilon' = \otp([\mu \cdot \alpha, \beta)) = \varepsilon$.
+
+(b) For every $\gamma < \chi$, the ordinal product $\mu \cdot \gamma$ is the order type of
+$\gamma \times \mu$ under the lexicographic order, so its cardinality is
+$|\gamma \times \mu| \leq \max(|\gamma|, \mu) < \chi$ by \lemref{godel-pairing}(b). Because $\chi$ is an initial ordinal
+(cardinal), every ordinal of cardinality $< \chi$ is strictly less than $\chi$; thus
+$\mu \cdot \gamma < \chi$ for all $\gamma < \chi$. By continuity,
+$\mu \cdot \chi = \sup_{\gamma < \chi} (\mu \cdot \gamma) \leq \chi$, while
+$\mu \cdot \chi \geq 1 \cdot \chi = \chi$, giving $\mu \cdot \chi = \chi$. Associativity of ordinal
+multiplication then yields $\mu \cdot (\chi \cdot \eta) = (\mu \cdot \chi) \cdot \eta = \chi \cdot \eta$.
+Finally, if $\mu \cdot \delta = \delta > 0$ with $\mu \geq \omega$, then $\delta$ is a union of
+blocks of length $\mu \geq \omega$ and hence a limit ordinal; thus $\alpha < \delta$ implies
+$\alpha + 1 < \delta$, and for $\varepsilon < \mu$ we obtain
+$\mu \cdot \alpha + \varepsilon < \mu \cdot (\alpha + 1) \leq \mu \cdot \delta = \delta$.
+\end{proof}
+
+For any cardinals $\kappa \geq 2$ and infinite $\theta$, the \emph{weak cardinal power} is defined by
+\[
+  \kappa^{<\theta} := \sum_{\mu < \theta} \kappa^\mu
+\]
+(where $\mu$ ranges over cardinals $< \theta$). In particular, for an infinite cardinal $\lambda$,
+since there are at most $\lambda$ ordinals of each cardinality $\mu < \lambda$,
+\lemref{godel-pairing}(b) gives $|{}^{<\lambda} \lambda| = \sum_{\alpha < \lambda} \lambda^{|\alpha|}
+= \sum_{\mu < \lambda} \lambda \cdot \lambda^\mu = \lambda^{<\lambda}$, and similarly
+$|{}^{<\lambda} 2| = 2^{<\lambda}$ and $|{}^{<\omega} X| = |X|^{<\aleph_0} = \sum_{n < \omega} |X|^n = |X|$
+for every infinite set $X$.
+
+\begin{lemma}[Local $\GCH$ Implies $\lambda^\chi = \lambda^{<\lambda} = \lambda$]
+\lemlab{local-gch-power}
+If $\chi$ is an infinite cardinal and $\lambda = \chi^+ = 2^\chi$, then $\lambda^\chi = \lambda$ and
+$\lambda^{<\lambda} = \lambda$.
+\end{lemma}
+
+\begin{proof}
+Since $2 \leq \lambda = 2^\chi$, laws of cardinal exponentiation give
+$\lambda \leq \lambda^\chi = (2^\chi)^\chi = 2^{\chi \cdot \chi} = 2^\chi = \lambda$, so
+$\lambda^\chi = \lambda$. For any cardinal $\theta < \lambda = \chi^+$, we have $\theta \leq \chi$,
+so $1 \leq \lambda^\theta \leq \lambda^\chi = \lambda$. Since at most $\chi < \lambda$ cardinals
+lie below $\lambda$, we obtain
+$\lambda \leq \lambda^{<\lambda} = \sum_{\theta < \lambda} \lambda^\theta \leq \lambda \cdot \lambda = \lambda$.
+\end{proof}
+
+Next we formalize \emph{cofinality}, which measures how quickly an ordinal can be reached from below.
+
+\begin{definition}[Cofinality, Regularity, and Singularity]
+\deflab{cofinality}
+Let $\delta$ be an ordinal.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item A subset $A \subseteq \delta$ is \emph{unbounded} (or \emph{cofinal}) in $\delta$ if for
+    every $\beta < \delta$ there exists $\alpha \in A$ with $\beta \leq \alpha$ (when $\delta \in \Lim$,
+    this is equivalent to $\sup A = \delta$).
+  \item The \emph{cofinality} of $\delta$, denoted $\cf(\delta)$, is the smallest ordinal $\kappa$
+    that is the order type of an unbounded subset of $\delta$. (Thus $\cf(0) = 0$, $\cf(\beta + 1) = 1$
+    via $\{\beta\}$, and $\cf(\delta) \geq \omega$ whenever $\delta \in \Lim$.)
+  \item An infinite cardinal $\kappa$ is \emph{regular} if $\cf(\kappa) = \kappa$, and \emph{singular}
+    if $\cf(\kappa) < \kappa$. We write $\Reg$ for the class of regular infinite cardinals.
+  \item An uncountable regular cardinal $\lambda$ is \emph{weakly inaccessible} if $\lambda$ is a
+    limit cardinal (i.e., not of the form $\chi^+$), and \emph{strongly inaccessible} if in addition
+    $2^\mu < \lambda$ for every cardinal $\mu < \lambda$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Basic Properties of Cofinality]
+\lemlab{cofinality-basics}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item For every limit ordinal $\delta$, $\cf(\delta)$ is a regular infinite cardinal, and
+    $\cf(\delta) \leq |\delta|$. Moreover, $\cf(\delta)$ is the smallest cardinal $\theta$ for which
+    $\delta = \sup X$ for some subset $X \subseteq \delta$ with $|X| = \theta$.
+  \item If $\gamma, \delta$ are limit ordinals and $e \colon \gamma \to \delta$ is strictly increasing
+    with $e[\gamma]$ unbounded in $\delta$, then $\cf(\gamma) = \cf(\delta)$.
+  \item Every infinite successor cardinal $\lambda = \chi^+$ is regular.
+  \item \textbf{(K\"onig's Cofinality Inequality)} For every infinite cardinal $\chi$,
+    $\chi^{\cf(\chi)} > \chi$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) If $A \subseteq \gamma$ is unbounded in $\gamma$, then $e[A]$ is unbounded in $\delta$ with
+$\otp(e[A]) = \otp(A)$, so $\cf(\delta) \leq \cf(\gamma)$. Conversely, given an unbounded
+$B \subseteq \delta$ of order type $\cf(\delta)$, define strictly increasing sequences
+$\langle \beta_\eta : \eta < \tau \rangle$ in $B$ and $\langle \xi_\eta : \eta < \tau \rangle$ in
+$\gamma$ by transfinite recursion, setting
+$\beta_\eta := \min\{\beta \in B : \forall \zeta < \eta,\; \beta > e(\xi_\zeta)\}$ (halting at
+$\tau$ when no such $\beta \in B$ exists) and $\xi_\eta := \min\{\xi < \gamma : e(\xi) \geq \beta_\eta\}$.
+For $\zeta < \eta < \tau$, we have $\beta_\zeta \leq e(\xi_\zeta) < \beta_\eta \leq e(\xi_\eta)$,
+so $\beta_\zeta < \beta_\eta$ and $\xi_\zeta < \xi_\eta$. At the halting stage $\tau$, every
+$\beta \in B$ satisfies $\beta \leq e(\xi_\zeta)$ for some $\zeta < \tau$; since $B$ is unbounded
+in $\delta$, $\{\xi_\zeta : \zeta < \tau\}$ must be unbounded in $\gamma$. Thus
+$\cf(\gamma) \leq \tau = \otp\{\beta_\eta : \eta < \tau\} \leq \otp(B) = \cf(\delta)$.
+
+(a) Let $\kappa := \cf(\delta)$, witnessed by an unbounded $A \subseteq \delta$ of order type $\kappa$,
+and let $\theta$ be the smallest cardinal such that $\sup X = \delta$ for some $X \subseteq \delta$
+with $|X| = \theta$. Since $\delta \in \Lim$, $A$ has no maximum, so $\kappa \in \Lim$ and
+$\kappa \geq \omega$; clearly $\theta \leq |A| = |\kappa| \leq \kappa$. Conversely, fix $X \subseteq \delta$
+with $\sup X = \delta$ and $|X| = \theta$, and enumerate $X = \{x_\xi : \xi < \theta\}$. Define a
+strictly increasing sub-sequence recursively by $\xi_\zeta := \min\{\xi < \theta : \forall \nu < \zeta,\;
+x_\xi > x_{\xi_\nu}\}$, halting at $\tau$ when no such $\xi < \theta$ exists (noting that
+$\nu < \zeta \implies \xi_\nu < \xi_\zeta$ by minimality of $\xi_\nu$, so $\tau \leq \theta$). Then
+$\{x_{\xi_\nu} : \nu < \tau\}$ is strictly increasing of order type $\tau \leq \theta$ and has
+supremum $\sup X = \delta$, so $\kappa = \cf(\delta) \leq \tau \leq \theta \leq |\kappa| \leq \kappa$.
+Hence $\kappa = |\kappa| = \theta \leq |\delta|$ is an infinite cardinal, and part~(b) applied to
+the order-isomorphism $\kappa \xrightarrow{\;\sim\;} A \subseteq \delta$ gives $\cf(\kappa) = \cf(\delta) = \kappa$.
+
+(c) Suppose $\lambda = \chi^+$ and $X \subseteq \lambda$ has $|X| \leq \chi$. Each $\alpha \in X$
+satisfies $|\alpha| \leq \chi$, so under the Axiom of Choice,
+$|\sup X| = |\bigcup_{\alpha \in X} \alpha| \leq \chi \cdot \chi = \chi < \lambda$, forcing
+$\sup X < \lambda$. By~(a), $\cf(\lambda) = \lambda$.
+
+(d) Since the infinite cardinal $\chi$ is a limit ordinal, fix an unbounded sequence
+$\langle \alpha_\xi : \xi < \cf(\chi) \rangle$ in $\chi$. Given any $\chi$-indexed family
+$\langle f_\beta : \beta < \chi \rangle$ in ${}^{\cf(\chi)} \chi$, for each $\xi < \cf(\chi)$ the
+set $\{f_\beta(\xi) : \beta < \alpha_\xi\}$ has cardinality $\leq |\alpha_\xi| < \chi$, so we may
+define $g(\xi) := \min\bigl(\chi \setminus \{f_\beta(\xi) : \beta < \alpha_\xi\}\bigr) < \chi$.
+For every $\beta < \chi$, choosing $\xi < \cf(\chi)$ with $\beta < \alpha_\xi$ gives
+$g(\xi) \neq f_\beta(\xi)$, so $g \in {}^{\cf(\chi)} \chi \setminus \{f_\beta : \beta < \chi\}$;
+hence $\chi^{\cf(\chi)} = |{}^{\cf(\chi)} \chi| > \chi$.
+\end{proof}
+
+\begin{example}[Regular vs.\ Singular Cardinals]
+\exlab{singular-cardinals}
+By \lemref{cofinality-basics}(c), $\aleph_0$ and all successor cardinals $\aleph_1, \aleph_2, \dots,
+\aleph_{\omega + 1}, \dots$ are regular. By contrast, $\aleph_\omega := \sup\{\aleph_n : n < \omega\}$
+is an uncountable limit cardinal reached by the countable sequence $\langle \aleph_n : n < \omega \rangle$,
+so $\cf(\aleph_\omega) = \aleph_0 < \aleph_\omega$: it is the smallest singular cardinal.
+Similarly, $\aleph_{\omega_1} := \sup\{\aleph_\alpha : \alpha < \omega_1\}$ is a singular cardinal
+of uncountable cofinality $\cf(\aleph_{\omega_1}) = \aleph_1 < \aleph_{\omega_1}$.
+At $\lambda = \aleph_{\omega + 1} = (\aleph_\omega)^+$, the predecessor $\chi = \aleph_\omega$ has
+$\cf(\chi) = \aleph_0$, whereas at $\lambda = \aleph_{\omega_1 + 1} = (\aleph_{\omega_1})^+$, the
+predecessor $\chi = \aleph_{\omega_1}$ has $\cf(\chi) = \aleph_1 > \aleph_0$.
+\end{example}
+
+We conclude \subsecref{ordinals} with the bounding $\mu$-tuple coding bijection used to pack $\mu$
+functions into one.
+
+\begin{lemma}[Bounding Tuple-Coding Bijection]
+\lemlab{bounding-coding}
+Let $\lambda$ be a regular uncountable cardinal and let $\mu < \lambda$ be an infinite cardinal
+such that $\lambda^\mu = \lambda$. Then there exist a bijection
+$\enc \colon {}^\mu \lambda \xrightarrow{\;\sim\;} \lambda$ and decoding functions
+$\dec_\varepsilon \colon \lambda \to \lambda$ for each $\varepsilon < \mu$ such that:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item for every $\bar{\alpha} = \langle \alpha_\varepsilon : \varepsilon < \mu \rangle \in {}^\mu \lambda$,
+    $\enc(\bar{\alpha}) \geq \sup\{\alpha_\varepsilon : \varepsilon < \mu\}$;
+  \item for every $\bar{\alpha} = \langle \alpha_\varepsilon : \varepsilon < \mu \rangle \in {}^\mu \lambda$
+    and every $\varepsilon < \mu$, $\dec_\varepsilon(\enc(\bar{\alpha})) = \alpha_\varepsilon$;
+  \item for every $\gamma < \lambda$ and every $\varepsilon < \mu$, $\dec_\varepsilon(\gamma) \leq \gamma$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each tuple $\bar{\alpha} = \langle \alpha_\varepsilon : \varepsilon < \mu \rangle \in {}^\mu \lambda$,
+regularity of $\lambda$ and $\mu < \lambda$ imply
+$\sigma(\bar{\alpha}) := \sup\{\alpha_\varepsilon : \varepsilon < \mu\} < \lambda$.
+Fix any bijection $b \colon {}^\mu \lambda \xrightarrow{\;\sim\;} \lambda$ (using $\lambda^\mu = \lambda$),
+and let $\pi \colon \lambda \times \lambda \xrightarrow{\;\sim\;} \lambda$ be the G\"odel pairing
+bijection (\lemref{godel-pairing}). Define two injections $F \colon {}^\mu \lambda \hookrightarrow \lambda$
+and $G \colon \lambda \hookrightarrow {}^\mu \lambda$ by
+\[
+  F(\bar{\alpha}) := \pi\bigl(\sigma(\bar{\alpha}),\, b(\bar{\alpha})\bigr)
+  \qquad\text{and}\qquad
+  G(\eta) := \langle \eta, 0, 0, \dots \rangle \in {}^\mu \lambda
+\]
+(where $G(\eta)(0) = \eta$ and $G(\eta)(\varepsilon) = 0$ for $0 < \varepsilon < \mu$). By
+\lemref{godel-pairing}(a), $F(\bar{\alpha}) \geq \sigma(\bar{\alpha})$ for all $\bar{\alpha} \in {}^\mu \lambda$,
+and clearly $\sigma(G(\eta)) = \eta$ for all $\eta < \lambda$.
+
+Apply the explicit Cantor--Schr\"oder--Bernstein construction to $F$ and $G$: set
+$C_0 := {}^\mu \lambda \setminus G[\lambda]$, $C_{n + 1} := G[F[C_n]]$ for $n < \omega$, and
+$C := \bigcup_{n < \omega} C_n$, and define $\enc \colon {}^\mu \lambda \to \lambda$ by
+\[
+  \enc(\bar{\alpha}) :=
+  \begin{cases}
+    F(\bar{\alpha})      & \text{if } \bar{\alpha} \in C, \\
+    G^{-1}(\bar{\alpha}) & \text{if } \bar{\alpha} \in {}^\mu \lambda \setminus C.
+  \end{cases}
+\]
+To check injectivity, note that $F$ and $G^{-1}$ are injective on their respective domains, and
+$\bar{\alpha} \in C_n$ with $F(\bar{\alpha}) = G^{-1}(\bar{\beta})$ would force
+$\bar{\beta} = G(F(\bar{\alpha})) \in C_{n + 1} \subseteq C$. To check surjectivity onto $\lambda$,
+given $\eta < \lambda$, either $G(\eta) \notin C$ (so $\enc(G(\eta)) = \eta$) or
+$G(\eta) \in C_{n + 1} = G[F[C_n]]$ for some $n < \omega$ (so injectivity of $G$ gives
+$\eta = F(\bar{\alpha}) = \enc(\bar{\alpha})$ for some $\bar{\alpha} \in C_n \subseteq C$).
+For~(a), if $\bar{\alpha} \in C$, then $\enc(\bar{\alpha}) = F(\bar{\alpha}) \geq \sigma(\bar{\alpha})$;
+if $\bar{\alpha} \notin C$, then $\bar{\alpha} = G(\eta)$ with $\eta = \enc(\bar{\alpha})$, so
+$\sigma(\bar{\alpha}) = \sigma(G(\eta)) = \eta = \enc(\bar{\alpha})$. Defining
+$\dec_\varepsilon(\gamma) := (\enc^{-1}(\gamma))(\varepsilon)$ immediately satisfies~(b), and for
+any $\gamma < \lambda$, setting $\bar{\alpha} := \enc^{-1}(\gamma)$ gives
+$\dec_\varepsilon(\gamma) = \alpha_\varepsilon \leq \sigma(\bar{\alpha}) \leq \enc(\bar{\alpha}) = \gamma$,
+proving~(c).
+\end{proof}
+
+\subsection{Closed Unbounded Sets, Stationary Sets, Fodor's Lemma, and Filters}
+\subseclab{clubs}
+
+In transfinite combinatorics on a regular uncountable cardinal $\lambda$, the role of ``almost-everywhere''
+sets is played by \emph{closed unbounded} sets, and the role of ``positive-measure'' sets is played
+by \emph{stationary} sets.
+
+\begin{definition}[Club Sets, Stationary Sets, and Reflection]
+\deflab{clubs-stationary}
+Let $\delta$ be a limit ordinal.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item A subset $C \subseteq \delta$ is \emph{closed} in $\delta$ if for every limit ordinal
+    $\gamma < \delta$ such that $C \cap \gamma$ is unbounded in $\gamma$ (i.e., $\sup(C \cap \gamma) = \gamma > 0$),
+    we have $\gamma \in C$.
+  \item A subset $C \subseteq \delta$ is a \emph{club} of $\delta$ if $C$ is both closed in $\delta$
+    and unbounded in $\delta$.
+  \item For any set $E \subseteq \delta$, its set of \emph{accumulation points} in $\delta$ is
+    $\acc(E) := \{\gamma \in \Lim \cap \delta : \sup(E \cap \gamma) = \gamma\} \subseteq \delta$
+    (consisting solely of limit ordinals strictly below the ambient ordinal $\delta$), and its set of
+    \emph{non-accumulation points} is $\nacc(E) := E \setminus \acc(E)$. (Thus $E$ is closed in $\delta$
+    if and only if $\acc(E) \subseteq E$.)
+  \item Assume $\cf(\delta) > \aleph_0$. A subset $S \subseteq \delta$ is \emph{stationary} in
+    $\delta$ if $S \cap C \neq \emptyset$ for every club $C$ of $\delta$; otherwise $S$ is
+    \emph{non-stationary} in $\delta$.
+  \item Let $\lambda$ be a regular uncountable cardinal and $T \subseteq \lambda$. We say that $T$
+    \emph{reflects} at an ordinal $\delta < \lambda$ if $\cf(\delta) > \aleph_0$ and $T \cap \delta$
+    is stationary in $\delta$.
+  \item For a regular uncountable cardinal $\lambda$ and a regular cardinal $\kappa < \lambda$, we
+    define the \emph{cofinality strata}
+    \[
+      S^\lambda_\kappa := \{\delta < \lambda : \cf(\delta) = \kappa\}
+      \qquad\text{and}\qquad
+      S^\lambda_{<\kappa_*} := \{\delta < \lambda : \aleph_0 \leq \cf(\delta) < \kappa_*\}
+    \]
+    (for any regular cardinal $\kappa_* \leq \lambda$).
+\end{enumerate}
+\end{definition}
+
+\begin{example}[Why Uncountable Cofinality Is Essential for Clubs]
+\exlab{countable-cofinality-clubs}
+On $\delta = \omega$ ($\cf(\omega) = \aleph_0$), $C_{\mathrm{even}} = \{0, 2, 4, \dots\}$ and
+$C_{\mathrm{odd}} = \{1, 3, 5, \dots\}$ are both clubs of $\omega$: each is unbounded in $\omega$,
+and neither has any limit ordinal $\gamma < \omega$, so closure holds vacuously; yet
+$C_{\mathrm{even}} \cap C_{\mathrm{odd}} = \emptyset$. The same holds at any $\delta \in \Lim$ with
+$\cf(\delta) = \aleph_0$. By contrast, whenever $\cf(\delta) > \aleph_0$, the intersection of
+$< \cf(\delta)$ many clubs of $\delta$ is always a club of $\delta$.
+\end{example}
+
+A map $e \colon \theta \to \delta$ between limit ordinals is \emph{continuous} if
+$e(\gamma) = \sup_{\xi < \gamma} e(\xi)$ for every limit ordinal $\gamma < \theta$.
+
+\begin{lemma}[Closure Properties of Clubs]
+\lemlab{club-intersections}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item Let $\delta$ be a limit ordinal with $\kappa := \cf(\delta) > \aleph_0$. If $\theta < \kappa$
+    is a nonzero ordinal and $\langle C_\xi : \xi < \theta \rangle$ is a family of clubs of $\delta$,
+    then $C := \bigcap_{\xi < \theta} C_\xi$ is a club of $\delta$.
+  \item Let $\lambda$ be a regular uncountable cardinal.
+    \begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+      \item $\Lim \cap \lambda$ is a club of $\lambda$, and for every nonzero ordinal $\chi < \lambda$,
+        $E_{\mathrm{div}}(\chi) := \{\chi \cdot \eta : 0 < \eta < \lambda\}$ is a club of $\lambda$.
+      \item For every function $h \colon \lambda \to \lambda$, the set of $h$-closure points
+        $C_h := \{\delta \in \Lim \cap \lambda : \forall \alpha < \delta,\; h(\alpha) < \delta\}$
+        is a club of $\lambda$. Likewise, for the G\"odel pairing bijection
+        $\pi \colon \lambda \times \lambda \xrightarrow{\;\sim\;} \lambda$, the set
+        $C_\pi := \{\delta \in \Lim \cap \lambda : \pi[\delta \times \delta] = \delta\}$ is a club of $\lambda$.
+      \item More generally, for \emph{any} limit ordinal $\delta$ with $\cf(\delta) > \aleph_0$ and
+        any club $E \subseteq \delta$, $\acc(E)$ is a club of $\delta$, and for every
+        $\gamma \in \acc(E)$, $E \cap \gamma$ is a club of $\gamma$.
+    \end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $\gamma < \delta$ is a limit ordinal with $C \cap \gamma$ unbounded in $\gamma$, then
+$C_\xi \cap \gamma \supseteq C \cap \gamma$ is unbounded in $\gamma$ for all $\xi < \theta$, so
+$\gamma \in \bigcap_{\xi < \theta} C_\xi = C$. To prove unboundedness, fix $\beta_0 < \delta$ and
+define $\beta_0 < \beta_1 < \beta_2 < \dots < \delta$ recursively: given $\beta_n < \delta$, let
+$\gamma_{n, \xi} := \min(C_\xi \setminus (\beta_n + 1)) < \delta$ for each $\xi < \theta$; since
+$|\{\gamma_{n, \xi} : \xi < \theta\}| \leq |\theta| < \kappa = \cf(\delta)$, \lemref{cofinality-basics}(a)
+gives $\beta_{n + 1} := \sup_{\xi < \theta} \gamma_{n, \xi} < \delta$. Because $\aleph_0 < \kappa = \cf(\delta)$,
+$\beta^* := \sup_{n < \omega} \beta_n < \delta$ is a limit ordinal $> \beta_0$. For each fixed
+$\xi < \theta$, $\beta_n < \gamma_{n, \xi} \leq \beta_{n + 1}$ implies $\sup_{n < \omega} \gamma_{n, \xi} = \beta^*$,
+so closure of $C_\xi$ yields $\beta^* \in C_\xi$ for all $\xi < \theta$, hence $\beta^* \in C$.
+
+(b)(i) Every supremum $< \lambda$ of limit ordinals is a limit ordinal and $\alpha + \omega < \lambda$
+for all $\alpha < \lambda$, so $\Lim \cap \lambda$ is a club. For $E_{\mathrm{div}}(\chi)$, every
+$0 < \eta < \lambda$ satisfies $\eta \leq \chi \cdot \eta < \lambda$ (since $|\chi \cdot \eta| \leq \max(|\chi|, |\eta|) < \lambda$),
+giving unboundedness, and if $X \subseteq (0, \lambda)$ has $\gamma := \sup X \in \Lim \cap \lambda$,
+then $\sup_{\eta \in X} (\chi \cdot \eta) = \chi \cdot \gamma \in E_{\mathrm{div}}(\chi)$, giving closure.
+
+(b)(ii) If $\delta < \lambda$ is a limit of points in $C_h$, any $\alpha < \delta$ satisfies
+$\alpha < \delta'$ for some $\delta' \in C_h \cap \delta$, giving $h(\alpha) < \delta' < \delta$.
+Given $\beta_0 < \lambda$, define $\beta_{n + 1} := \max\bigl(\beta_n + 1,\, \sup\{h(\alpha) + 1 : \alpha < \beta_n\}\bigr) < \lambda$
+for $n < \omega$; then $\delta := \sup_{n < \omega} \beta_n < \lambda$ belongs to $C_h$ and exceeds
+$\beta_0$. For $C_\pi$, set $h_1(\gamma) := \sup\{\pi(\alpha, \beta) : \alpha, \beta \leq \gamma\} = \pi(\gamma, \gamma) < \lambda$
+(recall $(\gamma, \gamma)$ is the $\prec$-maximum of $(\gamma + 1) \times (\gamma + 1)$) and
+$h_2(\gamma) := \max(\alpha, \beta)$ where $(\alpha, \beta) = \pi^{-1}(\gamma)$; then
+$C_\pi = C_{h_1} \cap C_{h_2}$ is a club by~(a).
+
+(b)(iii) Let $\delta \in \Lim$ have $\cf(\delta) > \aleph_0$ and let $E \subseteq \delta$ be a club
+of $\delta$. Any limit $< \delta$ of points in $\acc(E) \subseteq E$ is an accumulation point of $E$,
+and given $\beta_0 < \delta$, choosing $\beta_0 < e_0 < e_1 < \dots$ in $E$ gives
+$\sup_{n < \omega} e_n < \delta$ (since $\cf(\delta) > \aleph_0$) belonging to $\acc(E)$. For
+$\gamma \in \acc(E)$, $E \cap \gamma$ is unbounded in $\gamma$ by definition and closed in $\gamma$
+because $E$ is closed in $\delta$.
+\end{proof}
+
+\begin{lemma}[Continuous Enumerations and Stationarity of $S^\lambda_\kappa$]
+\lemlab{continuous-clubs}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item Every club $E \subseteq \delta$ of a limit ordinal $\delta$ has a unique strictly increasing
+    continuous enumeration $\langle e_\xi : \xi < \theta \rangle$ onto $E$, where $\theta = \otp(E) \in \Lim$.
+    Conversely, every limit ordinal $\delta$ admits a club $C_\delta \subseteq \delta$ with
+    $\otp(C_\delta) = \cf(\delta)$, and every $\zeta \in \acc(C_\delta)$ satisfies
+    $\aleph_0 \leq \cf(\zeta) < \cf(\delta)$.
+  \item Let $\theta$ and $\delta$ be limit ordinals with $\cf(\delta) > \aleph_0$, and let
+    $\langle e_\xi : \xi < \theta \rangle$ be a strictly increasing continuous map whose image
+    $E = \{e_\xi : \xi < \theta\}$ is unbounded in $\delta$. Then $E$ is a club of $\delta$ and
+    $\cf(\theta) = \cf(\delta) > \aleph_0$; moreover, $D \subseteq \theta$ is a club of $\theta$ if
+    and only if $e[D]$ is a club of $\delta$ contained in $E$, and $U \subseteq \theta$ is stationary
+    in $\theta$ if and only if $e[U]$ is stationary in $\delta$.
+  \item For every regular uncountable cardinal $\lambda$ and every regular cardinal $\kappa < \lambda$
+    (including $\kappa = \aleph_0$), the cofinality stratum $S^\lambda_\kappa$ is stationary in $\lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $\langle e_\xi : \xi < \theta \rangle$ be the order-isomorphism from $\theta = \otp(E)$
+onto $E$. Since $E$ has no maximum, $\theta \in \Lim$. For $\gamma \in \Lim \cap \theta$,
+$\beta := \sup_{\xi < \gamma} e_\xi \leq e_\gamma < \delta$ satisfies $\sup(E \cap \beta) = \beta$,
+so $\beta \in E$ by closure of $E$, forcing $\beta = e_\gamma$. Conversely, given an unbounded
+$A \subseteq \delta$ of order type $\kappa := \cf(\delta)$ enumerated in strictly increasing order
+as $\langle \alpha_\xi : \xi < \kappa \rangle$, define $c_\xi < \delta$ ($\xi < \kappa$) recursively
+by $c_0 := \alpha_0$, $c_{\xi + 1} := \min\{\alpha_\eta : \alpha_\eta > c_\xi\} < \delta$, and
+$c_\gamma := \sup_{\xi < \gamma} c_\xi < \delta$ for $\gamma \in \Lim \cap \kappa$ (bounded below
+$\delta$ since $|\gamma| < \kappa = \cf(\delta)$). Writing $c_{\xi + 1} = \alpha_{\eta(\xi)}$ gives
+$\xi_1 < \xi_2 \implies \eta(\xi_1) < \eta(\xi_2)$, so $\eta(\xi) \geq \xi$ and
+$c_{\xi + 1} \geq \alpha_\xi$, forcing $\sup_{\xi < \kappa} c_\xi = \delta$. By~(b) when
+$\kappa > \omega$ (and directly when $\kappa = \omega$, where $\Lim \cap \omega = \emptyset$ so
+closure is vacuous), $C_\delta := \{c_\xi : \xi < \kappa\}$ is a club of $\delta$ of order type
+$\kappa$, and any $\zeta \in \acc(C_\delta)$ equals $c_\gamma$ for some $\gamma \in \Lim \cap \kappa$,
+giving $\aleph_0 \leq \cf(\zeta) = \cf(\gamma) \leq |\gamma| < \kappa$ by \lemref{cofinality-basics}(b).
+
+(b) Note $\cf(\theta) = \cf(\delta) > \aleph_0$ by \lemref{cofinality-basics}(b). Unboundedness of
+$E$ holds by hypothesis, and if $\beta < \delta$ is a limit ordinal with $E \cap \beta$ unbounded
+in $\beta$, then $\gamma := \sup\{\xi < \theta : e_\xi < \beta\} \in \Lim \cap \theta$ satisfies
+$e_\gamma = \sup_{\xi < \gamma} e_\xi = \beta \in E$. Strict monotonicity and continuity imply that
+$D \subseteq \theta$ is closed and unbounded in $\theta$ iff $e[D]$ is closed and unbounded in
+$\delta$. If $U \subseteq \theta$ is stationary and $C \subseteq \delta$ is a club, then $C \cap E$
+is a club of $\delta$ (\lemref{club-intersections}(a)), so $D := \{\xi < \theta : e_\xi \in C \cap E\}$
+is a club of $\theta$, giving $U \cap D \neq \emptyset$ and $e[U] \cap C \neq \emptyset$; the
+converse is symmetric.
+
+(c) Let $C \subseteq \lambda$ be any club of $\lambda$, with strictly increasing continuous
+enumeration $\langle e_\xi : \xi < \lambda \rangle$ (note $\otp(C) = \lambda$ as $\cf(\lambda) = \lambda$).
+Since $\kappa < \lambda$ is a regular infinite cardinal, $\kappa \in \Lim \cap \lambda$, so
+$e_\kappa \in C$ and \lemref{cofinality-basics}(b) applied to $\xi \mapsto e_\xi$ on $\kappa$ yields
+$\cf(e_\kappa) = \cf(\kappa) = \kappa$, placing $e_\kappa \in S^\lambda_\kappa \cap C$.
+\end{proof}
+
+\begin{definition}[Diagonal Intersection and Regressive Functions]
+\deflab{diagonal-intersection}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item For a regular uncountable cardinal $\kappa$ and a sequence $\langle C_\alpha : \alpha < \kappa \rangle$
+    of subsets of $\kappa$, their \emph{diagonal intersection} is
+    \[
+      \bigtriangleup_{\alpha < \kappa} C_\alpha := \{\beta < \kappa : \forall \alpha < \beta,\; \beta \in C_\alpha\}.
+    \]
+  \item A function $f \colon S \to \Ord$ defined on a set of ordinals $S$ is \emph{regressive} if
+    $f(\alpha) < \alpha$ for every $\alpha \in S \setminus \{0\}$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Fodor's Pressing-Down Lemma]
+\thmlab{fodor}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item Let $\kappa$ be a regular uncountable cardinal. If $\langle C_\alpha : \alpha < \kappa \rangle$
+    is a sequence of clubs of $\kappa$, then $C := \bigtriangleup_{\alpha < \kappa} C_\alpha$ is a
+    club of $\kappa$.
+  \item Let $\kappa$ be a regular uncountable cardinal, let $S \subseteq \kappa$ be stationary in
+    $\kappa$, and let $f \colon S \to \kappa$ be regressive. Then there exists $\gamma_* < \kappa$
+    such that $\{\alpha \in S : f(\alpha) = \gamma_*\}$ is stationary in $\kappa$.
+  \item More generally, if $\delta$ is any limit ordinal with $\kappa := \cf(\delta) > \aleph_0$,
+    $S \subseteq \delta$ is stationary in $\delta$, and $h \colon S \to \theta$ maps $S$ into an
+    ordinal $\theta < \kappa$, then there exists $\gamma_* < \theta$ such that
+    $\{\alpha \in S : h(\alpha) = \gamma_*\}$ is stationary in $\delta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) By \lemref{club-intersections}(a), replacing $C_\alpha$ by $\bigcap_{\xi \leq \alpha} C_\xi$
+preserves that every $C_\alpha$ is a club of $\kappa$, leaves $\bigtriangleup_{\alpha < \kappa} C_\alpha$
+unchanged, and ensures $C_\eta \subseteq C_\alpha$ for $\alpha \leq \eta < \kappa$. If $\gamma < \kappa$
+is a limit ordinal with $C \cap \gamma$ unbounded in $\gamma$, then for every $\alpha < \gamma$,
+$(C \cap \gamma) \setminus (\alpha + 1) \subseteq C_\alpha \cap \gamma$ is unbounded in $\gamma$,
+so $\gamma \in C_\alpha$ for all $\alpha < \gamma$, giving $\gamma \in C$. Given $\beta_0 < \kappa$,
+define $\beta_{n + 1} := \min(C_{\beta_n} \setminus (\beta_n + 1)) < \kappa$ for $n < \omega$, and
+let $\beta^* := \sup_{n < \omega} \beta_n < \kappa$. For any $\alpha < \beta^*$, pick $m < \omega$
+with $\alpha < \beta_m$; then for all $n \geq m$, $\beta_{n + 1} \in C_{\beta_n} \subseteq C_\alpha$,
+so closure of $C_\alpha$ yields $\beta^* \in C_\alpha$, hence $\beta^* \in C$ with $\beta^* > \beta_0$.
+
+(b) Suppose toward a contradiction that $S_\gamma := \{\alpha \in S : f(\alpha) = \gamma\}$ is
+non-stationary in $\kappa$ for every $\gamma < \kappa$, and fix a club $C_\gamma \subseteq \kappa \setminus S_\gamma$
+for each $\gamma < \kappa$. By~(a), $C := (\bigtriangleup_{\gamma < \kappa} C_\gamma) \setminus \{0\}$
+is a club of $\kappa$. Choosing $\beta \in S \cap C$ gives $\gamma := f(\beta) < \beta$ and hence
+$\beta \in C_\gamma \cap S_\gamma$, a contradiction.
+
+(c) If every fiber $H_\gamma := \{\alpha \in S : h(\alpha) = \gamma\}$ ($\gamma < \theta$) were
+non-stationary in $\delta$, choosing a club $D_\gamma \subseteq \delta \setminus H_\gamma$ for each
+$\gamma < \theta$ (with $\theta > 0$ since $S \neq \emptyset$) would yield by \lemref{club-intersections}(a)
+a club $\bigcap_{\gamma < \theta} D_\gamma$ of $\delta$ disjoint from $\bigcup_{\gamma < \theta} H_\gamma = S$,
+contradicting stationarity of $S$.
+\end{proof}
+
+\begin{definition}[Filters Extending the Club Filter]
+\deflab{filters}
+Let $I$ be a nonempty set.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item A \emph{filter} on $I$ is a family $D \subseteq \cP(I)$ such that:
+    (i) $I \in D$ and $\emptyset \notin D$;
+    (ii) $A, B \in D \implies A \cap B \in D$; and
+    (iii) $A \in D$ and $A \subseteq B \subseteq I \implies B \in D$.
+    We write $\dom(D) := I$.
+  \item For an infinite cardinal $\theta$, a filter $D$ on $I$ is \emph{$\theta$-complete} if
+    $\bigcap \cF \in D$ for every nonempty subfamily $\cF \subseteq D$ with $|\cF| < \theta$.
+  \item A subset $S \subseteq I$ is \emph{$D$-positive} if $I \setminus S \notin D$ (equivalently,
+    $S \cap E \neq \emptyset$ for all $E \in D$). We denote by $D^+$ the family of $D$-positive
+    subsets of $I$.
+  \item Given $A \in D^+$, the \emph{restriction of $D$ to $A$} is
+    $D + A := \{B \subseteq I : B \cup (I \setminus A) \in D\}$.
+  \item For a regular uncountable cardinal $\lambda$, the \emph{club filter} on $\lambda$ is
+    $\cD_\lambda := \{B \subseteq \lambda : \exists C \subseteq B,\; C \text{ is a club of } \lambda\}$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Basic Properties of $\cD_\lambda$ and $D + A$]
+\lemlab{filter-basics}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item For every regular uncountable cardinal $\lambda$, $\cD_\lambda$ is a $\lambda$-complete
+    filter on $\lambda$, and $(\cD_\lambda)^+$ is the family of stationary subsets of $\lambda$.
+  \item Let $D$ be a filter on $I$ and $A \subseteq I$. Then $D + A$ is a (proper) filter on $I$ if
+    and only if $A \in D^+$. When $A \in D^+$:
+    \begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+      \item $D \subseteq D + A$ and $A \in D + A$;
+      \item for every $T \subseteq I$, $T \in (D + A)^+$ if and only if $T \cap A \in D^+$;
+      \item if $D$ is $\theta$-complete for an infinite cardinal $\theta$, then $D + A$ is also
+        $\theta$-complete;
+      \item for every $E \in D$, $A \cap E \in D^+$ and $D + (A \cap E) = D + A$.
+    \end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Immediate from \lemref{club-intersections}(a) and \defref{clubs-stationary}(4).
+
+(b) We have $\emptyset \in D + A \iff I \setminus A \in D \iff A \notin D^+$. When $A \in D^+$,
+upward closure is immediate, and for any nonempty $\cF \subseteq D + A$ of size $< \theta$,
+$(\bigcap_{B \in \cF} B) \cup (I \setminus A) = \bigcap_{B \in \cF} (B \cup (I \setminus A)) \in D$
+whenever $D$ is $\theta$-complete (taking $|\cF| = 2$ gives binary intersections), proving~(iii).
+Clause~(i) is clear; for~(ii),
+$T \in (D + A)^+ \iff (I \setminus T) \cup (I \setminus A) \notin D \iff I \setminus (T \cap A) \notin D \iff T \cap A \in D^+$;
+and for~(iv), taking $T = E \in D \subseteq (D + A)^+$ in~(ii) gives $A \cap E \in D^+$, while for
+every $B \subseteq I$, $[B \cup (I \setminus (A \cap E))] \cap E = [B \cup (I \setminus A)] \cap E$,
+so $E \in D$ implies $B \in D + (A \cap E) \iff B \in D + A$.
+\end{proof}
+
+\subsection{The Hierarchy of Diamond Principles and Foundational Reductions}
+\subseclab{diamonds}
+
+\begin{definition}[Set Diamond, Functional Diamond, and Filter Diamond]
+\deflab{diamond-principles}
+Let $\lambda$ be a regular uncountable cardinal.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \textbf{(Set version of $\diamondsuit_S$)} Let $S \subseteq \lambda$ be stationary. We say
+    that $\diamondsuit_S$ holds if there exists $\langle A_\alpha : \alpha \in S \rangle$ with
+    $A_\alpha \subseteq \alpha$ for all $\alpha \in S$ such that
+    $\{\alpha \in S : A \cap \alpha = A_\alpha\}$ is stationary in $\lambda$ for every $A \subseteq \lambda$.
+    When $S = \lambda$, we write $\diamondsuit_\lambda$.
+  \item \textbf{(Functional version of $\diamondsuit_S$)} Let $S \subseteq \lambda$ be stationary.
+    A \emph{functional diamond sequence} on $S$ is a sequence $\langle g_\delta : \delta \in S \rangle$
+    with $g_\delta \in {}^\delta \delta$ for all $\delta \in S$ such that
+    $\{\delta \in S : g \rest \delta = g_\delta\}$ is stationary in $\lambda$ for every
+    $g \in {}^\lambda \lambda$.
+  \item \textbf{(Filter diamond $\diamondsuit_D$)} Let $D$ be a filter on $\lambda$ extending
+    $\cD_\lambda$. We say that $\diamondsuit_D$ holds if there exist $S \in D^+$ and a sequence
+    $\langle f_\delta : \delta \in S \rangle$ with $f_\delta \in {}^\delta \delta$ for all
+    $\delta \in S$ (a \emph{$D$-diamond sequence}) such that
+    $\{\delta \in S : g \rest \delta = f_\delta\} \in D^+$ for every $g \in {}^\lambda \lambda$.
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[Equivalence of Set and Functional Diamond]
+\proplab{set-func-equiv}
+Let $\lambda$ be a regular uncountable cardinal and let $S \subseteq \lambda$ be stationary.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item The set version of $\diamondsuit_S$ holds if and only if there exists a functional diamond
+    sequence on $S$.
+  \item For any filter $D$ on $\lambda$ extending $\cD_\lambda$ and any $S \in D^+$,
+    $\diamondsuit_{D + S}$ holds if and only if there is a sequence
+    $\langle f_\delta : \delta \in S \rangle$ with $f_\delta \in {}^\delta \delta$ such that
+    $\{\delta \in S : g \rest \delta = f_\delta\} \in D^+$ for every $g \in {}^\lambda \lambda$.
+    In particular, $\diamondsuit_{D + S} \implies \diamondsuit_D$, and for $D = \cD_\lambda$ we
+    have $\diamondsuit_{\cD_\lambda + S} \iff \diamondsuit_S$ and $\diamondsuit_{\cD_\lambda} \iff \diamondsuit_\lambda$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) If $\langle g_\delta : \delta \in S \rangle$ is a functional diamond sequence on $S$, set
+$A_\delta := \{\alpha < \delta : g_\delta(\alpha) = 1\}$. For any $A \subseteq \lambda$, its
+indicator $g_A \in {}^\lambda \lambda$ ($1$ on $A$, $0$ on $\lambda \setminus A$) satisfies
+$A \cap \delta = A_\delta$ on the stationary set $\{\delta \in S : g_A \rest \delta = g_\delta\} \cap [2, \lambda)$.
+
+Conversely, suppose $\langle A_\delta : \delta \in S \rangle$ witnesses Set-$\diamondsuit_S$. Let
+$\pi \colon \lambda \times \lambda \xrightarrow{\;\sim\;} \lambda$ be the G\"odel pairing bijection
+and $C_\pi = \{\delta \in \Lim \cap \lambda : \pi[\delta \times \delta] = \delta\}$ its closure club
+(\lemref{club-intersections}(b)(ii)). For $\delta \in S$, if $\delta \in C_\pi$ and
+$\pi^{-1}[A_\delta] \subseteq \delta \times \delta$ is the graph of a total function from $\delta$
+to $\delta$, let $g_\delta \in {}^\delta \delta$ be that function; otherwise let $g_\delta \in {}^\delta \delta$
+be the zero function (or $\emptyset \in {}^0 0$ for $\delta = 0$). Given $g \in {}^\lambda \lambda$,
+let $A := \{\pi(\alpha, g(\alpha)) : \alpha < \lambda\} \subseteq \lambda$ and
+$C := C_\pi \cap \{\delta \in \Lim \cap \lambda : \forall \alpha < \delta,\; g(\alpha) < \delta\}$,
+which is a club of $\lambda$. On the stationary set $\{\delta \in S : A \cap \delta = A_\delta\} \cap C$,
+we have $\pi^{-1}[A_\delta] = \pi^{-1}[A \cap \delta] = \{(\alpha, g(\alpha)) : \alpha < \delta\}$,
+which is the graph of $g \rest \delta \in {}^\delta \delta$, so $g_\delta = g \rest \delta$.
+
+(b) If $\langle f_\delta : \delta \in S_0 \rangle$ ($S_0 \in (D + S)^+$) witnesses $\diamondsuit_{D + S}$,
+restrict to $S_1 := S_0 \cap S \in D^+$ (\lemref{filter-basics}(b)(ii)) and pad with zero functions
+on $S \setminus S_1$; for every $g \in {}^\lambda \lambda$, $\{\delta \in S_0 : g \rest \delta = f_\delta\} \in (D + S)^+$
+implies $\{\delta \in S_1 : g \rest \delta = f_\delta\} \in D^+$. The converse and the case
+$D = \cD_\lambda$ follow immediately from \lemref{filter-basics}.
+\end{proof}
+
+Next we introduce the multi-candidate relatives of $\diamondsuit_S$, carefully separating
+\emph{club guessing} from \emph{stationary guessing}, and local bounds ($\leq |\alpha|$) from
+sub-global bounds ($< \lambda$).
+
+\begin{definition}[Multi-Candidate Diamond Principles: $\diamondsuit^*_S$, $\diamondsuit^-_S$, $\Dl_S$, and $\Dls_S$]
+\deflab{multi-diamonds}
+Let $\lambda$ be a regular uncountable cardinal and let $S \subseteq \lambda$ be stationary.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \textbf{($\diamondsuit^*_S$: Club Multi-Diamond)} $\diamondsuit^*_S$ holds if there exists
+    $\langle \cA_\alpha : \alpha \in S \rangle$ with $\cA_\alpha \subseteq \cP(\alpha)$ and
+    $|\cA_\alpha| \leq |\alpha|$ for every $\alpha \in S \setminus \{0\}$ such that for every
+    $A \subseteq \lambda$, there exists a club $C \subseteq \lambda$ with
+    $A \cap \alpha \in \cA_\alpha$ for all $\alpha \in C \cap S$.
+  \item \textbf{($\diamondsuit^-_S$: Stationary Multi-Diamond)} $\diamondsuit^-_S$ holds if there
+    exists $\langle \cA_\alpha : \alpha \in S \rangle$ with $\cA_\alpha \subseteq \cP(\alpha)$ and
+    $|\cA_\alpha| \leq |\alpha|$ for every $\alpha \in S \setminus \{0\}$ such that
+    $\{\alpha \in S : A \cap \alpha \in \cA_\alpha\}$ is stationary in $\lambda$ for every $A \subseteq \lambda$.
+  \item \textbf{($\Dl_S$: Weak Stationary Multi-Diamond)} $\Dl_S$ holds if there exists
+    $\langle \cP_\delta : \delta \in S \rangle$ with $\cP_\delta \subseteq {}^\delta \delta$ and
+    $|\cP_\delta| < \lambda$ for every $\delta \in S$ such that
+    $\{\delta \in S : f \rest \delta \in \cP_\delta\}$ is stationary in $\lambda$ for every
+    $f \in {}^\lambda \lambda$.
+  \item \textbf{($\Dls_S$: Weak Club Multi-Diamond)} $\Dls_S$ holds if there exists
+    $\langle \cP_\delta : \delta \in S \rangle$ with $\cP_\delta \subseteq {}^\delta \delta$ and
+    $|\cP_\delta| < \lambda$ for every $\delta \in S$ such that for every $f \in {}^\lambda \lambda$,
+    there exists a club $C \subseteq \lambda$ with $f \rest \delta \in \cP_\delta$ for all
+    $\delta \in C \cap S$. (By the G\"odel-pairing translation of \propref{set-func-equiv}(a),
+    $\Dl_S$ and $\Dls_S$ are equivalent to their set-guessing forms with $\cA_\delta \subseteq \cP(\delta)$,
+    $|\cA_\delta| < \lambda$.)
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Edge Case $\alpha = 0$ in $\diamondsuit^*_S$]
+\remlab{zero-edge-case}
+Stating $|\cA_\alpha| \leq |\alpha|$ for $\alpha \in S \setminus \{0\}$ avoids the trivial artifact
+$|\cA_0| \leq 0 \implies \cA_0 = \emptyset$ (which merely forces the witnessing club $C$ to omit $0$,
+a harmless restriction since $C \setminus \{0\}$ remains a club of $\lambda$).
+\end{remark}
+
+\begin{proposition}[Opposite Monotonicity and Club-Equivalence of $\diamondsuit_S$ and $\diamondsuit^*_S$]
+\proplab{diamond-monotonicity}
+Let $\lambda$ be a regular uncountable cardinal and let $S_1 \subseteq S_2 \subseteq \lambda$ be
+stationary subsets of $\lambda$.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item \textbf{(Upward monotonicity of stationary guessing)} $\diamondsuit_{S_1} \implies \diamondsuit_{S_2}$
+    and $\Dl_{S_1} \implies \Dl_{S_2}$.
+  \item \textbf{(Downward monotonicity of club guessing)} $\diamondsuit^*_{S_2} \implies \diamondsuit^*_{S_1}$
+    and $\Dls_{S_2} \implies \Dls_{S_1}$.
+  \item \textbf{(Invariance under intersecting with a club)} For every stationary $S \subseteq \lambda$
+    and every club $E \subseteq \lambda$, $\diamondsuit_{S \cap E} \iff \diamondsuit_S$,
+    $\Dl_{S \cap E} \iff \Dl_S$, $\diamondsuit^*_{S \cap E} \iff \diamondsuit^*_S$, and
+    $\Dls_{S \cap E} \iff \Dls_S$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Pad a witnessing sequence on $S_1$ by empty/zero guesses on $S_2 \setminus S_1$; any set
+containing a stationary subset of $\lambda$ is stationary. (b) Restrict a witnessing sequence on
+$S_2$ to $S_1$; any club $C$ satisfying the condition on $C \cap S_2$ also satisfies it on
+$C \cap S_1 \subseteq C \cap S_2$. (c) By~(a) and~(b), it suffices to show
+$\diamondsuit_S \implies \diamondsuit_{S \cap E}$ (and $\Dl_S \implies \Dl_{S \cap E}$) and
+$\diamondsuit^*_{S \cap E} \implies \diamondsuit^*_S$ (and $\Dls_{S \cap E} \implies \Dls_S$).
+Restricting a $\diamondsuit_S$-sequence (or $\Dl_S$-sequence) to $S \cap E$ works because the
+intersection of any stationary hit set with the club $E$ remains stationary; padding a
+$\diamondsuit^*_{S \cap E}$-sequence (or $\Dls_{S \cap E}$-sequence) by $\emptyset$ on $S \setminus E$
+works by replacing each witnessing club $C$ with the club $C \cap E$.
+\end{proof}
+
+\begin{theorem}[Kunen's Diagonal Reduction]
+\thmlab{kunen-reduction}
+Let $\lambda$ be a regular uncountable cardinal and let $S \subseteq \lambda$ be stationary.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item $\diamondsuit^*_S \implies \diamondsuit^-_S$, and $\diamondsuit^-_S \iff \diamondsuit_S$ in $\ZFC$.
+  \item If $\lambda = \chi^+$ is a successor cardinal, then $\Dls_S \implies \Dl_S \iff \diamondsuit_S$
+    in $\ZFC$.
+  \item If $\lambda$ is strongly inaccessible, then $\Dls_S$ and $\Dl_S$ hold trivially in $\ZFC$
+    for every stationary $S \subseteq \lambda$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Club guessing implies stationary guessing since $C \cap S$ is stationary for every club $C$, and
+$\diamondsuit_S$ trivially implies $\diamondsuit^-_S$ and $\Dl_S$ via singleton families.
+
+To prove $\diamondsuit^-_S \implies \diamondsuit_S$ in~(a) and $\Dl_S \implies \diamondsuit_S$
+(when $\lambda = \chi^+$) in~(b) together, suppose $\langle \cP_\delta : \delta \in S \rangle$
+($\cP_\delta \subseteq {}^\delta \delta$) guesses every $F \in {}^\lambda \lambda$ stationarily
+often and satisfies $|\cP_\delta| \leq |\delta|$ for all $\delta \in S \cap E_0$, where $E_0 \subseteq \lambda$
+is a club (for $\diamondsuit^-_S$, translate $\cA_\delta$ via $\pi^{-1}$ on $E_0 = C_\pi \cap [\omega, \lambda)$;
+for $\Dl_S$ on $\lambda = \chi^+$, $|\cP_\delta| < \chi^+ \implies |\cP_\delta| \leq \chi = |\delta|$
+on $E_0 = [\chi, \lambda)$). Let $E_1 := E_0 \cap C_\pi$, and for each $\delta \in S \cap E_1$
+list $\cP_\delta$ (appending the zero function if $\cP_\delta = \emptyset$) as
+$\cP_\delta = \{H_{\delta, \eta} : \eta < \delta\}$. For each $\eta < \lambda$, define a candidate
+functional diamond sequence $\bar{g}^{(\eta)} = \langle g^{(\eta)}_\delta : \delta \in S \rangle$
+by setting $g^{(\eta)}_\delta(\beta) := H_{\delta, \eta}(\pi(\beta, \eta))$ ($\beta < \delta$)
+whenever $\delta \in S \cap E_1$ and $\eta < \delta$, and $g^{(\eta)}_\delta \equiv 0$ otherwise.
+
+Suppose toward a contradiction that $\bar{g}^{(\eta)}$ fails for \emph{every} $\eta < \lambda$,
+witnessed by $f_\eta \in {}^\lambda \lambda$ and a club $C_\eta \subseteq \lambda$ with
+$f_\eta \rest \delta \neq g^{(\eta)}_\delta$ for all $\delta \in S \cap C_\eta$. Pack all $\lambda$
+counterexamples into a single $F \in {}^\lambda \lambda$ via $F(\pi(\beta, \eta)) := f_\eta(\beta)$.
+By \lemref{club-intersections} and \thmref{fodor}(a), $C := E_1 \cap C_F \cap \bigtriangleup_{\eta < \lambda} C_\eta$
+is a club of $\lambda$. Pick $\delta \in S \cap C$ with $F \rest \delta \in \cP_\delta$, so
+$F \rest \delta = H_{\delta, \eta_*}$ for some $\eta_* < \delta$. Then $\delta \in C_{\eta_*}$, yet
+for every $\beta < \delta$ we have $\pi(\beta, \eta_*) < \delta$ and
+$f_{\eta_*}(\beta) = F(\pi(\beta, \eta_*)) = H_{\delta, \eta_*}(\pi(\beta, \eta_*)) = g^{(\eta_*)}_\delta(\beta)$,
+contradicting $\delta \in S \cap C_{\eta_*}$. Hence some $\bar{g}^{(\eta)}$ is a functional diamond
+sequence on $S$, and \propref{set-func-equiv}(a) yields $\diamondsuit_S$.
+
+For~(c), when $\lambda$ is strongly inaccessible, every $\delta < \lambda$ satisfies
+$|{}^\delta \delta| = |\delta|^{|\delta|} \leq 2^{|\delta \times \delta|} < \lambda$ (finite when
+$\delta < \omega$, and equal to $2^{|\delta|} < \lambda$ when $\omega \leq \delta < \lambda$);
+setting $\cP_\delta := {}^\delta \delta$ witnesses $\Dls_S$ (via $C_f$) and $\Dl_S$.
+\end{proof}
+
+Finally, we state and prove the Devlin--Shelah weak diamond theorem~\cite{DevlinShelah1978WeakDiamond}
+at successor cardinals $\lambda = \chi^+$ when $2^\chi < 2^{\chi^+}$, together with Jensen's square
+and weak square definitions needed for the historical comparison.
+
+\begin{definition}[Devlin--Shelah Weak Diamond $\Phi_S$]
+\deflab{weak-diamond}
+Let $\lambda$ be a regular uncountable cardinal and let $S \subseteq \lambda$ be stationary.
+We say that $\Phi_S$ holds (written $\Phi_\lambda$ when $S = \lambda$) if for every coloring
+$F_0 \colon {}^{<\lambda} 2 \to 2$, there exists a prediction function $g \colon S \to 2$ such that
+for every $f \in {}^\lambda 2$, the set $\{\delta \in S : F_0(f \rest \delta) = g(\delta)\}$ is
+stationary in $\lambda$.
+\end{definition}
+
+\begin{theorem}[Devlin--Shelah Weak Diamond Theorem~\cite{DevlinShelah1978WeakDiamond}]
+\thmlab{devlin-shelah}
+Let $\chi$ be an infinite cardinal and $\lambda := \chi^+$. If $2^\chi < 2^\lambda$, then
+$\Phi_\lambda$ holds (and more generally, $\Phi_S$ holds for every subset $S \subseteq \lambda$
+containing $\Lim \cap E_*$ for some club $E_* \subseteq \lambda$).
+\end{theorem}
+
+\begin{proof}
+Suppose toward a contradiction that $2^\chi < 2^\lambda$ and $\Phi_S$ fails for some
+$S \supseteq \Lim \cap E_*$ ($E_*$ a club of $\lambda$), witnessed by $F_0 \colon {}^{<\lambda} 2 \to 2$.
+Testing each predictor $1 - g$ ($g \in {}^\lambda 2$) shows that for \emph{every} $g \in {}^\lambda 2$,
+we may fix $f_g \in {}^\lambda 2$ and a club $C_g \subseteq E_*$ of $\lambda$ such that
+$F_0(f_g \rest \delta) = g(\delta)$ for all $\delta \in \Lim \cap C_g$.
+
+Define an explicit bijection $\psi \colon \chi \times \lambda \xrightarrow{\;\sim\;} \lambda$ via
+\lemref{ordinal-division}(a) by $\psi(i, \alpha) := \chi \cdot \alpha + i$ (note $|\chi \cdot \alpha + i| \leq \chi < \lambda$).
+By \lemref{ordinal-division}(a),(b) and \lemref{club-intersections}(a),(b)(i),
+$E_0 := E_* \cap E_{\mathrm{div}}(\chi)$ is a club of $\lambda$ such that $\psi[\chi \times \delta] = \delta$
+for every $\delta \in E_0$. Observe that $|{}^{<\lambda} 2| = \sum_{\alpha < \lambda} 2^{|\alpha|} = \lambda \cdot 2^\chi = 2^\chi$,
+so the set $W := \lambda \times {}^{<\omega}({}^{<\lambda} 2)$ of pairs $(\gamma, \vec{s})$
+consisting of an ordinal $\gamma < \lambda$ and a finite tuple $\vec{s}$ of bounded binary sequences
+has cardinality $|W| = \lambda \cdot (2^\chi)^{<\aleph_0} = 2^\chi = |{}^\chi 2|$; fix a bijection
+$\sigma \colon {}^\chi 2 \xrightarrow{\;\sim\;} W$. Define a decoding map
+$H \colon \bigcup_{\delta \in E_0} {}^\delta 2 \to W$ by
+\[
+  H(t) := \sigma\Bigl(\bigl\langle F_0\bigl(\langle t(\psi(i, \alpha)) : \alpha < \delta \rangle\bigr) : i < \chi \bigr\rangle\Bigr)
+  \qquad (\delta \in E_0,\; t \in {}^\delta 2).
+\]
+For \emph{any} target function $G \colon \lambda \to W$, defining $g_i(\delta) := (\sigma^{-1}(G(\delta)))(i)$
+for each $i < \chi$, packing $f_G(\psi(i, \alpha)) := f_{g_i}(\alpha)$, and intersecting the $\chi < \lambda$
+clubs $C_G := E_0 \cap \bigcap_{i < \chi} C_{g_i}$ (\lemref{club-intersections}(a)) ensures that
+$H(f_G \rest \delta) = G(\delta)$ for \emph{every} $\delta \in C_G$!
+
+Now, for each function $h \in {}^\lambda 2$, construct $\langle (f_{h, n}, C_{h, n}) : n < \omega \rangle$
+by induction on $n < \omega$: set $G_{h, 0}(\delta) := (0, \langle\rangle)$ and
+$(f_{h, 0}, C_{h, 0}) := (f_{G_{h, 0}}, C_{G_{h, 0}})$. Having defined $(f_{h, k}, C_{h, k})$ for
+$k \leq n$, let $\gamma_{h, 0}(\delta) := \min(C_{h, 0} \setminus (\delta + 1))$ and, for $n \geq 1$,
+$\gamma_{h, n}(\delta) := \min\bigl((\bigcap_{k \leq n} C_{h, k}) \setminus (\gamma_{h, n - 1}(\delta) + 1)\bigr) < \lambda$;
+set
+\[
+  G_{h, n + 1}(\delta) := \Bigl(\gamma_{h, n}(\delta),\;
+  \bigl\langle h \rest \gamma_{h, n}(\delta),\, f_{h, 0} \rest \gamma_{h, n}(\delta),\, \dots,\,
+  f_{h, n} \rest \gamma_{h, n}(\delta) \bigr\rangle\Bigr) \in W
+\]
+and $(f_{h, n + 1}, C_{h, n + 1}) := (f_{G_{h, n + 1}}, C_{G_{h, n + 1}})$. Let
+$C^*_h := \bigcap_{n < \omega} C_{h, n} \subseteq E_0$, which is a club of $\lambda$, and define a
+strictly increasing continuous sequence $\langle \delta^h_\xi : \xi < \lambda \rangle$ in $C^*_h$
+by $\delta^h_0 := \min C^*_h$, $\delta^h_{\xi + 1} := \sup_{n < \omega} \gamma_{h, n}(\delta^h_\xi) \in C^*_h$
+(since $\gamma_{h, n}(\delta^h_\xi) \in C_{h, k}$ for all $n \geq k$), and
+$\delta^h_\eta := \sup_{\xi < \eta} \delta^h_\xi \in C^*_h$ for limit $\eta < \lambda$.
+
+Observe that for any $\delta \in C^*_h$, knowing the pair
+$\bigl(\delta,\, \langle f_{h, m} \rest \delta : m < \omega \rangle\bigr)$ determines
+$G_{h, n + 1}(\delta) = H(f_{h, n + 1} \rest \delta)$ for every $n < \omega$, and hence recovers
+$\delta^+ := \sup_{n < \omega} \gamma_{h, n}(\delta)$, $h \rest \delta^+ = \bigcup_{n < \omega} (h \rest \gamma_{h, n}(\delta))$,
+and $\langle f_{h, m} \rest \delta^+ : m < \omega \rangle$. By transfinite induction on $\xi < \lambda$
+(taking unions at limit stages $\eta < \lambda$, where $\delta^h_\eta \in C^*_h$), the \emph{single}
+initial datum $\Theta(h) := \bigl(\delta^h_0,\, \langle f_{h, m} \rest \delta^h_0 : m < \omega \rangle\bigr)$
+uniquely reconstructs $\langle (\delta^h_\xi, h \rest \delta^h_\xi, \langle f_{h, m} \rest \delta^h_\xi : m < \omega \rangle) : \xi < \lambda \rangle$,
+and therefore uniquely determines $h = \bigcup_{\xi < \lambda} (h \rest \delta^h_{\xi + 1})$! Thus
+$\Theta \colon {}^\lambda 2 \to \bigcup_{\delta < \lambda} (\{\delta\} \times {}^\omega({}^\delta 2))$
+is injective, yielding $2^\lambda \leq \sum_{\delta < \lambda} (2^{|\delta|})^{\aleph_0}
+\leq \lambda \cdot (2^\chi)^{\aleph_0} = 2^\chi$, contradicting $2^\chi < 2^\lambda$.
+\end{proof}
+
+\begin{remark}[Why $\Phi_S$ Need Not Hold on Every Stationary Subset $S \subsetneq \chi^+$]
+\remlab{weak-diamond-subset-caveat}
+Notice where the proof of \thmref{devlin-shelah} used $S \supseteq \Lim \cap E_*$: the stepping
+points $\delta^h_{\xi + 1} = \sup_{n < \omega} \gamma_{h, n}(\delta^h_\xi)$ have cofinality $\omega$,
+while their limit points $\delta^h_\eta$ range across all cofinalities $< \lambda$, so $C^*_h$ must
+stay inside $S$ at both countable and uncountable cofinalities! Indeed, Shelah proved that under
+$\GCH$ ($2^\chi = \chi^+ < 2^{\chi^+}$), $\Phi_S$ can consistently \emph{fail} on a proper stationary
+subset $S \subsetneq \chi^+$---most notably on $S = S^{\aleph_2}_{\aleph_1}$~\cite{Shelah2003NotCollapsing},
+where $\Phi_{\aleph_2}$ is witnessed entirely on $S^{\aleph_2}_{\aleph_0}$ (which actually carries
+full $\diamondsuit_{S^{\aleph_2}_{\aleph_0}}$!).
+\end{remark}
+
+\begin{definition}[Square $\square_\chi$ and Weak Square $\square^*_\chi$]
+\deflab{square-principles}
+Let $\chi$ be an uncountable cardinal and $\lambda := \chi^+$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \textbf{(Jensen's Square $\square_\chi$)} $\square_\chi$ asserts the existence of a sequence
+    $\langle C_\delta : \delta \in \Lim \cap \lambda \rangle$ such that for every limit ordinal
+    $\delta < \lambda$:
+    (i) $C_\delta$ is a club of $\delta$;
+    (ii) $\cf(\delta) < \chi \implies |C_\delta| < \chi$ (when $\chi$ is singular, $\cf(\delta) \leq |\delta| \leq \chi$
+    and regularity of $\cf(\delta)$ force $\cf(\delta) < \chi$ automatically for all $\delta \in \Lim \cap \lambda$); and
+    (iii) if $\gamma \in \acc(C_\delta)$, then $C_\gamma = C_\delta \cap \gamma$.
+  \item \textbf{(Jensen's Weak Square $\square^*_\chi$)} $\square^*_\chi$ asserts the existence of
+    $\langle \cC_\delta : \delta \in \Lim \cap \lambda \rangle$ with $1 \leq |\cC_\delta| \leq \chi$
+    such that every $C \in \cC_\delta$ is a club of $\delta$ satisfying $\cf(\delta) < \chi \implies |C| < \chi$
+    and $\gamma \in \acc(C) \implies C \cap \gamma \in \cC_\gamma$.
+\end{enumerate}
+\end{definition}

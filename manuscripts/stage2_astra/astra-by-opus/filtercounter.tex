@@ -1,0 +1,203 @@
+\section{A general filter can hide non-reflection}\seclab{filtercounter}
+
+\begin{overview}
+\thmref{rank} gives, for a general $\lambda$-complete filter $D$, a rank
+function that increases along clubs only at the points of
+$S\cap B$ for some $B\in D$. We show that this cannot be improved to
+$\SNR(\lambda,S,\kappa)$, i.e.\ to ``almost all of $S$''. The idea is to
+destroy diamond only on one thin stationary set $T$ that does not
+reflect, and to concentrate the filter on $T$; meanwhile a failure of
+strong non-reflection at a smaller cardinal, which no forcing in the
+construction can touch, prevents $\SNR$ on the full slice.
+\end{overview}
+
+\subsection{Two preparatory forcings}
+\begin{lemma}[making $2^\chi=\chi^+$]\lemlab{collapsepow}
+Let $\chi$ be an infinite cardinal and $\lambda=\chi^+$. Let $\PP$ be the
+set of functions $p$ with $\dom p\subseteq\lambda$, $\cardin p\le\chi$
+and values in $\Pow(\chi)$, ordered by extension. Then $\PP$ is
+$<\lambda$-closed, adds no new subsets of $\chi$, preserves all cardinals
+$\le\lambda$ and all cofinalities $\le\lambda$, and forces $2^\chi=\lambda$.
+\end{lemma}
+\begin{proof}
+The union of a chain of fewer than $\lambda$ conditions has size
+$\le\chi$ by \lemref{arith}(a), so $\PP$ is $<\lambda$-closed, and
+\lemref{preserve}(c),(d) gives the preservation statements. For
+$X\subseteq\chi$ the conditions with $X$ in their range are dense, and
+so are those with a given $\alpha<\lambda$ in their domain. So the
+generic $\bigcup G$ is a function from $\lambda$ onto $\Pow(\chi)^V$,
+which equals $\Pow(\chi)$ in $V[G]$.
+\end{proof}
+
+\begin{definition}\deflab{nr}
+Let $\lambda$ be regular uncountable and $S\subseteq\lambda$. The forcing
+$\mathbb{NR}_S$ consists of the binary strings $s$ of successor length
+$\lh(s)=\alpha+1<\lambda$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $s(\xi)=1$ only for $\xi\in S$, and
+\item for every $\gamma\le\alpha$ with $\cf\gamma>\omega$, the set
+ $\Set{\xi<\gamma}{s(\xi)=1}$ is not stationary in $\gamma$,
+\end{enumerate}
+ordered by end-extension.
+\end{definition}
+
+\begin{lemma}[adding a non-reflecting stationary set]\lemlab{nr}
+Let $\lambda$ be regular uncountable, $\kappa<\lambda$ regular
+uncountable, and $S=\slice\lambda\kappa$.
+\begin{enumerate}[label=(\alph*)]
+\item Every condition can be extended by zeros to any successor length
+ below $\lambda$.
+\item $\mathbb{NR}_S$ adds no new sequences of ordinals of length $<\lambda$.
+\item If $2^{<\lambda}=\lambda$ then $\cardin{\mathbb{NR}_S}\le\lambda$
+ and $\mathbb{NR}_S$ has the $\lambda^+$-c.c.
+\item In the extension, $T=\Set{\xi}{(\bigcup G)(\xi)=1}$ is a stationary
+ subset of $S$ that does not reflect at any $\gamma<\lambda$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Appending zeros adds no ones; for a new $\gamma$ of uncountable
+cofinality the ones below $\gamma$ are bounded below $\gamma$, hence
+miss a final segment of $\gamma$, which is a club.
+
+\topic{Chains with terminal zeros}
+The key construction: let $\seq{s_i:i<j}$ be a decreasing sequence of
+conditions ($j<\lambda$ a limit) such that each $s_i$ ends with a zero,
+$s_i(\lh(s_i)-1)=0$, and the positions $z_i=\lh(s_i)-1$ satisfy
+$z_i=\sup_{i'<i}z_{i'}$ at every limit $i<j$. Let $t=\bigcup_{i<j}s_i$
+and $\gamma=\sup_{i<j}\lh(s_i)$. Then $t\concat\seq{0}$ (the string $t$
+followed by a zero at position $\gamma$) is a condition, and so is
+$t\concat\seq{1}$ if $\gamma\in S$. Indeed, (i) is clear. For (ii), an
+ordinal of uncountable cofinality $\gamma'<\gamma$ lies below some
+$\lh(s_i)$ and was checked there. For $\gamma'=\gamma$ with
+$\cf\gamma>\omega$, the set $\Set{z_i}{i<j}$ is the range of a non-decreasing
+continuous function cofinal in $\gamma$, hence a club of $\gamma$, and it consists
+of zeros of $t$; so the ones of $t$ below $\gamma$ are nonstationary.
+
+(b) Let $p$ force that $\dot f$ is a function from $\nu<\lambda$ to the
+ordinals. Build $s_0\ge s_1\ge\dots$ for $i\le\nu$: $s_0$ is $p$ followed
+by a zero; $s_{i+1}$ is an extension of $s_i$ deciding $\dot f(i)$
+(\lemref{decide}), followed by a zero; at limits $i$, $s_i$ is
+$\bigcup_{i'<i}s_{i'}$ followed by a zero, which is a condition by the
+key construction (its terminal-zero positions are continuous by
+definition). The final condition $s_\nu$ (if $\nu$ is a limit; otherwise
+$s_\nu$ from the successor step) decides all of $\dot f$; such conditions
+are dense, so $\dot f^G\in V$.
+
+(c) A condition is a binary string of length $<\lambda$; there are at most
+$\lambda\cdot2^{<\lambda}=\lambda$ of them. Antichains then have size
+$\le\lambda$.
+
+(d) $T\subseteq S$ by (i). Non-reflection: for $\gamma<\lambda$ of
+uncountable cofinality, some condition in $G$ has length $>\gamma$ by (a),
+and by (ii) it provides a club of $\gamma$ disjoint from $T\cap\gamma$;
+the club remains a club in $V[G]$. Stationarity: let $p$ force that
+$\dot C$ is a club of $\lambda$. Build $s_0\ge s_1\ge\dots$ for
+$i\le\kappa$ as in (b), except that $s_{i+1}$ first forces some ordinal
+$y_i>\lh(s_i)$ into $\dot C$, then is extended beyond $y_i$, and only
+then gets its terminal zero. At $i=\kappa$ let
+$\gamma=\sup_{i<\kappa}\lh(s_i)$; then $\cf\gamma=\kappa$, so
+$\gamma\in S$, and $s^*=(\bigcup_{i<\kappa}s_i)\concat\seq{1}$ is a
+condition by the key construction. It forces that $\dot C$ contains the
+points $y_i$, which are cofinal in $\gamma$; so $s^*\forces\check\gamma\in
+\dot C\cap\dot T$.
+\end{proof}
+
+By \lemref{nr}(b) and \lemref{preserve}(d), $\mathbb{NR}_S$ preserves all
+cardinals and cofinalities up to $\lambda$, adds no subsets of any
+$\nu<\lambda$, and by (c) it preserves the cardinals above $\lambda$ when
+$2^{<\lambda}=\lambda$.
+
+\subsection{An external input}
+We need one deep theorem from the literature, which we use as a black box.
+We quote it in the form in which it is stated in the literature; the
+preservation properties we need are derived from its clauses in the proof
+of the theorem below.
+
+\begin{fact}[Shelah {\cite[\S2]{186}}]\factlab{sh186}
+Let $\chi$ be a singular strong limit cardinal with $2^\chi=\chi^+$, and
+let $T\subseteq\slice{\chi^+}{\cf\chi}$ be a stationary set that does not
+reflect at any ordinal below $\chi^+$. Then there is a forcing notion
+$\PP_T$ such that
+\begin{enumerate}[label=(\alph*)]
+\item $\PP_T$ is $\chi$-distributive; in particular it adds no new
+ sequences of ordinals of length $<\chi$;
+\item $\PP_T$ has the $\chi^{++}$-c.c.;
+\item $T$ remains stationary, and $\Dia_T$ fails in the extension.
+\end{enumerate}
+This is the form stated by Rinot \cite[Theorem~1.12]{rinot}; it contains no
+clause on preservation of cardinal arithmetic. (By the discussion following
+\cite[Problem~1.4]{922}, under GCH one can force a non-reflecting stationary
+subset of $\slice{\chi^+}{\cf\chi}$ and destroy diamond on it while
+preserving GCH; we do not need this.)
+\end{fact}
+
+\subsection{The counterexample}
+\begin{theorem}\thmlab{filtercounter}
+Assume GCH, and suppose there are regular cardinals $\omega<\kappa<\mu$
+such that $\SNR(\mu,\kappa)$ fails. Let $\chi>\mu$ be any singular
+cardinal with $\cf\chi=\kappa$, let $\lambda=\chi^+$ and
+$S=\slice\lambda\kappa$. Then there is a forcing extension, preserving
+all cardinals, all cofinalities and $2^\nu$ for $\nu\le\chi$, in which there is a
+$\lambda$-complete filter $D\supseteq\Cl_\lambda$ with
+\[
+ S\in D,\qquad\neg\Dia_D\ (=\neg\Dia_{D+S}),\qquad\neg\SNR(\lambda,S,\kappa).
+\]
+\end{theorem}
+\begin{proof}
+\topic{The cardinal arithmetic}
+Under GCH every limit cardinal is a strong limit, so $\chi$ is a singular
+strong limit with $2^\chi=\chi^+=\lambda$, $\cf\chi=\kappa<\mu<\chi$, and
+$2^{<\lambda}=\lambda$. (For instance $\chi=\aleph_{\alpha+\kappa}$ where
+$\mu=\aleph_\alpha$.)
+
+\topic{Two forcings}
+First force with $\mathbb{NR}_S$ (\lemref{nr}), obtaining a stationary
+$T\subseteq S$ that reflects nowhere. This forcing has size $\lambda$,
+adds no sequences of ordinals of length $<\lambda$ and has the
+$\lambda^+$-c.c., so it preserves cardinals, cofinalities and GCH (count
+nice names, \lemref{nice}). Then force with $\PP_T$ of \factref{sh186},
+whose hypotheses now hold. In the final model cardinals and cofinalities are as in $V$: by
+\factref{sh186}(a) no cardinal $\le\chi$ is collapsed and no cofinality
+${<}\chi$ drops; $\lambda$ stays regular, since a smaller cofinality would
+be a regular cardinal ${<}\chi$ ($\chi$ stays singular); and (b) covers the
+cardinals $\ge\chi^{++}$. No $X\subseteq\chi$ is added: for $\seq{\chi_i:i<\kappa}$
+cofinal in $\chi$, each $X\cap\chi_i$ is in $V$ and so is the $\kappa$-sequence
+$\seq{X\cap\chi_i:i<\kappa}$, by (a). Hence $2^\nu$ is unchanged for
+$\nu\le\chi$, $\lambda=\chi^+=2^\chi$ with $\cf\chi=\kappa$, $T$ is stationary and $\Dia_T$ fails. Neither forcing adds a
+sequence of ordinals of length $<\chi$, in particular none of length
+$\le\mu$.
+
+\topic{The filter}
+Let $D=\Cl_\lambda+T$, a $\lambda$-complete filter containing $\Cl_\lambda$
+(\lemref{filter}(b)). Since $T\subseteq S$, $S\in D$ and $D+S=D$. A set is
+$D$-positive iff its intersection with $T$ is stationary, so $\Dia_D$ is
+exactly $\Dia_T$, which fails.
+
+\topic{No strong non-reflection}
+Suppose $\SNR(\lambda,S,\kappa)$ held in the final model. Since $S$ is the
+full slice and $\kappa>\omega$, \propref{fullslice}(b),(c) gives an
+everywhere witness for $\SNR(\mu,\kappa)$, consisting of a function
+$h:\mu\to\kappa$ and, for each $\delta\in\slice\mu\kappa$, a club of
+$\delta$. These are sequences of length $\le\mu<\chi$, so they all lie in
+$V$, and cofinalities below $\mu$ are as in $V$. Hence they witness
+$\SNR(\mu,\kappa)$ in $V$, a contradiction.
+\end{proof}
+
+\begin{remark}\remlab{weakrefl}
+\begin{enumerate}[label=(\alph*)]
+\item The failure of $\SNR(\mu,\kappa)$ (``weak reflection'') at some
+ regular $\mu>\kappa$ is itself a consistency assumption of large-cardinal
+ strength; see \cite{545,571,691} and \secref{history}. We have not
+ checked that each of these models satisfies GCH; route (c) below does
+ not need it.
+\item In the model of \thmref{filtercounter}, \thmref{rank} applies to
+ $D$ and $S$ and gives $B\in D$ and $\rk$ increasing along clubs at all
+ points of $S\cap B$; by the theorem, $S\setminus B$ must be stationary.
+\item The source version of this argument does not assume GCH. It
+ obtains $2^\chi=\chi^+$ for a strong limit $\chi$ by the collapse of
+ \lemref{collapsepow}. That route also works: \factref{sh186}(a) already implies that no
+ subset of the singular cardinal $\chi$ is added and that $\lambda$ stays
+ regular (proof of \thmref{filtercounter}), so $2^\chi=\chi^+$ persists.
+ We assume GCH only for convenience.
+\end{enumerate}
+\end{remark}

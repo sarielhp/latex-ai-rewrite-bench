@@ -1,0 +1,74 @@
+\section{Adding reals: diamond at one cofinality but not the other}\seclab{reals}
+
+\begin{overview}
+We now combine the two previous sections. Start with a ladder system on
+$\slice{\omega_2}{\omega_1}$ that has the domination property, and add
+$\aleph_2$ Cohen reals. The Cohen forcing is ccc, so domination survives
+(\lemref{dompreserve}) and diamond on $\slice{\omega_2}{\omega_1}$ still
+fails. A counting argument shows that $2^{\aleph_1}=\aleph_2$ survives, so
+\thmref{successor} still gives diamond on $\slice{\omega_2}{\omega}$. This
+answers Shelah's Question 3.1 \cite{922} and shows that the exceptional
+cofinality in \thmref{successor} is a real exception.
+\end{overview}
+
+\begin{theorem}\thmlab{reals}
+Assume $2^{\aleph_1}=\aleph_2$, $2^{\aleph_2}=\aleph_3$, and that some
+ladder system on $S=\slice{\omega_2}{\omega_1}$ has the domination
+property. Let $\CC_{\omega_2}$ add $\aleph_2$ Cohen reals
+(\defref{cohenforcing}). In the extension all cardinals and cofinalities
+are preserved and
+\[
+ 2^{\aleph_0}=2^{\aleph_1}=\aleph_2,\qquad 2^{\aleph_2}=\aleph_3,\qquad
+ \Dia_{\slice{\omega_2}{\omega}},\qquad \neg\Dia_{\slice{\omega_2}{\omega_1}} .
+\]
+\end{theorem}
+\begin{proof}
+$\CC_{\omega_2}$ is ccc and has size $\aleph_2$ (\lemref{cohen}), so it
+preserves all cardinals and cofinalities (\lemref{preserve}(b)). It adds
+$\aleph_2$ distinct reals, so $2^{\aleph_0}\ge\aleph_2$ in the extension.
+By \lemref{cohen}, for $\nu=\aleph_0,\aleph_1$ we get
+$2^\nu\le\aleph_2^{\aleph_1}=(2^{\aleph_1})^{\aleph_1}=2^{\aleph_1}=\aleph_2$
+(computed in the ground model, \lemref{arith}(c)), and
+$2^{\aleph_2}\le\aleph_2^{\aleph_2}=2^{\aleph_2}=\aleph_3$, while
+$2^{\aleph_2}\ge\aleph_3$ by Cantor. This gives the cardinal arithmetic.
+$\Dia_{\slice{\omega_2}{\omega}}$ follows from \thmref{successor} with
+$\chi=\aleph_1$, since $\omega\ne\omega_1=\cf\chi$. The domination
+property survives by \lemref{dompreserve} (ccc implies the
+$\aleph_1$-c.c.), so $\Dia_{\slice{\omega_2}{\omega_1}}$ fails by
+\lemref{unifdom}(b).
+\end{proof}
+
+\begin{corollary}[answer to Question 3.1 of \cite{922}]\corlab{q31}
+If ZFC is consistent, so is ZFC together with
+\[
+ 2^{\aleph_0}=2^{\aleph_1}=\aleph_2,\quad 2^{\aleph_2}=\aleph_3,\quad
+ \Dia_{\slice{\omega_2}{\omega}}\quad\text{and}\quad\neg\Dia_{\slice{\omega_2}{\omega_1}}.
+\]
+More precisely, from a model of $2^{\aleph_0}=\aleph_1$, $2^{\aleph_1}=\aleph_2$,
+$2^{\aleph_2}=\aleph_3$ (for instance a model of GCH), the forcing of
+\thmref{uniform} followed by $\CC_{\omega_2}$ produces such a model, and
+this two-step forcing has a dense subset isomorphic to the product of the
+two forcings, of size $\aleph_3$.
+\end{corollary}
+\begin{proof}
+By \thmref{uniform} and \lemref{unifdom}(a), after the first forcing the
+three equalities still hold and some ladder system on
+$\slice{\omega_2}{\omega_1}$ has the domination property. Apply
+\thmref{reals}. The first forcing adds no new finite sets of ordinals, so
+$\CC_{\omega_2}$ is the same forcing (with the same order) in both models,
+and the two-step iteration contains the product as a dense subset (see
+the discussion of two-step iterations in \secref{forcing}); its size is
+$\aleph_3\cdot\aleph_2=\aleph_3$.
+\end{proof}
+
+\begin{remark}[other cardinals]\remlab{othercard}
+The same argument works for any uncountable regular $\rho$ with
+$\Lambda=\rho^+$: if $2^\rho=\Lambda$, $2^\Lambda=\Lambda^+$ and some ladder
+system on $\slice\Lambda\rho$ has the domination property, then adding
+$\Lambda$ Cohen reals preserves domination (ccc implies $\rho$-c.c.) and
+gives $2^{\aleph_0}=2^\rho=\Lambda$ and $2^\Lambda=\Lambda^+$, because
+$\Lambda^\nu=(2^\rho)^\nu=\Lambda$ for $\omega\le\nu\le\rho$ and
+$\Lambda^\Lambda=2^\Lambda=\Lambda^+$. Then \thmref{successor} gives
+$\Dia_S$ for every stationary $S\subseteq\Lambda$ avoiding
+$\slice\Lambda\rho$, while $\Dia_{\slice\Lambda\rho}$ fails.
+\end{remark}

@@ -1,0 +1,972 @@
+\section{Independence Results, Tree Exponentiation, and Optimality}
+\seclab{independence}
+
+In \secref{main-diamond} we proved in $\ZFC$ that $\lambda = \chi^+ = 2^\chi$ implies $\diamondsuit_S$
+for every stationary $S \subseteq \lambda$ avoiding $\cf(\chi)$. Two natural optimality questions
+immediately arise:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \emph{Sharpness of the cofinality restriction $\cf(\delta) \neq \cf(\chi)$ when $\CH$ fails:}
+    When $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, \thmref{main-off-critical} yields
+    $\diamondsuit_{S^{\aleph_2}_{\aleph_0}}$ in $\ZFC$. Must $\diamondsuit_{S^{\aleph_2}_{\aleph_1}}$
+    also hold, or is its failure consistent with $\ZFC$?
+  \item \emph{Sharpness of $\diamondsuit_S$ versus $\diamondsuit^*_S$ and $\Dls_S$:}
+    Can the conclusion $\diamondsuit_S$ of \thmref{main-off-critical} be strengthened to the
+    club-guessing multi-diamond $\diamondsuit^*_S$ (or even to $\Dls_S$)?
+\end{enumerate}
+Section~3 of~\cite{Shelah2010Diamonds} answers both questions in the negative using Paul Cohen's
+method of \emph{forcing}. To keep our exposition self-contained for an undergraduate reader, we
+first provide a concise primer stating and proving the exact combinatorial forcing reductions needed;
+second, we establish the consistent failure of $\diamondsuit_{S^{\aleph_2}_{\aleph_1}}$ under
+$2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ (clarifying both equality-uniformization versus weak
+diamond and two-step iterations versus products in~\cite{Shelah2010Diamonds}); and third, we
+characterize the exact boundary between $\ZFC$ validity and Cohen-forcing failure for
+$\diamondsuit^*_S$ and $\Dls_S$ (while refuting an erroneous stationary-guessing $\Dl_S$ claim
+in~\cite{Shelah2010Diamonds}).
+
+\subsection{A Concise Primer on Forcing}
+\subseclab{forcing-primer}
+
+To prove that a set-theoretic statement $\psi$ cannot be refuted in $\ZFC$ (assuming $\ZFC$ itself
+is consistent), one starts with a ``ground model'' universe $\Vuniv$ of $\ZFC$ and adjoins an
+idealized ``generic'' object $G$ to build a larger universe $\Vuniv[G]$ of $\ZFC$ in which $\psi$ holds.
+
+\begin{definition}[Forcing Notions, Chain Conditions, Closure, and Cohen Posets]
+\deflab{forcing-basics}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item A \emph{forcing notion} is a partially ordered set $(\bbP, \leq, \mathbf{1}_{\bbP})$ with a
+    maximum element $\mathbf{1}_{\bbP}$. Elements $p \in \bbP$ are called \emph{conditions}, and
+    $q \leq p$ is read ``$q$ is stronger than (or extends) $p$'' (meaning $q$ specifies at least as
+    much information about the generic object as $p$).
+  \item Two conditions $p, q \in \bbP$ are \emph{compatible} if there exists $r \in \bbP$ with
+    $r \leq p$ and $r \leq q$; otherwise they are \emph{incompatible} ($p \perp q$). An
+    \emph{antichain} in $\bbP$ is a subset $I \subseteq \bbP$ of pairwise incompatible conditions,
+    and $I$ is a \emph{maximal antichain} if every $p \in \bbP$ is compatible with at least one
+    $q \in I$.
+  \item For an infinite cardinal $\theta$, $\bbP$ satisfies the \emph{$\theta$-chain condition}
+    ($\theta$-c.c.) if every antichain $I \subseteq \bbP$ has cardinality $|I| < \theta$. The
+    $\aleph_1$-c.c.\ (every antichain is countable) is called the \emph{countable chain condition} (c.c.c.).
+  \item For a regular infinite cardinal $\mu$, $\bbP$ is \emph{$(<\mu)$-closed} (or
+    \emph{$\mu$-complete}) if every descending chain $\langle p_\xi : \xi < \tau \rangle$ in $\bbP$
+    of length $\tau < \mu$ ($\xi < \zeta \implies p_\zeta \leq p_\xi$) has a lower bound $p^* \in \bbP$
+    ($p^* \leq p_\xi$ for all $\xi < \tau$).
+  \item For an infinite regular cardinal $\mu$ and a set $Z$ (typically an ordinal $\tau$), the
+    \emph{Cohen forcing poset} $\Add(\mu, Z)$ consists of all partial functions
+    $p \colon Z \times \mu \rightharpoonup 2$ with $|\dom(p)| < \mu$, ordered by reverse inclusion:
+    $q \leq p \iff p \subseteq q$ (with $\mathbf{1} = \emptyset$). When $Z = 1 = \{0\}$, we write
+    $\Add(\mu, 1)$.
+\end{enumerate}
+\end{definition}
+
+Let us briefly recall the Fundamental Theorem of Forcing (see Kunen~\cite[Chapter~VII]{Kunen1980SetTheory}
+for full model-theoretic foundations):
+\begin{itemize}[leftmargin=1.5em]
+  \item A subset $D \subseteq \bbP$ is \emph{dense} (resp.\ \emph{dense below $p_0$}) if every
+    $p \in \bbP$ (resp.\ every $p \leq p_0$) has an extension $q \leq p$ in $D$. Note that for any
+    maximal antichain $I \subseteq \bbP$, the downward closure $D_I := \{r \in \bbP : \exists q \in I,\; r \leq q\}$
+    is dense in $\bbP$ (every $p \in \bbP$ is compatible with some $q \in I$). A filter
+    $G \subseteq \bbP$ (upward closed, $\mathbf{1}_{\bbP} \in G$, any two elements of $G$ have a
+    common extension in $G$) is \emph{$\bbP$-generic over $\Vuniv$} if $G \cap D \neq \emptyset$ for
+    every dense set $D \subseteq \bbP$ belonging to $\Vuniv$ (so $G \cap I \neq \emptyset$ for every
+    maximal antichain $I \in \Vuniv$).
+  \item Every generic extension $\Vuniv[G]$ is a transitive model of $\ZFC$ with the same ordinals as
+    $\Vuniv$ ($\Ord^{\Vuniv[G]} = \Ord^{\Vuniv}$). Every object in $\Vuniv[G]$ is denoted by a
+    \emph{$\bbP$-name} $\dot{x} \in \Vuniv$ (evaluated at $G$ to yield $\dot{x}[G] \in \Vuniv[G]$);
+    each ground-model set $z \in \Vuniv$ has a canonical \emph{check name} $\check{z}$ with $\check{z}[G] = z$.
+  \item The \emph{forcing relation} $p \forces_{\bbP} \varphi(\dot{x}_1, \dots, \dot{x}_k)$ is
+    definable inside $\Vuniv$; writing ``in $\Vuniv^{\bbP}$ (or $\Vuniv[\bbP]$), $\varphi$ holds''
+    means $\mathbf{1}_{\bbP} \forces_{\bbP} \varphi$ (equivalently, $\Vuniv[G] \models \varphi$ for
+    every $\bbP$-generic $G$ over $\Vuniv$). It satisfies two Fundamental Properties:
+    \begin{enumerate}[label=(F\arabic*),leftmargin=2.4em]
+      \item \emph{Truth:} $\Vuniv[G] \models \varphi(\dot{x}_1[G], \dots, \dot{x}_k[G])$ if and only
+        if there exists $p \in G$ such that $p \forces_{\bbP} \varphi(\dot{x}_1, \dots, \dot{x}_k)$.
+      \item \emph{Definability and Strengthening:} If $p \forces_{\bbP} \varphi$ and $q \leq p$, then
+        $q \forces_{\bbP} \varphi$; conversely, if $p \nforces_{\bbP} \varphi$, then there exists
+        $q \leq p$ such that $q \forces_{\bbP} \neg\varphi$. If $p \forces_{\bbP} \exists y\, \psi(y)$,
+        then there is a $\bbP$-name $\dot{y} \in \Vuniv$ (and for ground-model quantification
+        $\exists y \in \check{z}\, \psi(y)$, there exist $q \leq p$ and a concrete element $w \in z$)
+        such that $p \forces_{\bbP} \psi(\dot{y})$ (resp.\ $q \forces_{\bbP} \psi(\check{w})$).
+    \end{enumerate}
+  \item Given a forcing $\bbP_0 \in \Vuniv$ and a $\bbP_0$-name $\dot{\bbQ}$ such that
+    $\mathbf{1}_{\bbP_0} \forces_{\bbP_0} ``\dot{\bbQ} \text{ is a forcing notion},''$ the
+    \emph{two-step iteration} $\bbP_0 * \dot{\bbQ}$ consists of pairs $(p, \dot{q})$ with $p \in \bbP_0$
+    and $p \forces_{\bbP_0} \dot{q} \in \dot{\bbQ}$, ordered by $(p', \dot{q}') \leq (p, \dot{q})$
+    iff $p' \leq p$ and $p' \forces_{\bbP_0} \dot{q}' \leq \dot{q}$; forcing with $\bbP_0 * \dot{\bbQ}$
+    is equivalent to forcing first with $\bbP_0$ to get $\Vuniv[G_{\bbP_0}]$ and then forcing over
+    $\Vuniv[G_{\bbP_0}]$ with $\dot{\bbQ}[G_{\bbP_0}]$. When $\dot{\bbQ} = \check{\bbQ}$ is a fixed
+    ground-model poset whose underlying set is unchanged in $\Vuniv[G_{\bbP_0}]$, restricting to
+    check names embeds the \emph{direct product} $\bbP_0 \times \bbQ$ (ordered coordinatewise)
+    densely into $\bbP_0 * \check{\bbQ}$: a filter $G = G_0 \times G_1 \subseteq \bbP_0 \times \bbQ$
+    is $(\bbP_0 \times \bbQ)$-generic over $\Vuniv$ iff $G_0$ is $\bbP_0$-generic over $\Vuniv$ and
+    $G_1$ is $\bbQ$-generic over $\Vuniv[G_0]$, giving $\Vuniv[G] = \Vuniv[G_0][G_1]$.
+\end{itemize}
+
+We first prove the classical $\Delta$-system lemma from scratch, and then assemble the exact
+combinatorial properties of $(<\mu)$-closed and $\theta$-c.c.\ forcings---and specifically of Cohen
+forcings $\Add(\mu, Z)$---needed in our proofs.
+
+\begin{lemma}[The $\Delta$-System Lemma]
+\lemlab{delta-system}
+Let $\mu$ be a regular infinite cardinal (including $\mu = \aleph_0$) satisfying $\mu^{<\mu} = \mu$.
+For every family $\langle d_\xi : \xi < \mu^+ \rangle$ of sets with $|d_\xi| < \mu$ for all
+$\xi < \mu^+$, there exist an unbounded subset $W \subseteq \mu^+$ and a set $R$ (the \emph{root},
+with $|R| < \mu$) such that $d_{\xi_1} \cap d_{\xi_2} = R$ for all distinct $\xi_1, \xi_2 \in W$.
+\end{lemma}
+
+\begin{proof}
+Since $|\bigcup_{\xi < \mu^+} d_\xi| \leq \mu^+ \cdot \mu = \mu^+$, relabeling elements injects
+$\bigcup_{\xi < \mu^+} d_\xi$ into $\mu^+$, so we may assume $d_\xi \subseteq \mu^+$ for all $\xi < \mu^+$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Case 1 ($\mu = \aleph_0$):} Since $\mu^+ = \omega_1$ is regular uncountable and each
+    $d_\xi$ is finite, some size $n < \omega$ occurs on an uncountable $W_0 \subseteq \omega_1$. We
+    induct on $n$: for $n = 0$, $R = \emptyset$ works on $W_0$. For $n \geq 1$, either some element
+    $x_* < \omega_1$ belongs to $d_\xi$ for uncountably many $\xi \in W_0$---in which case applying
+    the induction hypothesis to $\{d_\xi \setminus \{x_*\} : \xi \in W_1\}$ ($x_* \in d_\xi$) with
+    root $R'$ yields root $R' \cup \{x_*\}$---or every $x < \omega_1$ belongs to at most countably
+    many $d_\xi$ ($\xi \in W_0$), in which case we pick $\xi_\alpha \in W_0$ recursively for
+    $\alpha < \omega_1$ with $d_{\xi_\alpha}$ disjoint from the countable set
+    $\bigcup_{\beta < \alpha} d_{\xi_\beta}$, giving pairwise disjoint sets ($R = \emptyset$).
+  \item \emph{Case 2 ($\mu > \aleph_0$):} Consider the stationary stratum $S := S^{\mu^+}_\mu \subseteq \mu^+$
+    (\lemref{continuous-clubs}(c)). For every $\delta \in S$, $|d_\delta \cap \delta| < \mu = \cf(\delta)$,
+    so $f(\delta) := \sup\{x + 1 : x \in d_\delta \cap \delta\} < \delta$ is strictly regressive on
+    $S \setminus \{0\}$. By Fodor's Lemma (\thmref{fodor}(b)), there exist $\gamma_* < \mu^+$ and a
+    stationary $T_1 \subseteq S$ such that $d_\delta \cap \delta \subseteq \gamma_*$ for all
+    $\delta \in T_1$. Because $|\gamma_*| \leq \mu$ and $\mu^{<\mu} = \mu < \mu^+$, there are at
+    most $\mu^{<\mu} = \mu < \mu^+$ subsets of $\gamma_*$ of size $< \mu$; by $\mu^+$-completeness
+    of $\cD_{\mu^+}$ (\lemref{filter-basics}(a)), there exist a single set $R \subseteq \gamma_*$
+    ($|R| < \mu$) and a stationary $T_2 \subseteq T_1$ such that $d_\delta \cap \delta = R$ for all
+    $\delta \in T_2$. Finally, $C := \{\delta \in \Lim \cap \mu^+ : \forall \xi < \delta,\; \sup d_\xi < \delta\}$
+    is a club of $\mu^+$ (\lemref{club-intersections}(b)(ii)), so $W := T_2 \cap C$ is stationary
+    (hence unbounded) in $\mu^+$, and for $\delta_1 < \delta_2$ in $W$, $d_{\delta_1} \subseteq \delta_2$
+    yields $d_{\delta_1} \cap d_{\delta_2} = d_{\delta_1} \cap (d_{\delta_2} \cap \delta_2) = d_{\delta_1} \cap R = R$
+    (as $R \subseteq \delta_1 \implies R \subseteq d_{\delta_1}$). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proposition}[Combinatorial Forcing Toolkit]
+\proplab{forcing-toolkit}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item \textbf{(Closure and chain-condition preservation)}
+    \begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+      \item If $\mu$ is regular and $\bbP$ is $(<\mu)$-closed, then forcing with $\bbP$ adds no new
+        functions $s \colon \tau \to \Ord$ of length $\tau < \mu$ (that is,
+        $({}^{<\mu}\Ord)^{\Vuniv[G]} = ({}^{<\mu}\Ord)^{\Vuniv}$), and consequently preserves all
+        cardinals and cofinalities $\leq \mu$.
+      \item If $\theta$ is regular uncountable and $\bbP$ satisfies the $\theta$-c.c., then for
+        every ground-model set $A \in \Vuniv$ and $\bbP$-name $\dot{h}$ with
+        $p \forces_{\bbP} \dot{h} \colon \check{A} \to \Ord$, there is in $\Vuniv$ a function
+        $H \colon A \to \cP(\Ord)$ with $|H(x)| < \theta$ for all $x \in A$ such that
+        $p \forces_{\bbP} \forall x \in \check{A},\; \dot{h}(x) \in \check{H}(x)$.
+        Consequently, $\bbP$ preserves all cardinals and cofinalities $\geq \theta$.
+    \end{enumerate}
+  \item \textbf{(Nice-name power bound)} If $\bbP$ satisfies the $\theta$-c.c.\ ($\theta$ regular
+    uncountable) and $\kappa$ is an infinite cardinal, then in $\Vuniv^{\bbP}$ we have
+    $2^\kappa \leq \bigl(|\bbP|^{<\theta}\bigr)^\kappa$ (evaluated in $\Vuniv$).
+  \item \textbf{(Structure of $\Add(\mu, Z)$ and factorization of $\Add(\lambda, \lambda^+)$)}
+    \begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+      \item For any regular infinite cardinal $\mu$ (including $\mu = \aleph_0$) satisfying
+        $\mu = \mu^{<\mu}$ in $\Vuniv$ and any set $Z$ with $|Z| \geq \mu$, the poset
+        $\Add(\mu, Z)$ has cardinality $|Z|^{<\mu}$, is $(<\mu)$-closed, and satisfies the
+        $\mu^+$-c.c., hence adds no new elements of ${}^{<\mu}\Ord$ and preserves all cardinals and cofinalities.
+        In particular, for regular uncountable $\lambda = \lambda^{<\lambda}$,
+        $\bbP := \Add(\lambda, \lambda^+)$ has $|\bbP| = \lambda^+$, is $(<\lambda)$-closed, and has the $\lambda^+$-c.c.
+      \item Let $\lambda = \lambda^{<\lambda}$ be regular uncountable and $\bbP := \Add(\lambda, \lambda^+)$.
+        For any sequence $\langle X_\alpha : \alpha < \lambda \rangle \in \Vuniv[G]$ of length
+        $\lambda$ whose terms $X_\alpha$ belong to $\Vuniv$, there exists an ordinal $\xi_* < \lambda^+$
+        such that $\langle X_\alpha : \alpha < \lambda \rangle \in \Vuniv[G \rest \xi_*]$, where
+        $G \rest \xi_* := G \cap \Add(\lambda, \xi_*)$, and $G \rest [\xi_*, \lambda^+)$ is
+        $\Add(\lambda, [\xi_*, \lambda^+))$-generic over $\Vuniv[G \rest \xi_*]$.
+    \end{enumerate}
+  \item \textbf{(Addition and preservation of $\diamondsuit_S$ and $\Dl_S$)} Let $\lambda$ be regular uncountable.
+    \begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+      \item Every $(<\lambda)$-closed forcing $\bbQ$ preserves every ground-model $\diamondsuit_S$-sequence
+        and every ground-model $\Dl_S$-sequence on any stationary $S \subseteq \lambda$.
+      \item If $\lambda = \lambda^{<\lambda}$, then in $\Vuniv[\Add(\lambda, \lambda^+)]$, both
+        $\diamondsuit_S$ and $\Dl_S$ hold for \emph{every} stationary subset $S \subseteq \lambda$!
+    \end{enumerate}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a)(i) Let $p_0 \forces_{\bbP} \dot{s} \colon \check{\tau} \to \Ord$ where $\tau < \mu$, and fix any
+condition $p \leq p_0$. Construct conditions $\langle p'_\xi : \xi \leq \tau \rangle$ and
+$\langle p_\xi : \xi < \tau \rangle$ below $p$ in $\Vuniv$ by setting $p'_0 := p$, setting
+$p'_{\beta + 1} := p_\beta$ for $\beta < \tau$, choosing at limit $\gamma \leq \tau$ a lower bound
+$p'_\gamma$ of $\langle p_\xi : \xi < \gamma \rangle$ (using $\gamma \leq \tau < \mu$ and
+$(<\mu)$-closure), and for $\xi < \tau$ choosing $p_\xi \leq p'_\xi$ and an ordinal $y_\xi$ such
+that $p_\xi \forces \dot{s}(\check{\xi}) = \check{y}_\xi$. Setting $s_0 := \langle y_\xi : \xi < \tau \rangle \in \Vuniv$,
+the condition $p'_\tau \leq p$ forces $\dot{s} = \check{s}_0 \in \Vuniv$. By density,
+$\dot{s}[G] \in \Vuniv$, preserving all cardinals and cofinalities $\leq \mu$.
+
+(a)(ii) For each $x \in A$, define $H(x) := \{\beta \in \Ord : \exists q \leq p,\; q \forces_{\bbP} \dot{h}(\check{x}) = \check{\beta}\}$
+(a set because $\beta$ is determined by $q \in \bbP$) and pick one witness $q_{x, \beta} \leq p$ for
+each $\beta \in H(x)$. Distinct $\beta_1 \neq \beta_2$ in $H(x)$ force incompatible ground-model
+values for $\dot{h}(\check{x})$, so $\{q_{x, \beta} : \beta \in H(x)\}$ is an antichain and the
+$\theta$-c.c.\ gives $|H(x)| < \theta$, while $p \forces \dot{h}(\check{x}) \in \check{H}(x)$ by
+definition of $H(x)$. If $\delta$ has $\cf^{\Vuniv}(\delta) \geq \theta$ and $\alpha < \cf^{\Vuniv}(\delta)$,
+any $\dot{h} \colon \alpha \to \delta$ is covered by $\bigcup_{\xi < \alpha} (H(\xi) \cap \delta)$,
+a union of $|\alpha| < \cf^{\Vuniv}(\delta)$ sets each of size $< \theta \leq \cf^{\Vuniv}(\delta)$,
+which is bounded strictly below $\delta$ in $\Vuniv$. Hence all cofinalities $\geq \theta$ and all
+$\Vuniv$-regular cardinals $\geq \theta$ remain regular cardinals in $\Vuniv[G]$, and any singular
+cardinal $\nu > \theta$ in $\Vuniv$ remains a cardinal as the supremum of the preserved regular
+successor cardinals $\kappa^+ \in [\theta, \nu)$.
+
+(b) Every subset $X \subseteq \kappa$ in $\Vuniv[G]$ is determined by choosing, for each $\xi < \kappa$,
+a maximal antichain $I_\xi \subseteq \bbP$ deciding ``$\check{\xi} \in \dot{X}$'' together with
+$I^+_\xi := \{q \in I_\xi : q \forces \check{\xi} \in \dot{X}\} \subseteq I_\xi$ (since
+$\xi \in X \iff G \cap I^+_\xi \neq \emptyset$). By the $\theta$-c.c., $|I^+_\xi| < \theta$, giving
+at most $(|\bbP|^{<\theta})^\kappa$ sequences $\langle I^+_\xi : \xi < \kappa \rangle$.
+
+(c)(i) Since $|Z| \geq \mu$ and $\mu^{<\mu} = \mu \geq 2^{<\mu}$, $|\Add(\mu, Z)| = |[Z \times \mu]^{<\mu} \times {}^{<\mu} 2| = |Z|^{<\mu}$
+(and for $Z = \lambda^+$ with $\lambda = \lambda^{<\lambda}$ regular uncountable, every $< \lambda$-subset
+of $\lambda^+$ is bounded below some $\gamma < \lambda^+$, giving $(\lambda^+)^{<\lambda} = \sum_{\gamma < \lambda^+} |\gamma|^{<\lambda} = \lambda^+$).
+The union of any descending chain in $\Add(\mu, Z)$ of length $\tau < \mu$ is a function of domain
+size $< \mu$ (by regularity of $\mu$), proving $(<\mu)$-closure. Given any family
+$\langle p_\xi : \xi < \mu^+ \rangle$ in $\Add(\mu, Z)$, \lemref{delta-system} gives an unbounded
+$W \subseteq \mu^+$ on which $\{\dom(p_\xi) : \xi \in W\}$ has pairwise intersection $R$ ($|R| < \mu$);
+since $|{}^R 2| = 2^{|R|} \leq \mu^{<\mu} = \mu < \mu^+ = |W|$, the pigeonhole principle yields
+$\xi_1 \neq \xi_2$ in $W$ with $p_{\xi_1} \rest R = p_{\xi_2} \rest R$, so
+$p_{\xi_1} \cup p_{\xi_2} \in \Add(\mu, Z)$ is a common extension, proving the $\mu^+$-c.c. Part~(a)
+then preserves all cardinals and cofinalities (for $\mu = \aleph_0$, $\aleph_0$ is clearly preserved
+and $\theta = \aleph_1$ preserves all cardinals $\geq \aleph_1$).
+
+(c)(ii) By Replacement in $\Vuniv[G]$, $s := \langle X_\alpha : \alpha < \lambda \rangle$ takes
+values in some ground-model set $M \in \Vuniv$, so we may pick a $\bbP$-name $\dot{s}$ and a
+condition $p_0 \in G$ such that $p_0 \forces_{\bbP} \dot{s} \colon \check{\lambda} \to \check{M}$
+and $\dot{s}[G] = s$. For each $\alpha < \lambda$, the set
+$D_\alpha := \{q \in \bbP : q \perp p_0 \text{ or } (q \leq p_0 \text{ and } \exists x \in M,\; q \forces \dot{s}(\check{\alpha}) = \check{x})\}$
+is dense in $\bbP$; choose a maximal antichain $J_\alpha \subseteq D_\alpha$. By the $\lambda^+$-c.c.,
+$|J_\alpha| \leq \lambda$, and each condition has domain size $< \lambda$, so the coordinate set
+$Y := \{\xi < \lambda^+ : \exists \beta < \lambda,\; (\xi, \beta) \in \dom(p_0) \cup \bigcup_{\alpha < \lambda} \bigcup_{q \in J_\alpha} \dom(q)\}$
+has cardinality $|Y| \leq \lambda < \lambda^+$. Setting $\xi_* := (\sup Y) + 1 < \lambda^+$, $p_0$
+and every $q \in \bigcup_{\alpha < \lambda} J_\alpha$ belong to $\Add(\lambda, \xi_*)$, so $G \rest \xi_*$
+contains $p_0$, meets every $J_\alpha$ inside $\{q \leq p_0\}$, and determines
+$s \in \Vuniv[G \rest \xi_*]$. Moreover, since $\Add(\lambda, \xi_*)$ is $(<\lambda)$-closed, it adds
+no new $< \lambda$-subsets of $[\xi_*, \lambda^+) \times \lambda$, so
+$\Add(\lambda, [\xi_*, \lambda^+))^{\Vuniv} = \Add(\lambda, [\xi_*, \lambda^+))^{\Vuniv[G \rest \xi_*]}$,
+and $\bbP \cong \Add(\lambda, \xi_*) \times \Add(\lambda, [\xi_*, \lambda^+))$ yields product genericity of the tail.
+
+(d)(i) Suppose $\langle \cP_\delta : \delta \in S \rangle \in \Vuniv$ witnesses $\Dl_S$ in $\Vuniv$
+(taking singleton sets $\cP_\delta = \{g_\delta\}$ covers $\diamondsuit_S$ simultaneously), and let
+$\bbQ$ be $(<\lambda)$-closed. Given $q_0 \in \bbQ$ and $\bbQ$-names $\dot{f}, \dot{C}$ with
+$q_0 \forces_{\bbQ} ``\dot{f} \in {}^\lambda \lambda \text{ and } \dot{C} \text{ is a club of } \lambda,''$
+construct in $\Vuniv$ by transfinite recursion on $\alpha < \lambda$ conditions
+$\langle q'_\alpha, q_\alpha : \alpha < \lambda \rangle$ below $q_0$ and ordinals $y_\alpha, \gamma_\alpha < \lambda$:
+set $q'_0 := q_0$, $q'_{\beta + 1} := q_\beta$, and at limit $\delta < \lambda$ let $q'_\delta \in \bbQ$
+be a lower bound of $\langle q_\alpha : \alpha < \delta \rangle$ (using $(<\lambda)$-closure); from
+$q'_\alpha$, choose $q_\alpha \leq q'_\alpha$, $y_\alpha < \lambda$, and
+$\gamma_\alpha \geq \max(\alpha, \sup_{\beta < \alpha}(\gamma_\beta + 1))$ such that
+$q_\alpha \forces_{\bbQ} ``\dot{f}(\check{\alpha}) = \check{y}_\alpha \text{ and } \check{\gamma}_\alpha \in \dot{C}.''$
+In $\Vuniv$, define $F \in {}^\lambda \lambda$ by $F(\alpha) := y_\alpha$. By \lemref{club-intersections}(a),(b)(ii),
+$E := \{\delta \in \Lim \cap \lambda : \forall \alpha < \delta,\; \gamma_\alpha < \delta \text{ and } F(\alpha) < \delta\}$
+is a club of $\lambda$ in $\Vuniv$. Since $\langle \cP_\delta : \delta \in S \rangle$ witnesses
+$\Dl_S$ in $\Vuniv$, there exists $\delta_* \in S \cap E$ with $F \rest \delta_* \in \cP_{\delta_*}$.
+Then $q'_{\delta_*} \leq q_0$ satisfies $q'_{\delta_*} \leq q_\alpha$ for all $\alpha < \delta_*$,
+so $q'_{\delta_*}$ forces $\dot{f} \rest \check{\delta}_* = \check{F} \rest \check{\delta}_* \in \check{\cP}_{\delta_*}$
+and $\forall \alpha < \delta_*,\; \check{\gamma}_\alpha \in \dot{C}$; since $\sup_{\alpha < \delta_*} \gamma_\alpha = \delta_*$
+and $\dot{C}$ is forced to be closed, $q'_{\delta_*} \forces \check{\delta}_* \in \dot{C} \cap \check{S}$.
+
+(d)(ii) Let $S \subseteq \lambda$ be stationary in $\Vuniv[G]$, where $G \subseteq \Add(\lambda, \lambda^+)$
+is generic over $\Vuniv$. For each $\alpha < \lambda$, $S \cap \alpha \in ({}^{<\lambda}\Ord)^{\Vuniv[G]} \subseteq \Vuniv$
+by (c)(i), so by (c)(ii) applied to $\langle S \cap \alpha : \alpha < \lambda \rangle$, there exists
+$\xi_* < \lambda^+$ such that $S = \bigcup_{\alpha < \lambda} (S \cap \alpha) \in \Vuniv_1 := \Vuniv[G \rest \xi_*]$
+(and $S$ is stationary in $\Vuniv_1$, since any club disjoint from $S$ in $\Vuniv_1$ would remain a
+club disjoint from $S$ in $\Vuniv[G]$). Over $\Vuniv_1$, coordinate $\xi_*$ is generic for
+$\Add(\lambda, 1)$, into which $\bbQ_0 := ({}^{<\lambda}\lambda, \supseteq)$ embeds densely via
+$\iota \colon {}^{<\lambda}\lambda \hookrightarrow {}^{<\lambda} 2$ defined recursively by
+$\iota(\emptyset) := \emptyset$, $\iota(t^\frown \xi) := \iota(t)^\frown 0^\xi {}^\frown 1$ (encoding
+ordinal $\xi < \lambda$ as a run of $\xi$ zeros followed by $1$), and unions at limit lengths
+$< \lambda$ (every $p \in \Add(\lambda, 1)$ extends to $\rng(\iota)$ by filling undefined coordinates
+below $\sup\{\beta + 1 : (0, \beta) \in \dom(p)\}$ with $0$'s and appending $1$). Thus coordinate
+$\xi_*$ adds a $\bbQ_0$-generic function $c \colon \lambda \to \lambda$. Because right ordinal
+addition $\alpha \mapsto \delta + \alpha$ maps $[0, \delta)$ bijectively onto $[\delta, \delta + \delta)$
+for \emph{every} ordinal $\delta$, define in $\Vuniv_2 := \Vuniv_1[G(\xi_*)]$ the sequence
+$\langle g_\delta : \delta \in S \rangle$ by setting $g_\delta(\alpha) := c(\delta + \alpha)$
+($\alpha < \delta$) whenever $\delta \in S \cap \Lim$ and $c[\delta + \delta \setminus \delta] \subseteq \delta$,
+and $g_\delta \equiv 0$ otherwise. Repeating the recursion of (d)(i) inside $\bbQ_0 = ({}^{<\lambda}\lambda, \supseteq)$
+over $\Vuniv_1$---requiring $\alpha \leq \dom(q_\alpha) < \lambda$ at each step $\alpha$ and setting
+$q'_\delta := \bigcup_{\alpha < \delta} q_\alpha$ at every limit $\delta < \lambda$, so on the club
+$E := \{\delta \in \Lim \cap \lambda : \forall \alpha < \delta,\; \max(\gamma_\alpha, F(\alpha), \dom(q_\alpha)) < \delta\}$
+we have $\dom(q'_\delta) = \sup_{\alpha < \delta} \dom(q_\alpha) = \delta$---pick $\delta_* \in S \cap E$
+and extend $q'_{\delta_*} \in {}^{\delta_*}\lambda$ to $q^* \in {}^{\delta_* + \delta_*}\lambda$ by
+$q^*(\delta_* + \alpha) := F(\alpha) < \delta_*$ ($\alpha < \delta_*$). Then $q^* \leq q_0$ forces
+$\check{\delta}_* \in \dot{C} \cap \check{S}$ and $\dot{g}_{\delta_*} = \check{F} \rest \check{\delta}_* = \dot{f} \rest \check{\delta}_*$,
+proving $\diamondsuit_S$ in $\Vuniv_2$. Finally, $\Add(\lambda, [\xi_* + 1, \lambda^+))$ is
+unchanged and $(<\lambda)$-closed over $\Vuniv_2$, so by (d)(i), $\langle g_\delta : \delta \in S \rangle$
+remains a $\diamondsuit_S$-sequence (and $\{\{g_\delta\} : \delta \in S\}$ witnesses $\Dl_S$) in $\Vuniv[G]$!
+\end{proof}
+
+\subsection{Consistent Failure of $\diamondsuit_{S^{\aleph_2}_{\aleph_1}}$ Under $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$}
+\subseclab{s21-failure}
+
+We now show that \thmref{main-off-critical} cannot be extended to the critical cofinality $\aleph_1$
+on $\aleph_2$ even when $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$. The mechanism preventing
+$\diamondsuit_{S^{\aleph_2}_{\aleph_1}}$ is a \emph{ladder tail-domination} property $(**)$: we first
+prove in $\ZFC$ that $(**)$ kills $\diamondsuit_{S^{\aleph_2}_{\aleph_1}}$, and then show that $(**)$
+survives adding $\aleph_2$ Cohen reals.
+
+\begin{lemma}[Ladder Tail-Domination Refutes $\diamondsuit_{S^{\aleph_2}_{\aleph_1}}$]
+\lemlab{domination-kills-diamond}
+Let $S := S^{\aleph_2}_{\aleph_1} = \{\delta < \omega_2 : \cf(\delta) = \omega_1\}$. Suppose there
+exists a sequence $\bar{A} = \langle A_\delta : \delta \in S \rangle$ satisfying:
+\begin{enumerate}[label=($\ast$\arabic*),leftmargin=2.8em]
+  \item for every $\delta \in S$, $A_\delta$ is an unbounded subset of $\delta$ of order type $\omega_1$;
+  \item \textbf{(Tail domination in $\omega_1$)} for every sequence $\langle f_\delta : \delta \in S \rangle$
+    of functions $f_\delta \in {}^{A_\delta} \omega_1$, there exists a global function
+    $f \in {}^{\omega_2} \omega_1$ such that for every $\delta \in S$,
+    \[
+      \sup\bigl\{\alpha \in A_\delta : f(\alpha) \leq f_\delta(\alpha)\bigr\} < \delta
+    \]
+    (meaning that $f(\alpha) > f_\delta(\alpha)$ for all sufficiently large $\alpha \in A_\delta$).
+\end{enumerate}
+Then $\diamondsuit_S$ fails.
+\end{lemma}
+
+\begin{proof}
+Suppose toward a contradiction that ($\ast$1)--($\ast$2) hold and $\diamondsuit_S$ also holds. By
+\propref{set-func-equiv}(a), there exists a functional diamond sequence
+$\langle h_\delta : \delta \in S \rangle$ with $h_\delta \in {}^\delta \delta$ for all $\delta \in S$.
+For each $\delta \in S$, define $f_\delta \colon A_\delta \to \omega_1$ by
+\[
+  f_\delta(\alpha) :=
+  \begin{cases}
+    h_\delta(\alpha) & \text{if } h_\delta(\alpha) < \omega_1, \\
+    0                & \text{otherwise.}
+  \end{cases}
+\]
+Applying ($\ast$2) to $\langle f_\delta : \delta \in S \rangle$ yields a function
+$f \colon \omega_2 \to \omega_1 \subseteq \omega_2$ such that
+$\sup\{\alpha \in A_\delta : f(\alpha) \leq f_\delta(\alpha)\} < \delta$ for \emph{every}
+$\delta \in S$. Viewing $f$ as a member of ${}^{\omega_2} \omega_2$, the functional diamond property
+of $\langle h_\delta : \delta \in S \rangle$ guarantees that $\{\delta \in S : f \rest \delta = h_\delta\}$
+is stationary in $\omega_2$ and hence nonempty; fix an ordinal $\delta \in S$ with
+$f \rest \delta = h_\delta$. For every $\alpha \in A_\delta \subseteq \delta$, we have
+$h_\delta(\alpha) = f(\alpha) < \omega_1$, so $f_\delta(\alpha) = h_\delta(\alpha) = f(\alpha)$ and
+hence $f(\alpha) \leq f_\delta(\alpha)$! Since $A_\delta$ is unbounded in $\delta$,
+$\sup\{\alpha \in A_\delta : f(\alpha) \leq f_\delta(\alpha)\} = \sup A_\delta = \delta$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Consistent Failure on $S^{\aleph_2}_{\aleph_1}$ Under $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$]
+\thmlab{s21-failure}
+Assume $\Vuniv$ is a model of $\ZFC$ satisfying $2^{\aleph_\ell} = \aleph_{\ell + 1}$ for
+$\ell \in \{0, 1, 2\}$ (for example, $\Vuniv \models \GCH$). Then there exists a forcing notion
+$\bbP$ in $\Vuniv$ such that:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item $|\bbP| = \aleph_3$;
+  \item forcing with $\bbP$ preserves all cardinals and cofinalities;
+  \item in $\Vuniv^{\bbP}$, $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ and $2^{\aleph_2} = \aleph_3$;
+  \item in $\Vuniv^{\bbP}$, the ladder tail-domination properties \textup{($\ast$1)}--\textup{($\ast$2)}
+    of \lemref{domination-kills-diamond} hold on $S = S^{\aleph_2}_{\aleph_1}$, and consequently
+    $\diamondsuit_{S^{\aleph_2}_{\aleph_1}}$ fails.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By a theorem of Shelah~\cite{Shelah2003NotCollapsing} on $(<\aleph_1)$-support iterations without
+collapsing cardinals, there exists in $\Vuniv$ a $(<\aleph_1)$-closed ($\aleph_1$-complete),
+$\aleph_3$-c.c.\ forcing notion $\bbP_0$ of cardinality $|\bbP_0| = \aleph_3$ that preserves all
+cardinals, cofinalities, and the equations $2^{\aleph_\ell} = \aleph_{\ell + 1}$ ($\ell = 0, 1, 2$),
+and forces ($\ast$1)--($\ast$2) on $S = S^{\aleph_2}_{\aleph_1}$.
+
+Let $\bbQ := \Add(\omega, \aleph_2)$ be the forcing adding $\aleph_2$ Cohen reals (conditions are
+\emph{finite} partial functions $q \colon \omega_2 \times \omega \rightharpoonup 2$). Because
+$\bbP_0$ adds no new finite sets of ordinals (\propref{forcing-toolkit}(a)(i)), the poset $\bbQ$
+defined in $\Vuniv$ is identical to $\Add(\omega, \aleph_2)$ as computed inside $\Vuniv^{\bbP_0}$;
+hence the direct product $\bbP := \bbP_0 \times \bbQ$ is forcing-equivalent to the two-step
+iteration $\bbP_0 * \dot{\Add}(\omega, \aleph_2)$. Let $G = G_0 \times G_{\bbQ}$ be $\bbP$-generic
+over $\Vuniv$, so $\Vuniv[G] = \Vuniv_1[G_{\bbQ}]$ where $\Vuniv_1 := \Vuniv[G_0]$. We verify (a)--(d):
+
+\emph{Clause~(a):} In $\Vuniv$, $|\bbQ| = |[\omega_2 \times \omega]^{<\aleph_0} \times {}^{<\omega} 2| = \aleph_2$,
+so $|\bbP| = |\bbP_0 \times \bbQ| = \aleph_3 \cdot \aleph_2 = \aleph_3$.
+
+\emph{Clause~(b):} By construction, $\bbP_0$ preserves all cardinals and cofinalities between
+$\Vuniv$ and $\Vuniv_1$. Inside $\Vuniv_1$, $\omega = \omega^{<\omega}$, so
+\propref{forcing-toolkit}(c)(i) (with $\mu = \omega$ and $Z = \aleph_2$) shows that
+$\bbQ = \Add(\omega, \aleph_2)$ satisfies the c.c.c.\ ($\aleph_1$-c.c.) and preserves all cardinals
+and cofinalities between $\Vuniv_1$ and $\Vuniv[G]$.
+
+\emph{Clause~(c):} Work in $\Vuniv_1$, where $2^{\aleph_0} = \aleph_1$, $2^{\aleph_1} = \aleph_2$,
+$2^{\aleph_2} = \aleph_3$, and $|\bbQ| = \aleph_2$ with $\bbQ$ satisfying the $\aleph_1$-c.c.
+First, for distinct $\xi_1 \neq \xi_2 < \omega_2$, the set
+$\{q \in \bbQ : \exists n < \omega,\; q(\xi_1, n) \neq q(\xi_2, n)\}$ is dense in $\bbQ$, so
+$G_{\bbQ}$ adds $\aleph_2$ pairwise distinct subsets of $\omega$; hence $2^{\aleph_0} \geq \aleph_2$
+in $\Vuniv[G]$. Second, in $\Vuniv_1$ we have $|\bbQ|^{<\aleph_1} = \aleph_2^{\aleph_0} = (2^{\aleph_1})^{\aleph_0}
+= 2^{\aleph_1} = \aleph_2$. Applying \propref{forcing-toolkit}(b) (with $\theta = \aleph_1$) for
+$\kappa \in \{\aleph_0, \aleph_1, \aleph_2\}$ yields in $\Vuniv[G]$:
+\begin{align*}
+  \aleph_2 &\leq 2^{\aleph_0} \leq \aleph_2^{\aleph_0} = \aleph_2 &&\implies 2^{\aleph_0} = \aleph_2, \\
+  \aleph_2 = 2^{\aleph_0} &\leq 2^{\aleph_1} \leq \aleph_2^{\aleph_1} = (2^{\aleph_1})^{\aleph_1} = \aleph_2 &&\implies 2^{\aleph_1} = \aleph_2, \\
+  \aleph_3 &\leq 2^{\aleph_2} \leq \aleph_2^{\aleph_2} = 2^{\aleph_2} = \aleph_3 &&\implies 2^{\aleph_2} = \aleph_3.
+\end{align*}
+
+\emph{Clause~(d):} Let $\bar{A} = \langle A_\delta : \delta \in S \rangle \in \Vuniv_1$ witness
+($\ast$1)--($\ast$2) in $\Vuniv_1$. Because $\bbQ$ preserves all cardinals and cofinalities,
+$S = (S^{\aleph_2}_{\aleph_1})^{\Vuniv_1} = (S^{\aleph_2}_{\aleph_1})^{\Vuniv[G]}$ and $\bar{A}$
+still satisfies ($\ast$1) in $\Vuniv[G]$. We prove that $\bar{A}$ also satisfies ($\ast$2) in
+$\Vuniv[G]$ (in fact, for \emph{any} c.c.c.\ forcing $\bbQ$ in $\Vuniv_1$).
+
+Let $\langle \dot{f}_\delta : \delta \in S \rangle$ be any sequence of $\bbQ$-names in $\Vuniv_1$
+and $q \in \bbQ$ any condition such that
+$q \forces_{\bbQ} ``\forall \delta \in \check{S},\; \dot{f}_\delta \in {}^{A_\delta} \omega_1.''$
+By \propref{forcing-toolkit}(a)(ii) (with $\theta = \aleph_1$, working in $\Vuniv_1$), for each
+$\delta \in S$ there is a function $H_\delta \colon A_\delta \to \cP(\omega_1)$ in $\Vuniv_1$ such
+that $|H_\delta(\alpha)| < \aleph_1$ (that is, $H_\delta(\alpha)$ is a \emph{countable} subset of
+$\omega_1$!) for every $\alpha \in A_\delta$, and
+\[
+  q \forces_{\bbQ} ``\forall \alpha \in \check{A}_\delta,\; \dot{f}_\delta(\alpha) \in \check{H}_\delta(\alpha).''
+\]
+Because $\omega_1$ is regular, every countable subset $H_\delta(\alpha) \subseteq \omega_1$ is
+bounded strictly below $\omega_1$, so we may define in $\Vuniv_1$ a function
+$g_\delta \colon A_\delta \to \omega_1$ by
+\[
+  g_\delta(\alpha) := \bigl(\sup H_\delta(\alpha)\bigr) + 1 < \omega_1 \qquad (\alpha \in A_\delta).
+\]
+Notice that $\beta \in H_\delta(\alpha)$ implies $\beta \leq \sup H_\delta(\alpha) < g_\delta(\alpha)$,
+so $q \forces_{\bbQ} ``\forall \delta \in \check{S},\; \forall \alpha \in \check{A}_\delta,\;
+\dot{f}_\delta(\alpha) < \check{g}_\delta(\alpha).''$
+
+Now apply ($\ast$2) \emph{in $\Vuniv_1$} to $\langle g_\delta : \delta \in S \rangle \in \Vuniv_1$:
+there exists a global function $g \in {}^{\omega_2} \omega_1 \cap \Vuniv_1$ such that for every
+$\delta \in S$, the set $B_\delta := \{\alpha \in A_\delta : g(\alpha) \leq g_\delta(\alpha)\}$ has
+$\sup B_\delta < \delta$. For every $\delta \in S$ and every $\alpha \in A_\delta \setminus B_\delta$,
+we have $g(\alpha) > g_\delta(\alpha)$, and therefore $q$ forces
+$\dot{f}_\delta(\alpha) < \check{g}_\delta(\alpha) < \check{g}(\alpha)$. Hence $q$ forces that for
+every $\delta \in \check{S}$, $\{\alpha \in \check{A}_\delta : \check{g}(\alpha) \leq \dot{f}_\delta(\alpha)\} \subseteq \check{B}_\delta$
+has supremum $< \delta$. Since $q$ was arbitrary, ($\ast$2) holds in $\Vuniv[G]$, and
+\lemref{domination-kills-diamond} implies that $\diamondsuit_{S^{\aleph_2}_{\aleph_1}}$ fails in $\Vuniv[G]$.
+\end{proof}
+
+\begin{corollary}[Generalization to Higher Successors of Regular Cardinals]
+\corlab{higher-cardinal-failure}
+Let $\chi > \aleph_0$ be any regular uncountable cardinal and let $\mu < \chi$ be any regular
+infinite cardinal (for example, $\mu = \aleph_0$). Assuming $\Vuniv \models \GCH$, there is a
+cardinal- and cofinality-preserving forcing notion $\bbP$ of cardinality $\chi^{++}$ such that in
+$\Vuniv^{\bbP}$, $2^\mu = 2^\chi = \chi^+$, $2^{\chi^+} = \chi^{++}$, and
+$\diamondsuit_{S^{\chi^+}_\chi}$ fails.
+\end{corollary}
+
+\begin{proof}
+Replacing $(\aleph_0, \aleph_1, \aleph_2, \aleph_3)$ by $(\mu, \chi, \chi^+, \chi^{++})$ in the
+proof of \lemref{domination-kills-diamond} and \thmref{s21-failure}: by~\cite{Shelah2003NotCollapsing},
+there is a $(<\chi)$-closed, $\chi^{++}$-c.c.\ forcing $\bbP_0$ of size $\chi^{++}$ preserving
+cardinals, cofinalities, and $\GCH$ while adding a ladder system $\langle A_\delta : \delta \in S^{\chi^+}_\chi \rangle$
+($\otp(A_\delta) = \chi$) with tail-domination in $\chi$. Let $\bbQ := \Add(\mu, \chi^+)$. Since
+$\mu < \chi$ and $\bbP_0$ is $(<\chi)$-closed, $\bbP_0$ adds no new subsets of size $< \mu$, so
+$\bbQ$ is identical in $\Vuniv$ and $\Vuniv_1 := \Vuniv[G_0]$ and satisfies the $\mu^+$-c.c.\ in
+$\Vuniv_1$ (\propref{forcing-toolkit}(c)(i), using $\mu^{<\mu} = \mu$ in $\Vuniv_1 \models \GCH$),
+with $|\bbQ| = (\chi^+)^{<\mu} = \sum_{\tau < \mu} (2^\chi)^\tau = \chi^+$ and
+$|\bbQ|^{<\mu^+} = (\chi^+)^\mu = (2^\chi)^\mu = \chi^+$. Because $\mu < \chi$
+implies $\mu^+ \leq \chi$ and $\chi$ is regular, \propref{forcing-toolkit}(a)(ii) (with
+$\theta = \mu^+ \leq \chi$) encloses each forced value $\dot{f}_\delta(\alpha) < \chi$ inside a
+ground-model subset $H_\delta(\alpha) \subseteq \chi$ of cardinality $|H_\delta(\alpha)| < \mu^+ \leq \chi$,
+so $g_\delta(\alpha) := (\sup H_\delta(\alpha)) + 1 < \chi$ preserves tail-domination in $\chi$
+and hence refutes $\diamondsuit_{S^{\chi^+}_\chi}$, while \propref{forcing-toolkit}(b) ($\theta = \mu^+$)
+and density of coordinate differences yield $\chi^+ \leq 2^\mu \leq 2^\chi \leq (\chi^+)^\chi = \chi^+$
+and $\chi^{++} \leq 2^{\chi^+} \leq (\chi^+)^{\chi^+} = 2^{\chi^+} = \chi^{++}$. (Note that the
+strict inequality $\mu < \chi$ is essential so that $\theta = \mu^+ \leq \chi$.)
+\end{proof}
+
+\begin{remark}[Clarifications and Repairs in~\cite{Shelah2010Diamonds}, Claim~3.2 and Footnote~1]
+\remlab{claim32-clarifications}
+Three mathematical points in~\cite[Claim~3.2, pp.~2158--2159]{Shelah2010Diamonds} merit explicit
+discussion:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item \textbf{Equality-uniformization ($\oplus$ in Footnote~1) versus weak diamond and tail-domination:}
+    Footnote~1 of~\cite[p.~2158]{Shelah2010Diamonds} notes that in $\Vuniv_1 = \Vuniv[G_0]$
+    (where $2^{\aleph_\ell} = \aleph_{\ell + 1}$ for $\ell = 0, 1, 2$), the theorem
+    of~\cite{Shelah2003NotCollapsing} actually establishes exact \emph{equality-uniformization}
+    $\oplus$ on $S = S^{\aleph_2}_{\aleph_1}$: for every $\langle f_\delta : \delta \in S \rangle$
+    ($f_\delta \colon A_\delta \to \omega_1$), there is $f \colon \omega_2 \to \omega_1$ such that
+    $\sup\{\alpha \in A_\delta : f(\alpha) \neq f_\delta(\alpha)\} < \delta$ for all $\delta \in S$.
+    At first glance, one might wonder how $\oplus$ is compatible with $2^{\aleph_1} = \aleph_2 < \aleph_3 = 2^{\aleph_2}$
+    in $\Vuniv_1$, since on any stationary set $T \subseteq \aleph_2$ satisfying weak diamond
+    $\Phi_T$ (\defref{weak-diamond}), even $\{0, 1\}$-valued equality-uniformization is impossible
+    (coloring $s \in {}^\delta 2$ by $0$ iff $s$ vanishes on a tail of $A_\delta$, and choosing
+    constant rungs $f_\delta \equiv 1 - g(\delta)$ against the $\Phi_T$-predictor $g$, defeats every
+    global $f$). There is no contradiction: in $\Vuniv_1$, $\Phi_{S^{\aleph_2}_{\aleph_1}}$ fails,
+    while $\Phi_{\aleph_2}$ (\thmref{devlin-shelah}) holds by concentrating on the countable-cofinality
+    stratum $S^{\aleph_2}_{\aleph_0}$ (\remref{weak-diamond-subset-caveat})!
+    Moreover, adjoining $\aleph_2$ Cohen reals via $\bbQ = \Add(\omega, \aleph_2)$ destroys
+    equality-uniformization $\oplus$ (countably many ground-model approximations cannot match an
+    independent Cohen real with equality), whereas c.c.c.\ countable-hull bounding
+    (\propref{forcing-toolkit}(a)(ii)) encloses each forced value $\dot{f}_\delta(\alpha) < \omega_1$
+    in a countable set $H_\delta(\alpha) \in \Vuniv_1$ bounded below $\omega_1$, cleanly degrading
+    $\oplus$ into tail-domination~($\ast$2).
+  \item \textbf{Two-step iteration $\bbP_0 * \dot{\bbQ}$ versus product $\bbP_0 \times \bbQ$, and Easton's Lemma:}
+    The proof of~\cite[Claim~3.2, pp.~2158--2159]{Shelah2010Diamonds} allows $\dot{\bbQ}$ to be any
+    $\bbP_0$-name for a c.c.c.\ forcing of cardinality $\aleph_2$ adding $\aleph_2$ reals and writes
+    ``$\bbP_0 * \dot{\bbQ}$, equivalently $\bbP_0 \times \bbQ$.'' When $\dot{\bbQ}$ is a genuine
+    $\bbP_0$-name depending on $G_0$ (for instance, a Martin's Axiom iteration built inside $\Vuniv_1$),
+    the direct product $\bbP_0 \times \bbQ$ is not defined in $\Vuniv$ and one must use the two-step
+    iteration $\bbP_0 * \dot{\bbQ}$ (for which our proof of \thmref{s21-failure} works verbatim).
+    Conversely, for \emph{every} ground-model c.c.c.\ poset $\bbQ \in \Vuniv$, \emph{Easton's Lemma}
+    guarantees that the $(<\aleph_1)$-closed forcing $\bbP_0$ preserves the c.c.c.\ of $\bbQ$, so
+    $\bbP_0 \times \bbQ$ preserves all cardinals: indeed, if some $p_0 \in \bbP_0$ forced
+    $\forall \zeta < \xi < \check{\omega}_1,\; \dot{q}_\zeta \perp_{\check{\bbQ}} \dot{q}_\xi$,
+    countable recursion using $(<\aleph_1)$-closure of $\bbP_0$ at limit ordinals $< \omega_1$ would
+    yield a descending chain $\langle p_\xi : \xi < \omega_1 \rangle$ in $\bbP_0$ below $p_0$ and
+    ground-model conditions $r_\xi \in \bbQ$ with $p_\xi \forces_{\bbP_0} \dot{q}_\xi = \check{r}_\xi$;
+    then for $\zeta < \xi < \omega_1$, $p_\xi \leq p_\zeta \leq p_0$ forces
+    $\check{r}_\zeta = \dot{q}_\zeta \perp_{\check{\bbQ}} \dot{q}_\xi = \check{r}_\xi$, so no
+    $r^* \in \bbQ$ can extend both $r_\zeta$ and $r_\xi$ in $\Vuniv$, making $\{r_\xi : \xi < \omega_1\}$
+    an uncountable antichain of $\bbQ$ in $\Vuniv$.
+  \item \textbf{Minor repairs in~\cite[Claim~3.2]{Shelah2010Diamonds}:} Above we also supplied the
+    omitted proof of \lemref{domination-kills-diamond}, corrected the hypothesis typo
+    $2^{\aleph_\ell} = \aleph_\ell \to \aleph_{\ell + 1}$ (p.~2158), fixed $(\ast) \to (\ast\ast)$
+    in the deduction of $\neg\diamondsuit_S$, and fixed a condition $q \in G_{\bbQ}$ before applying
+    countable-antichain bounding.
+\end{enumerate}
+\end{remark}
+
+\subsection{Tree Exponentiation and the Exact Boundary for $\diamondsuit^*_S$ and $\Dls_S$}
+\subseclab{tree-exp-optimality}
+
+Finally, we turn to Question~(2): why can \thmref{main-off-critical} never be upgraded in general
+from $\diamondsuit_S$ to $\diamondsuit^*_S$ (or to the club-guessing weak multi-diamond $\Dls_S$)?
+The exact cardinal-arithmetic invariant governing club-guessing multi-diamonds turns out not to be
+full cardinal exponentiation $\mu^\kappa$, but \emph{tree exponentiation}---the maximum number of
+cofinal $\kappa$-branches through a tree of height $\kappa$ whose lower levels have cardinality $\leq \mu$.
+
+\begin{definition}[Narrow Trees and Tree Exponentiation $\mu^{\langle \kappa \rangle_{\tr}}$]
+\deflab{tree-exp}
+Let $\kappa \leq \mu$ be infinite cardinals with $\kappa$ regular.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item A subset $\cT \subseteq {}^{\leq \kappa} \mu$ is a \emph{$(\mu, \kappa)$-narrow tree} if:
+    (i) $\cT$ is \emph{closed under initial segments} ($t \in \cT$ and $\xi \leq \dom(t) \implies t \rest \xi \in \cT$); and
+    (ii) $|\cT_{<\kappa}| \leq \mu$, where $\cT_{<\kappa} := \cT \cap {}^{<\kappa} \mu$ is the set
+    of nodes of length $< \kappa$.
+    We write $\cT_\kappa := \cT \cap {}^\kappa \mu$ for its set of \emph{cofinal $\kappa$-branches}.
+  \item Let $\operatorname{Tr}(\mu, \kappa) := \bigl\{|\cT_\kappa| : \cT \text{ is a } (\mu, \kappa)\text{-narrow tree}\bigr\}$,
+    and define the \emph{tree power} cardinal by
+    \[
+      \mu^{\langle \kappa \rangle_{\tr}} := \sup \operatorname{Tr}(\mu, \kappa).
+    \]
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[Resolving the Set-vs.-Cardinal Notation in~\cite{Shelah2010Diamonds}]
+\remlab{tree-exp-type-fix}
+In~\cite[Definition~3.5(1)]{Shelah2010Diamonds}, $\mu^{\langle \kappa \rangle_{\tr}}$ was defined
+as the \emph{set} of cardinals $\{|\cT| : \cT \text{ is a } (\mu, \kappa)\text{-narrow tree}\}$,
+yet~\cite[Observation~3.4(e),(f)]{Shelah2010Diamonds} immediately wrote $\mu^{\langle \kappa \rangle_{\tr}} = \lambda$
+and $|\alpha|^{\langle \cf(\alpha) \rangle_{\tr}} > |\alpha|$ treating it as a single cardinal!
+Note that for any nonempty $(\mu, \kappa)$-narrow tree $\cT$, adjoining the $\mu$ length-$1$ nodes
+$\{\langle \xi \rangle : \xi < \mu\}$ preserves $|\cT_{<\kappa}| \leq \mu$ and gives
+$|\cT| = \mu + |\cT_\kappa| = \max(\mu, |\cT_\kappa|)$. Defining $\mu^{\langle \kappa \rangle_{\tr}} := \sup \operatorname{Tr}(\mu, \kappa) \geq \mu$
+(via $\mu$ disjoint constant branches) makes $\mu^{\langle \kappa \rangle_{\tr}}$ a genuine cardinal:
+in particular, $\mu^{\langle \kappa \rangle_{\tr}} > \mu$ holds if and only if there exists a
+$(\mu, \kappa)$-narrow tree $\cT$ with $|\cT_\kappa| > \mu$. Moreover, every branch $b \in \cT_\kappa$
+is uniquely determined by its set of proper initial segments $\{b \rest \xi : \xi < \kappa\} \subseteq \cT_{<\kappa}$,
+so we always have the elementary bounds
+\[
+  \mu \leq \mu^{\langle \kappa \rangle_{\tr}} \leq \min(\mu^\kappa,\, 2^\mu).
+\]
+\end{remark}
+
+The following concrete examples and lemma reveal how $\mu^{\langle \kappa \rangle_{\tr}}$ can either
+equal $\mu^\kappa$ or be \emph{strictly smaller} than $\mu^\kappa$ at singular cardinals.
+
+\begin{example}[Two Archetypal Narrow Trees]
+\exlab{tree-exp-examples}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+  \item \textbf{Full binary tree at $\kappa = \aleph_0$:} For any infinite cardinal $\mu$, the full
+    binary tree $\cT = {}^{\leq \omega} 2 \subseteq {}^{\leq \omega} \mu$ has
+    $|\cT_{<\omega}| = |{}^{<\omega} 2| = \aleph_0 \leq \mu$ and $|\cT_\omega| = |{}^\omega 2| = 2^{\aleph_0}$.
+    Thus if $2^{\aleph_0} > \mu$ (for example, $\mu = \aleph_1$ and $2^{\aleph_0} = \aleph_2$),
+    then $\mu^{\langle \aleph_0 \rangle_{\tr}} \geq 2^{\aleph_0} > \mu$.
+  \item \textbf{Singular product tree at $\kappa = \cf(\chi)$:} Let $\chi = \aleph_\omega$ and
+    $\kappa = \aleph_0 = \cf(\chi)$, and assume $\GCH$ ($2^{\aleph_n} = \aleph_{n + 1}$ and
+    $2^{\aleph_\omega} = \aleph_{\omega + 1}$). Although $2^{\aleph_0} = \aleph_1 < \chi$, consider
+    $\cT := \{t \in {}^{\leq \omega} \aleph_\omega : \forall n \in \dom(t),\; t(n) < \aleph_{n + 1}\}$.
+    Its finite levels satisfy $|\cT_{<\omega}| = \sum_{n < \omega} |\prod_{k < n} \aleph_{k + 1}|
+    = 1 + \sum_{1 \leq n < \omega} \aleph_n = \aleph_\omega = \chi$, while its $\omega$-branches
+    form $\prod_{n < \omega} \aleph_{n + 1}$: just as in \lemref{cofinality-basics}(d), any
+    $\aleph_\omega$-indexed family $\{b_\xi : \xi < \aleph_\omega\} \subseteq \prod_{n < \omega} \aleph_{n + 1}$
+    is missed by $d(n) := \min(\aleph_{n + 1} \setminus \{b_\xi(n) : \xi < \aleph_n\})$, giving
+    $|\cT_\omega| = \aleph_{\omega + 1} > \chi$ and $\chi^{\langle \cf(\chi) \rangle_{\tr}} = \chi^{\cf(\chi)} > \chi$!
+\end{enumerate}
+\end{example}
+
+\begin{lemma}[Singular Tree-Exponentiation Collapse Above $\cf(\chi)$]
+\lemlab{singular-tree-exp}
+Let $\chi$ be a singular cardinal and let $\kappa$ be a regular cardinal with $\cf(\chi) < \kappa < \chi$.
+If $|\alpha|^\kappa < \chi$ for every $\alpha < \chi$ (in particular, under $\GCH$), then
+\[
+  \chi^{\langle \kappa \rangle_{\tr}} = \chi
+  \qquad\bigl(\text{even though ordinary exponentiation satisfies } \chi^\kappa \geq \chi^{\cf(\chi)} > \chi\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\cT \subseteq {}^{\leq \kappa} \chi$ be any $(\chi, \kappa)$-narrow tree, so $|\cT_{<\kappa}| \leq \chi$.
+Write $\chi = \sup_{\xi < \cf(\chi)} \mu_\xi$ with each $\mu_\xi < \chi$ an infinite cardinal, and
+partition (or cover) $\cT_{<\kappa}$ as an increasing union $\cT_{<\kappa} = \bigcup_{\xi < \cf(\chi)} N_\xi$
+with $|N_\xi| \leq \mu_\xi$ for all $\xi < \cf(\chi)$. For every cofinal branch $b \in \cT_\kappa$,
+its $\kappa$ proper initial segments satisfy $\kappa = \bigcup_{\xi < \cf(\chi)} \{i < \kappa : b \rest i \in N_\xi\}$.
+Because $\kappa$ is regular and $\cf(\chi) < \kappa$, there must exist some $\xi(b) < \cf(\chi)$
+such that $I_b := \{i < \kappa : b \rest i \in N_{\xi(b)}\}$ is \emph{unbounded} in $\kappa$!
+Since $b = \bigcup_{i \in I_b} (b \rest i)$, the branch $b$ is uniquely determined by the map
+$\varphi_b \colon \kappa \to N_{\xi(b)} \cup \{\star\}$ sending $i \in I_b$ to $b \rest i$ and
+$i \in \kappa \setminus I_b$ to $\star$. For each fixed $\xi < \cf(\chi)$, there are at most
+$(|N_\xi| + 1)^\kappa \leq \mu_\xi^\kappa < \chi$ such maps, so summing over $\xi < \cf(\chi)$ gives
+$|\cT_\kappa| \leq \sum_{\xi < \cf(\chi)} \mu_\xi^\kappa \leq \cf(\chi) \cdot \chi = \chi$.
+\end{proof}
+
+Before proving any negative forcing theorems, we prove the remarkable \emph{positive} $\ZFC$ converse
+alluded to in~\cite[p.~2159 and Remark~3.6, p.~2160]{Shelah2010Diamonds}: when $\lambda = \lambda^{<\lambda}$
+and narrow trees have few branches on a club of $\lambda$, $\diamondsuit^*_S$ and $\Dls_S$ \emph{hold
+in $\ZFC$}---yielding a unified proof of the classical 1976--1979 theorems of
+Gregory~\cite{Gregory1976HigherSouslin} and Shelah~\cite{Shelah1979SuccessorsSingular}!
+
+\begin{theorem}[$\ZFC$ Positive Theorem for $\diamondsuit^*_S$ and $\Dls_S$, Recovering Gregory--Shelah]
+\thmlab{zfc-positive-star}
+Let $\lambda$ be a regular uncountable cardinal satisfying $\lambda = \lambda^{<\lambda}$, and let
+$S \subseteq \lambda$ be stationary.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item If there is a club $E \subseteq \lambda$ such that $|\delta|^{\langle \cf(\delta) \rangle_{\tr}} = |\delta|$
+    for every infinite limit ordinal $\delta \in S \cap E$, then $\diamondsuit^*_S$ holds in $\ZFC$.
+    In particular, if $\lambda = \chi^+ = 2^\chi$, $\kappa \in \Reg \cap \lambda$ with
+    $\kappa \neq \cf(\chi)$, and either $\chi^\kappa = \chi$ or
+    $\bigl(\cf(\chi) < \kappa \text{ and } \forall \alpha < \chi,\; |\alpha|^\kappa < \chi\bigr)$,
+    then $\diamondsuit^*_{S^\lambda_\kappa}$ holds in $\ZFC$.
+  \item If there is a club $E \subseteq \lambda$ such that for every infinite limit ordinal
+    $\delta \in S \cap E$, every $(|\delta|, \cf(\delta))$-narrow tree $\cT$ satisfies
+    $|\cT_{\cf(\delta)}| < \lambda$ (in particular, if $|\delta|^{\langle \cf(\delta) \rangle_{\tr}} < \lambda$,
+    or if $\lambda$ is weakly inaccessible with no narrow tree achieving $\lambda$ branches), then
+    $\Dls_S$ holds in $\ZFC$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix a club $E \subseteq \lambda$ as in~(a) or~(b), and let $E^* := E \cap \Lim \cap [\omega, \lambda)$
+(a club of $\lambda$). Since $\lambda = \lambda^{<\lambda}$, for every ordinal $\beta < \lambda$ we
+have $|{}^\beta 2| = 2^{|\beta|} \leq \lambda^{<\lambda} = \lambda$, so we may fix an \emph{injection}
+$\iota_\beta \colon {}^\beta 2 \hookrightarrow \lambda$. Set $\cA_\delta := \emptyset$ for every
+$\delta \in S \setminus E^*$ (satisfying $|\cA_\delta| = 0 \leq |\delta| < \lambda$), and for each
+$\delta \in S \cap E^*$ define
+\[
+  \cB_\delta := \bigl\{f \in {}^\delta 2 : \forall \beta < \delta,\; \iota_\beta(f \rest \beta) < \delta\bigr\}
+  \qquad\text{and}\qquad
+  \cA_\delta := \bigl\{\{\eta < \delta : f(\eta) = 1\} : f \in \cB_\delta\bigr\} \subseteq \cP(\delta).
+\]
+Observe first that for \emph{every} subset $A \subseteq \lambda$, its indicator function
+$f_A \in {}^\lambda 2$ defines a map $h_A(\beta) := \iota_\beta(f_A \rest \beta)$ from $\lambda$ to
+$\lambda$. By \lemref{club-intersections}(a),(b)(ii), the intersection
+$C_A := E^* \cap \{\delta \in \Lim \cap \lambda : \forall \beta < \delta,\; \iota_\beta(f_A \rest \beta) < \delta\}$
+is a \emph{club} of $\lambda$, and $\delta \in C_A \cap S \subseteq S \cap E^* \implies f_A \rest \delta \in \cB_\delta \implies A \cap \delta \in \cA_\delta$!
+
+It remains only to bound $|\cA_\delta| = |\cB_\delta|$ for each $\delta \in S \cap E^*$.
+Let $\mu := |\delta| \geq \aleph_0$ and $\kappa := \cf(\delta) \leq \mu$. Fix a strictly increasing
+continuous cofinal map $\langle \beta_i : i < \kappa \rangle$ into $\delta$ (\lemref{continuous-clubs}(a)).
+For each $j < \kappa$, let $L_j := \{s \in {}^{\beta_j} 2 : \iota_{\beta_j}(s) < \delta\}$. Since
+$\iota_{\beta_j}$ is injective, $|L_j| \leq |\delta| = \mu$, so we may fix an injection
+$e_j \colon L_j \hookrightarrow \mu$. Map each $f \in \cB_\delta$ to the $\kappa$-sequence
+$\hat{f} := \langle e_j(f \rest \beta_j) : j < \kappa \rangle \in {}^\kappa \mu$ (note that
+$f_1 \neq f_2$ in $\cB_\delta$ implies $f_1 \rest \beta_j \neq f_2 \rest \beta_j$ for some $j < \kappa$,
+so $f \mapsto \hat{f}$ is injective!), and let
+\[
+  \cT_\delta := \{\hat{f} \rest i : f \in \cB_\delta,\; i \leq \kappa\} \subseteq {}^{\leq \kappa} \mu
+\]
+be the downward closure of $\{\hat{f} : f \in \cB_\delta\}$. We check that $\cT_\delta$ is a
+$(\mu, \kappa)$-narrow tree:
+\begin{itemize}[leftmargin=1.5em]
+  \item At level $i = 0$, $\cT_\delta \cap {}^0 \mu \subseteq \{\emptyset\}$ has size $\leq 1$.
+  \item At a successor level $i = j + 1 < \kappa$, every $\hat{f} \rest (j + 1)$ is uniquely
+    determined by $f \rest \beta_j \in L_j$ (since $\beta_m < \beta_j$ for $m < j$), so level $j + 1$
+    has cardinality at most $|L_j| \leq \mu$.
+  \item At a limit level $i < \kappa$, continuity gives $\beta_i = \sup_{m < i} \beta_m < \delta$,
+    so every $\hat{f} \rest i$ is uniquely determined by $f \rest \beta_i \in L_i$, and hence level
+    $i$ also has cardinality at most $|L_i| \leq \mu$!
+\end{itemize}
+Summing over all $\kappa \leq \mu$ levels $i < \kappa$ yields $|(\cT_\delta)_{<\kappa}| \leq \kappa \cdot \mu = \mu$,
+while $|\cA_\delta| = |\cB_\delta| \leq |(\cT_\delta)_\kappa|$. Under~(a),
+$|\cA_\delta| \leq \mu^{\langle \kappa \rangle_{\tr}} = \mu = |\delta|$, proving $\diamondsuit^*_S$
+(and the Gregory--Shelah specialization follows on the club $E := [\chi, \lambda)$ where $|\delta| = \chi$,
+using $\chi^{\langle \kappa \rangle_{\tr}} \leq \chi^\kappa = \chi$ in the first case and
+\lemref{singular-tree-exp} in the second). Under~(b), $|\cA_\delta| \leq |(\cT_\delta)_\kappa| < \lambda$,
+proving the set version of $\Dls_S$, hence $\Dls_S$ (\defref{multi-diamonds}(4)).
+\end{proof}
+
+Before proving the complementary forcing theorem showing that $\diamondsuit^*_S$ and $\Dls_S$ fail
+after forcing with $\Add(\lambda, \lambda^+)$ whenever the hypotheses of \thmref{zfc-positive-star}
+fail, we document one of the sharpest verification discoveries of this exposition: \textbf{clause~(f)
+of Observation~3.4 in~\cite[p.~2159]{Shelah2010Diamonds} is provably false in $\ZFC$ as written},
+because~\cite[Definition~3.5(2)]{Shelah2010Diamonds} defined $\Dl_S$ using \emph{stationary}
+guessing (\defref{multi-diamonds}(3)) rather than \emph{club} guessing $\Dls_S$ (\defref{multi-diamonds}(4)).
+
+\begin{proposition}[Substantive Erratum~3: Two Independent $\ZFC$ Refutations of~\cite{Shelah2010Diamonds}, Observation~3.4(f)]
+\proplab{obs-34f-counterexample}
+In~\cite[Observation~3.4(f) \& Definition~3.5(2)]{Shelah2010Diamonds}, it is claimed that whenever
+$\lambda = \lambda^{<\lambda}$, there exists a forcing notion $\bbP$ (explicitly specified on
+p.~2160 as $\bbP = \Add(\lambda, \lambda^+)$) preserving cardinals and cofinalities and adding no
+new elements of ${}^{<\lambda}\Ord$ such that in $\Vuniv^{\bbP}$, the stationary-guessing principle
+$\Dl_S$ (\defref{multi-diamonds}(3)) fails for every stationary $S \subseteq S^\lambda_\kappa$
+satisfying $\alpha \in S \implies |\alpha|^{\langle \cf(\alpha) \rangle_{\tr}} = \lambda$.
+This claim is false in $\ZFC$ for two independent reasons:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item \textbf{(Direct contradiction with \thmref{main-off-critical} for \emph{every} forcing $\bbP$
+    satisfying 3.4(a)--(d))} Let $\Vuniv$ be any model of $\ZFC$ satisfying
+    $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ (for example, $\Luniv[\Add(\omega, \aleph_2)]$). Set
+    $\chi := \aleph_1$, $\lambda := \aleph_2$, $\kappa := \aleph_0$, and $S := S^{\aleph_2}_{\aleph_0}$.
+    In $\Vuniv$, $\lambda^{<\lambda} = \aleph_2^{\aleph_1} = (2^{\aleph_1})^{\aleph_1} = \aleph_2 = \lambda$,
+    and for every $\alpha \in S$ (necessarily $\alpha \geq \omega$, so $|\alpha| \in \{\aleph_0, \aleph_1\}$),
+    the full binary tree ${}^{\leq \omega} 2$ (\exref{tree-exp-examples}(1)) witnesses
+    $|\alpha|^{\langle \cf(\alpha) \rangle_{\tr}} = 2^{\aleph_0} = \aleph_2 = \lambda$.
+    Let $\bbP$ be \emph{any} forcing notion preserving cardinals and cofinalities and adding no new
+    elements of ${}^{<\aleph_2}\Ord$. Then in $\Vuniv^{\bbP}$, $\cP(\omega_1)^{\Vuniv^{\bbP}} = \cP(\omega_1)^{\Vuniv}$
+    still has cardinality $\aleph_2$, so $\lambda = \aleph_2 = \aleph_1^+ = 2^{\aleph_1}$ and $S = S^{\aleph_2}_{\aleph_0}$
+    remains stationary with $\cf(\delta) = \aleph_0 \neq \aleph_1 = \cf(\chi)$ for all $\delta \in S$.
+    By \thmref{main-off-critical} applied inside $\Vuniv^{\bbP}$, $\diamondsuit_S$---and therefore
+    $\Dl_S$ (\thmref{kunen-reduction}(b))---\textbf{must hold in $\Vuniv^{\bbP}$}!
+  \item \textbf{(Universal validity of $\Dl_S$ in $\Vuniv[\Add(\lambda, \lambda^+)]$)} For the
+    specific forcing $\bbP = \Add(\lambda, \lambda^+)$ given in~\cite[p.~2160]{Shelah2010Diamonds},
+    \propref{forcing-toolkit}(d)(ii) proves in $\ZFC$ that both $\diamondsuit_S$ and $\Dl_S$
+    \textbf{hold for every stationary subset $S \subseteq \lambda$} in $\Vuniv[\Add(\lambda, \lambda^+)]$,
+    at every regular uncountable cardinal $\lambda = \lambda^{<\lambda}$ (successor or limit)!
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Both parts have already been established in complete detail by \exref{tree-exp-examples}(1),
+\thmref{main-off-critical}, \thmref{kunen-reduction}(b), and \propref{forcing-toolkit}(d)(ii).
+\end{proof}
+
+Replacing stationary-guessing $\Dl_S$ by its \emph{club-guessing} counterpart $\Dls_S$
+(\defref{multi-diamonds}(4)) resolves the contradiction completely and matches \thmref{zfc-positive-star}(b).
+To state the repaired forcing theorem with total precision across uncountable cofinalities as well,
+recall Shelah's \emph{approachability ideal} $I[\lambda]$ on a regular uncountable cardinal $\lambda$:
+a subset $S \subseteq \lambda$ belongs to $I[\lambda]$ if there exist a sequence
+$\vec{Z} = \langle Z_\gamma : \gamma < \lambda \rangle$ of subsets of $\lambda$ with $|Z_\gamma| < \lambda$
+and a club $E_0 \subseteq \lambda$ such that every $\delta \in S \cap E_0$ admits an unbounded subset
+$C_\delta \subseteq \delta$ of order type $\cf(\delta)$ every proper initial segment of which
+($C_\delta \cap \beta$ for $\beta < \delta$) belongs to $\{Z_\gamma : \gamma < \delta\}$. Note that
+$S^\lambda_{\aleph_0} \in I[\lambda]$ holds unconditionally in $\ZFC$ (enumerating all \emph{finite}
+subsets of $\lambda$ as $\langle Z_\gamma : \gamma < \lambda \rangle$, on a club $E_0$ of $\lambda$
+every finite subset of $\delta \in E_0$ has index $< \delta$, and for $\cf(\delta) = \aleph_0$ every
+bounded subset of an $\omega$-sequence cofinal in $\delta$ is finite!).
+
+\begin{theorem}[Repaired Cohen-Forcing Obstruction for $\diamondsuit^*_S$ and $\Dls_S$]
+\thmlab{cohen-kills-star}
+Assume $\lambda$ is a regular uncountable cardinal satisfying $\lambda = \lambda^{<\lambda}$ in
+$\Vuniv$, and let $\bbP := \Add(\lambda, \lambda^+)$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item $\bbP$ is a forcing notion of cardinality $\lambda^+$ satisfying the $\lambda^+$-c.c.\ and
+    $(<\lambda)$-closure, preserving all cardinals and cofinalities and adding no new elements of
+    ${}^{<\lambda}\Ord$;
+  \item in $\Vuniv^{\bbP}$, $\diamondsuit^*_S$ fails for every stationary subset $S \subseteq \lambda$
+    for which there is a club $E_* \subseteq \lambda$ such that every infinite limit ordinal
+    $\delta \in S \cap E_*$ satisfies $|\delta|^{\langle \cf(\delta) \rangle_{\tr}} > |\delta|$
+    (in particular, whenever $S \subseteq S^\lambda_\kappa$ and $\mu^{\langle \kappa \rangle_{\tr}} = \lambda$
+    for some $\mu < \lambda$, taking $E_* = [\mu, \lambda)$), provided $S$ lies in at least one of
+    the three verified regimes:
+    \begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+      \item $S \cap S^\lambda_{\aleph_0}$ is stationary in $\lambda$ (e.g.\ $S \subseteq S^\lambda_{\aleph_0}$); or
+      \item $S \setminus \Reg$ admits a stationary subset on which $|\delta|^{<\cf(\delta)} < \lambda$
+        (in particular, whenever $S \subseteq S^\lambda_\kappa$ for a regular $\kappa < \lambda$
+        with $\theta^{<\kappa} < \lambda$ for all $\theta < \lambda$, or whenever $\lambda = \chi^+$
+        and $|\delta|^{<\cf(\delta)} < \lambda$ for all $\delta \in S$); or
+      \item $S \in I[\lambda]$ (approachable in $\Vuniv^{\bbP}$, equivalently in $\Vuniv$ for $S \in \Vuniv$
+        since $\bbP$ adds no $(<\lambda)$-sequences) and either $\lambda = \chi^+$ or there is a
+        uniform $(\mu, \kappa)$-narrow witness tree with $\mu < \lambda$ and $\lambda$ cofinal
+        $\kappa$-branches;
+    \end{enumerate}
+  \item in $\Vuniv^{\bbP}$, the club-guessing weak multi-diamond $\Dls_S$ (\defref{multi-diamonds}(4))
+    fails for every stationary subset $S \subseteq S^\lambda_\kappa$ satisfying one of
+    \textup{(i)}--\textup{(iii)} above for which there is a club $E_* \subseteq \lambda$ such that
+    for every infinite limit $\delta \in S \cap E_*$ and every cardinal $\theta < \lambda$, there
+    exists a $(|\delta|, \kappa)$-narrow tree with $> \theta$ cofinal $\kappa$-branches (in
+    particular, whenever $\lambda \in \operatorname{Tr}(|\delta|, \kappa)$ on $S \cap E_*$, e.g.\
+    $\lambda = \chi^+$, $E_* = [\chi, \lambda)$, and $\chi^{\langle \kappa \rangle_{\tr}} = \lambda$).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/tree_forcing_obstruction.pdf}
+\caption{Illustration of the proof of \thmref{cohen-kills-star}: embedding a narrow tree $\cT$ of
+height $\kappa = \cf(\delta)$ inside a Skolem-closed hull $M_\delta$ ($M_\delta \cap \lambda = \delta$)
+produces $|\cT_\kappa| > |\cA_\delta|$ distinct $\delta$-restrictions all forcing $\delta \in \dot{C}$.}
+\figlab{tree-forcing}
+\end{figure}
+
+\begin{proof}
+Clause~(a) was proved in \propref{forcing-toolkit}(c)(i). Notice also that because $\bbP$ adds no
+$(<\lambda)$-sequences and preserves all cardinals (\propref{forcing-toolkit}(c)(i)), for any
+$\kappa \leq \mu < \lambda$ every $(\mu, \kappa)$-narrow tree $\cT$ has the same lower tree
+$\cT_{<\kappa} \in \Vuniv$ (up to branch-closure of a $\mu$-enumeration) and the same $\kappa$-branches
+across $\Vuniv$, any intermediate $\Vuniv[G \rest \xi_*]$, and $\Vuniv[G]$, so
+$\operatorname{Tr}(\mu, \kappa)$ and $\mu^{\langle \kappa \rangle_{\tr}}$ are invariant across all
+these models.
+
+We prove (b) and (c) simultaneously. Let $G \subseteq \bbP$ be $\Vuniv$-generic, and suppose toward
+a contradiction that in $\Vuniv[G]$ there exist a stationary set $S \subseteq \lambda$ satisfying
+the hypotheses of~(b) or~(c) on $S \cap E_*$ (by \propref{diamond-monotonicity}(b),(c), replacing
+$S$ by $S \cap E_* \cap \Lim \cap [\omega, \lambda)$---and by $S \cap E_* \cap S^\lambda_{\aleph_0}$
+in regime~(i)---preserves the failure of $\diamondsuit^*_S$ and $\Dls_S$, so we may assume
+$S \subseteq E_* \cap \Lim \cap [\omega, \lambda)$) and a sequence
+$\langle \cA_\delta : \delta \in S \rangle \in \Vuniv[G]$ with $\cA_\delta \subseteq \cP(\delta)$
+guessing every $A \subseteq \lambda$ in $\Vuniv[G]$ on a club, where $|\cA_\delta| \leq |\delta|$
+in case~(b) and $|\cA_\delta| < \lambda$ in case~(c) (\defref{multi-diamonds}(4)).
+
+First, we factor out $S$ and $\langle \cA_\delta : \delta \in S \rangle$. Because $\bbP$ adds no
+new subsets of any $\delta < \lambda$ and no new $(<\lambda)$-sequences of elements of $\Vuniv$
+(\propref{forcing-toolkit}(a)(i)), every $x \in \cA_\delta$ belongs to $\Vuniv$, and since
+$|\cA_\delta| < \lambda$, each family $\cA_\delta$ itself belongs to $\Vuniv$! Applying
+\propref{forcing-toolkit}(c)(ii) to the $\lambda$-sequence
+$\langle (S \cap (\delta + 1), \cA_\delta) : \delta < \lambda \rangle$ (with $\cA_\delta := \emptyset$
+for $\delta \notin S$) yields an ordinal $\xi_* < \lambda^+$ such that both $S$ and
+$\langle \cA_\delta : \delta \in S \rangle$ belong to $\Vuniv' := \Vuniv[G \rest \xi_*]$ (in
+regime~(iii), each $Z_\gamma$ has $|Z_\gamma| < \lambda$ and hence lies in $\Vuniv$, so including
+$(Z_\delta, E_0 \cap (\delta + 1))$ in the same $\lambda$-sequence puts $\vec{Z}, E_0 \in \Vuniv'$
+as well). Over $\Vuniv'$ (which still satisfies $\lambda = \lambda^{<\lambda}$),
+$G_{\mathrm{tail}} := G \rest [\xi_*, \lambda^+)$ is generic for
+$\bbP_{\mathrm{tail}} := \Add(\lambda, [\xi_*, \lambda^+))$.
+
+Let $\dot{A}_{\xi_*}$ be the canonical $\bbP_{\mathrm{tail}}$-name for the $\xi_*$-th Cohen subset
+$\{\alpha < \lambda : G(\xi_*, \alpha) = 1\}$. By hypothesis, in $\Vuniv'[G_{\mathrm{tail}}]$ there
+is a club of $\lambda$ on which $\dot{A}_{\xi_*}[G_{\mathrm{tail}}]$ is captured by $\cA_\delta$,
+so in $\Vuniv'$ there exist a condition $p_0 \in \bbP_{\mathrm{tail}}$ and a $\bbP_{\mathrm{tail}}$-name
+$\dot{C}$ such that
+\[
+  p_0 \forces_{\bbP_{\mathrm{tail}}} ``\dot{C} \text{ is a club of } \lambda \text{ and }
+  \forall \delta \in \dot{C} \cap \check{S},\; \dot{A}_{\xi_*} \cap \delta \in \check{\cA}_\delta.''
+\]
+Moreover, by the same $\lambda^+$-c.c.\ argument as \propref{forcing-toolkit}(c)(ii) applied to
+maximal antichains $J_\alpha \subseteq \bbP_{\mathrm{tail}}$ deciding ``$\check{\alpha} \in \dot{C}$''
+for $\alpha < \lambda$, the name $\dot{C}$ and condition $p_0$ touch at most $\lambda$ coordinates
+$Y \subseteq [\xi_*, \lambda^+)$ (with $\xi_* \in Y$ and $|Y| = \lambda$). Thus $p_0 \in \bbQ_Y := \Add(\lambda, Y)$
+and $\dot{C}$ is a $\bbQ_Y$-name, where in $\Vuniv'$ the poset $\bbQ_Y$ has cardinality
+$|\bbQ_Y| = |[Y \times \lambda]^{<\lambda} \times {}^{<\lambda} 2| = \lambda^{<\lambda} = \lambda$!
+
+Work henceforth inside $\Vuniv'$. For each $q \in \bbQ_Y$, write
+$\dom_{\xi_*}(q) := \{\eta < \lambda : (\xi_*, \eta) \in \dom(q)\}$. Enumerate
+$\bbQ_Y = \{r_\zeta : \zeta < \lambda\}$ (so every $q \in \bbQ_Y$ has a canonical index
+$\zeta(q) < \lambda$, and on a closure club $E_1$ of $\lambda$, every $r_\zeta$ with $\zeta < \delta$
+satisfies $\sup\{\beta + 1 : \exists y \in Y,\; (y, \beta) \in \dom(r_\zeta)\} < \delta$, whence
+$\dom_{\xi_*}(r_\zeta) \subseteq \delta$). Also fix in $\Vuniv'$ a deterministic witness map
+$W \colon \bbQ_Y \times \lambda \to \bbQ_Y \times \lambda$ assigning to each $(q, \alpha)$ with
+$q \leq p_0$ a pair $(q'(q, \alpha), \gamma(q, \alpha))$ such that $q' \leq q$, $\gamma \geq \alpha$,
+and $q' \forces_{\bbQ_Y} \check{\gamma} \in \dot{C}$ (and $(q, \alpha)$ if $q \nleq p_0$).
+
+Define in $\Vuniv'$ a global deterministic tree-step operator
+$\Psi \colon {}^{<\lambda}\lambda \times {}^{<\lambda}\lambda \to \bbQ_Y$ assigning to any pair
+$(t, s)$ of sequences of equal length $i < \lambda$ a condition $\Psi(t, s) \in \bbQ_Y$ by
+transfinite recursion on $i = \dom(t) = \dom(s) < \lambda$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Base $i = 0$:} $\Psi(\emptyset, \emptyset) := p_0$.
+  \item \emph{Limit $i < \lambda$:} If $\{\Psi(t \rest j, s \rest j) : j < i\}$ is a descending
+    chain in $\bbQ_Y$, set $\Psi(t, s) := \bigcup_{j < i} \Psi(t \rest j, s \rest j) \in \bbQ_Y$
+    (else $\Psi(t, s) := p_0$).
+  \item \emph{Successor $i = j + 1 < \lambda$:} Let $q := \Psi(t \rest j, s \rest j)$, $\alpha_j := s(j)$,
+    $\nu := t(j)$, and $\beta_q := \max\bigl(\alpha_j,\, \sup\{\eta + 1 : \eta \in \dom_{\xi_*}(q)\}\bigr) < \lambda$.
+    First extend $q$ on coordinate $\xi_*$ to $q^+ \in \bbQ_Y$ by padding
+    $(\xi_*, \eta) \mapsto 0$ for all $\eta \in (\beta_q + \nu) \setminus \dom_{\xi_*}(q)$ (leaving
+    all existing entries of $q$ intact!) and setting $q^+(\xi_*, \beta_q + \nu) := 1$ (valid since
+    $\beta_q + \nu \geq \beta_q > \eta$ for all $\eta \in \dom_{\xi_*}(q)$). Then let
+    $(q', \gamma') := W(q^+, \beta_q + \nu + 1)$, and pad $q'$ with $(\xi_*, \eta) \mapsto 0$ for
+    all $\eta \in \gamma' \setminus \dom_{\xi_*}(q')$ to obtain $\Psi(t, s) \in \bbQ_Y$ (so
+    $\gamma' \subseteq \dom_{\xi_*}(\Psi(t, s))$ and $\Psi(t, s) \forces_{\bbQ_Y} \check{\gamma}' \in \dot{C}$).
+\end{itemize}
+
+Now build in $\Vuniv'$ a continuous $\subseteq$-increasing chain $\langle M_\alpha : \alpha < \lambda \rangle$
+of Skolem-closed subsets of $\Vuniv'$ with $|M_\alpha| < \lambda$ such that $\alpha \cup \{p_0\} \subseteq M_\alpha$
+and each $M_{\alpha + 1}$ is closed under: finite tuples, $W$, $q \mapsto r_\zeta$ and $q \mapsto \zeta(q)$,
+$q \mapsto \sup\{\eta + 1 : \eta \in \dom_{\xi_*}(q)\}$, ordinal addition $(\beta, \nu) \mapsto \beta + \nu + 1$,
+$\Psi$, the map sending any subset $A \subseteq \lambda$ with $|A| < \lambda$ to its unique
+strictly increasing enumeration $\langle a_j : j < \otp(A) \rangle$ and its proper initial segments,
+and in regime~(iii): $\gamma \mapsto Z_\gamma$ ($\gamma < \lambda$), plus all nodes $\cT_{<\kappa} \subseteq M_0$
+if a uniform $(\mu, \kappa)$-narrow tree ($\mu < \lambda$) is given, or---when $\lambda = \chi^+$---fixing
+for each regular $\kappa' \leq \chi$ one $(\chi, \kappa')$-narrow witness tree $\cT^{(\kappa')}$
+(with $|\cT^{(\kappa')}_{\kappa'}| = \lambda$, existing on $S' \subseteq S^\lambda_{\kappa'}$) and
+including $\bigcup_{\kappa'} \cT^{(\kappa')}_{<\kappa'}$ (of size $\leq \chi < \lambda$!) in $M_0$:
+\begin{itemize}[leftmargin=1.5em]
+  \item in regimes~(i) and~(iii), closing countably many times at each step keeps
+    $|M_\alpha| \leq |\alpha| + \mu_0 + \aleph_0 < \lambda$ (with $\mu_0 = \mu$ or $\chi$ in~(iii),
+    and $\mu_0 = \aleph_0$ in~(i));
+  \item in regime~(ii), note first that if $\lambda = \chi^+$, every $\delta \in (\chi, \lambda)$
+    satisfies $\cf(\delta) \leq |\delta| = \chi < \delta$, so $S \cap \Reg \subseteq \chi + 1$ is
+    bounded and $S \setminus \Reg$ is stationary. Let $S_0 \subseteq S \cap (\Lim \setminus \Reg)$
+    be a stationary subset on which $|\delta|^{<\cf(\delta)} < \lambda$. For every $\delta \in S_0$,
+    $\cf(\delta) \in \Reg$ while $\delta \notin \Reg$, so $\cf(\delta) < \delta$ is strictly
+    regressive on $S_0$; Fodor's Lemma (\thmref{fodor}(b)) yields a single regular $\kappa < \lambda$
+    such that $S' := S_0 \cap S^\lambda_\kappa$ is stationary in $\lambda$. Because $S'$ is
+    unbounded in $\lambda$, every cardinal $\theta < \lambda$ lies below some $\delta \in S'$ and
+    satisfies $\theta^{<\kappa} \leq |\delta|^{<\kappa} = |\delta|^{<\cf(\delta)} < \lambda$!
+    Closing each $M_{\alpha + 1}$ under all sequences of length $< \kappa$ keeps
+    $|M_{\alpha + 1}| \leq |M_\alpha|^{<\kappa} < \lambda$, and at every $\delta \in S'$,
+    continuity $M_\delta = \bigcup_{\alpha < \delta} M_\alpha$ and $\cf(\delta) = \kappa$ ensure
+    ${}^{<\kappa} M_\delta \subseteq M_\delta$.
+\end{itemize}
+Just as in \lemref{club-intersections}(b)(ii), $E_M := \{\delta \in \Lim \cap \lambda : M_\delta \cap \lambda = \delta\}$
+is a club of $\lambda$ in $\Vuniv'$. Pick $\delta \in S \cap E_M \cap E_1$ (with $\delta \in S'$ in
+regime~(ii), $\delta \in E_0$ in regime~(iii), and $\delta > \chi$ whenever $\lambda = \chi^+$).
+
+Let $\kappa := \cf(\delta)$ and $\mu_\delta := |\delta|$. By hypothesis~(b) or~(c), fix a
+$(\mu_\delta, \kappa)$-narrow tree $\cT \subseteq {}^{\leq \kappa} \mu_\delta$ with
+$|\cT_\kappa| > |\cA_\delta|$ (taking the pre-loaded tree $\cT \subseteq M_0$ in regime~(iii)).
+Every node $t \in \cT_{<\kappa}$ belongs to $M_\delta$: in~(i), $t \in {}^{<\omega} \delta \subseteq M_\delta$;
+in~(ii), $t \in {}^{<\kappa} \delta \subseteq {}^{<\kappa} M_\delta \subseteq M_\delta$; and in~(iii),
+$\cT_{<\kappa} \subseteq M_0 \subseteq M_\delta$! Likewise, choose a strictly increasing cofinal
+sequence $s^* = \langle \alpha_i : i < \kappa \rangle$ in $\delta$ (taking the increasing enumeration
+of $C_\delta$ in regime~(iii)): for every $i < \kappa$, $s^* \rest i = \langle \alpha_j : j < i \rangle$
+belongs to $M_\delta$ (finite in~(i); in ${}^{<\kappa} M_\delta$ in~(ii); and in~(iii), the set
+$C_\delta \cap \alpha_i$ equals $Z_\gamma$ for some $\gamma < \delta$, so $Z_\gamma \in M_\delta$
+and closure of $M_\delta$ under increasing enumerations puts $s^* \rest i \in M_\delta$!).
+
+For each node $t \in \cT_{<\kappa}$ of length $i = \dom(t) < \kappa$, set
+$q_t := \Psi(t, s^* \rest i)$ (see \figref{tree-forcing}). Since $t, s^* \rest i \in M_\delta$ and
+$M_\delta$ is closed under $\Psi$, we have $q_t \in \bbQ_Y \cap M_\delta$ for \emph{every}
+$t \in \cT_{<\kappa}$! Consequently, its index $\zeta(q_t) \in M_\delta \cap \lambda = \delta$, so
+$\delta \in E_1$ guarantees $\dom_{\xi_*}(q_t) \subseteq \delta$, and at each successor step
+$t^\frown \nu \in \cT \cap {}^{j + 1} \mu_\delta$, both $\beta_t := \beta_{q_t} \in M_\delta \cap \lambda = \delta$
+and $\gamma_{t^\frown \nu} := \gamma(q^+_{t, \nu}, \beta_t + \nu + 1) \in M_\delta \cap \lambda = \delta$
+satisfy $\alpha_j \leq \beta_t < \beta_t + \nu < \gamma_{t^\frown \nu} < \delta$, with
+$\gamma_{t^\frown \nu} \subseteq \dom_{\xi_*}(q_{t^\frown \nu}) \subseteq \delta$.
+
+Now, for \emph{every} cofinal branch $b \in \cT_\kappa$, let $q_b := \bigcup_{i < \kappa} q_{b \rest i} \in \bbQ_Y$
+(valid since $\kappa < \lambda$). Look at what $q_b$ achieves:
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item Since $\gamma_{b \rest (j + 1)} \subseteq \dom_{\xi_*}(q_{b \rest (j + 1)}) \subseteq \delta$
+    for all $j < \kappa$ and $\sup_{j < \kappa} \gamma_{b \rest (j + 1)} = \sup_{j < \kappa} \alpha_j = \delta$,
+    we have $\dom_{\xi_*}(q_b) = \delta$! Thus $q_b$ completely decides $\dot{A}_{\xi_*} \cap \delta$
+    to be $X_b := \{\eta < \delta : q_b(\xi_*, \eta) = 1\} \subseteq \delta$.
+  \item Because $q_b \forces_{\bbQ_Y} \forall j < \kappa,\; \check{\gamma}_{b \rest (j + 1)} \in \dot{C}$
+    and $\dot{C}$ is forced to be closed in $\lambda$, $q_b \forces_{\bbQ_Y} \check{\delta} \in \dot{C} \cap \check{S}$!
+  \item For distinct branches $b_1 \neq b_2$ in $\cT_\kappa$, let $j < \kappa$ be least with
+    $b_1(j) \neq b_2(j)$ and set $t := b_1 \rest j = b_2 \rest j$; assuming $b_1(j) < b_2(j)$,
+    since $\beta_t + b_1(j) \notin \dom_{\xi_*}(q_t)$, the $0$-padding in $q_{t^\frown b_2(j)}$
+    gives $q_{b_2}(\xi_*, \beta_t + b_1(j)) = 0 \neq 1 = q_{b_1}(\xi_*, \beta_t + b_1(j))$, so
+    $\beta_t + b_1(j) \in X_{b_1} \setminus X_{b_2}$ and $X_{b_1} \neq X_{b_2}$!
+\end{enumerate}
+Since $|\{X_b : b \in \cT_\kappa\}| = |\cT_\kappa| > |\cA_\delta|$, there exists a branch
+$b_* \in \cT_\kappa$ such that $X_{b_*} \notin \cA_\delta$. Then $q_{b_*} \leq p_0$ forces both
+$\check{\delta} \in \dot{C} \cap \check{S}$ and
+$\dot{A}_{\xi_*} \cap \check{\delta} = \check{X}_{b_*} \notin \check{\cA}_\delta$ (extending from
+$\bbQ_Y$ to $\bbP_{\mathrm{tail}} \cong \bbQ_Y \times \Add(\lambda, [\xi_*, \lambda^+) \setminus Y)$),
+contradicting our choice of $p_0$!
+\end{proof}
+
+\begin{remark}[Explicitly Flagged Open Regime in \thmref{cohen-kills-star}]
+\remlab{unapproachable-open-regime}
+In~\cite[Observation~3.4(e)]{Shelah2010Diamonds}, no proof was given beyond the four words ``The
+proof is straight.'' Our reconstruction above establishes \thmref{cohen-kills-star}(b),(c) completely
+across regimes~(i), (ii), and~(iii), which cover all countable-cofinality sets, all models with
+$\chi^{<\kappa} < \lambda$, and all approachable stationary sets $S \in I[\lambda]$. However, what if
+$\kappa > \aleph_0$, $2^{<\kappa} = \lambda$ (for example, $\lambda = \aleph_3 = 2^{\aleph_0} = 2^{\aleph_1} = 2^{\aleph_2}$
+and $\kappa = \aleph_1$), there exists a $(\mu, \kappa)$-narrow tree with $\lambda$ branches (an
+$\omega_1$-Kurepa tree with $\aleph_3$ branches), \emph{and} $S \subseteq S^{\aleph_3}_{\aleph_1}$ is
+\emph{nowhere approachable} (meaning no stationary subset of $S$ belongs to $I[\aleph_3]$, consistent
+modulo a weakly compact cardinal)? In that regime, no Skolem hull $M_\delta$ of size $< \lambda$
+with $M_\delta \cap \lambda = \delta$ can be closed under countable sequences (since $2^{\aleph_0} = \lambda$),
+nor does any cofinal $\omega_1$-sequence in $\delta$ have all its countable initial segments inside
+$M_\delta$ on a stationary subset of $S$, so at limit stage $i = \omega$ of the tree embedding,
+$q_t = \Psi(t, s^* \rest \omega)$ need not belong to $M_\delta$. Whether $\Add(\lambda, \lambda^+)$
+still destroys $\diamondsuit^*_S$ and $\Dls_S$ on nowhere-approachable stationary sets $S$ in the
+Kurepa $+ (2^{<\kappa} = \lambda)$ regime---or on a stationary set $S \subseteq \Reg \cap \lambda$
+of regular cardinals below a weakly Mahlo cardinal $\lambda$---(or whether the hull-branch family
+$\cB_\delta = \{f \in {}^\delta 2 : \forall \beta < \delta,\; f \rest \beta \in M_\delta\}$ from
+\thmref{zfc-positive-star} actually has size $\leq |\delta|$ at unapproachable $\delta$!) remains
+unverified by the elementary Cohen argument and is explicitly left open here.
+\end{remark}

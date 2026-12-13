@@ -1,0 +1,897 @@
+\section{Ladders, Uniformization, and the Critical Cofinality}\seclab{ladders}
+
+We now apply the forcing tools of \secref{forcing_primer} to two questions raised by
+Sections~\ref{sec:successor} and~\ref{sec:reflection}. First, we show that in \thmref{rank},
+the restriction to a filter-large set $B \in \Filt$ cannot in general be upgraded to full
+strong non-reflection $\SNR(\lambda, S, \kappa)$. Second, we turn to $\omega_2$—where
+\thmref{successor} settles $\slice{\omega_2}{\omega}$—and show that on the critical slice
+$\slice{\omega_2}{\omega_1}$, diamond can fail even alongside
+$2^\omega = 2^{\aleph_1} = \aleph_2$ and $2^{\aleph_2} = \aleph_3$. The mechanism is a
+\emph{ladder system} with \emph{uniformization} (and hence \emph{strict domination}), which
+defeats every prediction scheme and survives adding $\aleph_2$ Cohen reals.
+
+\subsection{Separating general filters from strong non-reflection}
+To refute the upgrade of \thmref{rank} from a general $\lambda$-complete filter $\Filt$
+(with $S = \slice{\lambda}{\kappa} \in \Filt$) to $\SNR(\lambda, S, \kappa)$, we start
+with a smaller regular cardinal $\mu > \kappa$ where $\neg\SNR(\mu, \kappa)$ already holds
+(weak reflection), climb above $\mu$ to a strong limit singular cardinal $\chi$ of
+cofinality $\kappa$, force a nonreflecting stationary set
+$T \subseteq \slice{\chi^+}{\kappa}$, and kill $\Dia_T$ while preserving
+$\neg\SNR(\mu, \kappa)$.
+
+\begin{lemma}[Forcing a nonreflecting stationary set]\lemlab{nonreflect}
+Let $\chi$ be a singular cardinal with $\kappa = \cf\chi > \omega$ and $\lambda = \chi^+ = 2^\chi$.
+Let $S = \slice{\lambda}{\kappa}$. There exists a forcing poset $\QQ$ of size $\lambda$
+(hence with the $\lambda^+$-cc) that adds no new sequences of ordinals of length $<\lambda$
+and adds a stationary subset $T \subseteq S$ that does not reflect at any ordinal
+$\beta < \lambda$ of uncountable cofinality.
+\end{lemma}
+\begin{proof}
+Define $\QQ$ to be the set of all binary strings $p : \gamma + 1 \to 2$ of successor
+length $\gamma + 1 < \lambda$ such that:
+\begin{enumerate}[label=(\alph*)]
+  \item if $p(\alpha) = 1$, then $\alpha \in S$;
+  \item for every ordinal $\beta \le \gamma$ with $\cf\beta > \omega$, there exists a club
+        $C \subseteq \beta$ disjoint from $\Set{\alpha < \beta}{p(\alpha) = 1}$.
+\end{enumerate}
+Order $\QQ$ by reverse inclusion ($q \le p \iff q \supseteq p$). Observe that padding any
+$p \in \QQ$ (of length $\gamma+1$) with zeros up to any larger successor length
+$\gamma' + 1 < \lambda$ yields a valid condition $q \in \QQ$: for any $\beta \le \gamma'$
+with $\cf\beta > \omega$, either $\beta \le \gamma$ (already checked by $p$), or
+$\beta > \gamma$, in which case the final interval $(\gamma, \beta)$ is a club in $\beta$
+containing no ones of $q$.
+
+Because $2^\chi = \lambda$, the set $\fn{<\lambda}{2}$ has size
+$\sum_{\alpha<\lambda} 2^{\cardin{\alpha}} = \lambda \cdot 2^\chi = \lambda$, so
+$\cardin{\QQ} = \lambda$ (padding with zeros supplies $\lambda$ distinct conditions) and
+$\QQ$ has the $\lambda^+$-cc.
+
+\topic{Strategic closure (no new sequences of length $<\lambda$)}
+Notice that $\QQ$ is \emph{not} $<\lambda$-closed (an arbitrary decreasing chain of length
+$\kappa$ could place ones cofinally in a limit of cofinality $\kappa$). Instead, $\QQ$ is
+\emph{$\lambda$-strategically closed}, which suffices to prevent new sequences of length
+$<\lambda$. Let $p \in \QQ$ force $\dot{f} : \nu \to \Ord$ with $\nu < \lambda$. Build a
+decreasing sequence $\seq{p_i : i \le \nu}$ in $\QQ$ below $p$ together with strictly
+increasing ordinals $\seq{\zeta_i : i \le \nu}$ such that $\dom(p_i) = \zeta_i + 1$ and
+$p_i(\zeta_i) = 0$ for every $i \le \nu$:
+\begin{itemize}
+  \item \emph{Base $i = 0$:} Append one zero to $p$ at $\zeta_0 = \dom(p)$ to form $p_0$.
+  \item \emph{Successor $i + 1$:} Extend $p_i$ to some $p'_i \le p_i$ deciding $\dot{f}(i)$,
+        and then append one zero at $\zeta_{i+1} = \dom(p'_i)$ to form $p_{i+1}$.
+  \item \emph{Nonzero limit $\eta \le \nu$:} Put $\zeta_\eta = \sup_{i<\eta} \zeta_i < \lambda$
+        (by regularity of $\lambda$, as $\eta \le \nu < \lambda$), and set
+        $p_\eta = (\bigcup_{i<\eta} p_i) \cup \{(\zeta_\eta, 0)\}$.
+\end{itemize}
+Let us verify $p_\eta \in \QQ$ at a limit stage $\eta \le \nu$. Condition (a) is inherited
+from the $p_i$. For (b), take any $\beta \le \zeta_\eta$ with $\cf\beta > \omega$. If
+$\beta < \zeta_\eta$, then $\beta \le \zeta_i$ for some $i < \eta$, so $p_i$ already
+supplies a club in $\beta$ missing the ones. If $\beta = \zeta_\eta$, observe that because
+$\zeta_\xi = \sup_{i<\xi}\zeta_i$ at every nonzero limit $\xi < \eta$, the sequence
+$\seq{\zeta_i : i < \eta}$ is strictly increasing, \emph{continuous}, and cofinal in
+$\zeta_\eta$; hence $C = \Set{\zeta_i}{i < \eta}$ is a club in $\zeta_\eta$ on which
+$p_\eta$ takes only the value $0$. Thus $p_\eta \in \QQ$. At the end ($i = \nu$),
+$p_\nu \le p$ decides $\dot{f}(i)$ for every $i < \nu$, so $\dot{f}$ belongs to $V$.
+Therefore $\QQ$ preserves all cardinals, cofinalities, and power sets below $\lambda$
+(and $\lambda^+$-cc preserves all cardinals and cofinalities $\ge \lambda^+$).
+
+\topic{The generic set $T$ is stationary and nonreflecting}
+Let $G \subseteq \QQ$ be $V$-generic, and set $T = \Set{\alpha < \lambda}{(\bigcup G)(\alpha) = 1} \subseteq S$.
+For every $\beta < \lambda$ with $\cf\beta > \omega$, padding gives a condition in $G$ of
+length $>\beta$, whose clause (b) supplies a club in $\beta$ disjoint from $T$. Thus $T$
+does not reflect below $\lambda$.
+
+To see that $T$ is stationary in $V[G]$, let $p \in \QQ$ force $\dot{C} \subseteq \lambda$
+to be a club. Repeat the strategic-closure construction for length $\nu = \kappa$: start
+with $p_0 \le p$ ending in $0$ at $\zeta_0$; at each successor $i + 1$ ($i < \kappa$),
+extend $p_i$ to $p'_i$ forcing some ordinal $\alpha_i > \zeta_i$ into $\dot{C}$, and pad
+with zeros up to $\zeta_{i+1} = \max(\dom(p'_i), \alpha_i + 1)$ so $p_{i+1}(\zeta_{i+1}) = 0$;
+at nonzero limits $\eta < \kappa$, take $\zeta_\eta = \sup_{i<\eta}\zeta_i$ and put a $0$
+at $\zeta_\eta$. Finally, at stage $\kappa$, set $\zeta_\kappa = \sup_{i<\kappa}\zeta_i < \lambda$
+and define
+\[
+  p_\kappa = \Bigl(\bigcup_{i<\kappa} p_i\Bigr) \cup \{(\zeta_\kappa, 1)\}.
+\]
+Because $\seq{\zeta_i : i < \kappa}$ is strictly increasing and cofinal of regular length
+$\kappa$, we have $\cf(\zeta_\kappa) = \kappa$, so $\zeta_\kappa \in S$ (satisfying (a)).
+Condition (b) at $\beta = \zeta_\kappa$ is still witnessed by the club
+$\Set{\zeta_i}{i < \kappa}$ of earlier terminal zeros, because (b) tests only ones
+strictly below $\beta$. Hence $p_\kappa \in \QQ$. Moreover,
+$\zeta_i < \alpha_i < \zeta_{i+1}$ gives $\sup_{i<\kappa} \alpha_i = \zeta_\kappa$, so
+$p_\kappa \Vdash \check{\zeta}_\kappa \in \dot{C} \cap \dot{T}$. Thus $T$ is stationary.
+\end{proof}
+
+\begin{theorem}[Separating general filters from strong non-reflection]\thmlab{filtercounter}
+Suppose there exist regular cardinals $\omega < \kappa < \mu$ satisfying
+$\neg\SNR(\mu, \kappa)$. Then there is a forcing extension in which
+$\lambda = \chi^+ = 2^\chi$, $\kappa = \cf\chi < \chi$, and for
+$S = \slice{\lambda}{\kappa}$ there is a $\lambda$-complete filter
+$\Filt \supseteq \Cl_\lambda$ satisfying
+\[
+  S \in \Filt, \qquad \neg\Dia_{\Filt}, \qquad \neg\SNR(\lambda, S, \kappa).
+\]
+\end{theorem}
+\begin{proof}
+The starting hypothesis $\neg\SNR(\mu, \kappa)$ (weak reflection) is consistent relative
+to large cardinals by Džamonja and Shelah~\cite{691}.
+
+\topic{Step 1: Climb to a strong limit $\chi > \mu$ with $2^\chi = \chi^+$}
+Recursively define cardinals $\chi_i$ ($i \le \kappa$) by $\chi_0 = (2^\mu)^+$,
+$\chi_{i+1} = 2^{\chi_i}$, and $\chi_\eta = \sup_{i<\eta}\chi_i$ at nonzero limits
+$\eta \le \kappa$. Put $\chi = \chi_\kappa$ and $\lambda = \chi^+$. Then $\chi > \mu$ is
+a strong limit singular cardinal with $\cf\chi = \kappa$. If $2^\chi > \lambda$, force
+with the collapse $\Col(\lambda, \Pow(\chi)^V)$ of partial functions
+$\lambda \rightharpoonup \Pow(\chi)^V$ of size $<\lambda$, ordered by reverse inclusion.
+Because $\lambda$ is regular, unions show this poset is $<\lambda$-closed, so it adds no
+sequences of ordinals of length $<\lambda$: all cardinals, cofinalities, and power sets
+$\Pow(\nu)$ for $\nu \le \chi$ are preserved (hence $\chi$ stays strong limit and
+$\neg\SNR(\mu, \kappa)$ persists, as $\mu < \chi < \lambda$). By density, the generic map
+from $\lambda$ onto $\Pow(\chi)^V$ is surjective, giving $2^\chi = \lambda = \chi^+$.
+
+\topic{Step 2: Add a nonreflecting stationary set $T \subseteq \slice{\lambda}{\kappa}$}
+Work over this model and force with $\QQ$ from \lemref{nonreflect} to obtain a
+nonreflecting stationary set $T \subseteq S = \slice{\lambda}{\kappa}$. Because $\QQ$
+adds no sequences of ordinals of length $<\lambda$, $\chi$ remains a strong limit singular
+cardinal of cofinality $\kappa$ with $2^\chi = \chi^+$, and $\neg\SNR(\mu, \kappa)$ still
+holds.
+
+\topic{Step 3: Destroy $\Dia_T$ and concentrate the filter}
+We now invoke one external forcing theorem—Shelah~\cite[Conclusion~2.10]{186}, in the
+diamond formulation of Rinot~\cite[Theorem~1.12]{rinot}: given a strong limit singular
+cardinal $\chi$ with $2^\chi = \chi^+$ and a nonreflecting stationary set
+$T \subseteq \slice{\chi^+}{\cf\chi}$, there exists a $\chi^{++}$-cc forcing poset adding
+no new sequences of ordinals of length $<\chi^+$ that preserves the stationarity of $T$
+and forces $\neg\Dia_T$.
+
+All hypotheses hold in our intermediate model. In the final extension, $2^\chi = \chi^+$
+persists (since no new subsets of $\chi$ are added), $T \subseteq S$ is stationary, and
+$\neg\Dia_T$ holds. Set $\Filt = \Cl_\lambda + T$. Then $\Filt \supseteq \Cl_\lambda$ is
+a $\lambda$-complete filter containing $S$ (since $T \subseteq S$), and by
+\defref{diamond}(iii), $\Dia_{\Filt}$ is equivalent to $\Dia_T$, so $\neg\Dia_{\Filt}$.
+Finally, no step added any function $\mu \to \kappa$ or any club of $\mu$ (since
+$\mu < \chi < \lambda$), so $\neg\SNR(\mu, \kappa)$ persists. By downward transfer of
+full-slice strong non-reflection (\secref{reflection}), $\neg\SNR(\lambda, S, \kappa)$
+must also hold.
+\end{proof}
+
+\subsection{Ladder systems, uniformization, and strict domination}
+We now introduce the combinatorial obstruction that kills $\Dia_S$ on the critical slice
+$S = \slice{\rho^+}{\rho}$ for an uncountable regular cardinal $\rho$.
+
+\begin{definition}[Ladder systems, uniformization, and strict domination]\deflab{ladder}
+Let $\rho$ be an uncountable regular cardinal, $\Lambda = \rho^+$, and
+$S = \slice{\Lambda}{\rho}$.
+\begin{enumerate}[label=(\roman*)]
+  \item A \emphi{ladder system} on $S$ is a family $\seq{A_\delta : \delta \in S}$ where
+        each $A_\delta \subseteq \delta$ is cofinal in $\delta$ and has order type $\rho$.
+  \item A \emphi{coloring family} (with $\rho$ colors) is a family
+        $\seq{u_\delta : \delta \in S}$ of functions $u_\delta : A_\delta \to \rho$.
+  \item The ladder system satisfies \emphi{uniformization} (for $\rho$ colors) if for
+        every coloring family $\seq{u_\delta : \delta \in S}$, there exists a single
+        global function $u : \Lambda \to \rho$ such that for every $\delta \in S$ there
+        is a bound $b_\delta < \delta$ with
+        \[
+          \forall x \in A_\delta \setminus b_\delta \qquad u(x) = u_\delta(x).
+        \]
+  \item It satisfies \emphi{strict domination} (for $\rho$ colors) if for every coloring
+        family $\seq{u_\delta : \delta \in S}$, there exists $u : \Lambda \to \rho$ such
+        that for every $\delta \in S$ there is $b_\delta < \delta$ with
+        \[
+          \forall x \in A_\delta \setminus b_\delta \qquad u(x) > u_\delta(x).
+        \]
+\end{enumerate}
+\end{definition}
+
+Uniformization immediately implies strict domination: given $\seq{u_\delta}$, apply
+uniformization to the shifted colorings $x \mapsto u_\delta(x) + 1 < \rho$. The reason we
+pass from uniformization to strict domination is that strict domination is \emph{both}
+strong enough to refute $\Dia_S$ \emph{and} flexible enough to survive small-chain-condition
+forcing!
+
+\diagram[.90]{ladder_domination}{A ladder $A_\delta \subseteq \delta$ of order type $\rho$
+with local coloring $u_\delta : A_\delta \to \rho$ (red) and a global strict dominator
+$u : \Lambda \to \rho$ (blue) exceeding $u_\delta$ on the tail $A_\delta \setminus b_\delta$.
+If $u_\delta$ copies a diamond guess $d_\delta$, no guess can match $u \rest \delta$.}
+
+\begin{lemma}[Strict domination precludes diamond and survives $\rho$-cc forcing]\lemlab{preserve}
+Let $\rho$ be an uncountable regular cardinal, $\Lambda = \rho^+$, $S = \slice{\Lambda}{\rho}$,
+and let $\seq{A_\delta : \delta \in S}$ be a ladder system on $S$.
+\begin{enumerate}[label=(\roman*)]
+  \item If $\seq{A_\delta : \delta \in S}$ satisfies strict domination, then $\Dia_S$ fails.
+  \item If $\seq{A_\delta : \delta \in S}$ satisfies strict domination in $V$, and $\PP$ is
+        any $\rho$-cc forcing poset, then $\seq{A_\delta : \delta \in S}$ continues to
+        satisfy strict domination in $V[G]$ (in particular, $\neg\Dia_S$ holds in $V[G]$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Suppose for contradiction that $\seq{d_\delta : \delta \in S}$ witnesses functional
+$\Dia_S$ (\lemref{graph}(i)). Define a coloring family $\seq{u_\delta : \delta \in S}$ by
+setting $u_\delta(x) = d_\delta(x)$ if $d_\delta(x) < \rho$, and $u_\delta(x) = 0$
+otherwise ($x \in A_\delta$). Let $u : \Lambda \to \rho$ strictly dominate $\seq{u_\delta}$.
+Viewing $u$ as a function $\Lambda \to \Lambda$, $\Dia_S$ gives some $\delta \in S$ such
+that $d_\delta = u \rest \delta$. Then for every $x \in A_\delta$, we have
+$d_\delta(x) = u(x) < \rho$, so $u_\delta(x) = u(x)$. Because $A_\delta$ is cofinal in
+$\delta$, the tail $A_\delta \setminus b_\delta$ is nonempty, contradicting
+$u(x) > u_\delta(x)$ there (see \figref{ladder_domination}).
+
+(ii) First observe that because $\rho$ is regular uncountable and $\PP$ has the $\rho$-cc,
+\lemref{names}(i) \emph{automatically} guarantees that $\PP$ preserves the cardinals
+$\rho$ and $\Lambda = \rho^+$, as well as all cofinalities $\ge \rho$. Since cofinalities
+never increase in a forcing extension, we have $(\slice{\Lambda}{\rho})^{V[G]} = (\slice{\Lambda}{\rho})^V = S$,
+so $\seq{A_\delta : \delta \in S}$ remains a ladder system on $S$ in $V[G]$.
+
+Let $p_0 \in \PP$ force $\seq{\dot{u}_\delta : \delta \in S}$ to be a coloring family on
+$\seq{A_\delta : \delta \in S}$. For each $\delta \in S$ and $x \in A_\delta$, use
+\lemref{names}(i) to pick a ground set $W_{\delta,x} \subseteq \rho$ of size $<\rho$ such
+that $p_0 \Vdash \dot{u}_\delta(x) \in \check{W}_{\delta,x}$. By regularity of $\rho$,
+\[
+  v_\delta(x) = \sup(W_{\delta,x}) + 1 < \rho
+\]
+defines a coloring family $\seq{v_\delta : \delta \in S}$ in $V$. Let $u : \Lambda \to \rho$
+strictly dominate $\seq{v_\delta : \delta \in S}$ in $V$ (even weak domination
+$u(x) \ge v_\delta(x)$ suffices!), with tail bounds $b_\delta < \delta$. Then for every
+$\delta \in S$ and every $x \in A_\delta \setminus b_\delta$, $u(x) > v_\delta(x) > \alpha$
+for all $\alpha \in W_{\delta,x}$, so
+$p_0 \Vdash \forall \delta \in \check{S}\,\forall x \in \check{A}_\delta \setminus \check{b}_\delta\ (\check{u}(x) > \dot{u}_\delta(x))$.
+\end{proof}
+
+\subsection{Consistency of ladder uniformization on $\slice{\omega_2}{\omega_1}$}\seclab{uniform}
+We now give a complete, self-contained proof that ladder uniformization on
+$\slice{\omega_2}{\omega_1}$ with $\omega_1$ colors is consistent with the local GCH
+pattern $2^\omega = \omega_1$, $2^{\omega_1} = \omega_2$, and $2^{\omega_2} = \omega_3$.
+(See Steinhorn and King~\cite{sk} and Shelah~\cite[entry~C3]{abstracts}; note the
+distinction from uniformizing \emph{every} ladder system on a stationary subset with
+stationary complement~\cite{587,rinot}.)
+
+\topic{Intuition for the iteration}
+To uniformize all coloring families on $S = \slice{\omega_2}{\omega_1}$, we perform a
+forcing iteration $\PP_{\omega_3}$ of length $\omega_3$ with supports of size at most
+$\omega_1$. Coordinate $0$ adds the ladder system $\seq{A_\beta : \beta \in S}$ by initial
+segments of length $<\omega_2$; each positive coordinate $\xi < \omega_3$ adds a
+uniformizer for one scheduled coloring family $\dot{u}^\xi$ by bounded strings
+$s : \gamma \to \omega_1$ ($\gamma < \omega_2$).
+
+The central technical danger is collapsing $\omega_2$ (or adding new $\omega_1$-sequences
+of ordinals). Countable closure alone preserves $\omega_1$, but why doesn't $\PP_\alpha$
+add new $\omega_1$-sequences of ordinals? To decide an $\omega_1$-sequence of ordinals, we
+must build a chain of $\omega_1$ conditions whose union at coordinate $0$ lands at a new
+endpoint $\delta \in \slice{\omega_2}{\omega_1}$. At every positive coordinate $\xi$, the
+union of the partial strings must \emph{already} uniformize $\dot{u}^\xi_\delta$ on a tail
+of the newly installed ladder $A_\delta$—yet the colors $\dot{u}^\xi_\delta(x_k)$ are not
+even known until the earlier generic functions exist! We resolve this circularity in two
+ingenious steps:
+\begin{enumerate}[label=\arabic*.]
+  \item First force $\Dia_{\omega_1}$ (at the \emph{smaller} cardinal $\omega_1$). During
+        one ``round'' of $\omega_1$ steps, $\Dia_{\omega_1}$ guesses every possible matrix
+        of colors along the new ladder $A_\delta$. By building a branching family of
+        conditions $r_i$ ($i < \omega_1$) that extend only earlier $r_j$'s whose guessed
+        colors agree up to coordinate $\xi$, we let the \emph{actual} $P_\xi$-generic
+        select the correct branch at each $\xi$!
+  \item One round does not immediately decide the target sequence—it reduces deciding a
+        $P_\gamma$-name to deciding the round's actual color rows strictly below $\gamma$.
+        Running $\omega$ successive rounds (feeding each round's color names as input to
+        the next round) and taking their countable union forces a well-founded descent in
+        the coordinate $\xi < \alpha$, deciding every row and hence the original sequence!
+\end{enumerate}
+
+We break the proof into five modular lemmas leading up to \thmref{uniform}. Throughout
+this subsection, $S = \slice{\omega_2}{\omega_1}$.
+
+\begin{lemma}[Step 0: Preliminary $\Dia_{\omega_1}$ forcing]\lemlab{dia_prep}
+Suppose $2^\omega = \omega_1$, $2^{\omega_1} = \omega_2$, and $2^{\omega_2} = \omega_3$.
+There exists a countably closed forcing poset $\DD_{\mathrm{dia}}$ of size $\omega_1$ that
+preserves all cardinals, cofinalities, and these three power-set equalities, and forces
+$\Dia_{\omega_1}$.
+\end{lemma}
+\begin{proof}
+Let $\DD_{\mathrm{dia}}$ consist of all sequences $d = \seq{d_i : i < \gamma}$ with
+$\gamma < \omega_1$ and $d_i \subseteq i$ for each $i < \gamma$, ordered by end-extension.
+Unions of countable chains have length $\sup_n \gamma_n < \omega_1$, so $\DD_{\mathrm{dia}}$
+is countably closed. For each $\gamma < \omega_1$, there are at most
+$(2^\omega)^\omega = 2^\omega = \omega_1$ sequences of length $\gamma$, so
+$\cardin{\DD_{\mathrm{dia}}} = \omega_1$, giving the $\omega_2$-cc. By \lemref{names},
+all cardinals and cofinalities are preserved, no reals are added (so $2^\omega = \omega_1$),
+and for $\nu \in \{\omega_1, \omega_2\}$ the number of subsets of $\nu$ is at most
+$2^{\cardin{\DD_{\mathrm{dia}}} \cdot \nu} = 2^{\omega_1 \cdot \nu} = 2^\nu$, preserving
+$2^{\omega_1} = \omega_2$ and $2^{\omega_2} = \omega_3$.
+
+To check that the generic union $\seq{d_i : i < \omega_1}$ witnesses $\Dia_{\omega_1}$,
+let $p_0 \in \DD_{\mathrm{dia}}$ force $\dot{X} \subseteq \omega_1$ and
+$\dot{C} \subseteq \omega_1$ club. Build $p_0 \ge p_1 \ge \dots$ ($n < \omega$): given
+$p_n$ of length $\gamma_n$, force some ordinal $\alpha_n > \gamma_n$ into $\dot{C}$, extend
+to length $\gamma_{n+1} > \alpha_n$, and (using countable closure) decide
+$\dot{X} \cap \gamma_{n+1}$. Let $p_\omega = \bigcup_{n<\omega} p_n$ of length
+$\gamma_\omega = \sup_n \gamma_n = \sup_n \alpha_n < \omega_1$, and append
+$d_{\gamma_\omega} = (\text{the decided }\dot{X} \cap \gamma_\omega)$ to form a condition
+of length $\gamma_\omega + 1$ forcing $\check{\gamma}_\omega \in \dot{C}$ and
+$\dot{d}_{\gamma_\omega} = \dot{X} \cap \check{\gamma}_\omega$.
+\end{proof}
+
+From now until the final step of \thmref{uniform}, we work in a model satisfying
+$2^\omega = \omega_1$, $2^{\omega_1} = \omega_2$, $2^{\omega_2} = \omega_3$, and
+$\Dia_{\omega_1}$ witnessed by a fixed sequence $\seq{d_i : i < \omega_1}$ ($d_i \subseteq i$).
+
+\topic{Definition of the $\le\omega_1$-support iteration $\PP_\alpha$}
+We define forcing posets $\PP_\alpha$ by recursion on $\alpha \le \omega_3$.
+\begin{itemize}
+  \item At coordinate $0$, $\QQ_0$ consists of all partial ladder systems
+        $a = \seq{A_\beta : \beta \in S \cap \gamma}$ of length $\len(a) = \gamma < \omega_2$,
+        where each $A_\beta \subseteq \beta$ is cofinal of order type $\omega_1$, ordered
+        by end-extension.
+  \item At each positive stage $\xi$ ($0 < \xi < \omega_3$), suppose $\PP_\xi$ has been
+        defined and we are given a $\PP_\xi$-name $\dot{u}^\xi = \seq{\dot{u}^\xi_\beta : \beta \in S}$
+        for a coloring family $\dot{u}^\xi_\beta : \dot{A}_\beta \to \omega_1$ on the
+        generic ladder system added at coordinate $0$ (for the core lemmas below, \emph{any}
+        choice of coloring names works; we specify the bookkeeping schedule in \thmref{uniform}).
+        In $V[G_\xi]$, define $\dot{\QQ}_\xi$ to be the poset of all strings
+        $s : \gamma \to \omega_1$ ($\gamma < \omega_2$) satisfying the uniformization
+        condition
+        \begin{equation}\label{eq:unif_cond}
+          \forall \beta \in S \text{ with } \beta \le \gamma, \quad
+          \exists b < \beta \quad
+          \forall x \in \dot{A}_\beta \setminus b \quad
+          s(x) = \dot{u}^\xi_\beta(x),
+        \end{equation}
+        ordered by reverse inclusion ($s' \le s \iff s' \supseteq s$). Note carefully the
+        non-strict inequality $\beta \le \gamma$: if $\gamma \in S$, then $s$ must already
+        uniformize $\dot{u}^\xi_\gamma$ on a tail of $\dot{A}_\gamma$.
+  \item A condition $p \in \PP_\alpha$ is a function on $\alpha$ whose \emphi{support}
+        $\supp(p) = \Set{\xi < \alpha}{p(\xi) \neq \varnothing}$ has size at most
+        $\omega_1$, such that $p(0) \in \QQ_0$ (if $0 < \alpha$) and for every
+        $\xi \in \supp(p) \setminus \{0\}$, $p(\xi)$ is a canonical (nice) $\PP_\xi$-name
+        for a function $\gamma \to \omega_1$ ($\gamma < \omega_2$) satisfying
+        $p \rest \xi \Vdash_{\PP_\xi} p(\xi) \in \dot{\QQ}_\xi$. Omitted entries denote
+        the empty condition $\varnothing$. We set $q \le_{\PP_\alpha} p$ iff
+        $q(0) \le_{\QQ_0} p(0)$ and for every positive $\xi < \alpha$,
+        $q \rest \xi \Vdash_{\PP_\xi} q(\xi) \supseteq p(\xi)$.
+\end{itemize}
+(Restricting to canonical/nice graph names ensures that every $\PP_\alpha$ is a set.)
+
+Notice two immediate structural properties of $\PP_\alpha$:
+\begin{enumerate}[label=\textbf{(I\arabic*)}]
+  \item \textbf{Prefix lifting.} For any $\gamma < \alpha$, $p \in \PP_\alpha$, and
+        $w \in \PP_\gamma$ with $w \le_{\PP_\gamma} p \rest \gamma$, the combined function
+        $q = w \cup (p \rest [\gamma, \alpha))$ belongs to $\PP_\alpha$ and satisfies
+        $q \le_{\PP_\alpha} p$ (checked by induction on $\xi \in [\gamma, \alpha)$).
+  \item \textbf{Restriction of forcing.} Consequently, for any $\PP_\alpha$-generic $G_\alpha$,
+        its restriction $G_\gamma = \Set{p \rest \gamma}{p \in G_\alpha}$ is $\PP_\gamma$-generic.
+        Moreover, if $\varphi$ is any statement about $\PP_\gamma$-names and
+        $p \in \PP_\alpha$ forces $\varphi$, then $p \rest \gamma$ \emph{already} forces
+        $\varphi$ in $\PP_\gamma$ (otherwise some $w \le p \rest \gamma$ would force
+        $\neg\varphi$, and lifting $w$ via \textbf{(I1)} would contradict $p \Vdash \varphi$).
+\end{enumerate}
+
+\begin{lemma}[Local extension rule and countable closure]\lemlab{local_ext}
+Fix $0 < \alpha \le \omega_3$, and assume that for every $\xi < \alpha$, $\PP_\xi$
+preserves $\omega_1$, $\omega_2$, and their regularity. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item (Local extension rule) At every positive $\xi < \alpha$, in $V[G_\xi]$, given any
+        string $s : \gamma \to \omega_1$ in $\dot{\QQ}_\xi$, any target length $\gamma'$
+        with $\gamma \le \gamma' < \omega_2$, and any countable set
+        $E \subseteq [\gamma, \gamma')$ with prescribed values $v : E \to \omega_1$, there
+        exists $s' : \gamma' \to \omega_1$ in $\dot{\QQ}_\xi$ extending both $s$ and $v$.
+  \item Each $\dot{\QQ}_\xi$ is forced to be countably closed (by union), and $\PP_\alpha$
+        is countably closed (by coordinatewise union).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Let $B = \Set{\beta \in S}{\gamma < \beta \le \gamma'}$. Because $\gamma' < \omega_2$,
+we have $\cardin{B} \le \omega_1$; enumerate $B$ as $\seq{\beta_\zeta : \zeta < \eta}$
+with $\eta \le \omega_1$. First observe that any two distinct ladders $A_\beta, A_{\beta'}$
+($\beta < \beta'$) have intersection bounded in $\beta$: because $A_{\beta'}$ has order
+type $\omega_1$, its proper initial segment $A_{\beta'} \cap \beta$ is countable, and
+since $\cf\beta = \omega_1$, every countable subset of $\beta$ is bounded below $\beta$.
+
+Now, for each $\zeta < \eta$, consider
+\[
+  I_\zeta = (A_{\beta_\zeta} \cap \gamma) \cup (A_{\beta_\zeta} \cap E) \cup
+  \bigcup_{\zeta' < \zeta} (A_{\beta_\zeta} \cap A_{\beta_{\zeta'}}).
+\]
+Here $A_{\beta_\zeta} \cap \gamma$ is bounded in $\beta_\zeta$ because $\gamma < \beta_\zeta$;
+$A_{\beta_\zeta} \cap E$ is countable, hence bounded in $\beta_\zeta$; and for each of the
+countably many $\zeta' < \zeta$, $A_{\beta_\zeta} \cap A_{\beta_{\zeta'}}$ is bounded in
+$\beta_\zeta$, so by $\cf(\beta_\zeta) = \omega_1$ their union is bounded in $\beta_\zeta$.
+Choose $b_\zeta < \beta_\zeta$ above $I_\zeta$, and set $T_\zeta = A_{\beta_\zeta} \setminus b_\zeta$.
+Then the tails $\Set{T_\zeta}{\zeta < \eta}$ are pairwise disjoint and all disjoint from
+$\gamma \cup E$. Define $s' : \gamma' \to \omega_1$ by $s' \rest \gamma = s$,
+$s' \rest E = v$, $s'(x) = u^\xi_{\beta_\zeta}(x)$ for $x \in T_\zeta$, and $s'(x) = 0$
+elsewhere. Then $s'$ satisfies~\eqref{eq:unif_cond} at every $\beta \in S$ with
+$\beta \le \gamma'$ (below $\gamma$ via $s$; in $(\gamma, \gamma']$ via $T_\zeta$).
+
+(ii) Given an increasing chain $s_0 \subseteq s_1 \subseteq \dots$ in $\dot{\QQ}_\xi$ with
+lengths $\gamma_0 \le \gamma_1 \le \dots < \omega_2$, let $s_\omega = \bigcup_{n<\omega} s_n$
+of length $\gamma_\omega = \sup_n \gamma_n < \omega_2$. Take any $\beta \in S$ with
+$\beta \le \gamma_\omega$. If $\beta < \gamma_\omega$, then $\beta < \gamma_n$ for some
+$n$, so $s_n$ already satisfies~\eqref{eq:unif_cond} at $\beta$. If $\beta = \gamma_\omega$,
+then since $\cf\beta = \omega_1 > \omega$, the $\omega$-sequence $\seq{\gamma_n}$ cannot
+be strictly below $\gamma_\omega$, so $\gamma_n = \beta$ for some $n$, and again $s_n$
+already satisfies~\eqref{eq:unif_cond} at $\beta$! Thus $s_\omega \in \dot{\QQ}_\xi$. At
+coordinate $0$, unions of countable chains in $\QQ_0$ trivially belong to $\QQ_0$.
+
+For $\PP_\alpha$, given $p_0 \ge p_1 \ge \dots$ in $\PP_\alpha$, put
+$K = \bigcup_{n<\omega} \supp(p_n)$ (size $\le \omega \cdot \omega_1 = \omega_1$). Build
+the coordinatewise union $q \in \PP_\alpha$ with support $K$ by recursion on $\xi \in K$:
+assuming $q \rest \xi \le p_n \rest \xi$ for all $n$, we have
+$q \rest \xi \Vdash_{\PP_\xi} \seq{p_n(\xi) : n < \omega}$ is an increasing chain in
+$\dot{\QQ}_\xi$, so take $q(\xi)$ to be a canonical $\PP_\xi$-name forced by $q \rest \xi$
+to equal $\bigcup_{n<\omega} p_n(\xi) \in \dot{\QQ}_\xi$. Then $q \le p_n$ for all $n$.
+\end{proof}
+
+We now state our main transfinite induction goal across $\alpha \le \omega_3$:
+\begin{quote}
+\textbf{Induction Goal ($\mathrm{IG}_\alpha$):} $\PP_\alpha$ adds no new
+$\omega_1$-sequences of ordinals (hence preserves all cardinals and cofinalities through
+$\omega_2$), and $\PP_\alpha$ has a countably closed dense suborder $\DD_\alpha$ of
+ground-string conditions of size at most $\omega_2$ if $\alpha < \omega_3$, and of size
+$\omega_3$ if $\alpha = \omega_3$.
+\end{quote}
+Clearly $(\mathrm{IG}_0)$ is trivial. Fix $0 < \alpha \le \omega_3$ and assume
+$(\mathrm{IG}_\beta)$ holds for all $\beta < \alpha$. In particular, \lemref{local_ext}
+applies to $\PP_\alpha$.
+
+\begin{lemma}[The single-round machine]\lemlab{one_round}
+Assume $(\mathrm{IG}_\beta)$ holds for all $\beta < \alpha$. Let $p \in \PP_\alpha$, and
+let $\seq{\dot{\sigma}_k : k < \omega_1}$ be any sequence of $\PP_\alpha$-names forced by
+$p$ to be ordinals. Then there exist a condition $q \le_{\PP_\alpha} p$, a set of
+positive coordinates $F \subseteq \alpha \setminus \{0\}$ of size $\cardin{F} \le \omega_1$
+containing $\supp(p) \setminus \{0\}$, and an ordinal $\delta \in S$ with
+$\len(q(0)) = \delta + 1$ and ladder $A_\delta = \Set{x_k}{k < \omega_1}$ (strictly
+increasing), such that:
+\begin{enumerate}[label=(\roman*)]
+  \item (Decision transfer) For every $\gamma \le \alpha$ and every $t \in \PP_\alpha$
+        with $t \le q$, if $t \rest \gamma$ decides the color $\dot{u}^\eta_\delta(\check{x}_k)$
+        for every $\eta \in F \cap \gamma$ and every $k < \omega_1$, then $t \rest \gamma$
+        decides every entry $\dot{\sigma}_m$ ($m < \omega_1$) that is a $\PP_\gamma$-name.
+  \item (Coordinate determination) For every $\xi \in F$, if $t \le q$ and $t \rest \xi$
+        decides $\dot{u}^\eta_\delta(\check{x}_k)$ for every $\eta \in F$ with
+        $\eta \le \xi$ and every $k < \omega_1$, then $t \rest \xi$ decides $q(\xi)$ to
+        be a specific ground-model string in $\fn{<\omega_2}{\omega_1}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We construct an increasing sequence of countable active coordinate sets
+$\seq{F_i : i < \omega_1}$, conditions $\seq{r_i : i < \omega_1}$ below $p$, and strictly
+increasing ordinals $\seq{x_i : i < \omega_1}$ below $\omega_2$ by recursion on
+$i < \omega_1$, guided by our fixed $\Dia_{\omega_1}$-sequence $\seq{d_i : i < \omega_1}$.
+
+\topic{Step 1: Dynamic active coordinates and $\Dia_{\omega_1}$ matrix guesses}
+Fix a bijection $\seq{\cdot,\cdot,\cdot} : \omega_1^3 \to \omega_1$ in advance, and fix an
+enumeration (of length $\le \omega_1$) of $\supp(p) \setminus \{0\}$. Whenever a condition
+$r_j$ is constructed at step $j < \omega_1$, fix an enumeration of length $\le \omega_1$
+of $\supp(r_j) \setminus \{0\}$. At stage $i < \omega_1$, define $F_i$ to be the set of
+all entries at indices $< i$ from the enumeration of $\supp(p) \setminus \{0\}$ and from
+the enumerations of $\supp(r_j) \setminus \{0\}$ for all $j < i$. Observe that:
+\begin{itemize}
+  \item Each $F_i$ is countable and $F_j \subseteq F_i$ for $j < i$.
+  \item At every limit ordinal $i < \omega_1$, $F_i = \bigcup_{j < i} F_j$ (an entry at
+        index $m < i$ of $\supp(r_j)$ already enters at stage $\max(j, m) + 1 < i$).
+  \item Putting $F = \bigcup_{i < \omega_1} F_i$, we have
+        $F = (\supp(p) \cup \bigcup_{j<\omega_1} \supp(r_j)) \setminus \{0\}$ and
+        $\cardin{F} \le \omega_1$.
+\end{itemize}
+As new coordinates enter $F_i \setminus \bigcup_{j<i} F_j$, assign them distinct permanent
+labels $\ell(\xi) < \omega_1$ in increasing order using the next unused ordinals in
+$\omega_1$. Because $F_i$ and $\ell \rest F_i$ are determined before $r_i$ is built, we
+decode $d_i \subseteq i$ into a guessed matrix $b_i : F_i \times i \to \omega_1$: set
+$b_i(\xi, k)$ equal to the unique $v < \omega_1$ with $\seq{\ell(\xi), k, v} \in d_i$ if a
+unique such $v$ exists, and $0$ otherwise.
+
+We claim that after the recursion finishes, for \emph{every} matrix
+$b : F \times \omega_1 \to \omega_1$ in the ground model,
+\begin{equation}\label{eq:dia_matrix}
+  \Set{i < \omega_1}{b_i = b \rest (F_i \times i)} \quad\text{is stationary in }\omega_1.
+\end{equation}
+Indeed, code $b$ by $X_b = \Set{\seq{\ell(\xi), k, b(\xi,k)}}{\xi \in F,\ k < \omega_1} \subseteq \omega_1$.
+Let $C \subseteq \omega_1$ be the club of nonzero limit ordinals $i < \omega_1$ closed
+under $\seq{\cdot,\cdot,\cdot}$ and its three inverse projections, closed under
+$j \mapsto \sup\Set{\ell(\xi)+1}{\xi \in F_j}$, and closed under $(m,k) \mapsto b(\xi,k)$
+whenever $m = \ell(\xi)$ (\lemref{close}(i)). At any $i \in C$ with $d_i = X_b \cap i$,
+continuity $F_i = \bigcup_{j<i} F_j$ gives $\ell(\xi) < i$ for every $\xi \in F_i$, so
+for all $\xi \in F_i$ and $k < i$ we have $\seq{\ell(\xi), k, b(\xi,k)} \in X_b \cap i = d_i$,
+and injectivity of $\ell$ and $\seq{\cdot,\cdot,\cdot}$ prevents any other $v$ from
+appearing. Thus $b_i = b \rest (F_i \times i)$ for stationarily many $i < \omega_1$.
+
+\topic{Step 2: Agreement relation and recursive requirements on $r_i, x_i$}
+For $j < i < \omega_1$ and $\xi < \alpha$, say that \emphi{$j$ agrees with $i$ through
+$\xi$}, written $j \sim_\xi i$, if
+\[
+  \forall \eta \in F_j \text{ with } \eta \le \xi, \quad \forall k < j, \qquad
+  b_j(\eta, k) = b_i(\eta, k).
+\]
+Observe three elementary facts: (a) $j \sim_0 i$ holds for all $j < i$ (since $F_j$ has no
+entries $\le 0$); (b) if $\xi' < \xi$ and $j \sim_\xi i$, then $j \sim_{\xi'} i$; (c) if
+$j_1 < j_2 < i$ both satisfy $j_1 \sim_\xi i$ and $j_2 \sim_\xi i$, then
+$j_1 \sim_\xi j_2$ (since $F_{j_1} \subseteq F_{j_2}$ and $j_1 < j_2$).
+
+At stage $i < \omega_1$, we construct $r_i \le_{\PP_\alpha} p$ deciding $\dot{\sigma}_k$
+for all $k < i$, together with $x_i < \omega_2$, satisfying:
+\begin{enumerate}[label=(R\arabic*)]
+  \item For every $\xi < \alpha$ and every $j < i$ with $j \sim_\xi i$,
+        $r_i \rest \xi \Vdash_{\PP_\xi} r_i(\xi) \le r_j(\xi)$.
+  \item At coordinate $0$, $\sup_{k<i} x_k < \len(r_i(0)) < x_i$. At every active
+        coordinate $\xi \in F_i$, $r_i \rest \xi$ decides $r_i(\xi)$ to be a specific
+        ground string $s_{i,\xi} \in \fn{<\omega_2}{\omega_1}$ with
+        $\sup_{k<i} x_k < \dom(s_{i,\xi}) < x_i$.
+  \item For every $\xi \in F_i$ and every $k < i$: whenever there exists a witness
+        $j \le k$ with $j \sim_\xi i$ and $\xi \in F_j$, we have
+        $s_{i,\xi}(x_k) = b_i(\xi, k)$.
+\end{enumerate}
+
+\topic{Step 3: Constructing $r_i$ and $x_i$ at stage $i$}
+First build an intermediate condition $r^*_i \le_{\PP_\alpha} p$ coordinate by coordinate
+along $K_i = \{0\} \cup F_i \cup \supp(p) \cup \bigcup_{j<i} \supp(r_j)$ (size $\le \omega_1$).
+At each $\xi \in K_i$, by recursion on $\xi$, $r^*_i \rest \xi$ extends $p \rest \xi$ and
+$r_j \rest \xi$ for every $j < i$ with $j \sim_\xi i$ (since $j \sim_\xi i$ implies
+$j \sim_\eta i$ for all $\eta < \xi$). By (R1) and property (c) of agreement, the entries
+$\Set{r_j(\xi)}{j < i,\ j \sim_\xi i}$ form a countable increasing chain above $p(\xi)$
+under $r^*_i \rest \xi$. Let $\dot{w}_\xi$ be a $\PP_\xi$-name for their union (or
+$p(\xi)$ if empty), valid by \lemref{local_ext}(ii).
+\begin{itemize}
+  \item If $\xi = 0$: extend the ground partial ladder system $\dot{w}_0$ to length
+        strictly above $\sup_{k<i} x_k$ (adding arbitrary cofinal ladders at any new
+        points of $S$).
+  \item If $\xi \notin F_i$ and $\xi > 0$: set $r^*_i(\xi) = \dot{w}_\xi$.
+  \item If $\xi \in F_i$: we verify that no prescription in (R3) conflicts with $\dot{w}_\xi$.
+        Fix $k < i$ and a witness $j \le k$ with $j \sim_\xi i$ and $\xi \in F_j$. First,
+        since $r_j \le p$ and $\xi \in F_j$, (R2) at $j$ gives
+        $\dom(p(\xi)) \le \dom(s_{j,\xi}) < x_j \le x_k$ under $r_j \rest \xi$ (hence
+        under $r^*_i \rest \xi$), so $x_k \notin \dom(p(\xi))$. Second, consider any
+        $l < i$ with $l \sim_\xi i$:
+        \begin{itemize}
+          \item if $l < j$, then $l \sim_\xi j$, so by (R1) at $j$,
+                $\dom(r_l(\xi)) \le \dom(s_{j,\xi}) < x_j \le x_k$;
+          \item if $j \le l \le k$, then $\xi \in F_j \subseteq F_l$, so by (R2) at $l$,
+                $\dom(r_l(\xi)) = \dom(s_{l,\xi}) < x_l \le x_k$;
+          \item if $l > k$, then $j \le k < l$, $\xi \in F_j \subseteq F_l$, and
+                $j \sim_\xi l$, so (R3) at $l$ already set $s_{l,\xi}(x_k) = b_l(\xi, k)$;
+                and because $l \sim_\xi i$, $\xi \in F_l$, and $k < l$, we have
+                $b_l(\xi, k) = b_i(\xi, k)$.
+        \end{itemize}
+        Thus $\dot{w}_\xi$ either is undefined at $x_k$ or already equals $b_i(\xi, k)$!
+        Since $i$ is countable, \lemref{local_ext}(i) lets us choose $r^*_i(\xi) \le \dot{w}_\xi$
+        with length $>\sup_{k<i} x_k$ satisfying all remaining prescriptions of (R3).
+\end{itemize}
+
+Next, strengthen $r^*_i$ to $r_i \le r^*_i$ deciding $\dot{\sigma}_k$ ($k < i$) and all
+active strings $r_i(\xi)$ ($\xi \in F_i$). First use countable closure (\lemref{local_ext}(ii))
+to pick $q^{(0)} \le r^*_i$ deciding $\dot{\sigma}_k$ for all $k < i$. Then build
+$q^{(0)} \ge q^{(1)} \ge \dots$ ($n < \omega$) as follows. Given $q^{(n)}$, enumerate
+$F_i = \{\xi_0, \xi_1, \dots\}$ and build $q^{(n)} = u_0 \ge u_1 \ge \dots$: at step $m$,
+in $V[G_{\xi_m}]$ the string $q^{(n)}(\xi_m)$ has length $<\omega_2$ (size $\le \omega_1$),
+so by $(\mathrm{IG}_{\xi_m})$ ($\PP_{\xi_m}$ adds no $\omega_1$-sequences of ordinals),
+$q^{(n)}(\xi_m)$ belongs to the ground model! Pick $w \le u_m \rest \xi_m$ in $\PP_{\xi_m}$
+deciding $q^{(n)}(\xi_m) = \check{s}^{(n)}_{i,\xi_m}$, and lift $w$ via \textbf{(I1)} to
+$u_{m+1} \le u_m$. Let $q^{(n+1)}$ be the coordinatewise union of $\seq{u_m : m < \omega}$.
+Finally, let $r_i$ be the coordinatewise union of $\seq{q^{(n)} : n < \omega}$. For every
+$\xi \in F_i$, we have $r_i \rest \xi \le q^{(n+1)} \rest \xi \Vdash q^{(n)}(\xi) = \check{s}^{(n)}_{i,\xi}$
+for all $n$, so $r_i \rest \xi$ decides $r_i(\xi)$ to be the ground string
+$s_{i,\xi} = \bigcup_{n<\omega} s^{(n)}_{i,\xi}$. Because $r_i \le r^*_i$, requirements
+(R1) and (R3) and the lower length bounds of (R2) are preserved. By regularity of
+$\omega_2$ and countability of $F_i$, choose $x_i < \omega_2$ strictly above $\len(r_i(0))$
+and $\dom(s_{i,\xi})$ for all $\xi \in F_i$. This completes stage $i$.
+
+\topic{Step 4: Install the new ladder and build $q$ using the actual colors}
+Put $\delta = \sup_{i<\omega_1} x_i < \omega_2$. Because $\seq{x_i : i < \omega_1}$ is
+strictly increasing, $\delta \in S = \slice{\omega_2}{\omega_1}$. At coordinate $0$,
+(R1) with $j \sim_0 i$ shows $\seq{r_i(0) : i < \omega_1}$ is an increasing chain of
+partial ladder systems whose lengths have supremum $\delta$. Define $q(0) \in \QQ_0$ of
+length $\delta + 1$ by taking $\bigcup_{i<\omega_1} r_i(0)$ and installing at $\delta$ the
+ladder $A_\delta = \Set{x_i}{i < \omega_1}$.
+
+We now construct $q$ with support $\{0\} \cup F$ by recursion on $\gamma \le \alpha$,
+maintaining the \textbf{Coordinate Induction Property ($\star_\gamma$)}:
+\begin{quote}
+$q \rest \gamma \le_{\PP_\gamma} p \rest \gamma$, and for every $i < \omega_1$ and every
+$w \in \PP_\gamma$ with $w \le q \rest \gamma$: if $w \Vdash_{\PP_\gamma}$
+``$\forall \eta \in F_i \cap \gamma\ \forall k < i\ (b_i(\eta,k) = \dot{u}^\eta_\delta(\check{x}_k))$''
+(we say \emphi{$i$ agrees with the actual colors strictly below $\gamma$}), then
+$w \le_{\PP_\gamma} r_i \rest \gamma$.
+\end{quote}
+Note that because $\dot{u}^\eta_\delta$ is a $\PP_\eta$-name for every $\eta < \gamma$,
+agreement strictly below $\gamma$ is a property of $\PP_\gamma$-names.
+\begin{itemize}
+  \item \emph{Base $\gamma \le 1$:} Immediate, since $q(0) \le p(0)$ and $q(0) \le r_i(0)$
+        for every $i < \omega_1$.
+  \item \emph{Limit $\gamma$:} Assume ($\star_\eta$) for all $\eta < \gamma$. Clearly
+        $q \rest \gamma \le p \rest \gamma$. If $w \le q \rest \gamma$ forces that $i$
+        agrees strictly below $\gamma$, then for each $\eta < \gamma$, by \textbf{(I2)}
+        $w \rest (\eta+1)$ forces that $i$ agrees strictly below $\eta+1$, so
+        ($\star_{\eta+1}$) gives $w \rest (\eta+1) \le r_i \rest (\eta+1)$, hence
+        $w \rest \eta \Vdash w(\eta) \le r_i(\eta)$. Since this holds for all
+        $\eta < \gamma$, $w \le r_i \rest \gamma$.
+  \item \emph{Successor $\gamma = \xi + 1$ ($\xi > 0$):} Assume ($\star_\xi$). If
+        $\xi \notin F$, then $p(\xi) = r_i(\xi) = q(\xi) = \varnothing$ for all $i$, so
+        ($\star_{\xi+1}$) follows from ($\star_\xi$). Assume now $\xi \in F$, and work in
+        $V[G_\xi]$ for any $\PP_\xi$-generic $G_\xi$ containing $q \rest \xi$.
+
+        Because $\dot{u}^\eta_\delta$ is a $\PP_\eta$-name for every $\eta \le \xi$ and
+        $q(0) \in G_\xi$ installs $A_\delta = \Set{x_k}{k < \omega_1}$, the matrix
+        $b^{\le\xi} : F \times \omega_1 \to \omega_1$ given by
+        $b^{\le\xi}(\eta,k) = (\dot{u}^\eta_\delta)^{G_\xi}(x_k)$ for $\eta \le \xi$ (and
+        $0$ for $\eta > \xi$) belongs to $V[G_\xi]$. By $(\mathrm{IG}_\xi)$, $\PP_\xi$
+        adds no $\omega_1$-sequences of ordinals, so $b^{\le\xi}$ belongs to the ground
+        model! By~\eqref{eq:dia_matrix}, the set
+        \[
+          I_\xi = \Set{i < \omega_1}{\xi \in F_i\text{ and }b_i(\eta,k) = b^{\le\xi}(\eta,k)
+          \text{ for all }\eta \in F_i,\ \eta \le \xi,\ k < i}
+        \]
+        is stationary (hence unbounded) in $\omega_1$. For any $i \in I_\xi$, $i$ agrees
+        with the actual colors strictly below $\xi$, so by the Truth Lemma some
+        $w \in G_\xi$ below $q \rest \xi$ forces this agreement; by ($\star_\xi$),
+        $w \le r_i \rest \xi$, so $r_i \rest \xi \in G_\xi$ and hence
+        $r_i(\xi)^{G_\xi} = s_{i,\xi}$ by (R2). For $i_1 < i_2$ in $I_\xi$, both match
+        $b^{\le\xi}$ through $\xi$, so $i_1 \sim_\xi i_2$, giving $s_{i_1,\xi} \subseteq s_{i_2,\xi}$
+        by (R1). Define
+        \begin{equation}\label{eq:q_xi}
+          s^*_\xi = \bigcup_{i \in I_\xi} s_{i,\xi}.
+        \end{equation}
+        Let us check that $s^*_\xi \in \dot{\QQ}_\xi^{G_\xi}$: its domain is
+        $\sup_{i \in I_\xi} \dom(s_{i,\xi}) = \delta$ by (R2); for $\beta \in S$ with
+        $\beta < \delta$, some $s_{i,\xi}$ with length $>\beta$ already uniformizes
+        $\dot{u}^\xi_\beta$; and at $\beta = \delta$, fix any $j \in I_\xi$. For every
+        $k \ge j$ below $\omega_1$, pick $i \in I_\xi$ with $i > k$; then $j \le k < i$,
+        $\xi \in F_j$, and $j \sim_\xi i$, so (R3) at $i$ gives
+        $s^*_\xi(x_k) = s_{i,\xi}(x_k) = b_i(\xi, k) = (\dot{u}^\xi_\delta)^{G_\xi}(x_k)$!
+        Thus $s^*_\xi \in \dot{\QQ}_\xi^{G_\xi}$, and picking any $i \in I_\xi$ gives
+        $s^*_\xi \supseteq s_{i,\xi} = r_i(\xi)^{G_\xi} \supseteq p(\xi)^{G_\xi}$.
+
+        Let $q(\xi)$ be a canonical $\PP_\xi$-name forced by $q \rest \xi$ to equal
+        $s^*_\xi$. To verify ($\star_{\xi+1}$), suppose $w \le q \rest (\xi+1)$ forces
+        that $i_0$ agrees strictly below $\xi+1$ (i.e., through $\xi$). By \textbf{(I2)}
+        and ($\star_\xi$), $w \rest \xi \le r_{i_0} \rest \xi$. In any $\PP_\xi$-generic
+        $G_\xi$ containing $w \rest \xi$, pick $i \in I_\xi$ with $i > i_0$. Because both
+        $i_0$ and $i$ match the actual colors through $\xi$, we have $i_0 \sim_\xi i$
+        (even if $\xi \notin F_{i_0}$!), so (R1) at $i$ gives
+        $s^*_\xi \supseteq s_{i,\xi} \supseteq r_{i_0}(\xi)^{G_\xi}$. Thus
+        $w \rest \xi \Vdash q(\xi) \le r_{i_0}(\xi)$, so $w \le r_{i_0} \rest (\xi+1)$.
+\end{itemize}
+
+\topic{Step 5: Verify (i) and (ii)}
+For (i), let $t \le q$ and $\gamma \le \alpha$ be such that $t \rest \gamma$ decides
+$\dot{u}^\eta_\delta(\check{x}_k) = \check{c}(\eta, k)$ for all $\eta \in F \cap \gamma$
+and $k < \omega_1$. Extending $c$ by $0$ on $F \setminus \gamma$ yields a ground matrix
+$c : F \times \omega_1 \to \omega_1$. Given any $m < \omega_1$ such that $\dot{\sigma}_m$
+is a $\PP_\gamma$-name, \eqref{eq:dia_matrix} yields $i > m$ with
+$b_i = c \rest (F_i \times i)$. Then $t \rest \gamma$ forces that $i$ agrees with the
+actual colors strictly below $\gamma$, so ($\star_\gamma$) gives
+$t \rest \gamma \le r_i \rest \gamma$. Because $i > m$, $r_i$ decided $\dot{\sigma}_m$,
+and since $\dot{\sigma}_m$ is a $\PP_\gamma$-name, \textbf{(I2)} ensures that
+$r_i \rest \gamma$ (and hence $t \rest \gamma$) already decides $\dot{\sigma}_m$.
+
+For (ii), if $t \rest \xi$ decides all rows $\eta \in F$ with $\eta \le \xi$ (including
+$\eta = \xi$), then $t \rest \xi$ decides the exact ground matrix $b^{\le\xi}$, hence
+decides the index set $I_\xi$, and therefore decides $q(\xi) = s^*_\xi$ in~\eqref{eq:q_xi}
+to be a concrete ground string!
+\end{proof}
+
+\begin{lemma}[$\omega$-round coordinate descent and ground-string density]\lemlab{omega_rounds}
+Assume $(\mathrm{IG}_\beta)$ holds for all $\beta < \alpha$ ($0 < \alpha \le \omega_3$).
+Then $(\mathrm{IG}_\alpha)$ holds: $\PP_\alpha$ adds no new $\omega_1$-sequences of
+ordinals, and the set $\DD_\alpha \subseteq \PP_\alpha$ of conditions assigning concrete
+ground strings at all positive coordinates is a countably closed dense suborder of
+$\PP_\alpha$ of size $\le \omega_2$ if $\alpha < \omega_3$, and size $\omega_3$ if
+$\alpha = \omega_3$.
+\end{lemma}
+\begin{proof}
+Let $p \in \PP_\alpha$ and let $\seq{\dot{\sigma}_k : k < \omega_1}$ be $\PP_\alpha$-names
+forced by $p$ to be ordinals. We run \lemref{one_round} for $\omega$ rounds, building a
+descending chain $p \ge q_0 \ge q_1 \ge \dots$ in $\PP_\alpha$:
+\begin{itemize}
+  \item \emph{Round $0$:} Apply \lemref{one_round} to $p$ and $\seq{\dot{\sigma}_k : k < \omega_1}$,
+        obtaining $q_0 \le p$, active set $F^0$, endpoint $\delta_0 \in S$, and ladder
+        $A_{\delta_0} = \Set{x^0_k}{k < \omega_1}$.
+  \item \emph{Round $n + 1$:} For each $\xi \in F^n$ and $k < \omega_1$, let
+        $\dot{\tau}^n_{\xi,k}$ be the $\PP_\xi$-name equal to $\dot{u}^\xi_{\delta_n}(\check{x}^n_k)$
+        when $\check{x}^n_k \in \dot{A}_{\delta_n}$ and $0$ otherwise. Because
+        $\cardin{F^n \times \omega_1} \le \omega_1$, list all these $\PP_\xi$-names in an
+        $\omega_1$-sequence (padding with $\check{0}$ if $F^n = \varnothing$), and apply
+        \lemref{one_round} to $q_n$ and this list to obtain $q_{n+1} \le q_n$, $F^{n+1}$,
+        $\delta_{n+1}$, and $A_{\delta_{n+1}}$.
+\end{itemize}
+By countable closure (\lemref{local_ext}(ii)), let $t \in \PP_\alpha$ be the
+coordinatewise union of $\seq{q_n : n < \omega}$.
+
+We prove by transfinite induction on $\xi < \alpha$ that for \emph{every} round $n < \omega$
+with $\xi \in F^n$, the prefix $t \rest \xi$ decides the entire row $\xi$ of round $n$
+(that is, decides $\dot{u}^\xi_{\delta_n}(\check{x}^n_k)$ for all $k < \omega_1$). Fix
+$\xi < \alpha$ and assume this holds for all $\eta < \xi$. For any $n < \omega$ with
+$\xi \in F^n$, every row $\eta \in F^{n+1} \cap \xi$ of round $n+1$ is already decided by
+$t \rest \eta$ (hence by $t \rest \xi$) by the induction hypothesis. Applying
+\lemref{one_round}(i) to round $n+1$ with $\gamma = \xi$ (noting $t \le q_{n+1}$) shows
+that $t \rest \xi$ decides every input name of round $n+1$ that is a $\PP_\xi$-name—in
+particular, every $\dot{\tau}^n_{\xi,k}$ ($k < \omega_1$)! Since $t \le q_n$, this decides
+row $\xi$ of round $n$. Notice that the induction starts with no earlier rows required
+(when $F^{n+1} \cap \xi = \varnothing$, the hypothesis holds vacuously) and never needs a
+final round (see \figref{rounds}).
+
+\diagram[.84]{rounds}{Coordinate-descent dependencies in \lemref{omega_rounds}. An arrow
+points from a row of round $n+1$ used to decide a row of round $n$. Following dependencies
+backwards strictly decreases the coordinate $\xi$, so the induction is well-founded.}
+
+Once the induction finishes for all $\xi < \alpha$, $t$ decides all rows $\eta \in F^0$ of
+round $0$; applying \lemref{one_round}(i) to round $0$ with $\gamma = \alpha$ shows that
+$t$ decides every $\dot{\sigma}_k$ ($k < \omega_1$). Thus $\PP_\alpha$ adds no new
+$\omega_1$-sequences of ordinals!
+
+Moreover, for every positive $\xi \in \bigcup_{n<\omega} F^n$, $t \rest \xi$ decides all
+rows $\eta \le \xi$ (including $\eta = \xi$ itself!) in every round $n < \omega$. By
+\lemref{one_round}(ii), $t \rest \xi$ decides each $q_n(\xi)$ (defaulting to $\varnothing$
+if $\xi \notin F^n$) to be a concrete ground string $s^*_{n,\xi}$, and therefore decides
+$t(\xi) = \bigcup_{n<\omega} q_n(\xi)$ to be the concrete ground string
+$s_\xi = \bigcup_{n<\omega} s^*_{n,\xi}$. Define $t^* \in \DD_\alpha$ with
+$t^*(0) = t(0)$ and $t^*(\xi) = \check{s}_\xi$ for $\xi \in \supp(t) \setminus \{0\}$.
+By induction on $\xi \le \alpha$, $t^* \rest \xi$ and $t \rest \xi$ are equivalent in
+$\PP_\xi$, so $t^* \in \DD_\alpha$ extends $p$ and decides $\seq{\dot{\sigma}_k}$. Since
+$p$ was arbitrary, $\DD_\alpha$ is dense in $\PP_\alpha$.
+
+\topic{Countable closure and size of $\DD_\alpha$}
+If $t_0 \ge t_1 \ge \dots$ is a decreasing chain in $\DD_\alpha$, then at each positive
+$\xi$, $t_{n+1} \rest \xi \Vdash \check{s}^{n+1}_\xi \supseteq \check{s}^n_\xi$ implies
+$s^{n+1}_\xi \supseteq s^n_\xi$ in the ground model, so the coordinatewise union
+$t_\omega$ with ground strings $\bigcup_{n<\omega} s^n_\xi$ belongs to $\DD_\alpha$ (by
+induction on $\xi$ and \lemref{local_ext}(ii)). Hence $\DD_\alpha$ is countably closed.
+
+Finally, count $\DD_\alpha$. For each $\gamma < \omega_2$, a ladder segment of length
+$\gamma$ assigns to at most $\omega_1$ points $\beta \in S \cap \gamma$ a subset
+$A_\beta \subseteq \beta$ of size $\omega_1$, giving at most
+$(\omega_1^{\omega_1})^{\omega_1} = \omega_2^{\omega_1} = (2^{\omega_1})^{\omega_1} = \omega_2$
+choices; summing over $\gamma < \omega_2$ gives $\cardin{\QQ_0} = \omega_2$. Likewise,
+$\cardin{\fn{<\omega_2}{\omega_1}} = \omega_2 \cdot \omega_1^{\omega_1} = \omega_2$.
+If $\alpha < \omega_3$, then $\cardin{\alpha} \le \omega_2$, so there are at most
+$\omega_2^{\omega_1} = \omega_2$ supports of size $\le \omega_1$ and at most
+$\omega_2^{\omega_1} = \omega_2$ string assignments per support, giving
+$\cardin{\DD_\alpha} \le \omega_2$. If $\alpha = \omega_3$, every support of size
+$\le \omega_1$ is bounded below some $\gamma < \omega_3$, so
+$\DD_{\omega_3} = \bigcup_{\gamma < \omega_3} \DD_\gamma$ has size at most
+$\omega_3 \cdot \omega_2 = \omega_3$; conversely, putting the length-$1$ zero string at
+singleton support $\{\xi\}$ ($0 < \xi < \omega_3$) yields $\omega_3$ distinct valid
+conditions in $\DD_{\omega_3}$, so $\cardin{\DD_{\omega_3}} = \omega_3$.
+\end{proof}
+
+\begin{theorem}[Consistency of ladder uniformization on $\slice{\omega_2}{\omega_1}$]\thmlab{uniform}
+Suppose $2^\omega = \omega_1$, $2^{\omega_1} = \omega_2$, and $2^{\omega_2} = \omega_3$.
+There exists a countably closed forcing poset of size $\omega_3$ preserving all cardinals,
+cofinalities, and these three power-set equalities, which adds a ladder system on
+$S = \slice{\omega_2}{\omega_1}$ with uniformization for $\omega_1$ colors.
+\end{theorem}
+\begin{proof}
+First force with $\DD_{\mathrm{dia}}$ (\lemref{dia_prep}) to obtain $\Dia_{\omega_1}$
+while preserving all cardinals, cofinalities, and $2^\omega = \omega_1$,
+$2^{\omega_1} = \omega_2$, $2^{\omega_2} = \omega_3$. Work in this extension to build the
+iteration $\PP_{\omega_3}$ with a bookkeeping schedule of all coloring families.
+
+\topic{Bookkeeping schedule}
+Fix in advance a bijection $\Phi : \omega_3 \setminus \{0\} \to (\omega_3 \setminus \{0\}) \times \omega_3$
+such that whenever $\Phi(\xi) = (\gamma, \zeta)$, we have $\gamma < \xi$ (for instance,
+enumerate $(\omega_3 \setminus \{0\}) \times \omega_3$ in order type $\omega_3$ and assign
+each pair $(\gamma, \zeta)$ to the least unused stage $\xi > \gamma$, filling spare stages
+with the all-zero coloring). After constructing $\PP_\gamma$ ($0 < \gamma < \omega_3$),
+its dense suborder $\DD_\gamma$ has size $\le \omega_2$ by \lemref{omega_rounds}. Every
+$\DD_\gamma$-name for a coloring family on the generic ladder system is coded by a nice
+$\DD_\gamma$-name for a subset of $\omega_2$ (encoding the graph via a bijection
+$S \times \omega_2 \times \omega_1 \to \omega_2$, interpreting invalid codes as the
+all-zero coloring). There are at most $2^{\cardin{\DD_\gamma} \cdot \omega_2} = 2^{\omega_2} = \omega_3$
+such nice names; enumerate them as $\seq{\dot{u}^{\gamma,\zeta} : \zeta < \omega_3}$. At
+stage $\xi > 0$ with $\Phi(\xi) = (\gamma, \zeta)$, choose $\dot{u}^\xi = \dot{u}^{\gamma,\zeta}$.
+This recursion is legitimate because \lemref{omega_rounds} applies for \emph{any} choice
+of earlier coloring names.
+
+\topic{The $\omega_3$-cc and arithmetic preservation}
+We check that $\DD_{\omega_3}$ (and hence $\PP_{\omega_3}$) satisfies the $\omega_3$-cc.
+Given $\seq{p_i : i < \omega_3}$ in $\DD_{\omega_3}$, each $\supp(p_i)$ has size
+$\le \omega_1 < \omega_3$, so there is a club $C \subseteq \omega_3$ of ordinals $j$ such
+that $\supp(p_i) \subseteq j$ for all $i < j$. On the stationary set
+$C \cap \slice{\omega_3}{\omega_2}$, each $\supp(p_j) \cap j$ has size
+$\le \omega_1 < \omega_2 = \cf j$, hence is bounded below some $f(j) < j$. By Fodor's
+lemma (\lemref{fodor}), there exist a stationary $T \subseteq C \cap \slice{\omega_3}{\omega_2}$
+and a single $\gamma < \omega_3$ with $\supp(p_j) \cap j \subseteq \gamma$ for all
+$j \in T$. Since $\cardin{\DD_\gamma} \le \omega_2 < \omega_3 = \cardin{T}$, pigeonhole
+yields two distinct $i < j$ in $T$ with $p_i \rest \gamma = p_j \rest \gamma$. Because
+$\supp(p_i) \subseteq j$ and $\supp(p_j) \cap j \subseteq \gamma$, the supports of $p_i$
+and $p_j$ are disjoint on $[\gamma, \omega_3)$. By induction on $\xi < \omega_3$, their
+coordinatewise union $p_i \cup p_j$ belongs to $\DD_{\omega_3}$ and extends both $p_i$ and
+$p_j$.
+
+By \lemref{omega_rounds} and \lemref{names}, $\PP_{\omega_3}$ preserves all cardinals and
+cofinalities (no new $\omega_1$-sequences preserves $\le \omega_2$; $\omega_3$-cc preserves
+$\ge \omega_3$). Since no new subsets of $\omega$ or $\omega_1$ are added,
+$2^\omega = \omega_1$ and $2^{\omega_1} = \omega_2$ survive. For $\omega_2$, nice names
+over $\DD_{\omega_3}$ (size $\omega_3$, antichains of size $\le \omega_2$) number at most
+$(\omega_3^{\omega_2})^{\omega_2} = \omega_3^{\omega_2} = (2^{\omega_2})^{\omega_2} = \omega_3$,
+preserving $2^{\omega_2} = \omega_3$.
+
+\topic{Uniformization holds in the extension}
+Every coloring family in $V[G_{\DD_{\mathrm{dia}}}][G_{\PP_{\omega_3}}]$ is coded by a
+subset of $\omega_2$, whose nice $\DD_{\omega_3}$-name uses at most $\omega_2$ conditions
+from $\DD_{\omega_3}$ (by $\omega_3$-cc). The union of their supports has size at most
+$\omega_2 \cdot \omega_1 = \omega_2 < \omega_3$, hence is bounded below some
+$0 < \gamma < \omega_3$. The coloring family therefore has a $\DD_\gamma$-name and was
+scheduled at some stage $\xi > \gamma$. At stage $\xi$, \lemref{local_ext}(i) ensures the
+generic union $u_\xi : \omega_2 \to \omega_1$ is total and uniformizes that coloring
+family on a tail of every ladder $A_\beta$ ($\beta \in S$).
+
+\topic{Combining the two steps into one countably closed poset of size $\omega_3$}
+Over the ground model $V$, let $\dot{e} : \check{\omega}_3 \to \dot{\DD}_{\omega_3}$ be a
+$\DD_{\mathrm{dia}}$-name forced to be a bijection. Define $\RR = \DD_{\mathrm{dia}} \times \omega_3$
+ordered by $(d', \nu') \le (d, \nu)$ iff $d' \le d$ and
+$d' \Vdash \dot{e}(\check{\nu}') \le \dot{e}(\check{\nu})$. Then $\RR$ is a dense
+sub-preorder of $\DD_{\mathrm{dia}} * \dot{\DD}_{\omega_3}$ of size
+$\omega_1 \cdot \omega_3 = \omega_3$. To verify countable closure of $\RR$, given a
+descending sequence $\seq{(d_n, \nu_n) : n < \omega}$, pick a lower bound $d' \in \DD_{\mathrm{dia}}$
+of $\seq{d_n}$; because $\dot{\DD}_{\omega_3}$ is forced to be countably closed, pick a
+name $\dot{\nu} < \check{\omega}_3$ forced by $d'$ to index a lower bound of
+$\seq{\dot{e}(\check{\nu}_n)}$, and strengthen $d'$ to $d_\omega$ deciding
+$\dot{\nu} = \check{\nu}_\omega$. Then $(d_\omega, \nu_\omega)$ is a lower bound in $\RR$.
+\end{proof}
+
+\subsection{Adding $\aleph_2$ Cohen reals}\seclab{reals}
+Combining \thmref{uniform} with \lemref{preserve} and \thmref{successor} settles Question~3.1
+of~\cite{922} completely: at $\omega_2$, $2^{\aleph_1} = \aleph_2$ always implies
+$\Dia_{\slice{\omega_2}{\omega}}$, whereas $\Dia_{\slice{\omega_2}{\omega_1}}$ can fail
+even when $2^\omega = 2^{\aleph_1} = \aleph_2$.
+
+\begin{theorem}[Separating $\slice{\omega_2}{\omega}$ and $\slice{\omega_2}{\omega_1}$]\thmlab{reals}
+Suppose a model of ZFC has a ladder system on $S = \slice{\omega_2}{\omega_1}$ satisfying
+strict domination, together with $2^{\aleph_1} = \aleph_2$ and $2^{\aleph_2} = \aleph_3$.
+Then forcing with $\Add(\omega, \omega_2)$ (of size $\aleph_2$, ccc) preserves all
+cardinals and cofinalities and yields
+\[
+  2^\omega = 2^{\aleph_1} = \aleph_2, \qquad
+  2^{\aleph_2} = \aleph_3, \qquad
+  \Dia_{\slice{\omega_2}{\omega}}, \qquad
+  \neg\Dia_{\slice{\omega_2}{\omega_1}},
+\]
+with the same ladder system witnessing strict domination. In particular, starting from
+$2^\omega = \aleph_1$, $2^{\aleph_1} = \aleph_2$, and $2^{\aleph_2} = \aleph_3$, a single
+forcing poset of size $\aleph_3$ preserving all cardinals and cofinalities achieves this
+pattern.
+\end{theorem}
+\begin{proof}
+Let $\CC_{\omega_2} = \Add(\omega, \omega_2)$ be the poset of all finite partial functions
+$p : \omega_2 \times \omega \rightharpoonup 2$, ordered by reverse inclusion. Counting
+finite subsets of $\omega_2 \times \omega$ gives $\cardin{\CC_{\omega_2}} = \aleph_2$.
+To check the ccc, suppose $\seq{p_i : i < \omega_1}$ is an uncountable family in
+$\CC_{\omega_2}$. Applying the $\Delta$-system lemma (\lemref{delta_system}) to the finite
+domains $\dom(p_i)$ yields an uncountable $J \subseteq \omega_1$ and a finite root $R$
+with $\dom(p_i) \cap \dom(p_j) = R$ for distinct $i, j \in J$. Because there are only
+$2^{\cardin{R}} < \omega$ functions $R \to 2$, two distinct $p_i, p_j$ ($i, j \in J$)
+agree on $R$, so $p_i \cup p_j$ is a common extension. Thus $\CC_{\omega_2}$ is ccc,
+preserving all cardinals and cofinalities (\lemref{names}(i)).
+
+For each $\xi < \omega_2$, the generic row $c_\xi(n) = (\bigcup G)(\xi, n)$ is a real
+number; for any $\xi \neq \eta$, density forces a disagreement in a fresh column, so the
+$\aleph_2$ rows are pairwise distinct, giving $2^\omega \ge \aleph_2$. For every infinite
+cardinal $\nu \le \aleph_2$, \lemref{names}(iii) (with $\tau = \omega_1$) bounds the
+number of subsets of $\nu$ in the extension by
+\[
+  \bigl(\aleph_2^{\aleph_0}\bigr)^\nu = \aleph_2^\nu = (2^{\aleph_1})^\nu = 2^{\aleph_1 \cdot \nu},
+\]
+which equals $\aleph_2$ for $\nu \in \{\omega, \omega_1\}$ and $\aleph_3$ for
+$\nu = \omega_2$. Combining with the lower bounds gives $2^\omega = 2^{\aleph_1} = \aleph_2$
+and $2^{\aleph_2} = \aleph_3$.
+
+Because ccc implies the $\omega_1$-cc, \lemref{preserve}(ii) ensures that strict
+domination on $S = \slice{\omega_2}{\omega_1}$ survives, whence $\neg\Dia_S$ by
+\lemref{preserve}(i). Meanwhile, $2^{\aleph_1} = \aleph_2$ implies
+$\Dia_{\slice{\omega_2}{\omega}}$ by \corref{successor}.
+
+Finally, starting from $2^\omega = \aleph_1$, $2^{\aleph_1} = \aleph_2$, and
+$2^{\aleph_2} = \aleph_3$, first apply \thmref{uniform} (poset $\RR$ of size $\aleph_3$)
+and use uniformization $\implies$ strict domination, then force with $\CC_{\omega_2}$.
+Because finite partial functions on ground ordinals $\omega_2 \times \omega$ are unchanged
+in $V[G_{\RR}]$, the product $\RR \times \CC_{\omega_2}$ is a dense suborder of the
+two-step iteration $\RR * \dot{\CC}_{\omega_2}$ of size $\aleph_3 \cdot \aleph_2 = \aleph_3$
+(note that this localization uses the concrete absoluteness of $\CC_{\omega_2}$ rather
+than claiming an arbitrary name equals a fixed ground poset).
+\end{proof}
+
+\begin{remark}[Higher uncountable regular cardinals]\remlab{other_cardinals}
+The exact same second step ($\Add(\omega, \Lambda)$) works for any uncountable regular
+cardinal $\rho > \omega$ and $\Lambda = \rho^+$: assuming a strictly dominating ladder
+system on $\slice{\Lambda}{\rho}$ together with $2^\rho = \Lambda$ and
+$2^\Lambda = \Lambda^+$, forcing with $\Add(\omega, \Lambda)$ is ccc (hence $\rho$-cc!),
+preserves strict domination on $\slice{\Lambda}{\rho}$ by \lemref{preserve}(ii), forces
+$2^\nu = \Lambda$ for every $\omega \le \nu \le \rho$ and $2^\Lambda = \Lambda^+$, and
+thus gives $\Dia_T$ on every stationary $T \subseteq \Lambda \setminus \slice{\Lambda}{\rho}$
+alongside $\neg\Dia_{\slice{\Lambda}{\rho}}$. Uncountability of $\rho$ is essential: if
+$\rho = \omega$, countably many possible colors need not be bounded in $\omega$.
+\end{remark}

@@ -1,0 +1,770 @@
+% ====================================================================
+\section{Sharpness: two consistency results}\label{sec:forcing}
+
+The results of this section show that \thmref{main} cannot be improved in two
+directions.  They use forcing.  We first list the standard facts we rely on;
+everything else is proved.
+
+\subsection{A primer on the forcing facts used}\label{sec:primer}
+
+We recall the basic notions of forcing informally; precise definitions are
+in \cite[Ch.~VII]{Kun80} and \cite[Ch.~14]{Jech03}.  A \emph{forcing notion} is
+a partial order $\mathbb{P}$ of \emph{conditions}; $q\le p$ means that $q$ is
+stronger, i.e.\ carries more information.  Two conditions are
+\emph{compatible} if they have a common extension; an \emph{antichain} is a set
+of pairwise incompatible conditions.  A set $D\subseteq\mathbb{P}$ is \emph{dense} if
+every condition has an extension in $D$.  A \emph{filter} on $\mathbb{P}$ is a
+nonempty, upward closed set in which any two members have a common
+extension in the set.  A \emph{generic filter}
+$G$ is a filter that meets every dense subset of $\mathbb{P}$ lying in the
+ground model $\V$.  The \emph{generic extension} $\Vg{G}$ is the smallest model
+of set theory containing $\V$ and $G$.  Its elements are named in $\V$ by
+\emph{$\mathbb{P}$-names} $\name x$, whose values $\name x[G]$ depend on $G$; each $a\in\V$ has a canonical name
+$\check a$ with value $a$.  A condition $p$
+\emph{forces} a statement $\varphi$ about names, written $p\forces\varphi$, if $\varphi$
+holds in $\Vg{G}$ for every generic $G$ containing $p$.  A statement holds
+``in $\V^{\mathbb{P}}$'' if it is forced by every condition.
+
+\begin{fact}[{basic forcing; \cite{Kun80,Jech03}}]\label{fact:basic}
+$\Vg{G}$ is a model of $\mathrm{ZFC}$ with the same ordinals as $\V$.  Every
+statement true in $\Vg G$ is forced by some $p\in G$.  If the set of
+conditions forcing $\varphi$ is dense, i.e.\ every $p$ has an extension
+$q\le p$ with $q\forces\varphi$, then $\varphi$ holds in $\V^{\mathbb{P}}$
+(\emph{density}).
+\end{fact}
+
+\begin{fact}[{c.c.c.\ forcing; \cite[Ch.~VII]{Kun80}}]\label{fact:ccc}
+Let $\mathbb{Q}$ satisfy the countable chain condition (c.c.c.), i.e.\ every
+antichain is countable.
+\begin{enumerate}
+\item $\mathbb{Q}$ preserves cardinals and cofinalities.
+\item In $\V^{\mathbb{Q}}$, $2^\mu\le(|\mathbb{Q}|^{\aleph_0})^\mu$ for every infinite
+  cardinal $\mu$, where the right side is computed in $\V$ (counting nice names).
+\item For every $\nu$, the Cohen forcing $\Add(\omega,\nu)$ of finite partial
+  functions from $\nu\times\omega$ to $2$, ordered by reverse inclusion, is c.c.c., and it adds $\nu$
+  distinct subsets of~$\omega$.
+\end{enumerate}
+\end{fact}
+
+\begin{lemma}[c.c.c.\ approximation]\label{lem:ccc-approx}
+Let $\mathbb{Q}$ be c.c.c., $q\in\mathbb{Q}$, and $q\forces\name x\in\omega_1$.  Then
+$X=\{i<\omega_1: q'\forces\name x=\check\imath\text{ for some } q'\le q\}$ is
+countable, and $q\forces\name x\in\check X$.
+\end{lemma}
+
+\begin{proof}
+For $i\in X$ choose $q_i\le q$ forcing $\name x=i$.  For $i\ne j$ the conditions
+$q_i,q_j$ are incompatible, so $\{q_i:i\in X\}$ is an antichain, hence
+countable.  If some $q'\le q$ forced $\name x\notin X$, an extension $q''\le q'$
+would decide $\name x=i$ for some $i$, and then $i\in X$, which is impossible.
+\end{proof}
+
+\begin{fact}[{closed forcing and $\Add(\lambda,\nu)$; \cite[Ch.~VII]{Kun80}, \cite[Ch.~15]{Jech03}}]\label{fact:add}
+Let $\lambda$ be regular.  A forcing is \emph{${<}\lambda$-closed} if every decreasing
+sequence of conditions of length $<\lambda$ has a lower bound.
+\begin{enumerate}
+\item A ${<}\lambda$-closed forcing adds no new functions from an ordinal
+  $<\lambda$ into $\V$, and preserves cardinals and cofinalities $\le\lambda$.
+\item $\Add(\lambda,\nu)$ is the set of partial functions $p:\nu\times\lambda\to2$ with
+  $|p|<\lambda$, ordered by reverse inclusion.  It is ${<}\lambda$-closed (the
+  union of a chain of length $<\lambda$ is a lower bound).  If $\lambda^{<\lambda}=\lambda$,
+  it has the $\lambda^+$-chain condition and preserves all cardinals and
+  cofinalities, and $|\Add(\lambda,\lambda^+)|=\lambda^+$.
+\item (Product lemma.)  If $G$ is $\Add(\lambda,\nu)$-generic and $X\subseteq\nu$
+  is in $\V$, then $G\rest(X\times\lambda)$ is $\Add(\lambda,X)$-generic over $\V$,
+  $G\rest((\nu\setminus X)\times\lambda)$ is $\Add(\lambda,\nu\setminus X)$-generic over
+  $\Vg{G\rest(X\times\lambda)}$, and $\Vg G$ is the extension of the first model by the
+  second generic.
+\item (Approximation.)  If $\lambda^{<\lambda}=\lambda$ and $Z\subseteq\lambda$ lies in
+  $\V^{\Add(\lambda,\lambda^+)}$, then $Z\in\Vg{G\rest(X\times\lambda)}$ for some
+  $X\subseteq\lambda^+$ in $\V$ with $|X|\le\lambda$.
+\end{enumerate}
+\end{fact}
+
+Elementary submodels are used to build conditions inside a small model.
+A substructure $N$ of $M$ is \emph{elementary}, written $N\prec M$, if every
+formula with parameters in $N$ holds in $N$ exactly when it holds in $M$.
+
+\begin{fact}[{elementary submodels; \cite[Ch.~12]{Jech03}}]\label{fact:elem}
+For a regular cardinal $\vartheta$ let $H(\vartheta)$ be the sets whose transitive
+closure has cardinality $<\vartheta$, and fix a well-order $\lhd$ of $H(\vartheta)$.  For every
+$Y\subseteq H(\vartheta)$ there is $N\prec(H(\vartheta),\in,\lhd)$ with $Y\subseteq N$ and
+$|N|\le|Y|+\aleph_0$.  The union of a $\subseteq$-chain of elementary submodels
+is an elementary submodel.  If $N\prec(H(\vartheta),\in,\lhd)$ and $x$ is definable in
+$(H(\vartheta),\in,\lhd)$ from parameters in $N$, then $x\in N$.
+\end{fact}
+
+\subsection{Diamond can fail on \texorpdfstring{$S^{\aleph_2}_{\aleph_1}$}{S(aleph2, aleph1)}}\label{sec:s21}
+
+Let $S^2_1=S^{\aleph_2}_{\aleph_1}$.  A \emph{ladder system} on $S^2_1$ is a sequence
+$\bar A=\langle A_\delta:\delta\in S^2_1\rangle$ with $A_\delta\subseteq\delta$ unbounded in $\delta$ of
+order type $\omega_1$.  Consider the properties:
+\begin{itemize}
+\item[(Unif$_2$)] for every $\langle\varphi_\delta:\delta\in S^2_1\rangle$ with
+  $\varphi_\delta:A_\delta\to2$ there is $f:\omega_2\to2$ such that for every
+  $\delta$, $\{\alpha\in A_\delta:f(\alpha)\ne\varphi_\delta(\alpha)\}$ is bounded in~$\delta$;
+\item[(Unif)] for every $\langle\varphi_\delta:\delta\in S^2_1\rangle$ with
+  $\varphi_\delta:A_\delta\to\omega_1$ there is $f:\omega_2\to\omega_1$ such that for every
+  $\delta$, $\{\alpha\in A_\delta:f(\alpha)\ne\varphi_\delta(\alpha)\}$ is bounded in~$\delta$;
+\item[(Dom)] for every such $\langle\varphi_\delta\rangle$ there is $f:\omega_2\to\omega_1$
+  such that for every $\delta$, $\{\alpha\in A_\delta:f(\alpha)\le\varphi_\delta(\alpha)\}$ is
+  bounded in~$\delta$.
+\end{itemize}
+(Dom) is the property $(**)$ of the original \orig{3.2}, and (Unif) is the
+property $\oplus$ of its footnote.  (Unif$_2$) is the usual \emph{uniformization
+property} of a ladder system \cite{Rin11}.
+
+\begin{lemma}\label{lem:unif-dom}
+For a ladder system on $S^2_1$, (Unif$_2$) implies (Unif), and (Unif) implies (Dom).
+\end{lemma}
+
+\begin{proof}
+\emph{(Unif$_2$)$\Rightarrow$(Unif).}  Fix an injection $c:\omega_1\to{}^\omega2$, which exists
+since $2^{\aleph_0}\ge\aleph_1$.  Given $\varphi_\delta:A_\delta\to\omega_1$, apply (Unif$_2$)
+for each $n<\omega$ to the colourings $\alpha\mapsto c(\varphi_\delta(\alpha))(n)$.  This gives
+$f_n:\omega_2\to2$ and bounds $\gamma_{\delta,n}<\delta$ beyond which $f_n$ agrees
+with the $n$-th bit.  Let $f(\alpha)$ be the $c$-preimage of
+$\langle f_n(\alpha):n<\omega\rangle$ if there is one, and $0$ otherwise.
+Since $\cf(\delta)=\omega_1$, $\gamma_\delta=\sup_n\gamma_{\delta,n}<\delta$, and for
+$\alpha\in A_\delta$ above $\gamma_\delta$ all bits agree, so $f(\alpha)=\varphi_\delta(\alpha)$.
+\emph{(Unif)$\Rightarrow$(Dom).}  Given $\langle\varphi_\delta\rangle$, apply (Unif) to
+$\langle\varphi_\delta+1\rangle$.
+\end{proof}
+
+\begin{lemma}[(Dom) kills diamond]\label{lem:dom-nodiamond}
+If some ladder system on $S^2_1$ has (Dom), then $\dia_{S^2_1}$ fails.  In fact
+for every $\langle f_\delta:\delta<\omega_2\rangle$ with $f_\delta\in{}^\delta\delta$ there
+is $f:\omega_2\to\omega_1$ with $f\rest\delta\neq f_\delta$ for every $\delta\in S^2_1$.
+\end{lemma}
+
+\begin{proof}
+For $\delta\in S^2_1$ and $\alpha\in A_\delta$ let $\varphi_\delta(\alpha)=f_\delta(\alpha)$ if
+$f_\delta(\alpha)<\omega_1$, and $\varphi_\delta(\alpha)=0$ otherwise.  Let $f$ be given by
+(Dom).  If $f\rest\delta=f_\delta$, take $\alpha\in A_\delta$ above the bound for $\delta$;
+it exists since $A_\delta$ is unbounded in $\delta$.  Then
+$f_\delta(\alpha)=f(\alpha)<\omega_1$, so $\varphi_\delta(\alpha)=f(\alpha)$, contradicting
+$f(\alpha)>\varphi_\delta(\alpha)$.
+\end{proof}
+
+\begin{lemma}[(Dom) survives c.c.c.\ forcing]\label{lem:dom-ccc}
+If $\bar A$ has (Dom) and $\mathbb{Q}$ is c.c.c., then $\bar A$ has (Dom) in $\V^{\mathbb{Q}}$.
+\end{lemma}
+
+\begin{proof}
+By \factref{ccc}, $\omega_1,\omega_2$ and $S^2_1$ are the same in $\V^{\mathbb{Q}}$, so $\bar A$
+is still a ladder system.  By density (\factref{basic}) it suffices to show:
+if $q\forces$ ``$\langle\name\varphi_\delta:\delta\in S^2_1\rangle$ is a sequence with
+$\name\varphi_\delta:A_\delta\to\omega_1$'', then some $f\in\V$ satisfies
+$q\forces$ ``$f$ witnesses (Dom) for $\langle\name\varphi_\delta\rangle$''.  In $\V$,
+for $\delta\in S^2_1$ and $\alpha\in A_\delta$, let $X_{\delta,\alpha}$ be the countable set of
+possible values of $\name\varphi_\delta(\alpha)$ below $q$ (\lemref{ccc-approx}), and
+$\psi_\delta(\alpha)=\sup X_{\delta,\alpha}+1<\omega_1$.  Apply (Dom) in $\V$ to
+$\langle\psi_\delta\rangle$ to get $f$.  For each $\delta$ and all sufficiently large
+$\alpha\in A_\delta$, $q\forces\name\varphi_\delta(\alpha)<\psi_\delta(\alpha)<f(\alpha)$.
+\end{proof}
+
+The following consistency result is the one external ingredient.
+
+\begin{fact}[{Shelah; see \cite{KiSt80,Sh80} and \cite{Rin11}}]\label{fact:uniformization}
+It is consistent, relative to $\mathrm{ZFC}$, that $\GCH$ holds and some ladder
+system on $S^2_1$ has (Unif$_2$).
+\end{fact}
+
+\begin{remark}\label{rem:uniformization-cite}
+The original obtains such a model as $\V^{\mathbb{P}}$ for a forcing $\mathbb{P}$
+over a model of $2^{\aleph_\ell}=\aleph_{\ell+1}$ ($\ell=0,1,2$).  This $\mathbb{P}$ is
+described as ``$\aleph_1$-complete, $\aleph_3$-c.c., of size $\aleph_3$, and
+preserving cardinals, cofinalities and $2^{\aleph_\ell}=\aleph_{\ell+1}$.  (The
+source has the misprint ``$2^{\aleph_\ell}=\aleph_\ell$''.)  It is cited from
+\cite{Sh587}, but the introduction of the arXiv version of \cite{Sh587} states
+that sets of the form $S=S^{\mu^+}_\mu$, such as $S^2_1$, are not covered
+there.  Rinot
+\cite{Rin11} attributes \factref{uniformization} to Shelah, via \cite{KiSt80,Sh80}.
+We have not verified the forcing construction and use only the bare
+consistency statement.  Consequently, clause (a) of \orig{3.2} (the size
+$\aleph_3$ of the forcing) and its weaker ground-model hypothesis are not
+reproduced here.
+\end{remark}
+
+\begin{theorem}[\orig{3.2}]\label{thm:s21-fails}
+Let $\V_1$ be a model of $\GCH$ in which some ladder system on $S^2_1$ has
+(Unif$_2$); such models exist by \factref{uniformization}.  Let
+$\mathbb{Q}=\Add(\omega,\omega_2)$.  Then in $\V_1^{\mathbb{Q}}$:
+\begin{enumerate}
+\item cardinals and cofinalities are as in $\V_1$;
+\item $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ and $2^{\aleph_2}=\aleph_3$;
+\item some ladder system on $S^2_1$ has (Dom); hence $\dia_{S^2_1}$ fails.
+\end{enumerate}
+In particular, $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ does not imply
+$\dia_{S^{\aleph_2}_{\aleph_1}}$.  By contrast, $\dia_{S^{\aleph_2}_{\aleph_0}}$ holds
+there by \thmref{main}.
+\end{theorem}
+
+\begin{proof}
+In $\V_1$, $\mathbb{Q}$ is c.c.c.\ and $|\mathbb{Q}|=\aleph_2$.
+
+(1) is \factref{ccc}(1).
+
+(2) By \factref{ccc}(3), $2^{\aleph_0}\ge\aleph_2$ in $\V_1^{\mathbb{Q}}$.  By
+\factref{ccc}(2), $2^{\aleph_1}\le(\aleph_2^{\aleph_0})^{\aleph_1}=\aleph_2^{\aleph_1}$ and
+$2^{\aleph_2}\le\aleph_2^{\aleph_2}$, computed in $\V_1$.  In $\V_1$, every function
+$\omega_1\to\omega_2$ is bounded by regularity, so
+$\aleph_2^{\aleph_1}\le\aleph_2\cdot\aleph_1^{\aleph_1}=\aleph_2\cdot2^{\aleph_1}=\aleph_2$.  Also
+$\aleph_2^{\aleph_2}=2^{\aleph_2}=\aleph_3$.  Thus $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ and
+$\aleph_3\le2^{\aleph_2}\le\aleph_3$.
+
+(3) In $\V_1$ the ladder system has (Unif$_2$), hence (Dom) by \lemref{unif-dom}.
+By \lemref{dom-ccc} it still has (Dom) in $\V_1^{\mathbb{Q}}$, and
+\lemref{dom-nodiamond} gives $\neg\dia_{S^2_1}$.
+\end{proof}
+
+The original also notes, without details, that similar results hold for
+other cardinals (\orig{3.3}); we do not pursue this.
+
+\subsection{Cohen subsets: diamond holds, \texorpdfstring{$\dia^*$}{diamond*} fails}\label{sec:cohen}
+
+We now discuss the original Observation~\orig{3.4}.  It concerns
+$\mathbb{P}=\Add(\lambda,\lambda^+)$ over a model of $\lambda^{<\lambda}=\lambda$, and its proof
+in the source is ``The proof is straight.''  We first show that $\mathbb{P}$ adds
+diamonds.
+
+\begin{lemma}[Cohen subsets add diamonds]\label{lem:cohen-diamond}
+Assume $\lambda^{<\lambda}=\lambda$, let $\nu\ge1$, and let $S\subseteq\lambda$ be stationary.
+Then $\dia_S$ holds in $\V^{\Add(\lambda,\nu)}$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathbb{P}=\Add(\lambda,\nu)$ with generic $G$, and let $A=\{\xi<\lambda : G(0,\xi)=1\}$
+be the $0$-th Cohen subset.  In $\V$, for each infinite $\delta<\lambda$ fix a
+bijection $b_\delta:\delta\times\delta\to[\delta,\delta+\delta)$; the target has
+cardinality $|\delta|$.  In $\Vg G$ let $f_\delta\in{}^\delta\delta$ be the function
+whose graph is $\{(x,y)\in\delta\times\delta : b_\delta(x,y)\in A\}$, if this is the graph
+of a function from $\delta$ to $\delta$, and the zero function otherwise.  We show that
+$\langle f_\delta\rangle$ is a $\dia_S$-sequence.  Let $p\in\mathbb{P}$, and let $\name g$, $\name C$ be
+names with $p\forces$ ``$\name g\in{}^\lambda\lambda$ and $\name C$ is a club of $\lambda$''.  By
+density it suffices to find $q\le p$ and $\delta\in S$ with $q\forces\delta\in\name C$ and
+$q\forces\name g\rest\delta=\name f_\delta$.
+
+Two preliminary observations.
+\begin{enumerate}[label=(\roman*)]
+\item For every $p'$ and $\beta<\lambda$ there are $p''\le p'$ and $t\in{}^\beta\lambda$
+  with $p''\forces\name g\rest\beta=t$.  Decide the values $\name g(\xi)$, $\xi<\beta$, one at a
+  time along a decreasing sequence; lower bounds exist at limit stages and at
+  the end since $\beta<\lambda$.
+\item For every $p'$ and $\beta<\lambda$ there are $p''\le p'$ and $\gamma>\beta$ with
+  $p''\forces\gamma\in\name C$, because $\name C$ is forced to be unbounded.
+\end{enumerate}
+Build by recursion a decreasing sequence $\langle p_i:i<\lambda\rangle$ below $p$ and a
+strictly increasing continuous sequence $\langle\beta_i:i<\lambda\rangle$ with
+$\beta_0\ge\omega$, such that for all $i$:
+\begin{enumerate}[label=(\alph*)]
+\item every $(0,\xi)\in\dom(p_i)$ has $\xi<\beta_i$;
+\item $p_{i+1}\forces\name g\rest\beta_i=t_i$ for some $t_i\in{}^{\beta_i}\beta_{i+1}$;
+\item $p_{i+1}\forces\name C\cap(\beta_i,\beta_{i+1})\neq\emptyset$.
+\end{enumerate}
+At successor steps use (i) and (ii), and choose $\beta_{i+1}$ above $\ran(t_i)$,
+above the ordinal $\gamma$ from (ii), and above all $\xi$ with
+$(0,\xi)\in\dom$ of the new condition.  This is possible since conditions have
+size $<\lambda$ and $\lambda$ is regular.  At limit $i$ let $p_i=\bigcup_{j<i}p_j$, a
+condition because $|p_i|<\lambda$, and $\beta_i=\sup_{j<i}\beta_j$.  Then (a) holds at
+limits.
+
+The set $\{\beta_i:i<\lambda\text{ limit}\}$ is a club of $\lambda$ in $\V$, so it contains some
+$\delta=\beta_i\in S$ with $i$ limit.  Then $p_i$ forces $\name g\rest\delta=t$, where
+$t=\bigcup_{j<i}t_j\in{}^\delta\delta$, and $p_i\forces\delta\in\name C$, as $\name C\cap\delta$ is forced
+unbounded in $\delta$ and $\name C$ is closed.  By (a), no coordinate $(0,\xi)$ with
+$\xi\ge\delta$ is in $\dom(p_i)$.  Let
+\[
+  q=p_i\cup\{((0,b_\delta(x,y)),1) : x<\delta,\ y=t(x)\}\cup\{((0,b_\delta(x,y)),0) : x,y<\delta,\ y\neq t(x)\}.
+\]
+Then $q$ is a condition, and $q\forces\name f_\delta=t=\name g\rest\delta$ and
+$q\forces\delta\in\name C$.
+\end{proof}
+
+\begin{definition}[tree powers and $\Dl_S$; \orig{3.5}]\label{def:tree-power}
+\begin{enumerate}
+\item For cardinals $\mu\ge\kappa=\cf(\kappa)$ let
+  \[
+    \mu^{\langle\kappa\rangle_\tr}=\sup\{|T|: T\subseteq{}^{\le\kappa}\mu \text{ is closed under
+    initial segments and } |T\cap{}^{<\kappa}\mu|\le\mu\}.
+  \]  The original writes
+  ``$=\{|T|:\ldots\}$''; a supremum is meant.  Clearly
+  $\mu^{\langle\kappa\rangle_\tr}\le\mu^\kappa$.
+\item For stationary $S\subseteq\lambda$, $\Dl_S$ means: there is
+  $\langle\Pc_\delta:\delta\in S\rangle$ with $\Pc_\delta\subseteq{}^\delta\delta$, $|\Pc_\delta|<\lambda$,
+  such that $\{\delta\in S:f\rest\delta\in\Pc_\delta\}$ is stationary for every
+  $f\in{}^\lambda\lambda$.
+\end{enumerate}
+\end{definition}
+
+Clearly $\dia_S\Rightarrow\Dl_S$, taking $\Pc_\delta=\{f_\delta\}$.  If $\lambda$ is
+strongly inaccessible, $\Dl_S$ holds trivially with $\Pc_\delta={}^\delta\delta$, since
+$|{}^\delta\delta|\le2^{|\delta|+\aleph_0}<\lambda$.  For successor $\lambda$ the original states
+without proof that $\Dl_S$ is equivalent to $\dia_S$.  We prove this by a
+variant of Kunen's argument for $\dia^*\Rightarrow\dia$.
+
+\begin{proposition}[$\Dl_S$ at successors; \orig{3.5(2)}]\label{prop:dl-diamond}
+Let $\lambda=\chi^+$ and let $S\subseteq\lambda$ be stationary.  Then $\Dl_S$ implies
+$2^\chi=\lambda$ and $\dia_S$.
+\end{proposition}
+
+\begin{proof}
+Let $\langle\Pc_\delta:\delta\in S\rangle$ witness $\Dl_S$; thus $|\Pc_\delta|\le\chi$.
+
+\emph{$2^\chi=\lambda$.}  For $X\subseteq\chi$ let $g_X\in{}^\lambda\lambda$ be its
+characteristic function.  The set of $\delta\in S$ with $g_X\rest\delta\in\Pc_\delta$
+is stationary, so it contains some $\delta>\chi$.  Then
+$X=\{\xi<\chi:p(\xi)=1\}$ for some $p\in\Pc_\delta$.  Hence
+$2^\chi\le\sum_{\delta<\lambda}|\Pc_\delta|\le\lambda\cdot\chi=\lambda$, and $2^\chi\ge\chi^+=\lambda$.
+
+\emph{$\dia_S$.}  By \lemref{arith}, $\lambda^\chi=\lambda$, so \lemref{coding} with
+$\theta=\chi$ gives functions $\cd_\varepsilon$ ($\varepsilon<\chi$) and amalgams.  Recall that $p^{[\varepsilon]}=\cd_\varepsilon\circ p$.  Enumerate each
+$\Pc_\delta$ as $\{p_{\delta,\varepsilon}:\varepsilon<\chi\}$, with repetitions, using the
+constant function $0$ if $\Pc_\delta=\emptyset$.  For $\varepsilon<\chi$ and $\delta\in S$ let
+$f^\varepsilon_\delta=p_{\delta,\varepsilon}^{[\varepsilon]}\in{}^\delta\lambda$.  We claim that for some
+$\varepsilon$, the set $\{\delta\in S:g\rest\delta=f^\varepsilon_\delta\}$ is stationary for every
+$g\in{}^\lambda\lambda$.  Then \lemref{range}, applied to the filter $\Cl_\lambda+S$
+(with $f^\varepsilon_\delta$ arbitrary for $\delta\notin S$), gives $\dia_S$.
+
+Suppose the claim fails.  For each $\varepsilon<\chi$ choose $g_\varepsilon\in{}^\lambda\lambda$ and
+a club $C_\varepsilon$ with $g_\varepsilon\rest\delta\neq f^\varepsilon_\delta$ for all $\delta\in C_\varepsilon\cap S$.
+Let $g$ be the amalgam of $\langle g_\varepsilon:\varepsilon<\chi\rangle$.  The set
+$C=\bigcap_{\varepsilon<\chi}C_\varepsilon$ is a club by \lemref{club-intersection}, so some
+$\delta\in C\cap S$ has $g\rest\delta\in\Pc_\delta$, say $g\rest\delta=p_{\delta,\varepsilon}$.  By
+\eqref{eq:amalgam}, $f^\varepsilon_\delta=p_{\delta,\varepsilon}^{[\varepsilon]}=g_\varepsilon\rest\delta$, contradicting
+$\delta\in C_\varepsilon\cap S$.
+\end{proof}
+
+\begin{theorem}[corrected form of \orig{3.4}(a)--(e)]\label{thm:no-diamond-star}
+Assume $\lambda^{<\lambda}=\lambda$ and let $\mathbb{P}=\Add(\lambda,\lambda^+)$.  Then:
+\begin{enumerate}
+\item $|\mathbb{P}|=\lambda^+$ and $\mathbb{P}$ has the $\lambda^+$-chain condition;
+\item $\mathbb{P}$ preserves cardinals and cofinalities;
+\item $\mathbb{P}$ adds no new sequences of ordinals of length $<\lambda$;
+\item $\dia_S$ holds in $\V^{\mathbb{P}}$ for every $S\subseteq\lambda$ stationary in $\V$;
+\item let $\kappa<\lambda$ be regular with $\nu^{<\kappa}<\lambda$ for every cardinal $\nu<\lambda$;
+  for instance $\kappa=\aleph_0$.  Then in $\V^{\mathbb{P}}$, for every stationary
+  $S\subseteq S^\lambda_\kappa$ there is no sequence $\langle\Ac_\alpha:\alpha\in S\rangle$ with
+  $\Ac_\alpha\subseteq\Pc(\alpha)$ and $|\Ac_\alpha|<|\alpha|^\kappa$ such that for every $A\subseteq\lambda$
+  there is a club $E$ with $A\cap\alpha\in\Ac_\alpha$ for all $\alpha\in E\cap S$.  In
+  particular, $\dia^*_S$ fails if $|\alpha|^\kappa>|\alpha|$ for all $\alpha\in S$.
+\end{enumerate}
+\end{theorem}
+
+Before the proof we explain how (5) covers the original clause (e).  The
+cardinals $|\alpha|^\kappa$ and $\nu^{<\kappa}$ are the same in $\V$ and $\V^{\mathbb{P}}$ by (3).
+\begin{itemize}
+\item Original (e)($\alpha$): $S\subseteq S^\lambda_\kappa$ and
+  $\mu^{\langle\kappa\rangle_\tr}=\lambda$ for some $\mu<\lambda$.  Then
+  $|\alpha|^\kappa\ge\mu^{\langle\kappa\rangle_\tr}=\lambda>|\alpha|$ for $\alpha\in S\setminus\mu$.
+  Since $\dia^*_S$ implies $\dia^*_{S\setminus\mu}$, (5) yields
+  $\neg\dia^*_S$ under its extra hypothesis on~$\kappa$.
+\item Original (e)($\beta$): $|\alpha|^{\langle\cf\alpha\rangle_\tr}>|\alpha|$ for $\alpha\in S$, with
+  $\cf(\alpha)$ varying.  Here $|\alpha|^{\cf(\alpha)}>|\alpha|$.  If the cofinalities of
+  points of $S$ lie in a set $K$ of fewer than $\lambda$ regular cardinals, each
+  satisfying the hypothesis of (5), then some $S\cap S^\lambda_\kappa$ ($\kappa\in K$) is
+  stationary by $\lambda$-completeness of the club filter, and (5) applies to it.
+\end{itemize}
+
+\begin{overview}
+A potential $\dia^*$-sequence lives in an intermediate model, and one Cohen
+subset $A$ of $\lambda$ is generic over it.  Inside a small elementary submodel
+$N$ whose intersection with $\lambda$ is a point $\alpha\in S$, we build a tree of
+conditions of height $\kappa$ whose $l$-th level splits into $\mu_l<\alpha$ successors.
+Each branch forces $\alpha$ into the given club and decides $A\cap\alpha$, and
+different branches decide different values.  The $\mu_l$ are chosen so that
+there are $|\alpha|^\kappa>|\Ac_\alpha|$ branches; so some branch
+decides $A\cap\alpha\notin\Ac_\alpha$.  Closure of $N$ under ${<}\kappa$-sequences
+handles the limit levels of the tree.
+\end{overview}
+
+\begin{proof}
+(1)--(3) are \factref{add}(1),(2).  (4) is \lemref{cohen-diamond}.
+
+(5) Work in $\V^{\mathbb{P}}=\Vg G$ and let $\bar\Ac=\langle\Ac_\alpha:\alpha\in S\rangle$ with
+$\Ac_\alpha\subseteq\Pc(\alpha)$, $|\Ac_\alpha|<|\alpha|^\kappa$.  We may replace $S$ by
+the stationary set $S\setminus(\omega+1)$, so assume $\alpha>\omega$ for $\alpha\in S$.  We find
+$A\subseteq\lambda$ such that $\{\alpha\in S : A\cap\alpha\notin\Ac_\alpha\}$ is stationary; then
+$\bar\Ac$ is not as in (5).  The last sentence of (5) follows, since a
+$\dia^*_S$-sequence has $|\Ac_\alpha|\le|\alpha|$.
+
+\emph{Step 1: an intermediate model.}  The pair $(S,\bar\Ac)$ can be coded by a
+subset of $\lambda$, using enumerations of the $\Ac_\alpha$ and a pairing function; note
+$|\Ac_\alpha|<|\alpha|^\kappa\le\lambda^{<\lambda}=\lambda$ by (3).  By \factref{add}(4) there is $X\subseteq\lambda^+$ of size $\le\lambda$
+with $(S,\bar\Ac)\in\Vg{G\rest(X\times\lambda)}$.  Pick $\iota\in\lambda^+\setminus X$, let
+$W=\Vg{G\rest((\lambda^+\setminus\{\iota\})\times\lambda)}$ and
+$A=\{\xi<\lambda : G(\iota,\xi)=1\}$.  By the product lemma, $A$ is
+$\Add(\lambda,1)$-generic over $W$ and $\Vg G=W[A]$.  Here $\Add(\lambda,1)$ is the
+same in $\V$ and $W$, as no new ${<}\lambda$-sequences are added.  Also
+$(S,\bar\Ac)\in W$, and $S$ is stationary in $W$, because clubs of $W$ are clubs of $W[A]$.
+By (3) and (2), $W$ and $\Vg G$ have the same ${<}\lambda$-sequences of ordinals and
+the same cardinals.  So $W$ satisfies $\nu^{<\kappa}<\lambda$ for $\nu<\lambda$, and
+$|\Ac_\alpha|<|\alpha|^\kappa$ for $\alpha\in S$, since a bijection between $\Ac_\alpha$ and its
+cardinal is coded by a ${<}\lambda$-sequence of ordinals and so lies in $W$.  From now on we work in $W$, with $\mathbb{R}=\Add(\lambda,1)$,
+whose conditions we identify with partial functions from $\lambda$ to $2$.  The
+set of conditions whose domain is an ordinal is dense; we use only those,
+and write $d(p)=\dom(p)$.
+
+Let $p_0\in\mathbb{R}$, with ordinal domain without loss of generality, and let $\name C$
+be an $\mathbb{R}$-name forced by $p_0$ to be a club of $\lambda$.  By density it suffices to find $q\le p_0$ and $\alpha\in S$ with
+$q\forces$ ``$\alpha\in\name C$ and $\name A\cap\alpha\notin\Ac_\alpha$''.
+
+\emph{Step 2: a closed elementary submodel.}  Fix a large regular $\vartheta$ and
+a well-order $\lhd$ of $H(\vartheta)$.  Let $\mathcal{R}=\{(q,\gamma): q\forces\gamma\in\name C\}$.
+Build a continuous $\subseteq$-increasing chain $\langle M_i:i<\lambda\rangle$ of
+elementary submodels of $(H(\vartheta),\in,\lhd)$ with
+$\{p_0,\mathcal{R},\lambda,\kappa,\bar\Ac\}\subseteq M_0$, such that for every $i$:
+$|M_i|<\lambda$, $\alpha_i=M_i\cap\lambda$ is an ordinal, and $\alpha_i+1\subseteq M_{i+1}$.  ($M_0$
+is obtained like $M_{i+1}$ below, starting from the listed parameters.  All size
+bounds use the regularity of $\lambda$.)  Moreover,
+we require that ${}^{<\kappa}M_{i+1}\subseteq M_{i+1}$.  To obtain $M_{i+1}$, build
+$\langle N_\xi:\xi<\kappa\rangle$ increasing and continuous: $N_0$ is an
+elementary submodel containing $M_i\cup(\alpha_i+1)$, and $N_{\xi+1}$ is one
+containing $N_\xi\cup{}^{<\kappa}N_\xi\cup\sup(N_\xi\cap\lambda)$.  Let
+$M_{i+1}=\bigcup_{\xi<\kappa}N_\xi$.  By \factref{elem} and the hypothesis
+$\nu^{<\kappa}<\lambda$, all these models have size $<\lambda$.  Since $\kappa$ is
+regular, every sequence of length $<\kappa$ from $M_{i+1}$ lies in some
+$N_\xi$, hence belongs to $N_{\xi+1}$.  And $M_{i+1}\cap\lambda$ is an ordinal,
+because every ordinal $x\in N_\xi\cap\lambda$ satisfies
+$x\subseteq\sup(N_\xi\cap\lambda)\subseteq N_{\xi+1}$.  At limits $i$ take unions.  Then
+$\langle\alpha_i\rangle$ is strictly increasing and continuous, so
+$\{\alpha_i:i<\lambda\text{ limit}\}$ is a club.  Choose a limit $i$ with $\alpha:=\alpha_i\in S$.
+Then $\cf(i)=\cf(\alpha)=\kappa$, and $N:=M_i=\bigcup_{j<i}M_j$ is closed under
+${<}\kappa$-sequences, because any such sequence lies in some $M_{j+1}$.  Also
+$N\cap\lambda=\alpha$, so $\alpha\subseteq N$.
+
+\enlargethispage{\baselineskip}
+\emph{Step 3: block lengths.}  Since $\cf(\alpha)=\kappa$ and $\alpha>\omega$, we can fix a
+strictly increasing sequence $\langle a_l:l<\kappa\rangle$ cofinal in $\alpha$ with
+$a_0\ge\omega$.  Let $\mu_l=|a_l|$, an infinite cardinal with $\mu_l\le a_l<\alpha$.  We
+choose the $a_l$ so that
+\begin{equation}\label{eq:branch-count}
+  \textstyle\prod_{l<\kappa}\mu_l=|\alpha|^\kappa .
+\end{equation}
+The inequality $\le$ holds since $\mu_l\le|\alpha|$.  For $\ge$ there are three cases.
+\begin{itemize}
+\item $|\alpha|<\alpha$.  Take $a_0\ge|\alpha|$; then $\mu_l=|\alpha|$ for all $l$.
+\item $\alpha=\kappa$.  Then $\prod_{l<\kappa}\mu_l\ge\aleph_0^\kappa=2^\kappa=\kappa^\kappa$.  (This case does not
+  occur here, since $\kappa\in N$ gives $\kappa<\alpha$.)
+\item $\alpha$ is a cardinal and $\alpha>\kappa=\cf(\alpha)$.  Then $\alpha$ is singular, hence a
+  limit cardinal, and we take every $a_l$ to be a cardinal, so the $\mu_l=a_l$
+  are cofinal in $\alpha$.  Partition $\kappa$ into sets $X_m$ ($m<\kappa$), each
+  unbounded in $\kappa$; this is possible since $|\kappa\times\kappa|=\kappa$.  A product of
+  nonzero cardinals is at least each factor, so
+  $\prod_{l\in X_m}\mu_l\ge\sup_{l\in X_m}\mu_l=\alpha$.  Hence
+  $\prod_{l<\kappa}\mu_l=\prod_{m<\kappa}\prod_{l\in X_m}\mu_l\ge\alpha^\kappa$.
+\end{itemize}
+Each initial segment $\langle a_l:l<j\rangle$ ($j<\kappa$) is in $N$ by closure, and
+hence so is $\langle\mu_l:l<j\rangle$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.9\textwidth]{figs/tree.pdf}
+  \caption{Two branches $b\ne b'$ of the tree of conditions in the proof of
+    \thmref{no-diamond-star}(5), with $b(0)=b'(0)$ and $b(1)\ne b'(1)$.  Boxes are
+    the blocks $[d,d+\mu_l)$, dots the single~$1$ in each block, and green
+    ticks the points $\gamma'$ forced into $\name C$.}
+  \label{fig:tree}
+\end{figure}
+
+\emph{Step 4: the tree of conditions.}  Define in $(H(\vartheta),\in,\lhd)$ the
+function $F$: for $p\le p_0$ with ordinal domain, $\gamma<\lambda$, a cardinal $\nu<\lambda$ and $\xi<\nu$,
+let $d=\max(d(p),\gamma)$, and let $p'$ extend $p$ by $0$ on $[d(p),d)$ and by
+$\mathbf{1}_{\{\xi\}}$ on the block $[d,d+\nu)$, i.e.\ $p'(d+\zeta)=1$ iff $\zeta=\xi$.
+Let $F(p,\gamma,\nu,\xi)$ be the $\lhd$-least $q\le p'$ with ordinal domain such that
+$q\forces\gamma'\in\name C$ for some $\gamma'$ with $d+\nu\le\gamma'<d(q)$, using $\mathcal{R}$.  Such
+$q$ exists because $p_0$ forces $\name C$ to be unbounded.  $F$ is definable from the
+parameters $p_0$, $\mathcal{R}$ and $\lambda$, which lie in $N$.  Note that $\mu_l=|a_l|$ is
+definable from $a_l$.  Let $T$ be the set of
+sequences $\eta$ of length $\ell(\eta)\le\kappa$ with $\eta(l)<\mu_l$ for all $l<\ell(\eta)$.
+For $\eta\in T$ define $p_\eta$ by recursion on $\ell(\eta)$:
+\[
+  p_{\langle\rangle}=p_0,\qquad
+  p_{\eta\frown\langle\xi\rangle}=F(p_\eta,a_{\ell(\eta)},\mu_{\ell(\eta)},\xi),\qquad
+  p_\eta=\textstyle\bigcup_{l<\ell(\eta)}p_{\eta\rest l}\ \text{ for limit }\ell(\eta).
+\]
+Each $p_\eta$ is a condition, since a union of a chain of fewer than $\lambda$
+conditions is a condition.  For $\ell(\eta)<\kappa$ we have $\eta\in{}^{<\kappa}\alpha\subseteq N$
+(by closure, since $\alpha\subseteq N$) and $\langle a_l:l\le\ell(\eta)\rangle\in N$.  The value
+$p_\eta$ is definable from these and from $p_0$, $F$, so $p_\eta\in N$, and
+hence $d(p_\eta)\in N\cap\lambda=\alpha$.
+
+For a branch $b\in\prod_{l<\kappa}\mu_l$ let $q_b=p_b=\bigcup_{l<\kappa}p_{b\rest l}$.  Then
+(see \figref{tree}):
+\begin{itemize}
+\item $d(q_b)=\alpha$: each $d(p_{b\rest l})<\alpha$, and $d(p_{b\rest(l+1)})>a_l$.
+\item $q_b\forces\alpha\in\name C$: for each $l$, $p_{b\rest(l+1)}$ forces some
+  $\gamma'\in\name C$ with $a_l\le\gamma'<\alpha$.  So $\name C\cap\alpha$ is forced unbounded in
+  $\alpha$, and $\name C$ is closed.
+\item $q_b$ decides $\name A\cap\alpha=B_b:=\{\zeta<\alpha:q_b(\zeta)=1\}$.
+\item If $b\ne b'$, let $l$ be least with $b(l)\ne b'(l)$.  Then
+  $p_{b\rest l}=p_{b'\rest l}$, the same $d$ is used at step $l$, and
+  $q_b(d+b(l))=1\ne0=q_{b'}(d+b(l))$, with $d+b(l)<\alpha$.  So $B_b\ne B_{b'}$.
+\end{itemize}
+By \eqref{eq:branch-count} there are $|\alpha|^\kappa>|\Ac_\alpha|$ branches, so some $b$
+has $B_b\notin\Ac_\alpha$.  Then $q=q_b\le p_0$ forces $\alpha\in\name C$ and
+$\name A\cap\alpha=B_b\notin\Ac_\alpha$.
+\end{proof}
+
+The original clause (f) asserts the failure of $\Dl_S$ in $\V^{\mathbb{P}}$.  What
+the proof of (5) does give is the failure of a club version of $\Dl_S$ with
+families of size $<|\delta|^\kappa$.
+
+\begin{corollary}[corrected form of \orig{3.4}(f)]\label{cor:f-corrected}
+Assume $\lambda^{<\lambda}=\lambda$ and let $\kappa$ be as in \thmref{no-diamond-star}(5).  In
+$\V^{\Add(\lambda,\lambda^+)}$, let $S\subseteq S^\lambda_\kappa$ be stationary.  Then there is no
+$\langle\Pc_\delta:\delta\in S\rangle$ with $\Pc_\delta\subseteq{}^\delta\delta$ and $|\Pc_\delta|<|\delta|^\kappa$ such
+that for every $f\in{}^\lambda\lambda$ there is a club $E$ with $f\rest\delta\in\Pc_\delta$ for
+all $\delta\in E\cap S$.
+\end{corollary}
+
+\begin{proof}
+Suppose $\langle\Pc_\delta\rangle$ is such a sequence, and let
+$\Ac_\delta=\{\{\zeta<\delta:p(\zeta)=1\}:p\in\Pc_\delta\}$, so $|\Ac_\delta|\le|\Pc_\delta|<|\delta|^\kappa$.
+For $A\subseteq\lambda$ let $f\in{}^\lambda\lambda$ be its characteristic function.  If
+$f\rest\delta\in\Pc_\delta$, then $A\cap\delta\in\Ac_\delta$.  So $\langle\Ac_\delta\rangle$ contradicts
+\thmref{no-diamond-star}(5).
+\end{proof}
+
+Under the hypothesis of (f), $\lambda=|\delta|^{\langle\kappa\rangle_\tr}\le|\delta|^\kappa\le\lambda^{<\lambda}=\lambda$, so
+the bound $|\Pc_\delta|<|\delta|^\kappa$ is exactly the bound $|\Pc_\delta|<\lambda$ of $\Dl_S$.
+Thus \corref{f-corrected} differs from (f) in assuming $\nu^{<\kappa}<\lambda$ for
+$\nu<\lambda$ and in asking for a club instead
+of a stationary set.
+
+\begin{proposition}[clause (f) of \orig{3.4} is false]\label{prop:f-false}
+Clause (f) of the original asserts that in $\V^{\Add(\lambda,\lambda^+)}$, $\Dl_S$ fails
+for every $S\subseteq S^\lambda_\kappa$ with $|\alpha|^{\langle\cf\alpha\rangle_\tr}=\lambda$ for all
+$\alpha\in S$.  This is false: assume $\CH$ and let $\lambda=\aleph_1$, $\kappa=\aleph_0$,
+$S=S^{\aleph_1}_{\aleph_0}$.  Then the hypothesis of (f) holds in
+$\V^{\Add(\lambda,\lambda^+)}$, but $\dia_S$, and hence $\Dl_S$, holds there.
+\end{proposition}
+
+\begin{proof}
+$\lambda^{<\lambda}=\aleph_1^{\aleph_0}=2^{\aleph_0}=\aleph_1$ by $\CH$.  By
+\thmref{no-diamond-star}(3), $\CH$ still holds in the extension.  For $\alpha\in S$ we have
+$|\alpha|=\aleph_0$, and $\aleph_0^{\langle\aleph_0\rangle_\tr}=2^{\aleph_0}=\aleph_1=\lambda$,
+witnessed by the full tree ${}^{\le\omega}\omega$.  So the hypothesis of (f) holds.
+But $S$ is stationary in $\V$, so $\dia_S$ holds in the extension by
+\lemref{cohen-diamond}, and $\dia_S\Rightarrow\Dl_S$.  The same argument
+refutes (f) whenever its hypothesis holds for a set $S\in\V$.  What remains true is
+the club version, \corref{f-corrected}.
+\end{proof}
+
+\begin{remark}\label{rem:cohen-context}
+\thmref{no-diamond-star} shows that \thmref{main} cannot be strengthened to
+$\dia^*$.  For example, start with $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$; then
+$\lambda=\aleph_2$ satisfies $\lambda^{<\lambda}=\lambda$.  After forcing with
+$\Add(\aleph_2,\aleph_3)$, we have $\dia_{S^{\aleph_2}_{\aleph_0}}$ by
+\thmref{main}, but $\neg\dia^*_{S^{\aleph_2}_{\aleph_0}\setminus\omega_1}$ by (5), with
+$\kappa=\aleph_0$ and $|\alpha|^{\aleph_0}=\aleph_1^{\aleph_0}=\aleph_2>\aleph_1$.  Hence
+$\neg\dia^*_{S^{\aleph_2}_{\aleph_0}}$.  Separating $\dia$ from $\dia^*$ by adding Cohen
+subsets goes back to Devlin \cite{Dev79}. 
+\end{remark}
+
+\subsection{Clause (e) at approachable points, and sharpness}\label{sec:approachable}
+
+The hypothesis $\nu^{<\kappa}<\lambda$ in \thmref{no-diamond-star}(5) was used only to
+make $N$ closed under ${<}\kappa$-sequences.  That closure served two
+purposes: it put the nodes of the tree into $N$, and it put the initial
+segments of $\langle a_l\rangle$ into $N$.  Both can be arranged differently:
+the first by a tree with few nodes, which is the role of the tree powers of
+\defref{tree-power}, and the second by approachability.
+
+\begin{definition}[approachable points]\label{def:approachable}
+Let $\kappa<\lambda$ be regular cardinals and $\bar x=\langle x_\zeta:\zeta<\lambda\rangle$ a
+sequence of bounded subsets of $\lambda$.  We say that $\bar x$ \emph{approaches}
+$\alpha\in S^\lambda_\kappa$ if some $c\subseteq\alpha$ of order type $\kappa$ is cofinal in $\alpha$
+and satisfies $c\cap\beta\in\{x_\zeta:\zeta<\alpha\}$ for every $\beta<\alpha$.  A set
+$S\subseteq S^\lambda_\kappa$ is \emph{approachable} if a single $\bar x$ approaches every
+point of $S$.
+\end{definition}
+
+This is the notion behind Shelah's approachability ideal $I[\lambda]$.
+
+\begin{example}\label{ex:approachable}
+If $\nu^{<\kappa}<\lambda$ for every $\nu<\lambda$, then $S^\lambda_\kappa\cap E$ is approachable for
+some club $E$.  Indeed, there are at most $\lambda$ bounded subsets of $\lambda$ of
+size $<\kappa$; enumerate them as $\bar x$.  For $\beta<\lambda$ there are
+$|\beta|^{<\kappa}<\lambda$ of them inside $\beta$, so by regularity some $h(\beta)<\lambda$
+satisfies $[\beta]^{<\kappa}\subseteq\{x_\zeta:\zeta<h(\beta)\}$.  Let $E=C_h$ be the club of
+\lemref{closure}.  If $\alpha\in E\cap S^\lambda_\kappa$ and $c\subseteq\alpha$ is cofinal of order
+type $\kappa$, then for $\beta<\alpha$, $c\cap\beta\in[\beta]^{<\kappa}$ is some $x_\zeta$ with
+$\zeta<h(\beta)<\alpha$.
+\end{example}
+
+\begin{lemma}[approachable points are stationary]\label{lem:approachable-stationary}
+Let $\aleph_0<\kappa<\lambda$ be regular cardinals with $\lambda^{<\kappa}=\lambda$, and let
+$\bar x=\langle x_\zeta:\zeta<\lambda\rangle$ enumerate the subsets of $\lambda$ of size
+$<\kappa$, which are bounded in $\lambda$.  Then the set of $\alpha\in S^\lambda_\kappa$
+approached by $\bar x$ is stationary.
+\end{lemma}
+
+\begin{proof}
+Let $E$ be a club of $\lambda$, and fix a regular $\vartheta>2^\lambda$, so that $\bar x,E\in H(\vartheta)$.
+Using \factref{elem}, build an increasing
+continuous chain $\langle M_j:j<\kappa\rangle$ of elementary submodels of
+$(H(\vartheta),\in,\lhd)$ with $\bar x,E\in M_0$, such that $|M_j|\le|j|+\aleph_0<\kappa$
+and $\langle M_{j'}:j'\le j\rangle\in M_{j+1}$.  Let $M=\bigcup_{j<\kappa}M_j$, let
+$c_j=\sup(M_j\cap\lambda)$, and let $\alpha=\sup(M\cap\lambda)$.  Each $c_j<\lambda$ is definable
+from $M_j\in M_{j+1}$, so $c_j\in M_{j+1}$ and hence $c_j<c_{j+1}$.  Thus
+$c=\{c_j:j<\kappa\}$ is cofinal in $\alpha$ of order type $\kappa$, and
+$\cf(\alpha)=\kappa$.  If $x\in M\cap\lambda$, then $\min(E\setminus x)\in M$, so $E\cap\alpha$ is
+unbounded in $\alpha$ and $\alpha\in E$.  Finally, let $\beta<\alpha$.  Then
+$c\cap\beta=\{c_j:j<j'\}$ for some $j'<\kappa$, which is definable from
+$\langle M_j:j<j'\rangle\in M_{j'+1}$.  So $c\cap\beta=x_\zeta$ for some $\zeta\in M\cap\lambda$, and
+$\zeta<\alpha$ because $M\cap\lambda$ has no largest element.
+\end{proof}
+
+\begin{theorem}[$\dia^*$ fails at approachable points]\label{thm:approachable}
+Assume $\lambda^{<\lambda}=\lambda$, let $\mathbb{P}=\Add(\lambda,\lambda^+)$, and let $\kappa<\lambda$ be
+regular.  In $\V^{\mathbb{P}}$, let $S\subseteq S^\lambda_\kappa$ be stationary and approachable,
+and assume that every $\alpha\in S$ satisfies $|\alpha|<\alpha$ and
+$|\alpha|^{\langle\kappa\rangle_\tr}>|\alpha|$.  Then $\dia^*_S$ fails.
+\end{theorem}
+
+\begin{proof}
+Work in $\Vg G=\V^{\mathbb{P}}$, and let $\bar\Ac$ be as in the definition of $\dia^*_S$,
+so $|\Ac_\alpha|\le|\alpha|$.  Let $\bar x$ approach every point of $S$.  For every
+cardinal $\theta<\lambda$ with $\theta^{\langle\kappa\rangle_\tr}>\theta$ fix a tree
+$T_\theta\subseteq{}^{\le\kappa}\theta$, closed under initial segments, with
+$|T_\theta\cap{}^{<\kappa}\theta|\le\theta$ and $|T_\theta|>\theta$.  Then $T_\theta$ has more than
+$\theta$ elements of length $\kappa$, which we call its \emph{branches}.
+
+\emph{Step 1.}  Since $|{}^{\le\kappa}\theta|\le\lambda^{<\lambda}=\lambda$, the tuple
+$(S,\bar\Ac,\bar x,\langle T_\theta\rangle_\theta)$ can be coded by a subset of $\lambda$.  Define
+$W$, $A$ and $\mathbb{R}=\Add(\lambda,1)$ as in Step~1 of the proof of
+\thmref{no-diamond-star}(5), with this tuple in $W$.  By (2) and (3) of that
+theorem, $W$ and $\Vg G$ have the same cardinals and the same
+${<}\lambda$-sequences of ordinals.  The witnesses $c$ to approachability and the surjections onto
+$T_\theta\cap{}^{<\kappa}\theta$ are ${<}\lambda$-sequences of ordinals, so they lie in $W$.  Hence in $W$
+the properties of $\bar x$ and of the $T_\theta$ still hold, and $S$ is stationary.  We work in $W$ and fix $p_0$
+and $\name C$ as there.
+
+\emph{Step 2.}  Build $\langle M_i:i<\lambda\rangle$ as in Step~2 of the proof of
+\thmref{no-diamond-star}(5), with $\bar x$ and $\langle T_\theta\rangle_\theta$ added to $M_0$,
+but \emph{without} the closure requirement.  That is, $N_{\xi+1}$ need only
+contain $N_\xi\cup\sup(N_\xi\cap\lambda)$, and we use $\xi<\omega$.  All models then have
+size $<\lambda$ by \factref{elem}, and no hypothesis on $\nu^{<\kappa}$ is needed.  Choose
+a limit $i$ with $\alpha:=\alpha_i\in S$, and let $N=M_i$, so $N\cap\lambda=\alpha$.  Let $c$
+witness that $\bar x$ approaches $\alpha$, and let $\langle a_l:l<\kappa\rangle$ be its increasing
+enumeration.  For $j<\kappa$, the set $c\cap a_j$ equals $x_\zeta$ for some $\zeta<\alpha$.
+Since $\bar x,\zeta\in N$, we get $x_\zeta\in N$, so $\langle a_l:l<j\rangle\in N$.  Let
+$\mu=|\alpha|$.  Then $\mu<\alpha$, so $\mu\in N$ and $T:=T_\mu\in N$.  Also $N$ contains a
+surjection from $\mu$ onto $T\cap{}^{<\kappa}\mu$, and $\mu\subseteq N$, so
+$T\cap{}^{<\kappa}\mu\subseteq N$.
+
+\emph{Step 3.}  Define $F$ as in Step~4 of the proof of
+\thmref{no-diamond-star}(5), and define $p_\eta$ for $\eta\in T$ by the same
+recursion with $\mu_l=\mu$ for all $l$.  This is possible because $T$ is closed
+under initial segments.  For $\eta\in T$ of length $<\kappa$, $p_\eta$ is
+definable from $\eta$, $\langle a_l:l\le\ell(\eta)\rangle$, $p_0$ and $F$, all of which
+lie in $N$ (as do $\mu$ and $p_0$).  So $p_\eta\in N$ and $d(p_\eta)<\alpha$.  In particular each
+block $[d,d+\mu)$ used lies below $\alpha$, since $d,\mu\in N$ give $d+\mu\in N\cap\lambda=\alpha$.
+For a branch $b$ of $T$, let
+$q_b=\bigcup_{l<\kappa}p_{b\rest l}$.  The four bulleted properties in the proof
+of \thmref{no-diamond-star}(5) hold, with the same proofs.  Since $T$ has more
+than $\mu=|\alpha|\ge|\Ac_\alpha|$ branches, some $q_b\le p_0$ forces $\alpha\in\name C$ and
+$\name A\cap\alpha\notin\Ac_\alpha$.
+\end{proof}
+
+The next result shows that the tree hypotheses cannot be dropped.  It proves
+the remark before \orig{3.4} that ``otherwise $\dia^*_S$ holds'', in the form: if the
+tree hypothesis fails at every point of $S$, then $\dia^*_S$ holds; and it gives
+the sense in which Remark~\orig{3.6} calls the results of \orig{3.4} best
+possible.
+
+\begin{proposition}[the tree hypotheses are needed]\label{prop:tree-sharp}
+Assume $\lambda^{<\lambda}=\lambda$, let $\kappa<\lambda$ be regular, and let $S\subseteq S^\lambda_\kappa$ be
+stationary.  There are $\Pc_\delta\subseteq{}^\delta\lambda$ ($\delta\in S$) with
+$|\Pc_\delta|\le|\delta|^{\langle\kappa\rangle_\tr}$ such that for every $f\in{}^\lambda\lambda$ there
+is a club $E$ with $f\rest\delta\in\Pc_\delta$ for all $\delta\in E\cap S$.  Consequently:
+\begin{enumerate}
+\item if $|\delta|^{\langle\kappa\rangle_\tr}=|\delta|$ for all $\delta\in S$, then $\dia^*_S$ holds;
+\item if $|\delta|^{\langle\kappa\rangle_\tr}<\lambda$ for all $\delta\in S$, then $\Dl_S$ holds.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Since $\lambda^{<\lambda}=\lambda$, we can list all functions from ordinals below $\lambda$
+into $\lambda$ as $\langle a_i:i<\lambda\rangle$.  For $\delta\in S$ fix a strictly increasing
+sequence $\langle\beta_\varepsilon:\varepsilon<\kappa\rangle$ cofinal in $\delta$ (depending on $\delta$), and let
+\[
+  L_\varepsilon=\{a_i\rest\beta_\varepsilon : i<\delta,\ \beta_\varepsilon\subseteq\dom(a_i)\},\qquad
+  \Pc_\delta=\{y\in{}^\delta\lambda : y\rest\beta_\varepsilon\in L_\varepsilon\text{ for all }\varepsilon<\kappa\}.
+\]
+
+\emph{Guessing.}  Given $f\in{}^\lambda\lambda$, let $h(\beta)$ be the least $i$ with
+$a_i=f\rest\beta$, and let $E=C_h$ be the club of \lemref{closure}.  If $\delta\in E\cap S$
+and $\varepsilon<\kappa$, then $f\rest\beta_\varepsilon=a_i$ for some $i=h(\beta_\varepsilon)<\delta$.  So
+$f\rest\beta_\varepsilon\in L_\varepsilon$ for every $\varepsilon$, and $f\rest\delta\in\Pc_\delta$.
+
+\emph{Counting.}  Let $\mu=|\delta|$; then $\mu\ge\cf(\delta)=\kappa$.  The set
+$L=\bigcup_{\varepsilon<\kappa}L_\varepsilon$ has size at most $\kappa\cdot\mu=\mu$; fix an injection
+$e:L\to\mu$.  For $y\in\Pc_\delta$ let $\sigma_y=\langle e(y\rest\beta_\varepsilon):\varepsilon<\kappa\rangle\in{}^\kappa\mu$.
+The map $y\mapsto\sigma_y$ is one-to-one, since $y=\bigcup_\varepsilon y\rest\beta_\varepsilon$.  Let
+$T=\{\sigma_y\rest\zeta:y\in\Pc_\delta,\ \zeta\le\kappa\}$, a tree closed under initial segments.
+For $\zeta<\kappa$, the node $\sigma_y\rest\zeta$ is determined by $y\rest\beta_\zeta\in L_\zeta$,
+because $y\rest\beta_\varepsilon=(y\rest\beta_\zeta)\rest\beta_\varepsilon$ for $\varepsilon<\zeta$.  Hence
+$|T\cap{}^{<\kappa}\mu|\le\sum_{\zeta<\kappa}|L_\zeta|\le\mu$, and
+$|\Pc_\delta|\le|T|\le\mu^{\langle\kappa\rangle_\tr}$.
+
+(1) Let $\Ac_\delta=\{\{\xi<\delta:y(\xi)=1\}:y\in\Pc_\delta\}$, so $|\Ac_\delta|\le|\delta|$.  For
+$A\subseteq\lambda$ apply the above to the characteristic function of $A$.
+
+(2) Use $\Pc_\delta\cap{}^\delta\delta$, which has size $<\lambda$.  Given $f\in{}^\lambda\lambda$, let $E$ be
+as above and $C_f$ the club of \lemref{closure}.  For $\delta\in E\cap C_f\cap S$ we have
+$f\rest\delta\in\Pc_\delta\cap{}^\delta\delta$, and $E\cap C_f\cap S$ is stationary.
+\end{proof}
+
+\begin{remark}[status of clause (e), and \orig{3.6}]\label{rem:e-status}
+Recall that clause (e) of \orig{3.4} asserts $\neg\dia^*_S$ in $\V^{\mathbb{P}}$ when
+($\alpha$) $S\subseteq S^\lambda_\kappa$ and $\mu^{\langle\kappa\rangle_\tr}=\lambda$ for some $\mu<\lambda$, or
+($\beta$) $|\alpha|^{\langle\cf\alpha\rangle_\tr}>|\alpha|$ for all $\alpha\in S$.  We collect what is now
+known about it.
+\begin{itemize}
+\item \thmref{approachable} assumes the original hypothesis
+  \orig{3.4}(e)($\beta$), together with approachability and $|\alpha|<\alpha$.  It
+  also covers (e)($\alpha$).  If $\mu^{\langle\kappa\rangle_\tr}=\lambda$ with $\mu<\lambda$ and
+  $|\alpha|\ge\mu$, some tree on $\mu$ with at most $\mu$ nodes below level $\kappa$
+  has more than $|\alpha|$ branches.  This is also a tree on $|\alpha|$, so
+  $|\alpha|^{\langle\kappa\rangle_\tr}>|\alpha|$.
+\item If $\lambda=\theta^+$, then $|\alpha|=\theta<\alpha$ for $\alpha\in(\theta,\lambda)$, so the
+  condition $|\alpha|<\alpha$ costs only a bounded set.  If $\lambda$ is a limit cardinal,
+  the cardinals below $\lambda$ form a club, so no stationary $S$ satisfies
+  $|\alpha|<\alpha$ throughout, and \thmref{approachable} says nothing.
+\item Since $\dia^*_S$ implies $\dia^*_{S'}$ for stationary $S'\subseteq S$,
+  \thmref{approachable} refutes $\dia^*_S$ as soon as the hypotheses hold on a
+  stationary subset of $S$.  In $\V^{\mathbb{P}}$ we have $\lambda^{<\lambda}=\lambda$ by
+  \thmref{no-diamond-star}(3).  So for uncountable $\kappa$,
+  \lemref{approachable-stationary} provides a stationary approachable subset
+  of $S^\lambda_\kappa$; for $\kappa=\aleph_0$, (5) applies directly.  In particular, $\dia^*_{S^\lambda_\kappa}$ fails in $\V^{\mathbb{P}}$
+  under (e)($\alpha$) when $\lambda$ is a successor.
+\item By a theorem of Shelah \cite[\nopp 4.4]{Sh351}, for regular $\theta$ the set
+  $S^{\theta^+}_{<\theta}$ lies in the approachability ideal $I[\theta^+]$.  In our
+  terms: some $\bar x$ approaches all points of $S^{\theta^+}_\kappa\cap E$, for every
+  regular $\kappa<\theta$ and some club $E$.  We cite this without proof.  It
+  follows that for $\lambda=\theta^+$ with $\theta$ regular and $\kappa<\theta$, clause (e),
+  under its hypothesis ($\beta$),
+  holds for every stationary $S\subseteq S^\lambda_\kappa$.
+\item Clause (e) remains unverified for stationary $S\subseteq S^\lambda_\kappa$ with
+  no stationary subset of approachable points $\alpha$ with $|\alpha|<\alpha$, in the
+  regime where $\nu^{<\kappa}=\lambda$ for some $\nu<\lambda$.  By the previous item, this
+  can happen only if $\lambda$ is a limit cardinal, or $\lambda=\theta^+$ with $\theta$
+  singular, or $\kappa=\theta$.  We have not determined whether such sets exist
+  in $\V^{\mathbb{P}}$.
+\item \propref{tree-sharp} applies in $\V^{\mathbb{P}}$, so there the tree
+  hypothesis of (e) cannot simply be dropped: if
+  $|\delta|^{\langle\kappa\rangle_\tr}=|\delta|$ for all $\delta\in S$, then $\dia^*_S$ holds.  For $\kappa=\aleph_0$ we have $|\delta|^{\langle\aleph_0\rangle_\tr}=|\delta|^{\aleph_0}$,
+  witnessed by the full tree ${}^{\le\omega}|\delta|$.  Then
+  \propref{tree-sharp} (intersected with ${}^\delta\delta$ as in the proof of its
+  part (2)) and \corref{f-corrected} show that club-guessing families
+  $\Pc_\delta\subseteq{}^\delta\delta$ of size $|\delta|^{\aleph_0}$ exist in $\V^{\mathbb{P}}$, while families
+  of size $<|\delta|^{\aleph_0}$ do not.
+\item The original cites \cite{Sh829} for 3.6, but we could not locate a
+  tree-power statement there.  Part (2) of \propref{tree-sharp} is stated as
+  Claim~1.15(1) of the arXiv version of \cite{Sh898}, whose proof refers to
+  \cite{Sh829}.  We have not found part (1) in print; the proof above is
+  direct.
+\end{itemize}
+\end{remark}

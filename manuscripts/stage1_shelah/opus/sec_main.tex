@@ -1,0 +1,145 @@
+% ====================================================================
+\section{The Main Theorem}\label{sec:main}
+
+\begin{theorem}[Main Theorem, filter version; \orig{2.5(1)}]\label{thm:main-filter}
+Let $\lambda=\chi^+=2^\chi$, let $D$ be a $\lambda$-complete filter on $\lambda$
+extending the club filter, and let $S\in D^+$ be such that $\cf(\delta)\ne\cf(\chi)$
+for every $\delta\in S$.  Then $\dia_{D+S}$ holds.
+\end{theorem}
+
+\begin{overview}
+Fix the list $\langle f_\beta:\beta<\lambda\rangle$ of all bounded functions.  Every
+$\delta<\lambda$ has size at most $\chi$, so it is the union of a $\chi$-chain
+$\langle u_{\delta,\varepsilon}:\varepsilon<\chi\rangle$ of small sets.  We want to use one
+level $u_{\delta,\varepsilon}$ as the window of the Engine Lemma.  For a single $g$
+and a single $\delta$ there is such a level: the pairs
+$(\alpha,\iota_g(\alpha))$, $\alpha<\delta$, enter the chain at various levels, and since
+$\cf(\delta)\neq\cf(\chi)$ cofinally many of them enter below some fixed level
+(\lemref{cof-pigeonhole}, \figref{pigeonhole}).  The level depends on $g$ and
+$\delta$, however, while the Engine Lemma needs a single level that works for
+all $g$.  The coding trick produces one.  If every level $\varepsilon$ had its own
+counterexample $g_\varepsilon$, the amalgam of all the $g_\varepsilon$ would be a single $g$,
+and the level found for this $g$ would refute its own counterexample.
+\end{overview}
+
+\begin{proof}
+\textbf{Step 0: reductions.}  If $\chi=\aleph_0$ then $\lambda=\aleph_1$, and every
+$\delta\in S$ has $\cf(\delta)\ne\aleph_0$, so $\delta$ is $0$ or a successor.  Then
+$S$ is disjoint from the club $\Lim\cap\omega_1\in D$, contradicting $S\in D^+$.  So
+$\chi\ge\aleph_1$ and the statement is not vacuous only in this case.  This is
+the original $\circledast_0$.  Let $S'=S\cap\Lim$ and $D'=D+S'$.  By
+\lemref{filter}, $S'\in D^+$, and $D'$ is a $\lambda$-complete filter extending
+$D$ and hence the club filter, with $S'\in D'$.  Since $S'\subseteq S$ we have
+$D+S\subseteq D'$, so by \lemref{mono} it suffices to prove $\dia_{D'}$.
+
+\smallskip\noindent\textbf{Step 1: fixed data.}  By \lemref{arith},
+$\lambda^{<\lambda}=\lambda^\chi=\lambda$.  Fix:
+\begin{itemize}
+\item the surjection $\beta\mapsto f_\beta$ from $\lambda$ onto $\Fb_\lambda$, with index
+  functions $\iota_g$ and clubs $K_g$ (\defref{index});
+\item for each $\delta<\lambda$, a filtration $\langle u_{\delta,\varepsilon}:\varepsilon<\chi\rangle$ of
+  $\delta$ as in \lemref{filtration};
+\item $\cd$ and $\cd_\varepsilon$ for $\varepsilon<\chi$, as in \lemref{coding} with $\theta=\chi$.
+\end{itemize}
+For $\varepsilon<\chi$ and $g\in{}^\lambda\lambda$ let
+\[
+  G_\varepsilon(g)=\Big\{\delta\in S' : \delta=\sup\{\alpha\in u_{\delta,\varepsilon} :
+     f_\beta^{[\varepsilon]}=g\rest\alpha \text{ for some } \beta\in u_{\delta,\varepsilon}\}\Big\}.
+\]
+This is the set $S^\varepsilon_g$ of the original.
+
+\begin{claim}[a good level; $\circledast_7$ of the original]\label{clm:good-level}
+There is $\varepsilon_*<\chi$ such that $G_{\varepsilon_*}(g)\in(D')^+$ for every $g\in{}^\lambda\lambda$.
+\end{claim}
+
+\begin{proof}[Proof of \clmref{good-level}]
+Suppose not.  Then for each $\varepsilon<\chi$ there are $g_\varepsilon\in{}^\lambda\lambda$ and
+$E_\varepsilon\in D'$ with $E_\varepsilon\cap G_\varepsilon(g_\varepsilon)=\emptyset$.  Let $g$ be the amalgam
+$\cd\langle g_\varepsilon\rangle_{\varepsilon<\chi}$, and let
+\[
+  E=\bigcap_{\varepsilon<\chi}E_\varepsilon\cap K_g\cap S'.
+\]
+This is an intersection of $\chi<\lambda$ members of $D'$, so $E\in D'$, and in
+particular $E\neq\emptyset$.  Fix $\delta_*\in E$.  Then $\delta_*$ is a limit ordinal
+with $\cf(\delta_*)\neq\cf(\chi)$, and $\iota_g(\alpha)<\delta_*$ for every $\alpha<\delta_*$.
+For $\alpha<\delta_*$ let
+\[
+  \varphi(\alpha)=\min\{\varepsilon<\chi : \alpha\in u_{\delta_*,\varepsilon}\text{ and } \iota_g(\alpha)\in u_{\delta_*,\varepsilon}\}.
+\]
+This exists because the filtration is increasing with union $\delta_*$.  By
+\lemref{cof-pigeonhole} there is $\bar\varepsilon<\chi$ such that
+$B=\{\alpha<\delta_*:\varphi(\alpha)<\bar\varepsilon\}$ is unbounded in $\delta_*$.
+Let $\alpha\in B$ and $\beta=\iota_g(\alpha)$.  Then $\alpha,\beta\in u_{\delta_*,\bar\varepsilon}$,
+since the filtration is increasing.  Also $f_\beta=g\rest\alpha$, hence
+$f_\beta^{[\bar\varepsilon]}=g_{\bar\varepsilon}\rest\alpha$ by \eqref{eq:amalgam}.  So the set in the
+definition of $G_{\bar\varepsilon}(g_{\bar\varepsilon})$, computed at $\delta_*$, contains $B$, and its
+supremum is $\delta_*$.  As $\delta_*\in S'$, we get $\delta_*\in G_{\bar\varepsilon}(g_{\bar\varepsilon})$.  But
+$\delta_*\in E\subseteq E_{\bar\varepsilon}$, which is disjoint from $G_{\bar\varepsilon}(g_{\bar\varepsilon})$.  This
+is a contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.66\textwidth]{figs/pigeonhole.pdf}
+  \caption{The proof of \clmref{good-level}: the points $(\alpha,\varphi(\alpha))$ for
+  $\alpha<\delta_*$.  Since $\cf(\delta_*)\ne\cf(\chi)$, the points below some level
+  $\bar\varepsilon<\chi$ (filled) are cofinal in~$\delta_*$.}
+  \label{fig:pigeonhole}
+\end{figure}
+
+\smallskip\noindent\textbf{Step 2: apply the Engine Lemma.}  Fix $\varepsilon_*$ as in
+\clmref{good-level} and let $\theta=(|\varepsilon_*|+\aleph_0)^+$.  Then $\theta\le\chi<\lambda$
+because $\chi\ge\aleph_1$.  We verify the hypotheses of \lemref{engine} for
+$\lambda$, $\theta$, the filter $D'$, the sequence
+$\langle f_\beta^{[\varepsilon_*]}:\beta<\lambda\rangle$, the set $S'$, and the windows
+$w_\delta=u_{\delta,\varepsilon_*}$ ($\delta\in S'$):
+\ref{E1} $\lambda^\theta\le\lambda^\chi=\lambda$;
+\ref{E2} $D'$ is $\lambda$-complete, and $\theta^+\le\chi^+=\lambda$;
+\ref{E3} each $f_\beta^{[\varepsilon_*]}$ maps the ordinal $\dom(f_\beta)<\lambda$ into $\lambda$;
+\ref{E4} $S'\in D'\subseteq(D')^+$, and $|u_{\delta,\varepsilon_*}|\le|\varepsilon_*|<\theta$;
+\ref{E5} the set $G(g)$ of the Engine Lemma is exactly $G_{\varepsilon_*}(g)$, which is
+$D'$-positive by \clmref{good-level}.
+Hence $\dia_{D'}$ holds, and so does $\dia_{D+S}$ by Step~0.
+\end{proof}
+
+\begin{theorem}[Main Theorem; \orig{2.3(1)}]\label{thm:main}
+Let $\lambda=\chi^+=2^\chi$, and let $S\subseteq\lambda$ be stationary with
+$\cf(\delta)\ne\cf(\chi)$ for all $\delta\in S$.  Then $\dia_S$ holds.
+\end{theorem}
+
+\begin{proof}
+Apply \thmref{main-filter} with $D=\Cl_\lambda$, which is $\lambda$-complete by
+\lemref{filter}\itemref{filter:c}.  Then $\dia_{D+S}$ is $\dia_S$ by definition.
+\end{proof}
+
+\begin{corollary}[diamond at $\chi^+$]\label{cor:diamond-lambda}
+Let $\chi\ge\aleph_1$ and $\lambda=\chi^+$.  The following are equivalent:
+\begin{enumerate}
+\item $2^\chi=\chi^+$;
+\item $\dia_S$ for every stationary $S\subseteq\{\delta<\lambda:\cf(\delta)\ne\cf(\chi)\}$;
+\item $\dia_\lambda$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1)$\Rightarrow$(2) is \thmref{main}.  (2)$\Rightarrow$(3): if $\cf(\chi)\ne\aleph_0$,
+let $S=S^\lambda_{\aleph_0}$.  If $\cf(\chi)=\aleph_0$, then $\chi\ge\aleph_\omega$, so
+$\aleph_1<\lambda$; let $S=S^\lambda_{\aleph_1}$.  In both cases $S$ is
+stationary: the $\omega$-th, respectively $\omega_1$-th, element of any club
+lies in $S$.  So $\dia_S$ holds, and $\dia_\lambda$ follows by \lemref{mono}.
+(3)$\Rightarrow$(1): let $\langle f_\delta\rangle$ witness $\dia_\lambda$ and let
+$A\subseteq\chi$ with characteristic function $g$, extended by $0$ above $\chi$.
+Some $\delta>\chi$ has $g\rest\delta=f_\delta$, so $A=\{\xi<\chi:f_\delta(\xi)=1\}$.
+Hence $2^\chi\le\lambda$, and $2^\chi\ge\chi^+$ always holds.
+\end{proof}
+
+\begin{remark}[on the hypotheses]\label{rem:main-hyp}
+\begin{enumerate}
+\item The proof uses $2^\chi=\chi^+$ only through $\lambda^\chi=\lambda$ and
+  $\lambda=\chi^+$; for $\lambda=\chi^+$ these are equivalent to $2^\chi=\chi^+$.
+\item The restriction $\chi\ge\aleph_1$ in \corref{diamond-lambda} is necessary:
+  $\CH$ does not imply $\dia_{\aleph_1}$, by Jensen's theorem (see \cite{DeJo74}).
+\item Whether the restriction $\cf(\delta)\ne\cf(\chi)$ and the conclusion $\dia_S$
+  (rather than $\dia^*_S$) are optimal is discussed in the last two sections.
+\end{enumerate}
+\end{remark}

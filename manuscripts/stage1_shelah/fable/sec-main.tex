@@ -1,0 +1,177 @@
+%======================================================================
+\section{The main theorem}
+\seclab{main}
+%======================================================================
+
+\subsection{Statement and consequences}
+
+\begin{theorem}[{\orig{2.5(1)}}]
+  \thmlab{main:filter}
+  Assume $\lambda=\chi^+=2^\chi$.  Let $D$ be a $\lambda$-complete
+  filter on $\lambda$ extending the club filter, and let $S\in D^+$ be
+  such that $\cf(\delta)\ne\cf(\chi)$ for every $\delta\in S$.  Then
+  $\Dia_{D+S}$ holds.
+\end{theorem}
+
+\begin{theorem}[Main theorem; {\orig{2.3(1)}}]
+  \thmlab{main}
+  Assume $\lambda=\chi^+=2^\chi$.  If $S\subseteq\lambda$ is stationary
+  and $\cf(\delta)\ne\cf(\chi)$ for every $\delta\in S$, then $\Dia_S$
+  holds.
+\end{theorem}
+
+\begin{proof}[Proof of \thmref{main} from \thmref{main:filter}]
+  Apply \thmref{main:filter} to $D=\cD_\lambda$, which is a
+  $\lambda$-complete filter whose positive sets are the stationary sets
+  (\lemref{filters}\itemref{filters:club}); by definition,
+  $\Dia_{\cD_\lambda+S}$ is $\Dia_S$.
+\end{proof}
+
+\begin{corollary}
+  \corlab{main:equiv}
+  Let $\chi$ be an uncountable cardinal and $\lambda=\chi^+$.  The
+  following are equivalent:
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item $2^\chi=\chi^+$;
+  \item $\Dia_{\lambda}$;
+  \item $\Dia_S$ for every stationary $S\subseteq\lambda$ with
+    $S\cap S^\lambda_{\cf(\chi)}=\emptyset$.
+  \end{enumerate}
+\end{corollary}
+
+\begin{proof}
+  (a)$\Rightarrow$(c) is \thmref{main}.  For (c)$\Rightarrow$(b), let
+  $\theta$ be one of $\aleph_0,\aleph_1$ with $\theta\ne\cf(\chi)$.  As
+  $\chi$ is uncountable, $\theta<\lambda$, so $S^\lambda_\theta$ is
+  stationary by \lemref{clubs:reg}\itemref{clubs:cof} and disjoint from
+  $S^\lambda_{\cf(\chi)}$; now use
+  \lemref{dia:basic}\itemref{dia:mono}.  Finally (b)$\Rightarrow$(a) is
+  \lemref{dia:ch}.
+\end{proof}
+
+\begin{remark}
+  \remlab{main:aleph0}
+  For $\chi=\aleph_0$ \thmref{main:filter} is true but empty: every
+  limit ordinal $\delta<\aleph_1$ has cofinality
+  $\aleph_0=\cf(\chi)$, so $S$ would have to consist of successor
+  ordinals and $0$, and such a set is disjoint from the club of limit
+  ordinals and hence not $D$-positive.  Indeed $\Dia_{\aleph_1}$ does
+  not follow from $2^{\aleph_0}=\aleph_1$ (Jensen).
+\end{remark}
+
+\subsection{Idea of the proof}
+
+By \lemref{arith} we can list all of $\fs{<\lambda}{\lambda}$ as
+$\seq{f_\beta:\beta<\lambda}$.  Given $g\colon\lambda\to\lambda$, every
+initial segment $g\rest\alpha$ has an index $\ind_g(\alpha)$ in this
+list.  As observed in \exmref{approx}, a closure point $\delta$ of
+$\ind_g$ ``knows'' all initial segments of $g\rest\delta$ through its
+own elements.  Unfortunately $\delta$ has $\chi$ elements, which is too
+many for the engine.  But $\delta$ is the union of a filtration
+$\seq{u_{\delta,\eps}:\eps<\chi}$ by sets of size less than $\chi$, and
+if $\cf(\delta)\ne\cf(\chi)$ the catching lemma provides a level
+$\eps$ such that $u_{\delta,\eps}$ contains $\alpha$ and
+$\ind_g(\alpha)$ for unboundedly many $\alpha<\delta$: the small set
+$u_{\delta,\eps}$ approximates $g$ at~$\delta$.
+
+The level $\eps$ depends on $g$ and on $\delta$, whereas the engine
+needs one family of small sets that works for all~$g$.  Kunen's trick
+from \proref{kunen} repairs this, at the price of passing to a
+coordinate: if every level $\eps$ failed for some $g_\eps$, then the
+join of the functions $g_\eps$ would contradict the catching lemma.
+
+\subsection{Proof of \thmref{main:filter}}
+
+\paragraph{Setup.}
+Fix the following objects.
+\begin{enumerate}[label=\textup{(S\arabic*)},nosep]
+\item An enumeration $\bar f=\seq{f_\beta:\beta<\lambda}$ of
+  $\fs{<\lambda}{\lambda}$, which exists by \lemref{arith}.  For
+  $g\in\fs{\lambda}{\lambda}$ and $\alpha<\lambda$ let
+  \[
+     \ind_g(\alpha)=\min\set{\beta<\lambda : f_\beta=g\rest\alpha}.
+  \]
+\item For every $\delta<\lambda$ a filtration
+  $\seq{u_{\delta,\eps}:\eps<\chi}$ of $\delta$
+  (\defref{filtration}).
+\item A coding $\cd\colon\fs{\chi}{\lambda}\to\lambda$, which exists
+  because $\lambda^\chi=\lambda$ (\lemref{arith}); recall
+  $\dec{f}{\eps}=\cd_\eps\circ f$.
+\end{enumerate}
+For $\eps<\chi$ let
+$\dec{\bar f}{\eps}=\seq{\dec{f_\beta}{\eps}:\beta<\lambda}$, and for
+$g\in\fs{\lambda}{\lambda}$ let
+\[
+   S^\eps_g=\set{\delta\in S : u_{\delta,\eps} \text{ approximates } g
+      \text{ at } \delta \text{ via } \dec{\bar f}{\eps}}
+\]
+(\defref{approx}).  Explicitly, $\delta\in S^\eps_g$ if and only if
+$\delta\in S$ and
+$\delta=\sup\set{\alpha\in u_{\delta,\eps} :
+\dec{f_\beta}{\eps}=g\rest\alpha \text{ for some } \beta\in u_{\delta,\eps}}$.
+
+\begin{claim}[A uniform level]
+  \clmlab{main:level}
+  There is $\eps^*<\chi$ such that $S^{\eps^*}_g\in D^+$ for every
+  $g\in\fs{\lambda}{\lambda}$.
+\end{claim}
+
+\begin{proof}
+  Suppose not.  Then for every $\eps<\chi$ we can choose
+  $g_\eps\in\fs{\lambda}{\lambda}$ and $E_\eps\in D$ with
+  $E_\eps\cap S^\eps_{g_\eps}=\emptyset$.  Let
+  \[
+     g=\bigoplus_{\eps<\chi}g_\eps ,
+  \]
+  let $C$ be the club of closure points of the function
+  $\ind_g\colon\lambda\to\lambda$
+  (\lemref{clubs:reg}\itemref{clubs:closure}), and let
+  $E=C\cap\bigcap_{\eps<\chi}E_\eps$.  Then $E\in D$, because $D$
+  extends the club filter and is $\lambda$-complete, and
+  $\chi<\lambda$.  As $S\in D^+$, we can fix $\delta\in S\cap E$.
+
+  For every $\alpha<\delta$ we have $\ind_g(\alpha)<\delta$ since
+  $\delta\in C$.  Apply the catching lemma (\lemref{catching}) to
+  $\delta$, which is a limit ordinal because $\delta\in C$ and satisfies
+  $\cf(\delta)\ne\cf(\chi)$ because $\delta\in S$, to the filtration
+  $\seq{u_{\delta,\eps}:\eps<\chi}$, to $A=\delta$, and to the finite
+  sets $F_\alpha=\set{\alpha,\ind_g(\alpha)}\subseteq\delta$.  We
+  obtain $\eps<\chi$ such that
+  \[
+     B=\set{\alpha<\delta : \alpha\in u_{\delta,\eps} \text{ and }
+        \ind_g(\alpha)\in u_{\delta,\eps}}
+  \]
+  is unbounded in~$\delta$.  Let $\alpha\in B$ and
+  $\beta=\ind_g(\alpha)$.  Then $f_\beta=g\rest\alpha$, hence
+  $\dec{f_\beta}{\eps}=g_\eps\rest\alpha$ by
+  \lemref{coding}\itemref{coding:join}.  So every $\alpha\in B$ belongs
+  to the set whose supremum is taken in the definition of
+  $S^\eps_{g_\eps}$, with witness $\beta=\ind_g(\alpha)$.  As
+  $\sup B=\delta$, we get $\delta\in S^\eps_{g_\eps}$.  But
+  $\delta\in E\subseteq E_\eps$, and $E_\eps$ is disjoint from
+  $S^\eps_{g_\eps}$: a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \thmref{main:filter}]
+  Let $\eps^*$ be as in \clmref{main:level}.  We apply the engine
+  (\thmref{engine}) to $\lambda$, $\chi$, $D$, $S$, to the sequence
+  $\dec{\bar f}{\eps^*}$, and to
+  $\bar u=\seq{u_{\delta,\eps^*}:\delta\in S}$.  Its hypotheses hold:
+  $\lambda$ is regular and uncountable, $\chi<\lambda$ and
+  $\lambda^\chi=\lambda$; the filter $D$ is $\lambda$-complete, that
+  is, $\chi^+$-complete; every $\dec{f_\beta}{\eps^*}$ belongs to
+  $\fs{<\lambda}{\lambda}$; $u_{\delta,\eps^*}\subseteq\delta$ has
+  cardinality less than $\chi$ by the definition of a filtration; and
+  hypothesis \itemref{engine:hyp} of the engine is exactly the statement
+  $S^{\eps^*}_g\in D^+$ of \clmref{main:level}.  The engine yields
+  $\Dia_{D+S}$.
+\end{proof}
+
+\begin{remark}
+  \remlab{main:where}
+  The hypothesis $\cf(\delta)\ne\cf(\chi)$ was used exactly once, in
+  the appeal to the catching lemma.  \exmref{catching:fails} shows that
+  this step breaks down for $\delta\in S^\lambda_{\cf(\chi)}$, and
+  Theorems~\ref{mainthm:B} and~\ref{mainthm:C} show that the conclusion
+  can fail there.
+\end{remark}

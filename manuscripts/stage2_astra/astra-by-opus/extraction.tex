@@ -1,0 +1,201 @@
+\section{From many fragments to one guess}\seclab{extract}
+
+\begin{overview}
+Suppose that at each stage $\delta$ we cannot afford to list whole
+initial segments $g\rest\delta$, but we can list a small family of
+\emph{fragments}: functions defined on shorter initial parts of
+$\delta$. Suppose also that for every target $g$, at many stages
+$\delta$, arbitrarily long correct fragments $g\rest\alpha$
+($\alpha<\delta$) appear on the list, possibly mixed with wrong ones.
+The extraction lemma turns such fragment lists into a genuine diamond
+sequence. We make a sequence of \emph{trials}: each trial glues the
+surviving fragments into one guess. If a trial fails for a target, we
+discard all fragments that disagree with that target. If \emph{every}
+trial fails, we combine all the failed targets into a single target and
+find a stage where each trial discarded a different fragment. That stage
+then carries more fragments than its list allows.
+\end{overview}
+
+\subsection{Coding sequences of targets}
+Let $\lambda$ be regular uncountable and let $\theta<\lambda$ be an
+infinite cardinal with $\lambda^\theta=\lambda$. Fix an injection
+\[
+ e:\fn\theta\lambda\to\lambda
+\]
+and \emphi{coordinate readers} $\pi_i:\lambda\to\lambda$ ($i<\theta$)
+defined by $\pi_i(e(z))=z(i)$ and $\pi_i(y)=0$ for $y\notin\ran e$.
+Given targets $g_i:\lambda\to\lambda$ ($i<\theta$), their
+\emphi{combination} is
+\[
+ \hat g(x)=e(\seq{g_i(x):i<\theta})\qquad(x<\lambda),
+\]
+so that $\pi_i\circ\hat g=g_i$ for every $i$, and
+$\pi_i\circ(\hat g\rest\alpha)=g_i\rest\alpha$ for every $\alpha$. The
+readers have no order-theoretic properties; we only use these identities.
+
+A \emphi{fragment below $\delta$} is a function $p$ with
+$\dom p$ an ordinal $<\delta$ and values in $\lambda$. A family $\Fam$ of
+fragments below a limit $\delta$ \emphi{covers} $g$ at $\delta$ if
+\[
+ \sup\Set{\alpha<\delta}{g\rest\alpha\in\Fam}=\delta,
+\]
+that is, $\Fam$ contains arbitrarily long correct initial segments of
+$g$ below $\delta$.
+
+\subsection{The extraction lemma}
+\begin{lemma}[extraction]\lemlab{extract}
+Let $\lambda$ be regular uncountable, $\theta<\lambda$ an infinite
+cardinal with $\lambda^\theta=\lambda$, $D\supseteq\Cl_\lambda$ a
+$\theta^+$-complete filter on $\lambda$, and $S\in D^+$. For each nonzero
+limit $\delta\in S$ let $\Fam_\delta$ be a family of fewer than $\theta$
+fragments below $\delta$. Suppose that for every $g:\lambda\to\lambda$
+the set
+\[
+ \Set{\delta\in S}{\delta\text{ is a nonzero limit and }\Fam_\delta
+ \text{ covers }g\text{ at }\delta}
+\]
+is $D$-positive. Then $\Dia_{D+S}$ holds.
+\end{lemma}
+
+\begin{proof}
+We define, by recursion on $i<\theta$, trials and (if they fail) targets
+$g_i$ and large sets $B_i$, as long as no trial succeeds.
+
+\topic{Surviving fragments}
+Suppose $g_j$ has been chosen for all $j<i$. For a nonzero limit
+$\delta\in S$ let
+\[
+ \Fam^i_\delta=\Set{p\in\Fam_\delta}{\pi_j\circ p=g_j\rest\dom p
+ \text{ for all }j<i},
+\]
+the fragments that have passed the first $i$ tests. Thus
+$\Fam^0_\delta=\Fam_\delta$, the families decrease as $i$ grows, and
+$\Fam^i_\delta=\bigcap_{j<i}\Fam^j_\delta$ at limits $i$.
+
+\topic{Trial $i$}
+At a nonzero limit $\delta\in S$ consider the union of the graphs of the
+functions $\pi_i\circ p$ for $p\in\Fam^i_\delta$. If this union is (the
+graph of) a function from $\delta$ to $\delta$, let $d^i_\delta$ be that
+function; otherwise, and at all other $\delta<\lambda$, let $d^i_\delta$
+be constantly zero. (The default covers three different problems:
+surviving fragments may disagree after reading, may not reach $\delta$,
+or may take values $\ge\delta$.)
+
+If $\seq{d^i_\delta:\delta<\lambda}$ witnesses $\Dia_{D+S}$, we are
+done. Otherwise there is a target $g_i$ whose success set
+$Z_i=\Set{\delta}{d^i_\delta=g_i\rest\delta}$ is not
+$(D+S)$-positive, i.e.\ $Z_i\cap S\notin D^+$ (\lemref{filter}(b)).
+Let $B_i=\lambda\setminus(Z_i\cap S)$; then $B_i\in D$ and
+\begin{equation}\eqlab{fail}
+ d^i_\delta\ne g_i\rest\delta\quad\text{for every }\delta\in S\cap B_i .
+\end{equation}
+
+\begin{claim}\clmlab{loss}
+Let $\delta\in S\cap B_i$ be a nonzero limit closed under $g_i$. If the
+domains of the members of $\Fam^{i+1}_\delta$ are unbounded in $\delta$,
+then $\Fam^{i+1}_\delta\subsetneq\Fam^i_\delta$: trial $i$ discards at
+least one fragment at $\delta$.
+\end{claim}
+\begin{proof}[Proof of the claim]
+Suppose $\Fam^{i+1}_\delta=\Fam^i_\delta$. Then every
+$p\in\Fam^i_\delta$ satisfies $\pi_i\circ p=g_i\rest\dom p$, so the union
+of the graphs of the $\pi_i\circ p$ equals the union of the
+$g_i\rest\dom p$. Since the domains are unbounded in $\delta$, this union
+is $g_i\rest\delta$, which maps $\delta$ into $\delta$ because $\delta$
+is closed under $g_i$. Thus $d^i_\delta=g_i\rest\delta$, contradicting
+\eqrefx{fail}.
+\end{proof}
+
+Note the order of choices: the trial $d^i$ is defined first, and only
+then are $g_i$ and $B_i$ chosen. The claim gives a loss only on the
+large set $B_i$ chosen after the trial; see \figref{pruning}.
+
+\diagram[.82]{pruning}{One trial at a stage $\delta$, schematically.
+Fragments are drawn as bars of length $\dom p$. The dashed fragment
+fails the test $\pi_i\circ p=g_i\rest\dom p$ and is discarded; the solid
+ones survive with unchanged lengths.}
+
+\topic{All trials fail}
+Suppose the recursion runs through all $i<\theta$, so every trial fails.
+Let $\hat g$ be the combination of the $g_i$. The set
+\[
+ Z=\Set{\delta\in S}{\delta\text{ a nonzero limit},\ \Fam_\delta
+ \text{ covers }\hat g\text{ at }\delta}
+\]
+is $D$-positive by hypothesis. The set $\bigcap_{i<\theta}B_i$ is in $D$
+by $\theta^+$-completeness, and the set of $\delta$ closed under every
+$g_i$ contains a club (\lemref{close}(a), as $\theta<\lambda$), hence is
+in $D$. By \lemref{filter}(a) some $\delta$ lies in $Z$, in every $B_i$,
+and is closed under every $g_i$.
+
+For every $\alpha<\delta$ with $\hat g\rest\alpha\in\Fam_\delta$, the
+fragment $\hat g\rest\alpha$ passes every test, since
+$\pi_j\circ(\hat g\rest\alpha)=g_j\rest\alpha$. So these correct fragments
+lie in every $\Fam^i_\delta$, and their lengths are unbounded in $\delta$
+because $\delta\in Z$. By \clmref{loss}, for every $i<\theta$ we may pick
+$p_i\in\Fam^i_\delta\setminus\Fam^{i+1}_\delta$. These are pairwise
+distinct: if $i<i'$ then $p_{i'}\in\Fam^{i'}_\delta\subseteq\Fam^{i+1}_\delta$
+while $p_i\notin\Fam^{i+1}_\delta$. Thus $\Fam_\delta$ has at least
+$\theta$ members, contradicting $\cardin{\Fam_\delta}<\theta$. Hence some
+trial succeeds.
+\end{proof}
+
+\begin{remark}\remlab{extract}
+The argument works equally for singular $\theta$, and nowhere uses that
+the fragment families come from a fixed enumeration. The hypothesis
+$\lambda^\theta=\lambda$ is used only to obtain the code $e$.
+\end{remark}
+
+\begin{example}[why $B_i$ is needed in \clmref{loss}]\exlab{loss}
+A failed trial need not discard anything at stages where it happens to
+be right, even if the surviving fragments there have unbounded lengths.
+Take $S=\lambda$, the club filter, $\theta>\aleph_0$ (so that
+$\cardin{\Fam_\omega}=\aleph_0<\theta$), and the first trial. At
+$\delta=\omega$ let $\Fam_\omega$ consist of all finite initial segments
+of the constant function with value $e(\seq{0:i<\theta})$, and let all
+other $\Fam_\delta$ be empty. Reading with $\pi_0$ turns these fragments
+into zero functions on finite domains, so $d^0_\omega$ is the zero
+function on $\omega$; at every other stage $d^0_\delta$ is the default
+zero function. Hence the trial fails for the target $g_0$ with
+$g_0(x)=0$ for $x<\omega$ and $g_0(x)=1$ for $x\ge\omega$: its success set
+is $\omega+1$ (at $\delta\le\omega$ the guess is the zero function, which
+equals $g_0\rest\delta$; at $\delta>\omega$ it differs from $g_0$ at
+$\omega$), a bounded and hence nonstationary set, and
+$B_0=\lambda\setminus(\omega+1)$. (The zero target would not do: the
+default guess agrees with it everywhere.) At $\delta=\omega$ all fragments pass
+the test for $g_0$, their lengths are unbounded in $\omega$, and nothing
+is discarded. So the conclusion of \clmref{loss} genuinely needs
+$\delta\in B_i$, a set chosen \emph{after} the failure is known.
+\end{example}
+
+\subsection{An indexed version}
+In applications the fragments at $\delta$ are drawn from a single list
+$\seq{f_\beta:\beta<\lambda}$ of fragments, using a set of indices
+$u_\delta\subseteq\delta$.
+
+\begin{corollary}\corlab{indexed}
+Let $\lambda,D,S$ be as in \lemref{extract} with $\lambda^{<\lambda}=\lambda$
+and $D$ $\lambda$-complete. Let $\seq{f_\beta:\beta<\lambda}$ be a list
+of functions with ordinal domains below $\lambda$ and values below
+$\lambda$, and let $u_\delta\subseteq\delta$ for $\delta\in S$, with
+\[
+ \theta:=\sup_{\delta\in S}\cardin{u_\delta}^+<\lambda .
+\]
+Put $\Fam_\delta=\Set{f_\beta}{\beta\in u_\delta,\ \dom f_\beta\in u_\delta}$.
+If for every $g:\lambda\to\lambda$ the set of nonzero limits $\delta\in S$
+at which $\Fam_\delta$ covers $g$ is $D$-positive, then $\Dia_{D+S}$
+holds.
+\end{corollary}
+\begin{proof}
+$\cardin{\Fam_\delta}\le\cardin{u_\delta}<\theta$. If $\theta\le\omega$,
+every $\Fam_\delta$ is finite and cannot cover anything at a limit, so
+the hypothesis fails and there is nothing to prove. Otherwise $\theta$
+is an uncountable cardinal below $\lambda$ (a supremum of cardinals is a
+cardinal), so $\lambda^\theta=\lambda$, $\theta^+\le\lambda$, and
+\lemref{extract} applies.
+\end{proof}
+
+This is the form of Shelah's Claim 2.5(2) \cite{922}; the bound $\theta$
+must be a supremum over $\delta\in S$, and the domains in $\Fam_\delta$
+are themselves required to be indices (both points are corrected
+relative to the printed statement; see \apxref{audit}).

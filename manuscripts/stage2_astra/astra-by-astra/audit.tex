@@ -1,0 +1,62 @@
+\clearpage
+\section{Concordance with the supplied exposition}\seclab{audit}
+The left column uses the numbering of \texttt{astra/main.pdf},
+including the iteration from \texttt{uniform.tex}. The separate audit
+of Shelah's text has its own numbering.
+\textbf{T} denotes notation or editorial corrections, \textbf{O}
+an omitted check or hypothesis, and \textbf{G} a false inference
+or substantive gap. Rows without a flag retain the mathematical
+claim. No numbered theorem of \texttt{astra/} requires a weaker
+conclusion.
+
+\begingroup\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.28}
+\begin{longtable}{@{}L{.16\linewidth}L{.29\linewidth}L{.50\linewidth}@{}}
+\toprule
+Original & Here & Verification or change\\\midrule
+\endfirsthead
+\toprule
+Original & Here & Verification or change (continued)\\\midrule
+\endhead
+\bottomrule\endfoot
+1.1 & \defref{cf}, \defref{inacc} & \lemref{cofinal} covers arbitrary limit lengths.\\
+1.2, 1.3 & \defref{club}, \lemref{clubs} & \textbf{O} Prove club transfer for arbitrary limit domains in \lemref{transfer}.\\
+1.4 & \lemref{close}, \lemref{press} & Include diagonal closure and pressing down.\\
+1.5, 1.6 & \defref{diamond}, \lemref{graph} & Decode on a common closure club.\\
+1.7, 1.8, 1.9 & \defref{star}, \defref{list}, \defref{starlist} & Move the comparison table to first use.\\
+1.10 & \lemref{kunen} & Keep the list index below the successful stage.\\
+2.1, 2.2 & \defref{filter}, \defref{fd} & Distinguish large sets from positive sets.\\
+2.3 & \lemref{extract} & \textbf{O} Derive the coding bound from the fragments. Retain $\theta<\lambda$ in the indexed variant.\\
+3.1, 3.2, 3.3 & \lemref{times}, \thmref{successor}, \corref{whole} & Verify both inequalities and the vacuous countable case.\\
+4.1, 4.2 & \defref{snr}, \lemref{increase}, \defref{first} & Keep the bounded-set example and the full-slice transfer.\\
+4.3, 4.4 & \lemref{reflect}, \thmref{rank} & Test nesting before decoding. Keep both the filter example and the vector partition.\\
+5.1, 5.2 & \defref{cc}, \lemref{names} & \textbf{O} Isolate stationarity in \lemref{ccclub} and the common support argument in \lemref{merge}.\\
+5.3 & \thmref{filtercounter} & Separate the collapse, the zero markers and the external destruction theorem.\\
+5.4, 5.5 & \defref{ladder}, \lemref{dominate}, \lemref{preserve} & Separate the two eventual requirements.\\
+5.6 & \lemref{small}, \lemref{local}, \lemref{rectangle}, \lemref{round}, \lemref{long}, \thmref{uniform} &
+\textbf{G} Prefix decisions require absoluteness. \textbf{O} Spell out the matching induction and verify closure of the combined presentation.\\
+5.7 & \lemref{finite}, \thmref{reals} & \textbf{T} Make existence explicit. Retain the general second step for regular $\rho>\omega$.\\
+6.1, 6.2 & \lemref{support}, \thmref{fresh} & \textbf{O} Use a fresh binary block. For the original ordinal code, parse delimiters at limits and take decoded unions.\\
+6.3, 6.4 & \defref{tree}, \defref{paths}, \lemref{paths} & An individual tree bounds each path set.\\
+6.5 & \thmref{criterion} & Use a fixed list for all branches at one point.\\
+6.6 & \lemref{whole}, \lemref{prescribed}, \secref{readings} & Use the same blocks as in the preparation. Retain the prescribed-stage variant under $\chi^{<\kappa}=\chi$ and the counterexample to the printed reading.\\
+6.7 & \thmref{prepare} & \textbf{O} Distinguish short codes for individual branches from the size of their collection. Keep the limit-cardinal restrictions.\\
+6.8 & \lemref{square}, \lemref{project}, \lemref{term}, \lemref{large}, \lemref{tail}, \lemref{nofresh}, \thmref{miss} & \textbf{O} Factor the given generic and recover it from the tail. Check the slot codes and use nice names for counting.\\
+Section 7 & \secref{guess}, \secref{history} & Keep the arithmetic comparisons, weak square, ineffability test and open problems.\\
+Appendix A & Second concordance & \textbf{T} Separate inherited manuscript line references from the supplied exposition.\\
+\end{longtable}
+\endgroup
+
+\subsection*{The prefix issue in the iteration}
+The assertion in the original proof of 5.6 that a statement about
+earlier names passes to the restriction is too broad. For the trivial
+prefix, an old ordinal can become countable by the finite-map collapse
+in \secref{uniform}. Even a sentence mentioning just this one old
+parameter can therefore change truth value. In general the prefix
+forces a statement exactly when no stronger prefix forces its negation.
+Lifting such a stronger prefix yields a contradiction when the negation
+persists to the longer extension. The proof uses only comparisons of
+fixed objects and decisions of old values, all absolute. In particular
+it never transfers a statement asserting that there are no new arrays
+from the full iteration to a shorter one.

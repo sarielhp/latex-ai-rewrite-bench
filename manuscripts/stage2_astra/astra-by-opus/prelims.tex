@@ -1,0 +1,396 @@
+\section{Ordinals, cardinals, clubs and filters}\seclab{prelims}
+
+\begin{overview}
+Everything in this paper is a statement about how often a list of
+guesses can be right. ``How often'' is measured with \emph{closed
+unbounded} sets (clubs) and \emph{stationary} sets, and more generally
+with filters. This section collects the definitions and the standard
+facts about them, with proofs. Readers who know Fodor's lemma and
+diagonal intersections can skim it and return when a lemma is cited.
+\end{overview}
+
+We work in ZFC, the usual axioms of set theory including the axiom of
+choice. Choice is used freely, mostly in the form ``every set can be
+well-ordered''.
+
+\subsection{Ordinals and transfinite recursion}
+A \emphi{well-order} is a linear order in which every nonempty subset has
+a least element. Two orders have the same \emphi{order type} if there is
+an order-preserving bijection between them. An \emphi{ordinal} is the
+canonical representative of the order type of a well-order: the ordinal
+$\alpha$ is the set of all smaller ordinals, ordered by membership. Thus
+$0=\varnothing$, $1=\{0\}$, $2=\{0,1\}$, and $\xi<\alpha$ means
+$\xi\in\alpha$. Every set of ordinals is well-ordered by $<$.
+
+The \emphi{successor} of $\alpha$ is $\alpha+1=\alpha\cup\{\alpha\}$.
+A nonzero ordinal that is not a successor is a \emphi{limit}. The
+supremum $\sup X$ of a set $X$ of ordinals is its union, the least
+ordinal $\ge$ all members of $X$ (with $\sup\varnothing=0$). For
+ordinals $x\le y$ we write $[x,y)=\Set{\xi}{x\le\xi<y}$.
+Every ordinal $\alpha$ can be written uniquely as $\alpha=\beta+n$ with
+$\beta$ zero or a limit and $n<\omega$ (count down from $\alpha$ through
+immediate predecessors; this stops after finitely many steps because there
+is no infinite descending sequence of ordinals). We call $n$ the
+\emphi{finite part} of $\alpha$ and say $\alpha$ is \emphi{even} or
+\emphi{odd} according to $n$.
+
+\topic{Induction and recursion}
+\emph{Transfinite induction}: if a property fails for some ordinal, it
+fails for a least one, so to prove it for all ordinals it suffices to
+derive it at $\alpha$ from its truth at all $\xi<\alpha$.
+\emph{Transfinite recursion}: a rule that assigns a value to $\alpha$
+from the sequence of earlier values defines a unique sequence on all
+ordinals (or on any ordinal). Most constructions below are recursions of
+this kind; at limit stages they usually take unions.
+
+\subsection{Cardinals and cardinal arithmetic}
+A \emphi{cardinal} is an ordinal not in bijection with any smaller
+ordinal. By choice every set $X$ is in bijection with a unique cardinal,
+its \emphi{cardinality} $\cardin X$. We write $\mu^+$ for the least
+cardinal above $\mu$, $\omega=\omega_0=\aleph_0$ for the set of natural
+numbers, $\omega_{n+1}=\aleph_{n+1}=\omega_n^+$, and at limit indices
+take suprema, e.g.\ $\aleph_\omega=\sup_n\aleph_n$. A cardinal is a
+\emphi{successor cardinal} if it is $\mu^+$ for some $\mu$, and a
+\emphi{limit cardinal} otherwise.
+
+We write $\fn XY$ for the set of functions from $X$ to $Y$, $f\rest X$
+for the restriction of $f$ to $X$, $f[X]$ and $f^{-1}[X]$ for image and preimage, and $\Pow(X)$ for the power set.
+In cardinal computations $\mu^\nu=\cardin{\fn\nu\mu}$ and
+$\mu^{<\nu}=\sup_{\rho<\nu}\mu^{\cardin\rho}$.
+Characteristic functions give $\cardin{\Pow(X)}=2^{\cardin X}$.
+
+\begin{lemma}[basic arithmetic]\lemlab{arith}
+Let $\mu,\nu$ be infinite cardinals.
+\begin{enumerate}[label=(\alph*)]
+\item $\cardin{\mu\times\mu}=\mu$. Consequently a union of at most $\mu$
+ sets, each of size at most $\mu$, has size at most $\mu$, and the set
+ $\fn{<\omega}\mu$ of finite sequences from $\mu$ has size $\mu$.
+\item \emph{(Cantor)} No map $F:X\to\Pow(X)$ is onto; hence
+ $2^\mu>\mu$.
+\item $(2^\mu)^\nu=2^{\mu\cdot\nu}=2^{\max(\mu,\nu)}$. In particular
+ $(2^\mu)^\mu=2^\mu$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) By induction on infinite cardinals $\mu$. Order $\mu\times\mu$ by
+comparing first the maxima $\max(x,y)$, then lexicographically. This is
+a well-order. A pair whose maximum is $\gamma<\mu$ has at most
+$\cardin{(\gamma+1)\times(\gamma+1)}$ predecessors, and this is finite
+or, by the induction hypothesis applied to the infinite cardinal
+$\cardin{\gamma+1}<\mu$, smaller than $\mu$. So every proper initial
+segment of the order has size $<\mu$, the order type is at most $\mu$,
+and $\cardin{\mu\times\mu}\le\mu$. The diagonal gives the reverse
+inequality. For the union, choose (by the axiom of choice) surjections
+from $\mu$ onto each set and onto the index set; together they give a
+surjection from $\mu\times\mu$ onto the union. Finite sequences of
+length $n$ form a set of size $\mu^n=\mu$, and there are $\omega$ lengths.
+
+(b) The set $\Set{x\in X}{x\notin F(x)}$ differs from $F(x)$ at $x$, for
+every $x$.
+
+(c) A $\nu$-sequence of subsets of $\mu$ is the same thing as a subset
+of $\nu\times\mu$, and $\cardin{\nu\times\mu}=\max(\mu,\nu)$ by (a).
+\end{proof}
+
+The \emphi{generalized continuum hypothesis} (GCH) is the assertion
+$2^\mu=\mu^+$ for every infinite cardinal $\mu$; the continuum hypothesis
+(CH) is its instance $2^{\aleph_0}=\aleph_1$. Neither is assumed.
+We often assume one instance $2^\chi=\chi^+$; it has the following
+useful consequence.
+
+\begin{lemma}\lemlab{lambdaless}
+Suppose $\lambda=\chi^+=2^\chi$ for an infinite cardinal $\chi$. Then
+$\lambda^\nu=\lambda$ for every cardinal $\nu\le\chi$, so
+$\lambda^{<\lambda}=\lambda$. Moreover, the set of all functions whose
+domain is an ordinal below $\lambda$ and whose values are ordinals below
+$\lambda$ has size exactly $\lambda$, and so does the set of binary
+strings of length $<\lambda$.
+\end{lemma}
+\begin{proof}
+$\lambda\le\lambda^\nu\le\lambda^\chi=(2^\chi)^\chi=2^\chi=\lambda$ by
+\lemref{arith}(c). For $\alpha<\lambda$ the functions $\alpha\to\lambda$
+number $\lambda^{\cardin\alpha}=\lambda$, and there are $\lambda$
+possible domains; \lemref{arith}(a) bounds the total by $\lambda$.
+Constant functions of domain $1$ show that there are at least $\lambda$.
+Binary strings are a subfamily that is still of size $\lambda$ (one
+string of each length).
+\end{proof}
+
+\subsection{Cofinality and regular cardinals}
+\begin{definition}\deflab{cof}
+Let $\delta$ be a limit ordinal. A set $X\subseteq\delta$ is
+\emphi{unbounded} (or \emphi{cofinal}) in $\delta$ if $\sup X=\delta$.
+The \emphi{cofinality} $\cf\delta$ is the least cardinality of a cofinal
+subset of $\delta$. We also put $\cf 0=0$ and $\cf(\alpha+1)=1$.
+An infinite cardinal $\lambda$ is \emphi{regular} if $\cf\lambda=\lambda$
+and \emphi{singular} otherwise. For a regular cardinal $\kappa$ and an
+ordinal $\lambda$ we write
+\[
+ \slice\lambda\kappa=\Set{\delta<\lambda}{\cf\delta=\kappa}
+\]
+for the \emphi{cofinality-$\kappa$ slice} of $\lambda$.
+\end{definition}
+
+A function $c$ from an ordinal into the ordinals is \emphi{strictly
+increasing} if $i<j$ implies $c(i)<c(j)$, and \emphi{continuous} if
+$c(j)=\sup_{i<j}c(i)$ at every limit $j$ in its domain.
+
+\begin{lemma}\lemlab{cof}
+Let $\delta$ be a limit ordinal and $\kappa=\cf\delta$.
+\begin{enumerate}[label=(\alph*)]
+\item There is a strictly increasing continuous function
+ $c:\kappa\to\delta$ with unbounded range. Its range is closed in the
+ sense that $\sup(c[J])=c(\sup J)$ for every nonempty $J\subseteq\kappa$
+ with $\sup J<\kappa$.
+\item $\kappa$ is a regular cardinal.
+\item If $\kappa'$ is an infinite regular cardinal and
+ $c':\kappa'\to\delta$ is strictly increasing with unbounded range, then
+ $\kappa'=\kappa$.
+\item Every infinite successor cardinal $\mu^+$ is regular.
+\item If $\lambda$ is regular, then every subset of $\lambda$ of size
+ $<\lambda$ is bounded in $\lambda$, and a union of fewer than $\lambda$
+ sets, each of size $<\lambda$, has size $<\lambda$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Fix a cofinal set $\Set{y_i}{i<\kappa}$. Define $c(0)=y_0$,
+$c(i+1)=\max(c(i),y_{i})+1$, and $c(j)=\sup_{i<j}c(i)$ at limits $j$.
+We must check that $c(j)<\delta$ at limits $j<\kappa$: the set
+$\Set{c(i)}{i<j}$ has size $\le\cardin j<\kappa$, so by minimality of
+$\kappa$ it is not cofinal and its supremum is below $\delta$.
+The range is unbounded because $c(i+1)>y_i$. Closedness of the range is
+continuity applied at $\sup J$ (if $\sup J\in J$ it is trivial).
+
+(b) Suppose $Z\subseteq\kappa$ is cofinal in $\kappa$. Then $c[Z]$ is
+cofinal in $\delta$, so $\cardin Z\ge\kappa$. Hence $\cf\kappa=\kappa$.
+
+(c) If $\kappa'<\kappa$, the range of $c'$ is a cofinal set of size
+$<\kappa$, impossible. If $\kappa<\kappa'$, then for each $i<\kappa$
+pick $j_i<\kappa'$ with $c'(j_i)>c(i)$; the set $\Set{j_i}{i<\kappa}$
+has size $<\kappa'$, so it is bounded by some $j<\kappa'$ by regularity
+of $\kappa'$, and $c'(j)$ is an upper bound for the cofinal set $\ran c$
+below $\delta$, a contradiction.
+
+(d) Otherwise $\mu^+$ would be a union of at most $\mu$ ordinals, each
+of size at most $\mu$, and so would have size $\le\mu$ by
+\lemref{arith}(a).
+
+(e) The first claim is the definition. For the second, the sizes of the
+sets are fewer than $\lambda$ cardinals below $\lambda$, so they are
+bounded by some $\rho<\lambda$; the union then has size at most
+$\max(\rho,\text{number of sets},\aleph_0)<\lambda$ by \lemref{arith}(a).
+\end{proof}
+
+\begin{example}\exlab{cof}
+$\cf\omega_1=\omega_1$ and every limit $\delta<\omega_1$ has
+$\cf\delta=\omega$. On the other hand $\aleph_\omega=\sup_n\aleph_n$ has
+cofinality $\omega$, so it is singular although it is uncountable.
+Every $\delta<\omega_2$ satisfies $\cf\delta\in\{0,1,\omega,\omega_1\}$.
+\end{example}
+
+\begin{definition}\deflab{inacc}
+A cardinal $\chi$ is a \emphi{strong limit} if $2^\nu<\chi$ for every
+cardinal $\nu<\chi$. An uncountable regular limit cardinal is
+\emphi{weakly inaccessible}; it is \emphi{strongly inaccessible} if it is
+also a strong limit.
+\end{definition}
+
+If $\lambda$ is strongly inaccessible then $\lambda^{<\lambda}=\lambda$:
+a function $\nu\to\lambda$ with $\nu<\lambda$ is bounded below $\lambda$
+by \lemref{cof}(e), so there are at most
+$\sum_{\alpha<\lambda}\cardin\alpha^{\nu}\le\lambda\cdot\sup_{\alpha<\lambda}
+2^{\max(\cardin\alpha,\nu)}=\lambda$ of them.
+
+\subsection{Clubs and stationary sets}
+\begin{definition}\deflab{club}
+Let $\delta$ be a limit ordinal. A set $C\subseteq\delta$ is
+\emphi{closed} in $\delta$ if for every limit $\beta<\delta$ with
+$\sup(C\cap\beta)=\beta$ we have $\beta\in C$. The set of such $\beta$ is
+denoted $\acc(C)$, the \emphi{accumulation points} of $C$ below
+$\delta$. A \emphi{club} of $\delta$ is a closed unbounded subset of
+$\delta$. A set $S\subseteq\delta$ is \emphi{stationary} in $\delta$ if
+it meets every club of $\delta$.
+\end{definition}
+
+\begin{example}\exlab{club}
+If $\cf\delta=\omega$, any strictly increasing sequence
+$\seq{x_n:n<\omega}$ cofinal in $\delta$ has range a club of $\delta$
+(it has no accumulation points below $\delta$), and two such ranges can
+be disjoint. So below ordinals of countable cofinality clubs carry little
+information; all interesting cases have $\cf\delta>\omega$. In
+$\omega_1$, the set of nonzero limit ordinals is a club, the set of
+successor ordinals is not stationary, and every final segment
+$[\gamma,\omega_1)$ is a club. Consequently every stationary set is
+unbounded.
+\end{example}
+
+\begin{lemma}[clubs]\lemlab{clubs}
+Let $\delta$ be a limit with $\kappa=\cf\delta>\omega$.
+\begin{enumerate}[label=(\alph*)]
+\item The intersection of fewer than $\kappa$ clubs of $\delta$ is a club.
+\item If $X\subseteq\delta$ is unbounded, then $\acc(X)$ is a club.
+\item If $S$ is stationary and $C$ is a club, then $S\cap C$ is stationary.
+\item If $c:\kappa\to\delta$ is strictly increasing, continuous and
+ cofinal, then $\ran c$ is a club of $\delta$; for every club $C$ of
+ $\delta$ the preimage $c^{-1}[C]$ is a club of $\kappa$; and for every
+ club $E$ of $\kappa$ the image $c[E]$ is a club of $\delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $\Set{C_i}{i\in I}$, $\cardin I<\kappa$, be clubs. Closedness of
+the intersection holds pointwise. For unboundedness fix $\gamma<\delta$.
+Put $\gamma_0=\gamma$ and, given $\gamma_n$, choose for each $i$ some
+$x_i\in C_i$ above $\gamma_n$, and let $\gamma_{n+1}<\delta$ be above all
+$x_i$; this is possible since fewer than $\kappa$ points are bounded
+below $\delta$. Then $\gamma_\omega=\sup_n\gamma_n<\delta$ because
+$\kappa>\omega$, and every $C_i$ has points cofinal in $\gamma_\omega$,
+so $\gamma_\omega\in\bigcap_iC_i$. (If $I=\varnothing$ the intersection
+is $\delta$ itself.)
+
+(b) A limit of accumulation points is an accumulation point, so
+$\acc(X)$ is closed. Given $\gamma$, choose $x_0<x_1<\dots$ in $X$ above
+$\gamma$; their supremum is below $\delta$ and lies in $\acc(X)$.
+
+(c) For a club $E$, $C\cap E$ is a club by (a), so it meets $S$.
+
+(d) The range is unbounded by assumption and closed by \lemref{cof}(a):
+if $\beta<\delta$ is a limit with $\ran c\cap\beta$ cofinal in $\beta$,
+let $J=\Set{i}{c(i)<\beta}$; this is an initial segment of $\kappa$ with
+no largest element, and $\sup J<\kappa$ since otherwise $\beta=\delta$,
+so $\beta=\sup c[J]=c(\sup J)$. For a club $C$, $C\cap\ran c$ is a club by
+(a), and its preimage is unbounded in $\kappa$; it is closed because if
+$j<\kappa$ is a limit with preimage points cofinal in $j$, then
+$c(j)=\sup$ of points of $C$ below it, so $c(j)\in C$. Finally $c[E]$ is
+unbounded since $c$ is cofinal, and closed by the same continuity
+argument applied to $E$.
+\end{proof}
+
+From now until the end of the section, $\lambda$ is a regular uncountable
+cardinal.
+
+\begin{lemma}\lemlab{slices}
+For every infinite regular $\kappa<\lambda$ the slice $\slice\lambda\kappa$
+is stationary in $\lambda$.
+\end{lemma}
+\begin{proof}
+Given a club $C$, choose a strictly increasing sequence
+$\seq{x_i:i<\kappa}$ in $C$. Its supremum $\beta$ is below $\lambda$ by
+regularity of $\lambda$, belongs to $C$ by closedness, and has cofinality
+$\kappa$ by \lemref{cof}(c).
+\end{proof}
+
+A set $Z\subseteq\lambda$ is \emphi{closed under} a function
+$F:\lambda^n\to\lambda$ if $F(x_1,\dots,x_n)\in Z$ whenever all $x_k\in
+Z$; we mostly use this for $Z=\delta$ an ordinal, where it means that
+inputs below $\delta$ give outputs below $\delta$.
+
+\begin{lemma}[closure points and diagonal intersections]\lemlab{close}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For any family of fewer than $\lambda$ functions, each of finite
+ arity from $\lambda$ to $\lambda$, the set of nonzero limits
+ $\delta<\lambda$ closed under all of them is a club of $\lambda$.
+\item If $C_i$ ($i<\lambda$) are clubs of $\lambda$, then their
+ \emphi{diagonal intersection}
+ $\triangle_{i<\lambda}C_i=\Set{\delta<\lambda}{\delta\in C_i\text{ for all }i<\delta}$
+ is a club.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Closedness: a finite tuple below a limit of closure points lies below
+one of them. Unboundedness: start with $\gamma_0$ above a given bound. Given
+$\gamma_n$, there are fewer than $\lambda$ outputs of the functions on
+tuples from $\gamma_n$ (\lemref{cof}(e)), so we can choose
+$\gamma_{n+1}>\gamma_n$ above all of them. Then
+$\sup_n\gamma_n$ is a nonzero limit below $\lambda$ and is closed.
+
+(b) Closedness: let $\delta$ be a limit with diagonal points cofinal in
+$\delta$ and let $i<\delta$. All diagonal points in $(i,\delta)$ lie in
+$C_i$, so $\delta\in C_i$. Unboundedness: given $\gamma_n$, let
+$\gamma_{n+1}>\gamma_n$ be a point of the club
+$\bigcap_{i\le\gamma_n}C_i$ (\lemref{clubs}(a)). For
+$\delta=\sup_n\gamma_n$ and $i<\delta$, say $i\le\gamma_m$; then
+$\gamma_{n+1}\in C_i$ for all $n\ge m$, so $\delta\in C_i$.
+\end{proof}
+
+\begin{lemma}[Fodor's lemma]\lemlab{fodor}
+If $S\subseteq\lambda$ is stationary and $f:S\to\lambda$ satisfies
+$f(\delta)<\delta$ for all nonzero $\delta\in S$, then $f$ is constant on
+a stationary subset of $S$.
+\end{lemma}
+\begin{proof}
+Suppose not. For each $i<\lambda$ choose a club $C_i$ disjoint from
+$\Set{\delta\in S}{f(\delta)=i}$. The diagonal intersection of the $C_i$
+meets $S$ at some nonzero $\delta$ (intersect it with $[1,\lambda)$).
+Then $i=f(\delta)<\delta$, so $\delta\in C_i$, contradicting the choice
+of $C_i$.
+\end{proof}
+
+\begin{lemma}[splitting a slice]\lemlab{split}
+Let $\lambda=\chi^+$ and let $\kappa\le\chi$ be regular infinite. Then
+$\slice\lambda\kappa$ contains two disjoint stationary sets.
+\end{lemma}
+\begin{proof}
+For each $\delta<\lambda$ fix an injection $j_\delta:\delta\to\chi$.
+For a fixed $\xi<\lambda$, the map $\delta\mapsto j_\delta(\xi)$ is
+defined on the stationary set $\slice\lambda\kappa\setminus(\max(\xi,\chi)+1)$
+and takes values $<\chi<\delta$ there. By \lemref{fodor} it is constant,
+with some value $t_\xi$, on a stationary set $Z_\xi$. There are $\lambda$
+indices $\xi$ but only $\chi$ possible values, so $t_\xi=t_{\xi'}$ for
+some $\xi\ne\xi'$. Then $Z_\xi\cap Z_{\xi'}=\varnothing$, because
+$j_\delta(\xi)=j_\delta(\xi')$ is impossible for an injection.
+\end{proof}
+
+\subsection{Filters}
+\begin{definition}\deflab{filter}
+A \emphi{filter} on a set $I$ is a family $D$ of subsets of $I$ with
+$I\in D$, $\varnothing\notin D$, closed upwards under inclusion and
+under intersections of two members. Members of $D$ are called
+\emphi{$D$-large}. The filter is \emphi{$\tau$-complete} if the
+intersection of fewer than $\tau$ members is again a member. A set
+$S\subseteq I$ is \emphi{$D$-positive} if $I\setminus S\notin D$; we
+write $D^+$ for the family of positive sets. For $S\in D^+$ let
+\[
+ D+S=\Set{B\subseteq I}{B\cup(I\setminus S)\in D},
+\]
+the filter generated by $D$ together with $S$.
+\end{definition}
+
+\begin{lemma}\lemlab{filter}
+Let $D$ be a $\tau$-complete filter on $I$.
+\begin{enumerate}[label=(\alph*)]
+\item A set is positive iff it meets every large set. A positive set
+ intersected with a large set is positive. Every superset of a positive
+ set is positive.
+\item If $S\in D^+$ then $D+S$ is a $\tau$-complete filter containing $D$
+ and $S$, and for every $B\subseteq I$,
+ \[
+ B\in(D+S)^+\iff B\cap S\in D^+ .
+ \]
+ If $S\in D$ then $D+S=D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $S$ misses a large set $B$ iff $B\subseteq I\setminus S$ iff (by
+upward closure) $I\setminus S$ is large. If $S$ is positive and $B$ is
+large, then for any large $B'$ the set $B\cap B'$ is large, so $S$ meets
+it; thus $S\cap B$ meets every large set. The last claim is clear.
+
+(b) Since $(\bigcap_iB_i)\cup(I\setminus S)=\bigcap_i(B_i\cup(I\setminus S))$,
+$D+S$ is closed under intersections of fewer than $\tau$ members; it is
+clearly upward closed and contains $D$ and $S$. It omits $\varnothing$
+because $I\setminus S\notin D$. Next, $B\notin(D+S)^+$ iff
+$I\setminus B\in D+S$ iff $(I\setminus B)\cup(I\setminus S)\in D$ iff
+$I\setminus(B\cap S)\in D$ iff $B\cap S\notin D^+$. If $S\in D$ and
+$B\cup(I\setminus S)\in D$, then $B\supseteq S\cap(B\cup(I\setminus S))\in D$.
+\end{proof}
+
+\begin{definition}\deflab{clubfilter}
+The \emphi{club filter} $\Cl_\lambda$ on $\lambda$ consists of all subsets
+of $\lambda$ that contain a club.
+\end{definition}
+By \lemref{clubs}(a), $\Cl_\lambda$ is a $\lambda$-complete filter, and
+its positive sets are exactly the stationary subsets of $\lambda$.
+For a stationary $S$, the filter $\Cl_\lambda+S$ consists of the sets
+that contain $S\cap C$ for some club $C$, and a set is
+$(\Cl_\lambda+S)$-positive iff its intersection with $S$ is stationary.

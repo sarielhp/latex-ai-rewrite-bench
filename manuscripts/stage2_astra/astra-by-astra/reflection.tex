@@ -1,0 +1,181 @@
+\section{Reading a rank from a failure}\seclab{reflection}
+At $\cf\delta=\cf\chi$ a single cutoff can miss the ends of all
+cofinal sequences. Instead, look \emph{below} $\delta$. If a fixed
+cutoff works at stationarily many smaller points, we can collect
+fragments there along a short club. If this strategy always fails,
+the first useful cutoff must rise along a club.
+
+\subsection{Three ways to detect increase}
+\begin{definition}\deflab{snr}
+Let $\omega\le\kappa<\lambda$ be regular and $S\subseteq\slice\lambda\kappa$.
+\emphi{Strong non-reflection}, written $\SNR(\lambda,S,\kappa)$, means
+there exist $h:\lambda\to\kappa$ and a club $E\subseteq\lambda$ such that
+for every $\delta\in S\cap E$, some club of $\delta$ carries a strictly
+increasing restriction of $h$. Omit $S$ for the full slice.
+\end{definition}
+
+\begin{lemma}\lemlab{increase}
+Let $\cf\delta=\kappa>\omega$ and $h:\delta\to\kappa$. The following are
+equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $h$ is injective on a club.
+\item $h$ is strictly increasing on a club.
+\item $h[T]$ is unbounded for every stationary $T\subseteq\delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Strict increase gives injectivity. A stationary $T$ meets a club in
+an unbounded set by \lemref{clubs}, hence in at least $\kappa$ points.
+An injective image of these points cannot be bounded in $\kappa$.
+
+Conversely take a continuous strictly increasing cofinal
+$c:\kappa\to\delta$. For each $j<\kappa$, (iii) makes
+$\Set{x<\delta}{h(x)\le h(c(j))}$ nonstationary. Choose a disjoint
+club and pull it back along $c$ by \lemref{transfer}. In the diagonal
+intersection of these preimages, $j<i$ implies $h(c(j))<h(c(i))$.
+Its image is the desired club. Passing to $\kappa$ before taking
+the diagonal matters since $\delta$ need not be regular.
+\end{proof}
+
+\subsection{When can the outer club be removed?}
+For $S=\slice\lambda\kappa$ enumerate the outer club continuously
+by $c:\lambda\to E$ in increasing order. The order type is $\lambda$
+by regularity and closure gives continuity. At $\cf\delta=\kappa$
+we have $\cf c(\delta)=\kappa$ by \lemref{cofinal}. For $\kappa>\omega$
+apply \lemref{transfer} to $c\rest\delta:\delta\to c(\delta)$.
+The preimage of the witnessing club at $c(\delta)$ is club in $\delta$,
+even if $\delta$ is singular. Hence $h\circ c$ works everywhere
+on the slice.
+
+For $\kappa=\omega$ use the number of final successor steps of an
+ordinal, stopping at zero or a limit. This number is finite by
+well-foundedness. Given a cofinal $\omega$-sequence in $\delta$, at
+each step go above both the next point and the last choice and take
+enough further successors to increase the number. Every finite jump
+stays below the limit $\delta$. The resulting cofinal range has no
+internal limit point, so is club.
+
+\begin{definition}\deflab{first}
+Write $\lambda^*_\kappa$ for the least regular $\lambda>\kappa$
+where full strong non-reflection fails, or $\infty$ if there is none.
+Failure is called \emphi{weak reflection}.
+\end{definition}
+Restricting an everywhere witness to any smaller regular cardinal above
+$\kappa$ proves that failure persists upwards. For a particular $S$
+the enumeration only handles $c^{-1}[S]$. For example, given failure
+at $\lambda'<\lambda$, the bounded set $\slice{\lambda'}\kappa$ inside
+$\lambda$ can be skipped by the outer club but admits no everywhere
+witness. For consistency of first failures see Džamonja and Shelah
+\cite{691}.
+
+\subsection{Collecting fragments from below}
+Assume $\lambda=\chi^+=2^\chi$ and $\omega<\kappa=\cf\chi<\chi$.
+Choose increasing infinite cardinals $\mu_i$ for $i<\kappa$ from
+$[\kappa,\chi)$ cofinal in $\chi$. This is possible since the singular
+$\chi$ is a limit cardinal. Use the two numberings of
+\secref{successor} with a code for $\kappa$ coordinates.
+For $i<\kappa$ and $\beta<\lambda$ with $\omega\le\cf\beta<\kappa$ put
+\[
+ P_i(\beta)=\Set{f_\xi}{\xi\in U_{\beta,\mu_i},\ \dom f_\xi<\beta},
+ \qquad Q_i(\beta)=\Set{\pi_i\circ p}{p\in P_i(\beta)}.
+\]
+For $g:\lambda\to\lambda$, let $T_i(g)$ consist of those $\beta$
+for which $Q_i(\beta)$ contains
+$g\rest\alpha$ for unboundedly many $\alpha<\beta$.
+Only $P_i$ is guaranteed to increase with $i$.
+
+\begin{lemma}\lemlab{reflect}
+Let $D\supseteq\Cl_\lambda$ be $\lambda$-complete and
+$S\subseteq\slice\lambda\kappa$ positive. If for some $i<\kappa$
+and every $g$ the set of $\delta\in S$ at which $T_i(g)$ reflects
+is $D$-positive, then $\Dia_{D+S}$ holds.
+\end{lemma}
+\begin{proof}
+Choose once for each $\delta\in S$ a club $C_\delta$ of order type
+$\kappa$, using a continuous cofinal sequence. Take the union of the
+$Q_i(\beta)$ over $\beta\in C_\delta$ of the indicated smaller
+cofinalities. This union has size at most $\kappa\cdot\mu_i=\mu_i$.
+The choice of $C_\delta$ is independent of the target.
+If $T_i(g)$ reflects at $\delta$, then $C_\delta\cap T_i(g)$ is
+unbounded. Given any bound below $\delta$, choose such a $\beta$ above
+the bound and then a correct fragment longer than the bound below
+$\beta$. This proves cofinality of the correct lengths on a positive
+set for each $g$. Since $\mu_i<\chi$, apply \lemref{extract} with
+$\theta=\chi$ and $\theta^+=\lambda$.
+\end{proof}
+
+\begin{theorem}\thmlab{rank}
+Let $\lambda=\chi^+=2^\chi$, $\omega<\kappa=\cf\chi<\chi$,
+$D\supseteq\Cl_\lambda$ a $\lambda$-complete filter and
+$S\subseteq\slice\lambda\kappa$ positive. If $\Dia_{D+S}$ fails,
+there are $B\in D$ and $h:\lambda\to\kappa$ such
+that for every $\delta\in S\cap B$, $h$ increases strictly on some club
+of $\delta$. In particular if $S$ is stationary and $\Dia_S$ fails,
+then $\SNR(\lambda,S,\kappa)$ holds.
+\end{theorem}
+\begin{proof}
+\stage{Choose a target against each cutoff}
+By \lemref{reflect} each $i$ has a target $g_i$ such that reflection of
+$T_i(g_i)$ on $S$ is confined to the complement of some $B_i\in D$.
+Encode all the targets into $G$ and let $H$ be the club of limits
+closed under $r_G$.
+
+\stage{Measure the first cutoff before projecting}
+On $H$ at the smaller cofinalities define
+\[
+ h(\beta)=\min\Set{i<\kappa}
+   {\sup\Set{\alpha<\beta}{G\rest\alpha\in P_i(\beta)}=\beta},
+\]
+and set $h=0$ elsewhere. Along a cofinal sequence in $\beta$ of
+length $<\kappa$ all the $r_G(\alpha)$ are below $\beta$, and their
+$j_\beta$-values have a common strict bound $\mu_i$ because
+$\cf\chi=\kappa$. Thus the minimum exists. Nesting now gives
+\[
+ \beta\in H,\quad \omega\le\cf\beta<\kappa,\quad h(\beta)\le i
+ \quad\Longrightarrow\quad \beta\in T_i(g_i).
+\]
+Indeed the same original fragments are still available at $i$ and
+the reader $\pi_i$ extracts $g_i$ from them.
+
+\stage{Rule out a stationary set of bounded rank}
+Take $B=\acc(H)\cap\bigcap_{i<\kappa}B_i\in D$. Fix $\delta\in S\cap B$.
+Below $\delta$ we have the club $H\cap\delta$ and a club of points
+of smaller infinite cofinality. For the latter take the image of the
+limit indices under a continuous increasing cofinal $\kappa$-sequence,
+using \lemref{transfer} and \lemref{cofinal}. If no club carries strict
+increase, \lemref{increase} gives a stationary $T\subseteq\delta$
+and an $i<\kappa$ with $h(\beta)\le i$ for every $\beta\in T$.
+The intersection of $T$ with both clubs is stationary
+in $\delta$ and contained in $T_i(g_i)$, contradicting $\delta\in B_i$.
+For the club filter $B$ contains a club. The same localized conclusion
+holds whenever $S\setminus B$ is nonstationary, by taking a club
+disjoint from that difference.
+\end{proof}
+
+\subsection{What the restriction can cost}
+For $S\in D$ we have $D+S=D$, by intersecting with $S$. Even so,
+a large set can omit a stationary part of $S$. Here is a test case.
+For each $\xi<\lambda$ apply \lemref{press} on the slice
+$\slice\lambda\kappa$ above $\max(\chi,\xi)$ to $\delta\mapsto j_\delta(\xi)$.
+There are $\lambda$ choices of $\xi$ and only $\chi$ constant values.
+Two stationary fibers for different indices with the same constant
+are disjoint by injectivity. Call one $B$ and take $D=\Cl_\lambda+B$.
+Both the slice and $B$ are large, yet the other fiber is missed.
+Thus one cannot replace a $D$-large restriction by a club simply
+because $S\in D$. To refute the stronger conclusion itself, we also
+need diamond to fail on $B$ while weak reflection holds on the full
+slice.
+
+\subsection{A partition avoiding reflection}
+Fix regular $\omega<\kappa_*<\lambda$, let $R$ be the infinite regular
+cardinals below $\kappa_*$ and put $X=\bigcup_{\rho\in R}\slice\lambda\rho$.
+Assume $\SNR(\lambda,\rho)$ separately for each $\rho\in R$. Using
+everywhere witnesses, group $x\in X$ by its vector
+$\seq{h_\rho(x):\rho\in R}$. There are at most $\prod_{\rho\in R}\rho$
+classes, hence fewer than $\lambda$ if this product is below $\lambda$.
+For each $\delta\in X$ take the coordinate $\rho=\cf\delta$.
+On some club in $\delta$ that coordinate is injective, so a given
+class hits the club at most once. A final part of the club avoids
+the class entirely. Restricting the classes to $\slice\lambda\omega$
+preserves the conclusion at every $\delta\in X$. Only the count
+uses the product bound.

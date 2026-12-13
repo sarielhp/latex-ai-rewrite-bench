@@ -1,0 +1,316 @@
+%======================================================================
+\section{Introduction}
+\seclab{intro}
+%======================================================================
+
+\subsection{What a diamond is, informally}
+
+Let $\lambda$ be an uncountable regular cardinal, for example
+$\lambda=\aleph_1$.  There are $2^\lambda>\lambda$ functions
+$g\colon\lambda\to\lambda$, far too many to list in a sequence of
+length~$\lambda$.  Nevertheless one may hope to \emph{predict} every
+such $g$ by a single sequence of length $\lambda$: a
+\emph{diamond sequence} is a sequence $\seq{g_\delta : \delta<\lambda}$
+in which $g_\delta$ is a function from $\delta$ to $\delta$, such that
+for every $g\colon\lambda\to\lambda$ the guess is right,
+$g_\delta=g\rest\delta$, for ``many'' ordinals~$\delta$.  Here ``many''
+means: for a \emph{stationary} set of $\delta$, the natural notion of a
+set of ordinals that is not negligible.  The \emph{diamond principle}
+$\Dia_\lambda$ asserts that a diamond sequence exists, and $\Dia_S$,
+for a stationary $S\subseteq\lambda$, asserts that the correct guesses
+can always be found inside~$S$.  (The precise definitions are in
+\secref{prelim}; nothing in this introduction is used later.)
+
+Diamond was isolated by Jensen in his analysis of G\"odel's
+constructible universe.  It is the engine behind a great many
+transfinite constructions of length $\lambda$ (Souslin trees, exotic
+groups and topological spaces): at stage $\delta$ of the
+construction one defeats the potential counterexample coded by
+$g_\delta$, and at the end every counterexample $g$ has been met at
+some stage.
+
+A diamond sequence on $\lambda=\chi^+$ in particular lists all subsets
+of $\chi$ in length $\lambda$ (\lemref{dia:ch}), so $\Dia_{\chi^+}$
+implies $2^\chi=\chi^+$.  The theorem expounded here is that, except for
+$\chi=\aleph_0$, the converse holds as well.
+
+\subsection{The results}
+
+Throughout, $\chi$ is an infinite cardinal, $\chi^+$ is its successor,
+$\cf(\delta)$ is the cofinality of~$\delta$, and for regular
+$\kappa<\lambda$,
+\[
+   S^\lambda_\kappa=\set{\delta<\lambda : \cf(\delta)=\kappa}.
+\]
+
+\begin{mainthm}[Shelah; \thmref{main} and \corref{main:equiv}]
+  \label{mainthm:A}
+  Assume $\lambda=\chi^+=2^\chi$.  If $S\subseteq\lambda$ is stationary
+  and $\cf(\delta)\ne\cf(\chi)$ for every $\delta\in S$, then $\Dia_S$
+  holds.  Consequently, for every uncountable cardinal $\chi$,
+  \[
+      2^\chi=\chi^+ \iff \Dia_{\chi^+}.
+  \]
+\end{mainthm}
+
+The restriction to cofinalities different from $\cf(\chi)$ cannot simply
+be dropped: for $\chi=\aleph_0$ the theorem says nothing, in accordance
+with Jensen's theorem that the continuum hypothesis does not imply
+$\Dia_{\aleph_1}$, and for regular $\chi$ the set $S^\lambda_\chi$ is a
+genuine exception (Theorem~\ref{mainthm:C} below).  For
+\emph{singular}~$\chi$ the excluded set is $S^\lambda_{\cf(\chi)}$, and
+there the paper proves a dichotomy.
+
+\begin{mainthm}[Shelah; \thmref{snr:dichotomy} and \corref{snr:main}]
+  \label{mainthm:B}
+  Assume $\lambda=\chi^+=2^\chi$, where $\chi$ is singular of uncountable
+  cofinality $\kappa$, and let $S\subseteq S^\lambda_\kappa$ be
+  stationary.  If\/ $\Dia_S$ fails, then $\lambda$ has \emph{strong
+  non-reflection for $S$ in $\kappa$}: there are a function
+  $h\colon\lambda\to\kappa$ and a closed unbounded $E\subseteq\lambda$
+  such that for every $\delta\in S\cap E$ the function $h$ is strictly
+  increasing on some closed unbounded subset of~$\delta$.
+\end{mainthm}
+
+The remaining two results are consistency results, which show that
+Theorem~\ref{mainthm:A} is sharp in two directions.
+
+\begin{mainthm}[Shelah; \thmref{f:s21}]
+  \label{mainthm:C}
+  If\/ $2^{\aleph_\ell}=\aleph_{\ell+1}$ for $\ell=0,1,2$, then there
+  is a forcing extension with the same cardinals and cofinalities in
+  which $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ and
+  $\Dia_{S^{\aleph_2}_{\aleph_1}}$ fails.
+\end{mainthm}
+
+So for $\lambda=\aleph_2=2^{\aleph_1}$ Theorem~\ref{mainthm:A} gives
+$\Dia_{S^{\aleph_2}_{\aleph_0}}$, and this cannot be improved to
+$\Dia_{S^{\aleph_2}_{\aleph_1}}$, even when $2^{\aleph_0}=\aleph_2$.
+
+\begin{mainthm}[Shelah; \thmref{f:star}]
+  \label{mainthm:D}
+  Before Theorem~\ref{mainthm:A}, results of this kind were obtained by
+  proving the stronger principle $\Dia^*_S$.  This is impossible in
+  general: if $\lambda=\lambda^{<\lambda}$, then after adding
+  $\lambda^+$ Cohen subsets of $\lambda$ the principle $\Dia^*_S$ fails
+  for every stationary $S\subseteq\lambda$ that satisfies a necessary
+  ``tree'' condition (and, in our proof, a mild arithmetic condition).
+\end{mainthm}
+
+\subsection{Historical survey}
+\seclab{history}
+
+We write $\lambda=\chi^+$ throughout this survey.  We verified the
+bibliographic data of every item cited; for the mathematical content of
+the cited theorems we rely on the original paper~\cite{Sh:922} and on
+Rinot's survey~\cite{Rin11}, which is the best entry point to the
+subject.
+
+\paragraph{Jensen.}
+The principles $\Dia_S$, $\Dia^*_S$ (and $\Dia^+_S$) were formulated by
+Jensen~\cite{Jen72}, who proved that in the constructible universe
+$\bfL$ the principle $\Dia_S$ holds for every stationary subset $S$ of
+every regular uncountable cardinal, and that $\Dia^*_S$ holds as well
+when the cardinal is a successor.  Jensen also proved that $\Dia_{\aleph_1}$
+does \emph{not} follow from the continuum hypothesis
+$2^{\aleph_0}=\aleph_1$ (see~\cite{DJ74}).  This is the reason for the
+word ``uncountable'' in Theorem~\ref{mainthm:A}.
+
+\paragraph{Kunen.}
+Kunen showed that $\Dia^*_S$ implies $\Dia_T$ for every stationary
+$T\subseteq S$, and that the ostensibly weaker principle $\Dl_S$, in
+which every $\delta$ is allowed $\card{\delta}$ guesses, is equivalent to
+$\Dia_S$ for successor cardinals (see~\cite{Kun80}; we prove the latter
+as \proref{kunen}, because its proof is the template for the main
+theorem).
+
+\paragraph{Gregory, and Shelah's 1979 theorem.}
+The first results deducing diamonds from cardinal arithmetic alone are
+due to Gregory~\cite{Gre76}: if $2^\chi=\chi^+$ and $\chi^\sigma=\chi$,
+then $\Dia^*_{S^\lambda_\sigma}$ holds.  Under the generalized continuum
+hypothesis (GCH) this gives $\Dia^*_{S^\lambda_\sigma}$ whenever
+$\sigma<\cf(\chi)$.  Shelah~\cite{Sh:108} extended this to singular
+$\chi$: if $2^\chi=\chi^+$, $\sigma\ne\cf(\chi)$ and
+$\sup\set{\mu^\sigma:\mu<\chi}=\chi$, then
+$\Dia^*_{S^\lambda_\sigma}$ holds.  Together, GCH implies
+$\Dia^*_{S^\lambda_\sigma}$ for every uncountable $\chi$ and every
+regular $\sigma\ne\cf(\chi)$.
+
+\paragraph{The exceptional cofinality.}
+For \emph{regular} $\chi$ the set $S^\lambda_\chi$ really is
+exceptional: Shelah proved that GCH is consistent with the failure of
+$\Dia_{S^{\aleph_2}_{\aleph_1}}$ (the proof was published by King and
+Steinhorn~\cite{KS80}; see also \cite{Sh:186,Sh:587}).  For
+\emph{singular} $\chi$ and $\kappa=\cf(\chi)$, Shelah showed
+in~\cite{Sh:186} that, assuming GCH, if the square principle
+$\square_\chi$ holds then $\Dia_S$ holds for every
+$S\subseteq S^\lambda_\kappa$ that reflects at stationarily many
+ordinals, while for a non-reflecting stationary
+$S\subseteq S^\lambda_\kappa$ one can force the failure of $\Dia_S$
+preserving GCH, cardinals and cofinalities (see also~\cite{Sh:667}).
+
+\paragraph{Eliminating GCH.}
+Using his revised GCH theorem, Shelah showed in~\cite{Sh:460} that if
+$\lambda=\chi^+=2^\chi>\mu$ and $\mu$ is an uncountable strong limit
+cardinal, then $\Dia^*_{S^\lambda_\kappa}$ holds for all but boundedly
+many regular $\kappa<\mu$.  In~\cite{Sh:829} the exceptional set was
+shown to be finite for the principle $\Dia_{S^\lambda_\kappa}$.  Both
+theorems need $\lambda$ to be large, say $\lambda>\beth_\omega$.
+
+\paragraph{The paper expounded here.}
+Shelah's paper \cite{Sh:922} (circulated in~2007, published in~2010)
+removed all side conditions: Theorem~\ref{mainthm:A} holds for every
+infinite $\chi$.  The conclusion is $\Dia_S$ for every relevant
+stationary set, but not $\Dia^*_S$, and Theorem~\ref{mainthm:D} shows
+that this is unavoidable.  The proof is short and elementary; it uses
+neither pcf theory nor the revised GCH.
+
+\paragraph{Later developments.}
+Komj\'ath~\cite{Kom08} gave a streamlined presentation of the proof of
+Theorem~\ref{mainthm:A}, and Rinot~\cite{Rin10} found a still shorter
+proof together with a finer analysis in terms of a ``club-guessing''
+principle~$\clubsuit^-_S$.  Zeman~\cite{Zem10} showed that for singular
+$\chi$ the weak square $\square^*_\chi$ together with $2^\chi=\chi^+$
+implies $\Dia_S$ for every $S\subseteq S^\lambda_{\cf(\chi)}$ that
+reflects stationarily often, removing the strong limit assumption
+from~\cite{Sh:186}.  In the other direction, Gitik and
+Rinot~\cite{GR12} showed, from a supercompact cardinal, that GCH is
+consistent with the failure of $\Dia_S$ for some
+$S\subseteq S^{\aleph_{\omega+1}}_{\aleph_0}$ that reflects stationarily
+often.  \tblref{history} summarizes the picture.
+
+\begin{table}[t]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Source & Hypotheses (besides $\lambda=\chi^+=2^\chi$) & Conclusion\\
+    \midrule
+    Jensen~\cite{Jen72} & $\bfV=\bfL$ & $\Dia_S$ and $\Dia^*_S$ for
+      all stationary $S\subseteq\lambda$\\
+    Jensen, see~\cite{DJ74} & $\chi=\aleph_0$ & $\Dia_{\aleph_1}$ may
+      fail\\
+    Gregory~\cite{Gre76} & $\chi^\sigma=\chi$ &
+      $\Dia^*_{S^\lambda_\sigma}$\\
+    Shelah~\cite{Sh:108} & $\chi$ singular, $\sigma\ne\cf(\chi)$,
+      $\sup_{\mu<\chi}\mu^\sigma=\chi$ & $\Dia^*_{S^\lambda_\sigma}$\\
+    Shelah, see~\cite{KS80} & GCH, $\chi=\aleph_1$ &
+      $\Dia_{S^{\aleph_2}_{\aleph_1}}$ may fail\\
+    Shelah~\cite{Sh:186} & GCH, $\chi$ singular, $\square_\chi$,
+      $S\subseteq S^\lambda_{\cf(\chi)}$ reflecting stationarily often
+      & $\Dia_S$\\
+    Shelah~\cite{Sh:186} & GCH, $\chi$ singular,
+      $S\subseteq S^\lambda_{\cf(\chi)}$ non-reflecting
+      & $\Dia_S$ may fail\\
+    Shelah~\cite{Sh:460} & $\lambda>\mu$, $\mu>\aleph_0$ strong limit
+      & $\Dia^*_{S^\lambda_\kappa}$ for all but boundedly many regular
+      $\kappa<\mu$\\
+    Shelah~\cite{Sh:829} & the same & $\Dia_{S^\lambda_\kappa}$ for all
+      but finitely many regular $\kappa<\mu$\\
+    \midrule
+    \textbf{Theorem~\ref{mainthm:A}}~\cite{Sh:922} & \textbf{none} &
+      $\Dia_S$ for every stationary
+      $S\subseteq\lambda\setminus S^\lambda_{\cf(\chi)}$\\
+    \textbf{Theorem~\ref{mainthm:B}}~\cite{Sh:922} & $\chi$ singular,
+      $\cf(\chi)=\kappa>\aleph_0$, $S\subseteq S^\lambda_\kappa$
+      & $\Dia_S$, or strong non-reflection for $S$\\
+    \textbf{Theorem~\ref{mainthm:C}}~\cite{Sh:922} &
+      $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ &
+      $\Dia_{S^{\aleph_2}_{\aleph_1}}$ may fail\\
+    \textbf{Theorem~\ref{mainthm:D}}~\cite{Sh:922} &
+      $\lambda=\lambda^{<\lambda}$ & $\Dia^*_S$ may fail where
+      $\Dia_S$ holds\\
+    \midrule
+    Zeman~\cite{Zem10} & $\chi$ singular, $\square^*_\chi$,
+      $S\subseteq S^\lambda_{\cf(\chi)}$ reflecting stationarily often
+      & $\Dia_S$\\
+    Gitik--Rinot~\cite{GR12} & GCH, $\chi=\aleph_\omega$, some
+      $S\subseteq S^\lambda_{\aleph_0}$ reflecting stationarily often
+      & $\Dia_S$ may fail (from a supercompact)\\
+    \bottomrule
+  \end{tabularx}
+  \caption{Diamonds at a successor cardinal $\lambda=\chi^+=2^\chi$:
+    results before, in, and after the paper.  ``May fail'' abbreviates
+    a consistency result.}
+  \tbllab{history}
+\end{table}
+
+\subsection{Open problems}
+\seclab{open}
+
+\begin{problem}[Shelah {\cite[Problem~1.4]{Sh:922}}]
+  \prblab{singular}
+  Let $\chi$ be a singular cardinal with $\lambda=\chi^+=2^\chi$.  Does
+  $\Dia_{S^\lambda_{\cf(\chi)}}$ hold?  One may even assume GCH.
+\end{problem}
+
+To our knowledge this is still open.  By the results quoted above a
+negative answer requires the failure of weak square and hence large
+cardinals, and by \cite{GR12} the principle $\Dia_S$ can fail for a
+\emph{subset} $S$ of $S^\lambda_{\cf(\chi)}$ that reflects stationarily
+often.  Theorem~\ref{mainthm:B} says that a negative answer for
+uncountable $\cf(\chi)$ forces strong non-reflection, a property that is
+known to be consistent in some situations \cite{DjSh:545,CDSh:571,DjSh:691}.
+
+\begin{problem}[Shelah {\cite[Question~1.5]{Sh:922}}]
+  \prblab{inaccessible}
+  Is there any theorem of\/ \textup{ZFC} giving a diamond-like principle
+  at a strongly inaccessible cardinal $\lambda$?
+\end{problem}
+
+The full $\Dia_\lambda$ is not provable: diamond can fail at large
+cardinals such as strongly unfoldable ones~\cite{DH06}, and even at the
+least inaccessible cardinal~\cite{Gol16}.  For weakly inaccessible
+$\lambda=\lambda^{<\lambda}=2^\mu$ weaker relatives of diamond are
+obtained in \cite{Sh:775,Sh:898}.
+
+\begin{problem}
+  \prblab{ours}
+  Two statements of~\cite{Sh:922} could not be verified in full
+  generality in the course of this rewrite: the general-filter form of
+  Theorem~\ref{mainthm:B} (see \remref{snr:original}), and
+  Theorem~\ref{mainthm:D} without the arithmetic side condition (see
+  \remref{f:regime}).  Decide them.
+\end{problem}
+
+\subsection{About this exposition}
+
+\paragraph{Organization.}
+\secref{prelim} develops everything that is needed from scratch: closed
+unbounded and stationary sets, filters, the diamond principles, and two
+elementary tools (coding $\chi$ functions by one function, and
+filtrations of an ordinal below $\chi^+$).  \secref{engine} proves the
+``engine'', a bootstrapping theorem that turns a very weak form of
+guessing into a diamond.  \secref{main} proves
+Theorem~\ref{mainthm:A}.  \secref{snr} treats strong non-reflection and
+proves Theorem~\ref{mainthm:B}.  \secref{forcing} contains a primer on
+the forcing facts that are used and derives Theorems~\ref{mainthm:C}
+and~\ref{mainthm:D}.  The appendix maps every item of the original
+paper to its counterpart here and lists all corrections.
+
+\paragraph{Differences from the original.}
+The original paper states its main claim in three parts, proves part
+(1) using part (2), which is proved afterwards, and proves part (3)
+by a variant of both.  Here the helper (the engine) comes first.  We
+also simplified the engine (the three-way case distinction of the
+original collapses into \clmref{engine:step}), dropped hypotheses that
+are not used, and replaced the multi-indexed families
+$f^1_{\beta,\eps}$, $f^2_{\beta,\zeta}$ by a single decoding operation
+$f\mapsto\dec{f}{\eps}$.  The proof of Theorem~\ref{mainthm:B} is
+simpler than the original one, because the engine is applied to a
+single decoded coordinate.  References of the form \orig{2.5(2)} point
+to the numbering of the published paper~\cite{Sh:922}.
+
+\paragraph{Corrections.}
+The source contains many misprints, all of which are silently
+corrected in the text and listed in \secref{audit}.  Three statements
+are false or unproved as printed; the details are in \secref{audit:errata}.
+In brief: the parenthetical ``without loss of generality $E=\lambda$''
+in the definition of strong non-reflection is false for general~$S$
+(\remref{snr:wlog}); the general-filter version of
+Theorem~\ref{mainthm:B} proves less than stated
+(\remref{snr:original}); and clause (f) of \orig{3.4} contradicts
+Theorem~\ref{mainthm:A} unless $\Dl_S$ is replaced by $\Dl^*_S$
+(\remref{f:dl}).  None of this affects
+Theorems~\ref{mainthm:A}--\ref{mainthm:C}.

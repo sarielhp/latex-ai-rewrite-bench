@@ -1,0 +1,118 @@
+% prefix.tex -- packages, theorem environments, and macros for diamonds.tex
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}% Latin Modern is the default OpenType family
+\fi
+\usepackage{microtype}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[backend=biber,style=alphabetic,maxbibnames=9,giveninits=true,
+            doi=false,isbn=false,url=false,eprint=true]{biblatex}
+\addbibresource{references.bib}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=OliveGreen,
+            urlcolor=MidnightBlue]{hyperref}
+
+\graphicspath{{figs/}}
+\emergencystretch=1.5em
+
+%----------------------------------------------------------------------
+% Theorem-like environments (one shared counter, numbered within sections)
+%----------------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{convention}[theorem]{Convention}
+\newtheorem{problem}[theorem]{Problem}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+%----------------------------------------------------------------------
+% Typed labels and references
+%----------------------------------------------------------------------
+\newcommand{\seclab}[1]{\label{sec:#1}}
+\newcommand{\secref}[1]{Section~\ref{sec:#1}}
+\newcommand{\thmlab}[1]{\label{thm:#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{thm:#1}}
+\newcommand{\lemlab}[1]{\label{lem:#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{lem:#1}}
+\newcommand{\prolab}[1]{\label{pro:#1}}
+\newcommand{\proref}[1]{Proposition~\ref{pro:#1}}
+\newcommand{\corlab}[1]{\label{cor:#1}}
+\newcommand{\corref}[1]{Corollary~\ref{cor:#1}}
+\newcommand{\clmlab}[1]{\label{clm:#1}}
+\newcommand{\clmref}[1]{Claim~\ref{clm:#1}}
+\newcommand{\factlab}[1]{\label{fact:#1}}
+\newcommand{\factref}[1]{Fact~\ref{fact:#1}}
+\newcommand{\deflab}[1]{\label{def:#1}}
+\newcommand{\defref}[1]{Definition~\ref{def:#1}}
+\newcommand{\exmlab}[1]{\label{exm:#1}}
+\newcommand{\exmref}[1]{Example~\ref{exm:#1}}
+\newcommand{\remlab}[1]{\label{rem:#1}}
+\newcommand{\remref}[1]{Remark~\ref{rem:#1}}
+\newcommand{\prblab}[1]{\label{prb:#1}}
+\newcommand{\prbref}[1]{Problem~\ref{prb:#1}}
+\newcommand{\figlab}[1]{\label{fig:#1}}
+\newcommand{\figref}[1]{Figure~\ref{fig:#1}}
+\newcommand{\tbllab}[1]{\label{tbl:#1}}
+\newcommand{\tblref}[1]{Table~\ref{tbl:#1}}
+\newcommand{\eqlab}[1]{\label{eq:#1}}
+\newcommand{\Eqref}[1]{\textup{(\ref{eq:#1})}}
+\newcommand{\itemlab}[1]{\label{item:#1}}
+\newcommand{\itemref}[1]{\textup{\ref{item:#1}}}
+
+%----------------------------------------------------------------------
+% Mathematical notation (shared with the figure generators in julia/)
+%----------------------------------------------------------------------
+\newcommand{\cf}{\operatorname{cf}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\otp}{\operatorname{otp}}
+\newcommand{\acc}{\operatorname{acc}}
+\newcommand{\hgt}{\operatorname{ht}}
+\newcommand{\rest}{\mathord{\restriction}}
+\newcommand{\fs}[2]{{}^{#1}#2}               % the set of functions from #1 to #2
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Dia}{\diamondsuit}
+\newcommand{\Dl}{(\mathrm{D}\ell)}
+\newcommand{\cd}{\mathrm{cd}}
+\newcommand{\ind}{\mathrm{ind}}
+\newcommand{\dec}[2]{#1^{[#2]}}              % the #2-th decoded coordinate of #1
+\newcommand{\SNR}{\mathrm{SNR}}
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\Add}{\mathrm{Add}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\trp}[2]{#1^{\langle #2\rangle_{\mathrm{tr}}}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+\newcommand{\bfV}{\mathbf{V}}
+\newcommand{\bfL}{\mathbf{L}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\concat}{{}^{\frown}}
+\newcommand{\orig}[1]{\textup{[O\,#1]}}      % item number in the original paper

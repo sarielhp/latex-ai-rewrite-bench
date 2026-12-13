@@ -1,0 +1,387 @@
+\section{Strong Non-Reflection at the Critical Cofinality}\seclab{reflection}
+
+When $\lambda = \chi^+ = 2^\chi$ and $\delta \in \slice{\lambda}{\cf\chi}$, the arrival
+times $j_\delta(r_F(\alpha))$ in \secref{successor} are no longer forced to remain
+bounded below $\chi$; they can march all the way up to $\chi$ as $\alpha$ approaches
+$\delta$. What happens when $\chi$ is \emph{singular} of uncountable cofinality
+$\kappa = \cf\chi < \chi$?
+
+Remarkably, the obstruction itself becomes a strong structural principle. Below any
+$\delta \in \slice{\lambda}{\kappa}$, a club of points $\beta < \delta$ have
+\emph{strictly smaller} cofinality $\omega \le \cf\beta < \kappa$, where arrival times
+\emph{must} stabilize below some threshold $\mu_i < \chi$ ($i < \kappa$). Measuring the
+least threshold $h(\beta) = i < \kappa$ needed at each such $\beta$ defines a global rank
+function $h : \lambda \to \kappa$. If diamond fails on $S \subseteq \slice{\lambda}{\kappa}$,
+then bounded-rank points cannot reflect at $\delta \in S$, forcing $h$ to increase strictly
+along a club of $\delta$!
+
+\subsection{Strong non-reflection and functions increasing on clubs}
+\begin{definition}[Strong non-reflection $\SNR$]\deflab{snr}
+Let $\omega \le \kappa < \lambda$ be regular cardinals and $S \subseteq \slice{\lambda}{\kappa}$.
+\emphi{Strong non-reflection}, denoted $\SNR(\lambda, S, \kappa)$, asserts that there exist
+a function $h : \lambda \to \kappa$ and a club $E \subseteq \lambda$ such that for every
+$\delta \in S \cap E$, there is a club $C \subseteq \delta$ on which $h \rest C$ is
+strictly increasing. When $S = \slice{\lambda}{\kappa}$ is the full slice, we write
+simply $\SNR(\lambda, \kappa)$.
+\end{definition}
+
+Why is this property called ``strong non-reflection''? Because at any $\delta \in S \cap E$
+where $\kappa > \omega$, a function $h : \delta \to \kappa$ that is strictly increasing on
+a club $C \subseteq \delta$ has every fiber $h^{-1}[\{i\}]$ meeting $C$ in at most one
+point, so none of the fibers—and in fact no sublevel set $\Set{\alpha < \delta}{h(\alpha) \le i}$—can
+reflect at $\delta$. The next lemma shows that this non-reflection behavior is actually
+\emph{equivalent} to being strictly increasing on a club.
+
+\begin{lemma}[Characterization of club-increasing maps]\lemlab{increase}
+Let $\delta$ be a limit ordinal with $\kappa = \cf\delta > \omega$, and let
+$h : \delta \to \kappa$. The following are equivalent:
+\begin{enumerate}[label=(\roman*)]
+  \item $h$ is injective on a club in $\delta$;
+  \item $h$ is strictly increasing on a club in $\delta$;
+  \item $h[T]$ is unbounded in $\kappa$ for every stationary subset $T \subseteq \delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Clearly (ii) $\implies$ (i).
+
+(i) $\implies$ (iii): Suppose $h$ is injective on a club $C \subseteq \delta$, and let
+$T \subseteq \delta$ be stationary. By \lemref{clubs}(iii), $T \cap C$ is stationary in
+$\delta$, hence unbounded in $\delta$. Because $\cf\delta = \kappa$, every unbounded subset
+of $\delta$ has cardinality at least $\kappa$. Injectivity of $h$ on $T \cap C$ gives
+$\cardin{h[T \cap C]} = \cardin{T \cap C} \ge \kappa$. Since $\kappa$ is a cardinal, no
+proper initial segment of $\kappa$ has size $\ge \kappa$; hence $h[T \cap C]$ (and thus
+$h[T]$) is unbounded in $\kappa$.
+
+(iii) $\implies$ (ii): By \lemref{regular}(i), fix a continuous strictly increasing cofinal
+map $c : \kappa \to \delta$, and set $v(i) = h(c(i)) < \kappa$ for each $i < \kappa$. For
+each $j < \kappa$, the set $A_j = \Set{\alpha < \delta}{h(\alpha) \le v(j)}$ has bounded
+image under $h$, so by (iii) $A_j$ is not stationary in $\delta$. Pick a club
+$D_j \subseteq \delta$ disjoint from $A_j$, meaning $h(\alpha) > v(j)$ for all
+$\alpha \in D_j$.
+
+Consider the preimage $E_j = c^{-1}[D_j] = \Set{i < \kappa}{c(i) \in D_j}$. We verify that
+$E_j$ is a club in $\kappa$:
+\begin{itemize}
+  \item \emph{Closed:} If $\eta < \kappa$ is a nonzero limit with $\sup(E_j \cap \eta) = \eta$,
+        then by continuity of $c$ we have $c(\eta) = \sup_{i \in E_j \cap \eta} c(i) \in D_j$
+        (as $D_j$ is closed in $\delta$), so $\eta \in E_j$.
+  \item \emph{Unbounded:} Both $\ran(c)$ and $D_j$ are clubs in $\delta$, so
+        $\ran(c) \cap D_j$ is unbounded in $\delta$ by \lemref{clubs}(i) (using
+        $\cf\delta = \kappa > \omega$). Given any $i_0 < \kappa$, pick
+        $\alpha \in \ran(c) \cap D_j$ with $\alpha > c(i_0)$; writing $\alpha = c(i)$ gives
+        $i > i_0$ with $i \in E_j$.
+\end{itemize}
+Because $\kappa$ is regular uncountable, the diagonal intersection
+$E = \Delta_{j<\kappa} E_j$ is a club in $\kappa$ by \lemref{close}(ii). For any
+$j < i$ both in $E$, we have $i \in E_j$, so $c(i) \in D_j$ and thus
+$v(i) = h(c(i)) > v(j)$. Hence $h$ is strictly increasing on $c[E]$. Finally, $c[E]$ is
+unbounded in $\delta$ (as $E$ is unbounded in $\kappa$ and $c$ is cofinal) and closed in
+$\delta$: if $\beta < \delta$ is a limit of points in $c[E]$, let
+$\eta = \sup\Set{i \in E}{c(i) < \beta}$; since $\beta < \delta$ and $c$ is cofinal,
+$\eta < \kappa$, $\eta$ is a limit point of $E$ (so $\eta \in E$), and continuity gives
+$c(\eta) = \beta \in c[E]$. Thus $c[E]$ is a club in $\delta$ on which $h$ is strictly
+increasing.
+\end{proof}
+
+\topic{Removing the outer club on full slices and downward transfer}
+For a \emph{full} slice $S = \slice{\lambda}{\kappa}$, the outer club $E$ in \defref{snr}
+can always be eliminated (producing an \emphi{everywhere witness} $h^* : \lambda \to \kappa$
+with $E = \lambda$):
+\begin{itemize}
+  \item \emph{Case $\kappa > \omega$:} Enumerate the club $E$ continuously in strictly
+        increasing order as $c : \lambda \to E$ (order type $\lambda$ by regularity of
+        $\lambda$), and set $h^* = h \circ c$. For any $\delta \in \slice{\lambda}{\kappa}$,
+        the map $c \rest \delta : \delta \to c(\delta)$ is continuous, strictly increasing,
+        and cofinal, so $\cf(c(\delta)) = \cf\delta = \kappa$ by \lemref{regular}(ii). Thus
+        $c(\delta) \in \slice{\lambda}{\kappa} \cap E$, so $h$ is strictly increasing on
+        some club $D \subseteq c(\delta)$. Because $\cf\delta = \kappa > \omega$, the
+        preimage $(c \rest \delta)^{-1}[D]$ is a club in $\delta$ (by the same club-pullback
+        check as in \lemref{increase}) on which $h^*$ is strictly increasing.
+  \item \emph{Case $\kappa = \omega$:} The club-pullback argument fails when $\kappa = \omega$,
+        because two clubs of cofinality $\omega$ need not intersect. Nevertheless,
+        $\SNR(\lambda, \omega)$ holds \emph{always} in ZFC with an everywhere witness! Every
+        ordinal $\alpha < \lambda$ decomposes uniquely as $\alpha = \gamma + n$, where
+        $\gamma$ is $0$ or a limit ordinal and $n < \omega$ (by well-foundedness of the
+        ordinals). Define $h(\alpha) = n$. Given any $\delta \in \slice{\lambda}{\omega}$,
+        pick a strictly increasing cofinal sequence $\seq{\alpha_k : k < \omega}$ in $\delta$.
+        Recursively define $\beta_0 = \alpha_0$ and
+        \[
+          \beta_{k+1} = \max(\beta_k, \alpha_{k+1}) + \bigl(h(\beta_k) + 1\bigr) < \delta
+          \qquad (k < \omega),
+        \]
+        which stays below $\delta$ because $\delta$ is a limit ordinal (this formula works
+        uniformly even at $\delta = \omega$). Writing $\max(\beta_k, \alpha_{k+1}) = \gamma + n$,
+        we have $\beta_{k+1} = \gamma + (n + h(\beta_k) + 1)$, so
+        $h(\beta_{k+1}) = n + h(\beta_k) + 1 > h(\beta_k)$. The set
+        $\Set{\beta_k}{k < \omega}$ is strictly increasing of order type $\omega$ and cofinal
+        in $\delta$; having no internal limit points, it is a club in $\delta$ on which $h$
+        is strictly increasing.
+\end{itemize}
+
+Using an everywhere witness $h^* : \lambda \to \kappa$ for $\SNR(\lambda, \kappa)$,
+restricting $h^*$ to any regular cardinal $\lambda'$ with $\kappa < \lambda' < \lambda$
+immediately witnesses $\SNR(\lambda', \kappa)$. Thus full-slice strong non-reflection
+transfers downwards between regular cardinals above $\kappa$. Accordingly, for each regular
+$\kappa \ge \omega$, we define the \emphi{first failure point}
+\[
+  \lambda^*_\kappa = \min\Set{\lambda > \kappa}{\lambda\text{ is regular and }\neg\SNR(\lambda,\kappa)},
+\]
+setting $\lambda^*_\kappa = \infty$ if no such $\lambda$ exists. Notice that
+$\lambda^*_\omega = \infty$ in ZFC, whereas for $\kappa > \omega$, Džamonja and
+Shelah~\cite{691} proved (relative to large cardinals) that $\lambda^*_\kappa$ can be the
+successor of a singular cardinal.
+
+\begin{example}[Why localized $S$ cannot drop the outer club]\exlab{bounded_slice}
+For an arbitrary subset $S \subseteq \slice{\lambda}{\kappa}$, reindexing along a club $E$
+changes the domain of the requirement from $S$ to $c^{-1}[S]$ and can change its truth
+value. Suppose $\neg\SNR(\lambda', \kappa)$ holds at some regular $\lambda' > \kappa$, and
+let $\lambda > \lambda'$ be a larger regular cardinal. Put
+$S = \slice{\lambda'}{\kappa} \subseteq \slice{\lambda}{\kappa}$. Because $S$ is bounded
+below $\lambda'$, the final club $E = [\lambda', \lambda)$ is disjoint from $S$, so
+$\SNR(\lambda, S, \kappa)$ holds vacuously with $E = [\lambda', \lambda)$ and any
+$h : \lambda \to \kappa$. Yet $S$ cannot admit an everywhere witness $h^* : \lambda \to \kappa$,
+because $h^* \rest \lambda'$ would witness $\SNR(\lambda', \kappa)$.
+\end{example}
+
+\subsection{A rank on smaller cofinalities and the non-reflection theorem}
+Assume now that $\lambda = \chi^+ = 2^\chi$, where $\chi$ is a singular cardinal of
+uncountable cofinality $\kappa = \cf\chi < \chi$. Because $\chi$ is singular, it is a
+limit cardinal. We may therefore fix a strictly increasing cofinal sequence of infinite
+cardinals $\seq{\mu_i : i < \kappa}$ in $\chi$ with $\kappa \le \mu_i < \chi$ for every
+$i < \kappa$. (To build it: pick any cofinal $\seq{\alpha_i : i < \kappa}$ in $\chi$, set
+$\mu_0 = \kappa$, $\mu_{i+1} = \max(\mu_i, \cardin{\alpha_i})^+ < \chi$, and
+$\mu_\eta = \sup_{i<\eta}\mu_i < \chi$ at nonzero limits $\eta < \kappa$, using
+$\cf\chi = \kappa$.)
+
+Keep the exhaustive list $(f_\xi)_{\xi<\lambda}$ of bounded functions, the first-appearance
+indices $r_F(\alpha)$, and the arrival-time sets $U_{\beta,t} = \Set{\xi < \beta}{j_\beta(\xi) < t}$
+from \secref{successor}. Fix an injection $e : \fn{\kappa}{\lambda} \to \lambda$ and
+coordinate readers $\pi_i : \lambda \to \lambda$ ($i < \kappa$).
+
+For each ordinal $\beta < \lambda$ with $\omega \le \cf\beta < \kappa$ and each
+$i < \kappa$, define two families of fragments below $\beta$:
+\[
+  P_i(\beta) = \Set{f_\xi}{\xi \in U_{\beta,\mu_i},\ \dom(f_\xi) < \beta},
+  \qquad
+  Q_i(\beta) = \Set{\pi_i \circ p}{p \in P_i(\beta)}.
+\]
+Pay close attention to the difference between $P_i(\beta)$ and $Q_i(\beta)$: as $i$
+increases, $\mu_i$ increases, so the unprojected families $P_i(\beta)$ are nested
+($P_i(\beta) \subseteq P_{i'}(\beta)$ for $i \le i'$), whereas $Q_i(\beta)$ applies the
+specific coordinate reader $\pi_i$ matching stage $i$. Both families have size at most
+$\cardin{U_{\beta,\mu_i}} \le \mu_i$.
+
+For any target function $g : \lambda \to \lambda$ and any $i < \kappa$, let $T_i(g)$ be
+the set of smaller-cofinality points where $Q_i(\beta)$ contains arbitrarily long correct
+fragments of $g$:
+\[
+  T_i(g) = \Set{\beta < \lambda}
+  {\omega \le \cf\beta < \kappa\ \text{and}\
+   \sup\Set{\alpha < \beta}{g \rest \alpha \in Q_i(\beta)} = \beta}.
+\]
+
+The next lemma shows that if one fixed $i < \kappa$ forces $T_i(g)$ to reflect at
+$\Filt$-positively many $\delta \in S$ for every target $g$, then we recover diamond on
+$S$ via \lemref{extract}.
+
+\begin{lemma}[Reflection of fragment-rich points implies diamond]\lemlab{reflect}
+Under the standing assumptions $\lambda = \chi^+ = 2^\chi$ and $\omega < \kappa = \cf\chi < \chi$,
+let $\Filt \supseteq \Cl_\lambda$ be a $\lambda$-complete filter and let
+$S \subseteq \slice{\lambda}{\kappa}$ belong to $\Filt^+$. Suppose there exists $i < \kappa$
+such that for every $g : \lambda \to \lambda$, the set
+\[
+  R_i(g) = \Set{\delta \in S}{T_i(g)\text{ reflects at }\delta}
+\]
+belongs to $\Filt^+$. Then $\Dia_{\Filt+S}$ holds.
+\end{lemma}
+\begin{proof}
+For each $\delta \in S$, since $\cf\delta = \kappa$, fix once and for all a club
+$C_\delta \subseteq \delta$ of order type $\kappa$ (the range of a continuous strictly
+increasing cofinal map $c : \kappa \to \delta$ from \lemref{regular}(i)). Define
+\[
+  \Fam_\delta = \bigcup\Set{Q_i(\beta)}{\beta \in C_\delta,\ \omega \le \cf\beta < \kappa}.
+\]
+Every element of $\Fam_\delta$ is a function from an ordinal $<\beta<\delta$ into
+$\lambda$. How large is $\Fam_\delta$? Because $\cardin{C_\delta} = \kappa$,
+$\cardin{Q_i(\beta)} \le \mu_i$, and $\kappa \le \mu_i$, \lemref{pairs}(ii) gives
+\[
+  \cardin{\Fam_\delta} \le \kappa \cdot \mu_i = \mu_i < \mu_i^+.
+\]
+Put $\theta = \mu_i^+$. Since $\mu_i < \chi$ and $\chi$ is a limit cardinal,
+$\theta < \theta^+ = \mu_i^{++} < \chi < \lambda$, so $\Filt$ is $\theta^+$-complete.
+
+Now let $g : \lambda \to \lambda$ and pick any $\delta \in R_i(g)$. Because $T_i(g)$
+reflects at $\delta$ and $C_\delta$ is a club in $\delta$, the intersection
+$T_i(g) \cap C_\delta$ is stationary (hence unbounded) in $\delta$. Given any
+$\gamma < \delta$, pick $\beta \in T_i(g) \cap C_\delta$ with $\beta > \gamma$. By
+definition of $T_i(g)$, we have $\omega \le \cf\beta < \kappa$ (so
+$Q_i(\beta) \subseteq \Fam_\delta$) and there exists $\alpha$ with
+$\gamma < \alpha < \beta < \delta$ such that $g \rest \alpha \in Q_i(\beta) \subseteq \Fam_\delta$.
+Therefore $\sup\Set{\alpha < \delta}{g \rest \alpha \in \Fam_\delta} = \delta$ for every
+$\delta \in R_i(g)$. Because $R_i(g) \in \Filt^+$ and every $\delta \in S \subseteq \slice{\lambda}{\kappa}$
+is a nonzero limit, \lemref{extract} yields $\Dia_{\Filt+S}$.
+\end{proof}
+
+We now turn the contrapositive of \lemref{reflect} into a club-increasing rank function.
+
+\begin{theorem}[The non-reflection rank theorem~\cite{922}]\thmlab{rank}
+Let $\lambda = \chi^+ = 2^\chi$ with $\omega < \kappa = \cf\chi < \chi$, let
+$\Filt \supseteq \Cl_\lambda$ be a $\lambda$-complete filter, and let
+$S \subseteq \slice{\lambda}{\kappa}$ belong to $\Filt^+$. If $\Dia_{\Filt+S}$ fails, then
+there exist $B \in \Filt$ and $h : \lambda \to \kappa$ such that for every
+$\delta \in S \cap B$, $h$ is strictly increasing on some club of $\delta$.
+In particular, if $S \subseteq \slice{\lambda}{\kappa}$ is stationary and $\Dia_S$ fails,
+then $\SNR(\lambda, S, \kappa)$ holds.
+\end{theorem}
+\begin{proof}
+Because $\Dia_{\Filt+S}$ fails, \lemref{reflect} guarantees that for each $i < \kappa$
+there exist a target $g_i : \lambda \to \lambda$ and a set $B_i \in \Filt$ such that
+$T_i(g_i)$ does \emph{not} reflect at any $\delta \in S \cap B_i$. Code all $\kappa$
+targets pointwise into one function $F : \lambda \to \lambda$:
+\[
+  F(x) = e\bigl(\seq{g_i(x) : i < \kappa}\bigr) \qquad (x < \lambda).
+\]
+Let $H \subseteq \lambda$ be the club of nonzero limits closed under $r_F$ (\lemref{close}(i)).
+
+\topic{Step 1: Define the rank $h$ on unprojected fragments of $F$}
+For every $\beta \in H$ satisfying $\omega \le \cf\beta < \kappa$, we first check that
+there exists at least one $i < \kappa$ with
+$\sup\Set{\alpha < \beta}{F \rest \alpha \in P_i(\beta)} = \beta$. Indeed, fix a cofinal
+subset $A \subseteq \beta$ of size $\cf\beta < \kappa$. For each $\alpha \in A$, closure of
+$\beta \in H$ under $r_F$ gives $r_F(\alpha) < \beta$, so $j_\beta(r_F(\alpha)) < \chi$.
+The image $\Set{j_\beta(r_F(\alpha))}{\alpha \in A} \subseteq \chi$ has size at most
+$\cf\beta < \kappa = \cf\chi$ and is therefore bounded in $\chi$. Since
+$\seq{\mu_i : i < \kappa}$ is cofinal in $\chi$, some $i < \kappa$ satisfies
+$j_\beta(r_F(\alpha)) < \mu_i$ for all $\alpha \in A$, putting
+$F \rest \alpha = f_{r_F(\alpha)} \in P_i(\beta)$ for every $\alpha \in A$.
+
+We may therefore define $h : \lambda \to \kappa$ by
+\[
+  h(\beta) = \min\Set{i < \kappa}
+  {\sup\Set{\alpha < \beta}{F \rest \alpha \in P_i(\beta)} = \beta}
+\]
+for every $\beta \in H$ with $\omega \le \cf\beta < \kappa$, and $h(\beta) = 0$ elsewhere.
+Notice the crucial monotonicity and decoding implication: whenever $\beta \in H$,
+$\omega \le \cf\beta < \kappa$, and $h(\beta) \le i < \kappa$, the nesting
+$P_{h(\beta)}(\beta) \subseteq P_i(\beta)$ implies that $F \rest \alpha \in P_i(\beta)$
+for unboundedly many $\alpha < \beta$; applying $\pi_i$ yields
+$g_i \rest \alpha = \pi_i \circ (F \rest \alpha) \in Q_i(\beta)$ for those same $\alpha$,
+and hence
+\[
+  \beta \in H,\quad \omega \le \cf\beta < \kappa,\quad h(\beta) \le i
+  \qquad\Longrightarrow\qquad
+  \beta \in T_i(g_i).
+\]
+
+\topic{Step 2: Verify strict increase on a club below every $\delta \in S \cap B$}
+Set
+\[
+  B = \acc(H) \cap \bigcap_{i<\kappa} B_i.
+\]
+Because $\acc(H)$ is a club (\lemref{clubs}(ii)), $\kappa < \lambda$, and $\Filt$ is
+$\lambda$-complete, we have $B \in \Filt$. Fix any $\delta \in S \cap B$. Since
+$\delta \in \acc(H)$, the intersection $H \cap \delta$ is a club in $\delta$. Fix a
+continuous strictly increasing cofinal map $c : \kappa \to \delta$ and put
+\[
+  L = \Set{c(\eta)}{\eta < \kappa\text{ is a nonzero limit}}.
+\]
+Because $\kappa > \omega$ is regular, the nonzero limits below $\kappa$ form a club in
+$\kappa$, so $L$ is a club in $\delta$. Moreover, for every nonzero limit $\eta < \kappa$,
+continuity of $c$ gives $\cf(c(\eta)) = \cf(\eta)$, which lies in $[\omega, \kappa)$
+because $\eta < \kappa$. Thus every $\beta \in L$ satisfies $\omega \le \cf\beta < \kappa$.
+
+Suppose for contradiction that $h$ is not strictly increasing on any club of $\delta$. By
+\lemref{increase} (since $\cf\delta = \kappa > \omega$), there exists a stationary subset
+$T \subseteq \delta$ such that $h[T]$ is bounded in $\kappa$, say $h(\beta) \le i$ for all
+$\beta \in T$ (for some fixed $i < \kappa$). By \lemref{clubs}(i) and (iii), the
+intersection $T \cap H \cap L$ is stationary in $\delta$. Every $\beta \in T \cap H \cap L$
+belongs to $H$, satisfies $\omega \le \cf\beta < \kappa$, and has $h(\beta) \le i$, so
+$\beta \in T_i(g_i)$ by Step~1. Hence $T_i(g_i) \cap \delta$ is stationary in $\delta$,
+meaning $T_i(g_i)$ reflects at $\delta$, contradicting $\delta \in S \cap B_i$.
+This geometric mechanism is illustrated in \figref{reflection_rank}.
+
+Finally, when $S$ is stationary and $\Dia_S$ fails, take $\Filt = \Cl_\lambda$: then
+$B \in \Cl_\lambda$ contains a club $E \subseteq \lambda$, witnessing $\SNR(\lambda, S, \kappa)$.
+More generally, for any filter $\Filt$, the conclusion $\SNR(\lambda, S, \kappa)$ follows
+whenever $S \setminus B$ is nonstationary.
+\end{proof}
+
+\diagram[.90]{reflection_rank}{The reflection-rank proof of \thmref{rank}. Below
+$\delta \in S \cap B$, points $\beta \in H \cap L$ have smaller cofinalities
+$<\kappa$, so their unprojected fragment families $P_i(\beta)$ stabilize at a rank
+$h(\beta) < \kappa$. If $h$ stayed bounded by $i$ on a stationary $T \subseteq \delta$,
+then $T \cap H \cap L \subseteq T_i(g_i)$ would reflect at $\delta$, contradicting
+$\delta \in B_i$.}
+
+\topic{Why the filter matters: splitting stationary slices}
+In \thmref{rank}, notice that when $\Filt \neq \Cl_\lambda$ and $S \in \Filt$, the
+conclusion holds on $S \cap B$ for some $B \in \Filt$, rather than on $S \cap E$ for a
+club $E$. Can $B \in \Filt$ fail to cover $S$ modulo a nonstationary set? Yes—even for
+$S = \slice{\lambda}{\kappa}$ itself at any successor $\lambda = \chi^+$, we can always
+split $S$ into two disjoint stationary pieces.
+
+\begin{lemma}[Splitting a stationary slice at a successor cardinal]\lemlab{split_slice}
+Let $\lambda = \chi^+$ be an uncountable successor cardinal and $\kappa \le \chi$ an
+infinite regular cardinal. Then $\slice{\lambda}{\kappa}$ can be partitioned into two
+disjoint stationary subsets of $\lambda$.
+\end{lemma}
+\begin{proof}
+For each $\delta < \lambda$, fix an injection $j_\delta : \delta \to \chi$. For each
+$\xi < \lambda$, consider the function $\delta \mapsto j_\delta(\xi)$ on the stationary
+set $\slice{\lambda}{\kappa} \setminus (\max(\xi,\chi)+1)$. Because
+$j_\delta(\xi) < \chi < \delta$ on this domain, this map is regressive. By Fodor's lemma
+(\lemref{fodor}), there exist a constant $\gamma_\xi < \chi$ and a stationary set
+$S_\xi \subseteq \slice{\lambda}{\kappa} \setminus (\max(\xi,\chi)+1)$ such that
+$j_\delta(\xi) = \gamma_\xi$ for all $\delta \in S_\xi$. Since there are $\lambda = \chi^+$
+indices $\xi$ and only $\chi$ possible values $\gamma_\xi < \chi$, two distinct ordinals
+$\xi_1 \neq \xi_2$ satisfy $\gamma_{\xi_1} = \gamma_{\xi_2} = \gamma$. The stationary sets
+$S_{\xi_1}$ and $S_{\xi_2}$ are disjoint: if $\delta \in S_{\xi_1} \cap S_{\xi_2}$, then
+$j_\delta(\xi_1) = \gamma = j_\delta(\xi_2)$, contradicting injectivity of $j_\delta$.
+Taking $S_{\xi_1}$ and $\slice{\lambda}{\kappa} \setminus S_{\xi_1}$ (which contains
+$S_{\xi_2}$) yields the desired partition.
+\end{proof}
+
+Setting $B = S_{\xi_1}$ and $\Filt = \Cl_\lambda + B$ gives a $\lambda$-complete filter
+with $\slice{\lambda}{\kappa} \in \Filt$ and $B \in \Filt$, yet $\slice{\lambda}{\kappa} \setminus B$
+is stationary. Thus filter membership alone cannot upgrade \thmref{rank} to
+$\SNR(\lambda, S, \kappa)$. In \secref{ladders}, we will construct a forcing model showing
+that this gap is genuinely unbridgeable: relative to weak reflection, one can have
+$\slice{\lambda}{\kappa} \in \Filt$, $\neg\Dia_{\Filt}$, and yet
+$\neg\SNR(\lambda, \slice{\lambda}{\kappa}, \kappa)$.
+
+\subsection{Partitioning slices by vectors of witnesses}
+Strong non-reflection on a family of cofinalities below a threshold $\kappa_*$ yields a
+simultaneous non-reflecting partition, clarifying Shelah's Observation~2.6~\cite{922}.
+
+\begin{proposition}[Vector-of-values partition]\proplab{vector_partition}
+Let $\omega < \kappa_* < \lambda$ be regular cardinals, let $R$ be the set of all infinite
+regular cardinals strictly below $\kappa_*$, and put
+$X = \bigcup_{\rho \in R} \slice{\lambda}{\rho}$. Suppose $\SNR(\lambda, \rho)$ holds for
+every $\rho \in R$. Then:
+\begin{enumerate}[label=(\roman*)]
+  \item $\lambda$ (and hence $X$, as well as $\slice{\lambda}{\omega}$) can be partitioned
+        into at most $\prod_{\rho \in R} \rho$ pieces such that no piece reflects at any
+        $\delta \in X$ with $\cf\delta > \omega$ (in fact, for every $\delta \in X$ and
+        every piece $A$, there is a club of $\delta$ disjoint from $A$).
+  \item In particular, if $\prod_{\rho \in R} \rho < \lambda$, then both $X$ and
+        $\slice{\lambda}{\omega}$ admit partitions into fewer than $\lambda$ pieces, none
+        of which reflects at any $\delta \in \bigcup_{\omega < \rho < \kappa_*} \slice{\lambda}{\rho}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Because $\SNR(\lambda, \rho)$ holds on the full slice $\slice{\lambda}{\rho}$ for every
+$\rho \in R$, choose an everywhere witness $h_\rho : \lambda \to \rho$ for each
+$\rho \in R$ (using reindexing for $\rho > \omega$ and the finite-tail witness for
+$\rho = \omega$). Define $H : \lambda \to \prod_{\rho \in R} \rho$ by
+\[
+  H(x) = \seq{h_\rho(x) : \rho \in R} \qquad (x < \lambda).
+\]
+The fibers $A_v = H^{-1}[\{v\}]$ ($v \in \prod_{\rho \in R} \rho$) partition $\lambda$ into
+at most $\prod_{\rho \in R} \rho$ pieces. Fix any $\delta \in X$ and put $\rho = \cf\delta \in R$.
+By choice of $h_\rho$, there is a club $C \subseteq \delta$ on which $h_\rho$ is strictly
+increasing (hence injective). On any single fiber $A_v$, the coordinate $h_\rho$ is
+constant (equal to $v(\rho)$), so $\cardin{A_v \cap C} \le 1$. Deleting at most one point
+from $C$ leaves a tail of $C$—still a club in $\delta$—that is completely disjoint from
+$A_v$. Restricting the partition to $X$ or to $\slice{\lambda}{\omega}$ preserves this
+disjointness property, and (ii) follows immediately.
+\end{proof}

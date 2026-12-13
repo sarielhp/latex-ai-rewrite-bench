@@ -1,0 +1,196 @@
+% ====================================================================
+\section{Introduction}\label{sec:intro}
+
+\subsection{The diamond principle}
+Jensen's \emph{diamond principle} is a prediction principle.  Recall that a
+subset of a regular uncountable cardinal $\lambda$ is a \emph{club} if it is
+closed and unbounded in $\lambda$, and \emph{stationary} if it meets every club;
+stationary sets are the ``large'' sets for which the principle makes sense.
+For such $\lambda$ and a stationary set $S\subseteq\lambda$,
+$\dia_S$ asserts that there is a sequence $\langle A_\delta:\delta\in S\rangle$,
+with $A_\delta\subseteq\delta$, which correctly ``guesses'' every subset of
+$\lambda$ on a stationary set:
+\[
+  \text{for every } A\subseteq\lambda,\quad \{\delta\in S : A\cap\delta = A_\delta\}\ \text{is stationary.}
+\]
+A single sequence of length $\lambda$ predicts all $2^\lambda$ subsets of~$\lambda$
+in this sense.  Jensen isolated the principle in his fine-structure analysis
+of the constructible universe and proved that $\dia_S$ holds in $\Lc$ for
+every regular uncountable $\lambda$ and every stationary $S\subseteq\lambda$
+\cite{Jen72}.  Since then diamond has been used for a large number of
+constructions of length $\lambda$, such as Souslin trees and
+pathological abelian groups.  All precise definitions are given in
+\secref{prelim}.
+
+Counting already shows that $\dia_{\chi^+}$ implies $2^\chi=\chi^+$: the guesses
+$A_\delta$ for $\delta<\chi^+$ are at most $\chi^+$ sets of size at most $\chi$,
+and every $A\subseteq\chi$ occurs among them (guess $A$ at some $\delta>\chi$).
+For $\chi=\aleph_0$ the converse fails: Jensen showed that $\CH$ is consistent
+with $\neg\dia_{\aleph_1}$ (see \cite{DeJo74}).  The paper \cite{Sh922}, which
+we expound here, shows that for every \emph{uncountable} $\chi$ the converse
+holds.
+
+\subsection{The results}
+Throughout, $\lambda=\chi^+=2^\chi$, and $S^\lambda_\kappa$ denotes the set of
+ordinals below $\lambda$ of cofinality~$\kappa$.
+
+\begin{itemize}
+\item \textbf{Main Theorem} (\cite[Claim~2.3(1)]{Sh922}; here \thmref{main},
+  together with the filter version \thmref{main-filter}).  If
+  $S\subseteq\lambda$ is stationary and every $\delta\in S$ satisfies
+  $\cf(\delta)\ne\cf(\chi)$, then $\dia_S$ holds.  Consequently, if
+  $\lambda=\chi^+=2^\chi>\aleph_1$, then $\dia_\lambda$ holds
+  (\corref{diamond-lambda}).
+\item \textbf{Dichotomy Theorem} (\cite[Claim~2.3(2), 2.5(3)]{Sh922}; here
+  \thmref{dichotomy} and \corref{dichotomy-club}).  If $\aleph_0<\cf(\chi)=\kappa<\chi$ and $\dia_S$ fails for a
+  stationary $S\subseteq S^\lambda_\kappa$, then $\lambda$ has \emph{strong
+  non-reflection} for $S$: there is $h:\lambda\to\kappa$ which is strictly
+  increasing on a club of $\delta$ for every $\delta$ in $S$ outside a
+  non-stationary set.
+\item \textbf{Sharpness} (\cite[\nopp 3.2, 3.4]{Sh922}; here \thmref{s21-fails} and
+  \thmref{no-diamond-star}).  Consistently
+  $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ and $\dia_{S^{\aleph_2}_{\aleph_1}}$
+  fails, so the restriction $\cf(\delta)\neq\cf(\chi)$ cannot be dropped when
+  $\chi$ is regular.  And $\dia$ cannot be strengthened to $\dia^*$ in the
+  Main Theorem.  Here $\dia^*_S$ is the stronger principle in which, at
+  each $\delta\in S$, at most $|\delta|$ guesses are allowed, and every
+  $A\subseteq\lambda$ must be guessed correctly at all $\delta\in S$ outside a
+  non-stationary set.
+\end{itemize}
+
+The proof of the Main Theorem is elementary: it uses only clubs,
+stationary sets, cofinalities and cardinal arithmetic.  Its heart is an
+\emph{elimination argument} (the Engine Lemma, \lemref{engine}).  A
+candidate guessing sequence is built from a small ``window'' of possible
+guesses at each $\delta$.  Every time a function $g$ refutes the current
+candidate, the refutation removes at least one possibility from the window
+of every relevant~$\delta$.  The windows have fewer than $\theta$ elements
+for a suitable cardinal $\theta\le\chi$, so a sequence of $\theta$ refutations
+would empty some window, which is impossible.
+
+\subsection{History}\label{sec:history}
+We summarise the history relevant to diamonds at successor cardinals,
+following \cite{Sh922} and Rinot's survey \cite{Rin11}.  We compared the bibliographic data with Crossref, arXiv or zbMATH
+records.  Several notions appear only in this survey and are not used
+later; we gloss them briefly.  A stationary $S\subseteq\lambda$ \emph{reflects} at
+$\delta<\lambda$ if $S\cap\delta$ is stationary in $\delta$.  \emph{Square} principles are
+coherent systems of clubs, typical of $\Lc$.  $\dia^-$ and $\clubsuit^-$ are weak
+forms of diamond.  The \emph{revised} $\GCH$ is a $\mathrm{ZFC}$ theorem of Shelah on
+cardinal arithmetic.  A \emph{supercompact} cardinal is a large cardinal.
+\emph{Uniformization} of ladder systems is defined in \secref{s21}.
+
+\begin{itemize}
+\item \emph{Jensen 1972} \cite{Jen72}: $\V=\Lc$ implies $\dia_S$ (indeed
+  $\dia^*_S$) for every stationary subset $S$ of every regular uncountable
+  cardinal.  Kunen \cite{Kun80} showed that $\dia^*_S\Rightarrow\dia_S$ and
+  that $\dia_S$ is equivalent to its ostensibly weaker version $\dia^-_S$.
+\item \emph{Gregory 1976} \cite{Gre76}: if $2^\chi=\chi^+$, $\sigma<\chi$ is regular,
+  and $\chi^\sigma=\chi$, then $\dia^*_{S^{\chi^+}_\sigma}$ holds.  Under $\GCH$
+  this gives diamonds at $\chi^+$ for all cofinalities $\sigma<\cf(\chi)$.
+\item \emph{Shelah 1979} \cite{Sh108}: the analogue for singular $\chi$, namely
+  $\dia^*_{S^{\chi^+}_\sigma}$ when $2^\chi=\chi^+$, $\sigma\ne\cf(\chi)$ and
+  $\nu^\sigma<\chi$ for $\nu<\chi$.
+\item \emph{Shelah 1984} \cite{Sh186}: for singular strong limit $\chi$ with
+  $2^\chi=\chi^+$, diamond can be destroyed on a non-reflecting stationary
+  subset of $S^{\chi^+}_{\cf(\chi)}$, but holds on sets that reflect
+  stationarily often in the presence of a square sequence.  Zeman
+  \cite{Zem10} later removed ``strong limit'', using a weak square, and Rinot
+  \cite{Rin10} weakened the square hypothesis further.  \emph{Uniformization} of ladder systems, an
+  anti-diamond principle, goes back to Shelah's work on the Whitehead
+  problem.  The consistency of $\GCH$ with a uniformizable ladder system on
+  $S^{\aleph_2}_{\aleph_1}$ (Shelah; see \cite{KiSt80,Sh80}) is used in \secref{forcing} as the
+  starting model, before Cohen reals are added.
+\item \emph{Shelah 2000} \cite{Sh460}, via the ``revised $\GCH$'': for
+  $\chi\ge\beth_\omega$, $2^\chi=\chi^+$ implies $\dia_{\chi^+}$ in $\mathrm{ZFC}$,
+  leaving a gap between $\aleph_1$ and $\beth_\omega$.
+\item \emph{Shelah 2006} \cite{Sh829}: for $\lambda=\chi^+=2^\chi>\mu$ with $\mu$
+  strong limit, $\dia_{S^\lambda_\kappa}$ holds for every regular $\kappa<\mu$
+  outside some finite set of exceptions, and even $\dia^*_S$ for suitable
+  ``good'' $S$.
+\item \emph{Shelah 2010} \cite{Sh922} (this paper): closes the gap completely.
+  For every uncountable $\chi$, $2^\chi=\chi^+$ is equivalent to $\dia_S$ for
+  every stationary $S\subseteq S^{\chi^+}_{\neq\cf(\chi)}$.  Komj\'ath gave a
+  simplified presentation \cite{Kom08}, and Rinot gave a short proof via the principle
+  $\clubsuit^-$ \cite{Rin10}.
+\item \emph{After 2010}: Gitik and Rinot \cite{GiRi12} showed, relative to a
+  supercompact cardinal, that $\GCH$ is consistent with the failure of diamond on
+  some stationary subset of $S^{\aleph_{\omega+1}}_{\aleph_0}$ that reflects
+  stationarily often.  At inaccessible cardinals the full failure of diamond
+  has been shown consistent (Woodin, unpublished; Ben-Neria \cite{BeNe19};
+  Golshani \cite{Gol22}), but only in models where $\GCH$ fails.
+  Ben-Neria and Zhang \cite{BNZ22} list the $\GCH$ case as open.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Source & Hypotheses ($\lambda=\chi^+$) & Conclusion \\
+\midrule
+\cite{Jen72} & $\V=\Lc$ & $\dia^*_S$, all stationary $S$ \\
+\cite{Gre76} & $2^\chi=\lambda$, $\sigma<\chi$ regular, $\chi^\sigma=\chi$ & $\dia^*_{S^\lambda_\sigma}$ \\
+\cite{Sh108} & $\chi$ singular, $2^\chi=\lambda$, $\sigma\ne\cf\chi$, $\nu^\sigma<\chi$ for $\nu<\chi$ & $\dia^*_{S^\lambda_\sigma}$ \\
+\cite{Sh460} & $2^\chi=\lambda$, $\chi\ge\beth_\omega$ & $\dia_\lambda$ \\
+\cite{Sh829} & $2^\chi=\lambda>\mu$, $\mu$ strong limit & $\dia_{S^\lambda_\kappa}$, all regular $\kappa<\mu$ outside a finite set \\
+\cite{Sh922} (\thmref{main}) & $2^\chi=\lambda$, $\chi\ge\aleph_1$ & $\dia_S$, all stationary $S\subseteq S^\lambda_{\neq\cf(\chi)}$ \\
+\cite{Sh922} (\thmref{dichotomy}) & $2^\chi=\lambda$, $\aleph_0<\cf\chi<\chi$, $\neg\dia_S$, $S\subseteq S^\lambda_{\cf\chi}$ & strong non-reflection for $S$ \\
+\cite{Sh922} (\thmref{s21-fails}) & consistent with $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ & $\neg\dia_{S^{\aleph_2}_{\aleph_1}}$ \\
+\cite{Sh922} (\thmref{no-diamond-star}) & consistent with $\lambda^{<\lambda}=\lambda$ & $\neg\dia^*_S$ for many $S$ \\
+\cite{Zem10,Rin10} & $\chi$ singular, $2^\chi=\lambda$, weak square & $\dia_S$ for $S\subseteq S^\lambda_{\cf\chi}$ reflecting stationarily often \\
+\cite{GiRi12} & consistent with $\GCH$ (large cardinals) & $\neg\dia_S$, some reflecting $S\subseteq S^{\aleph_{\omega+1}}_{\aleph_0}$ \\
+\bottomrule
+\end{tabularx}
+\caption{Diamonds at successor cardinals: prior results, the theorems of
+\cite{Sh922}, and later work.  In the rows for \cite{Sh922}, the theorem numbers
+refer to this exposition.}
+\label{tab:history}
+\end{table}
+
+\subsection{About this exposition}
+We follow the mathematics of \cite{Sh922} closely.  We reorganise it so that
+every result depends only on what precedes it, prove all auxiliary facts
+about clubs, filters and coding that the arguments use, and replace the
+original's ``try to construct, and analyse the failure'' induction by a
+direct elimination argument.  Every issue we found in the original is
+recorded in Appendix~\ref{app:audit}.  The substantive ones are the following.
+\begin{enumerate}
+\item The original claim \orig{2.5(3)} (our \thmref{dichotomy}) is stated for an
+  arbitrary $\lambda$-complete filter $D$, but its proof yields strong
+  non-reflection only on a set in $D$, not on all of $S$.  We prove this
+  corrected version.  The original form holds for the club filter, which is
+  the case needed for the
+  dichotomy for $S\subseteq S^\lambda_{\cf(\chi)}$ stated above (the original \orig{2.3(2)}, our
+  \corref{dichotomy-club}).
+\item Observation~\orig{3.4} concerns the forcing that adds $\lambda^+$ Cohen
+  subsets of~$\lambda$ (forcing, trees and approachability are reviewed in
+  \secref{forcing}).  Its clause (e) asserts that afterwards $\dia^*_S$ fails
+  for stationary sets $S$ of points of a fixed cofinality $\kappa$, under a
+  hypothesis on trees with few nodes and many branches.  Clause (f) asserts
+  the same for a weak form $\Dl_S$ of diamond.  Clause~(f) is false.  Adding
+  Cohen subsets of $\lambda$ forces $\dia_S$ (\lemref{cohen-diamond}), which
+  contradicts the clause already for $\lambda=\aleph_1$ under $\CH$
+  (\propref{f-false}); a club version survives (\corref{f-corrected}).  Clause~(e) is proved here under an additional
+  cardinal-arithmetic hypothesis that covers the case $\kappa=\aleph_0$
+  (\thmref{no-diamond-star}), and in general for sets with enough points that
+  are ``approachable'' (\thmref{approachable}); the remaining case is left
+  open.  The tree hypotheses are necessary (\propref{tree-sharp}).
+\item The consistency result \orig{3.2} is reduced to a cited
+  uniformization theorem.  That theorem is attributed in the original to
+  \cite{Sh587}, whose introduction, however, excludes the relevant case
+  $S=S^{\aleph_2}_{\aleph_1}$.  We attribute the theorem instead as in
+  \cite{Rin11} (\factref{uniformization}).
+\end{enumerate}
+Labels in square brackets, such as \orig{2.5(2)}, are the item numbers of
+\cite{Sh922} in the version we audited (the author's \LaTeX{} source dated
+Oct.~7, 2009).  Later arXiv versions may number items differently.  The structure of the argument is shown in
+\figref{roadmap}.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figs/roadmap.pdf}
+  \caption{Logical structure of the exposition.  SNR is strong
+    non-reflection; $\theta$ is the number of rounds of elimination.}
+  \label{fig:roadmap}
+\end{figure}

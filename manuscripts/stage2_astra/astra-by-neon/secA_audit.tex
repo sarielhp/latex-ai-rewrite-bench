@@ -1,0 +1,153 @@
+\clearpage
+\section{Mathematical Verification Audit}\applab{audit}
+
+This appendix documents the line-by-line mathematical audit performed on the source
+manuscript \texttt{astra/} (itself an audit and exposition of Saharon Shelah's
+\emph{Diamonds}~\cite{922}) prior to writing the self-contained exposition in \texttt{01/}.
+Every item is classified using the three-level taxonomy:
+\begin{itemize}
+  \item \textbf{Type~1 (Typo / notation collision):} minor typos, redundant or ambient
+        hypotheses, or colliding variable names resolved in the rewrite.
+  \item \textbf{Type~2 (Omitted verification / compressed step):} condensed leaps or
+        implicit side conditions unpacked into complete, undergraduate-readable proofs.
+  \item \textbf{Type~3 (Substantive repair / counterexample):} genuine mathematical
+        imprecisions or false claims repaired explicitly (including both the repair found
+        in \texttt{astra/mitchell.tex} and the substantive repairs to Shelah~\cite{922}
+        preserved and verified from \texttt{astra/}).
+\end{itemize}
+
+\subsection*{Summary of notation cleanups (Type~1)}
+Several symbols collided across sections in \texttt{astra/} and have been cleanly
+disambiguated throughout \texttt{01/}:
+\begin{itemize}
+  \item $G$ denoted a coded target function (\texttt{extraction.tex}, \texttt{reflection.tex}),
+        a generic filter (\texttt{forcing.tex}), and the set of good ordinals
+        (\texttt{trees.tex}). We use $F$ for coded targets, $G$ exclusively for generic
+        filters, and $\Gamma$ for good ordinals.
+  \item $K$ denoted both a set of regular cardinals (in \texttt{trees.tex}) and a Mahlo
+        cardinal (in \texttt{mitchell.tex}). We use $\mathcal{K}$ for the set of
+        cofinalities and $\Omega$ for the Mahlo cardinal.
+  \item $D$ denoted both a filter and a dense set, and $H$ denoted both a closure club and
+        a forcing poset. We use $\Filt$ for filters, $E, W$ for dense sets, and blackboard
+        bold ($\PP, \QQ, \RR, \DD, \HH, \MM_\eta, \CC_I$) for all forcing posets.
+  \item In the uniformization iteration (\secref{uniform}), we write the fixed cardinals
+        $\omega_1, \omega_2, \omega_3$ directly rather than renaming them $\mu, \kappa, \tau$,
+        eliminating collision with the reflection parameters $\kappa = \cf\chi < \chi$.
+\end{itemize}
+
+\subsection*{Detailed mapping and verification table}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.32}
+\begin{longtable}{@{}L{.22\linewidth} L{.21\linewidth} L{.52\linewidth}@{}}
+\toprule
+Source in \texttt{astra/} & Counterpart in \texttt{01/} & Classification and verification notes\\\midrule
+\endfirsthead
+\toprule
+Source in \texttt{astra/} & Counterpart in \texttt{01/} & Classification and verification notes (continued)\\\midrule
+\endhead
+\bottomrule
+\endfoot
+
+\texttt{foundations.tex}\newline Sec.~1.1--1.2, Lemmas~1.2, 1.3 &
+\secref{preliminaries}, \lemref{pairs}--\lemref{fodor} &
+\textbf{Type~1:} Fodor's lemma (\texttt{foundations.tex} l.~137) omitted $0 \notin \dom(f)$ (explicitly required in \lemref{fodor}).
+\textbf{Type~2:} Unpacked G\"odel pairing order-type $< \mu$, continuity/cofinality preservation, club pullbacks, and concrete examples (\exref{cofinalities}).\\
+
+\texttt{foundations.tex}\newline Defs.~1.4--1.7, Lemmas~1.5, 1.8 &
+\defref{diamond}--\defref{starlist}, \lemref{graph}, \lemref{kunen}, \tabref{principles} &
+\textbf{Type~1:} Noted finite-ordinal edge case ($\delta = 0$) in $\Star_S$ explicitly.
+\textbf{Type~2:} Fully verified subset/function conversion, club closure for graph decoding, and Kunen's reduction (handling $\mathcal{P}_\delta = \varnothing$).\\
+
+\texttt{extraction.tex}\newline Defs.~2.1--2.2, Lemma~2.3 &
+\defref{filter}, \defref{diamond}(iii), \lemref{extract}, \remref{indexed} &
+\textbf{Type~1:} Restated the ambient hypothesis ``$\lambda$ regular uncountable'' explicitly in \lemref{extract}.
+\textbf{Type~2:} Verified all filter identities, strict pruning on $B_i$, and $\theta$-elimination count (valid for singular $\theta$).\\
+
+\texttt{extraction.tex}\newline Sec.~3, Lemma~3.1, Thm.~3.2, Cor.~3.3 &
+\lemref{times}, \thmref{successor}, \corref{successor}, \exref{equal_cof_fails} &
+\textbf{Type~2:} Verified both cofinality cases, vacuity at $\chi = \omega$, strict bound $\theta = \max(\omega,\cardin{t})^+ \le \chi$, and $\chi > \omega_1$ when $\chi > \omega$ and $\cf\chi = \omega$. Added \figref{cofinality_landscape}.\\
+
+\texttt{reflection.tex}\newline Def.~4.1, Lemma~4.2, full slices &
+\defref{snr}, \lemref{increase}, \exref{bounded_slice} &
+\textbf{Type~2:} Supplied full club-pullback and diagonal-intersection verification; gave the explicit shift formula $\beta_{k+1} = \max(\beta_k,\alpha_{k+1}) + (h(\beta_k)+1)$ handling $\delta = \omega$ uniformly for $\kappa = \omega$.\\
+
+\texttt{reflection.tex}\newline Lemma~4.3, Thm.~4.4, filter split, Obs.~2.6 &
+\lemref{reflect}, \thmref{rank}, \lemref{split_slice}, \propref{vector_partition} &
+\textbf{Type~2:} Verified nesting of $P_i$ vs.\ changing readers in $Q_i$, club $L$ of smaller cofinalities, and $\max(\xi,\chi)$ cutoff for Fodor in \lemref{split_slice}. Defined the Obs.~2.6 vector partition on all of $\lambda$ to avoid any domain ambiguity for clubs $C \subseteq \delta$. Added \figref{reflection_rank}.\\
+
+\texttt{forcing.tex}\newline Sec.~5.1, Lemma~5.2 &
+\secref{forcing_primer}, \lemref{names}--\lemref{delta_system} &
+\textbf{Type~2:} Expanded into a full undergraduate forcing primer, explicitly stating external ZFC forcing foundations \textbf{(F1)}--\textbf{(F4)} and proving singular $\gamma > \tau$ cardinal preservation, stationarity preservation (\lemref{preserve_stat}), $\Delta$-system lemma, and the Projection/Quotient Lemma (\lemref{projection}).\\
+
+\texttt{forcing.tex}\newline Thm.~5.3 (\texttt{filtercounter}) &
+\lemref{nonreflect}, \thmref{filtercounter} &
+\textbf{Type~2:} Modularized the nonreflecting-set forcing into \lemref{nonreflect}, explicitly proving $\lambda$-strategic closure (distinguishing it from $<\lambda$-closure) and continuity of terminal zeros. Audited external citation Shelah~\cite[Conclusion~2.10]{186} / Rinot~\cite[Theorem~1.12]{rinot}.\\
+
+\texttt{forcing.tex}\newline Def.~5.4, Lemma~5.5 &
+\defref{ladder}, \lemref{preserve} &
+\textbf{Type~1:} Removed the redundant side hypothesis ``preserving $\rho,\Lambda$ and their relevant cofinalities'' from \lemref{preserve}(ii), since \lemref{names}(i) derives it automatically from the $\rho$-cc. Added \figref{ladder_domination}.\\
+
+\texttt{uniform.tex}\newline Thm.~5.6 (\texttt{uniform}) &
+\lemref{dia_prep}--\lemref{omega_rounds}, \thmref{uniform} &
+\textbf{Type~2:} Fully verified and decomposed the $\omega_3$-iteration into 5 modular lemmas, unpacking: continuity of $F_i$ and permanent-label coding; prefix lifting \textbf{(I1)}--\textbf{(I2)}; the 3-case non-conflict check ($l<j$, $j \le l \le k$, $l>k$) for (R3); $\omega$-round string stabilization; Coordinate Induction Property ($\star_\gamma$) including inactive coordinates and limit $\gamma$; ground-string density $\DD_\alpha$, its countable closure, and $\cardin{\DD_{\omega_3}} = \omega_3$; and combining $\DD_{\mathrm{dia}} * \dot{\DD}_{\omega_3}$.\\
+
+\texttt{forcing.tex}\newline Thm.~5.7 (\texttt{reals}), remark &
+\thmref{reals}, \remref{other_cardinals} &
+\textbf{Type~2:} Verified $\Delta$-system ccc proof, nice-name cardinal arithmetic, product density of $\RR \times \CC_{\omega_2}$, and transfer to higher regular $\rho > \omega$.\\
+
+\texttt{trees.tex}\newline Lemma~6.1, Thm.~6.2 &
+\lemref{support}, \thmref{fresh} &
+\textbf{Type~2:} Supplied the complete proof of the block-coding order isomorphism $D_{\mathrm{blk}} \cong \fn{<\lambda}{\lambda}$ inside $\Add(\lambda,1)$ (including limit blocks via zero-set order types).\\
+
+\texttt{trees.tex}\newline Def.~6.3, Lemma~6.4, Thm.~6.5 &
+\defref{tree}, \exref{tree_powers}, \lemref{paths}, \thmref{criterion} &
+\textbf{Type~1:} Simplified \thmref{criterion} by working directly with raw binary strings on a fresh coordinate of $\Add(\lambda,\lambda^+)$ instead of parity of $F : \lambda \to \lambda$, and explicitly extended $p_\varnothing$ to an initial string first.\\
+
+\texttt{trees.tex}\newline Lemma~6.6, block coding, Sec.~6.5 &
+\lemref{whole}, \propref{block_coding}, \exref{readings} &
+\textbf{Type~1:} Restated the ambient hypothesis $\CH{\chi}$ explicitly in \propref{block_coding}.
+\textbf{Type~3 (inherited from~\cite{922}):} Verified the concrete $\omega_2$ counterexample refuting the unstarred reading $\neg\Dl_S$ of Shelah's Observation~3.4(f) while establishing $\Dl_S \land \neg\DlStar_S$.\\
+
+\texttt{trees.tex}\newline Thm.~6.7 (\texttt{prepare}), limit remark &
+\thmref{prepare}, \remref{limit_exact} &
+\textbf{Type~2:} Verified simultaneous tree-embedding blocks, index bounds $B_i < x_{i+1} < \delta$, and necessity of $\kappa \in \mathcal{K}$ at limit cardinals. Added \figref{club_tree}.\\
+
+\texttt{mitchell.tex}\newline Projections, fresh subsets, Thm.~6.8 (\texttt{miss}) &
+\lemref{projection}, \lemref{fresh_cc}, \thmref{hamkins}, \lemref{mitchell_abs}--\lemref{mitchell_fresh}, \thmref{miss} &
+\textbf{Type~3 (repair in \texttt{mitchell.tex} ll.~188, 193):} When lifting a common tail extension of \emph{two} conditions $(p_1,q_1), (p_2,q_2) \in \RR_{\mathrm{quot}}$ to prove compatibility reflection, ``off $r_0$ use the previous names'' is undefined for two distinct conditions. Repaired cleanly by setting $q'(\alpha) = \varnothing$ off $r_0$ (valid everywhere, and $p' \rest (\nu+1) \le r_0$ guarantees extension of both $q_1$ and $q_2$).
+\textbf{Type~2:} Modularized into 4 lemmas; proved the Quotient Lemma carefully (avoiding $q \le \pi(p')$ reversal); made ground-model poset $(\HH \rest [\nu,\Omega))^V$ explicit in Step~1 of \lemref{mitchell_fresh}; audited Hamkins~\cite[Lemma~1.1]{hamkins}. Added \figref{mitchell_factors}.\\
+
+\texttt{history.tex}\newline Sec.~7 &
+\secref{history}, \propref{classical_bounds}, \tabref{comparison} &
+\textbf{Type~2:} Verified all 26 references in \texttt{astra/references.bib} (plus added primary citations~\cite{jensen1972,devlin1979,kunen1980}); gave explicit proofs of Gregory~\cite{gregory}, Shelah~\cite{108}, GCH consequence, and failure of $\Star_\lambda$ at ineffable cardinals in $L$.\\
+\end{longtable}
+\endgroup
+
+\subsection*{Substantive findings inherited from the audit of Shelah~\cite{922}}
+For completeness, we note that \texttt{astra/audit.tex} also documented several substantive
+gaps in Shelah's original 2010 manuscript~\cite{922} that remain fully resolved in our
+exposition:
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Ineffable cardinals in $L$ (\secref{history}):} Universal $\Star_\lambda$
+        in $L$ fails at ineffable cardinals by diagonal choice outside the lists.
+  \item \textbf{Outer club in $\SNR(\lambda, S, \kappa)$ (\exref{bounded_slice}):} Removing
+        the outer club by reindexing changes a localized set $S$ and requires a separate
+        construction at $\kappa = \omega$.
+  \item \textbf{Strict pruning and local ranges in Claim~2.5(2) (\lemref{extract}):}
+        Elimination must be tracked on the newly chosen $B_i \in \Filt$, and projected
+        unions must be tested for range $\subseteq \delta$ before use.
+  \item \textbf{Filter upgrade in Claim~2.5(3) (\thmref{rank}, \thmref{filtercounter}):}
+        The rank proof yields a filter-large set $B \in \Filt$, not full $\SNR(\lambda, S, \kappa)$;
+        \thmref{filtercounter} refutes the general upgrade relative to weak reflection.
+  \item \textbf{Observation~2.6 (\propref{vector_partition}):} Requires everywhere
+        witnesses on each smaller cofinality slice $\rho < \kappa_*$ rather than on
+        $\slice{\lambda}{\kappa_*}$.
+  \item \textbf{Observation~3.4(e)--(f)} (\thmref{fresh}, \exref{readings},
+        \thmref{prepare}, \thmref{miss})\textbf{:}
+        The printed conclusion $\neg\Dl_S$ of 3.4(f) is false and must carry a star
+        ($\neg\DlStar_S$); moreover, $\Add(\lambda, \lambda^+)$ alone can miss a stationary
+        set $S$ even at $\omega_2$ (\thmref{miss}), whereas preliminary club preparation
+        (\thmref{prepare}) yields the full existence assertion at every successor cardinal.
+\end{enumerate}

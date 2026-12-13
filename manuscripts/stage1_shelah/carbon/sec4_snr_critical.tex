@@ -1,0 +1,647 @@
+\section{The Critical Cofinality and Strong Non-Reflection}
+\seclab{snr}
+
+Having settled $\diamondsuit_S$ on all stationary sets $S \subseteq \chi^+$ avoiding the critical
+cofinality $\cf(\chi)$, we now turn to the critical stratum $S^\lambda_\kappa$ itself when $\chi$ is
+a \emph{singular} cardinal of \emph{uncountable} cofinality:
+\[
+  \aleph_0 < \kappa = \cf(\chi) < \chi, \qquad \lambda = \chi^+ = 2^\chi
+\]
+(for example, $\chi = \aleph_{\omega_1}$, $\kappa = \aleph_1$, and $\lambda = \aleph_{\omega_1 + 1}$).
+
+Why does singular $\chi$ offer leverage on $S^\lambda_\kappa$ that regular $\chi$ lacks on
+$S^{\chi^+}_\chi$? When $\chi$ is regular ($\kappa = \chi$) and $\delta \in S^{\chi^+}_\chi$, any
+club $C_\delta \subseteq \delta$ of minimal order type $\chi$ already has cardinality $\chi$, so
+taking a union of small approximations along $C_\delta$ immediately reaches size $\chi$, too large
+for the Bootstrapping Engine (\thmref{bootstrapping-engine}, which requires $|U_\delta| < \mu \leq \chi$
+and $\mu^+$-completeness of $D$, hence $|U_\delta| < \chi$). By contrast, when $\chi$ is singular of
+cofinality $\kappa < \chi$ and $\delta \in S^\lambda_\kappa$, we can choose a club
+$C_\delta \subseteq \delta$ of order type $\kappa < \chi$! By \lemref{continuous-clubs}(a), every
+accumulation point $\zeta \in \acc(C_\delta)$ has cofinality $\cf(\zeta) \in [\aleph_0, \kappa)$,
+which is \emph{strictly smaller than $\kappa = \cf(\chi)$}. Thus at each intermediate limit point
+$\zeta \in \acc(C_\delta)$, the cofinality mismatch $\cf(\zeta) \neq \cf(\chi)$ is restored!
+
+Choosing a strictly increasing cofinal sequence of cardinals $\langle \chi_\gamma : \gamma < \kappa \rangle$
+approaching $\chi$, every such $\zeta$ is locally approximated at \emph{some} scale $\chi_\gamma$
+($\gamma < \kappa$). This creates a sharp dichotomy:
+\begin{itemize}[leftmargin=1.5em]
+  \item Either some fixed scale $\chi_\gamma < \chi$ ($\gamma < \kappa$) works for stationarily
+    many $\zeta < \delta$ across $D$-positively many $\delta \in S$---in which case gluing
+    $U_\delta := \bigcup_{\zeta \in C_\delta} U_{\zeta, \chi_\gamma}$ keeps $|U_\delta| \leq \kappa \cdot \chi_\gamma = \chi_\gamma < \chi$
+    and feeds \thmref{bootstrapping-engine} to produce $\diamondsuit_D$;
+  \item Or no single scale $\chi_\gamma$ reflects stationarily, forcing the minimal working scale
+    $h(\zeta) < \kappa$ to climb strictly monotonically along a club of $\delta$---precisely the
+    phenomenon of \emph{strong non-reflection} ($\SNR$).
+\end{itemize}
+
+\subsection{Strong Non-Reflection, Fodor Equivalences, and Normalization}
+\subseclab{snr-basics}
+
+\begin{definition}[Strong Non-Reflection $\SNR(\lambda, S, \kappa)$]
+\deflab{snr}
+Let $\aleph_0 < \kappa < \lambda$ be regular uncountable cardinals, and let $S \subseteq S^\lambda_\kappa$.
+We say that $\lambda$ has \emph{strong non-reflection for $S$ in $\kappa$}, written
+$\SNR(\lambda, S, \kappa)$ (or simply $\SNR(\lambda, \kappa)$ and ``$\lambda$ has $\kappa$-$\SNR$''
+when $S = S^\lambda_\kappa$), if there exist a function $h \colon \lambda \to \kappa$ and a club
+$E \subseteq \lambda$ such that for every $\delta \in S \cap E$, there exists a club
+$C_\delta \subseteq \delta$ on which $h \rest C_\delta$ is strictly increasing (and hence one-to-one).
+\end{definition}
+
+\begin{remark}[Why $\kappa > \aleph_0$ Is Required in \defref{snr}]
+\remlab{snr-countable-trivial}
+In~\cite[Definition~2.1]{Shelah2010Diamonds}, the hypothesis was written simply as
+$\lambda = \cf(\lambda) > \kappa = \cf(\kappa)$ without explicitly excluding $\kappa = \aleph_0$.
+For $\kappa = \aleph_0$, however, the condition in \defref{snr} holds \emph{trivially in $\ZFC$ for
+every regular uncountable cardinal $\lambda$}: by \lemref{ordinal-division}(a), every ordinal
+$\alpha < \lambda$ has a unique representation $\alpha = \omega \cdot \xi + n$ with $n < \omega$;
+define $h \colon \lambda \to \omega$ by $h(\omega \cdot \xi + n) := n$. For any limit ordinal
+$\delta \in S^\lambda_{\aleph_0}$, write $\delta = \omega \cdot \eta$ ($\eta \geq 1$). If
+$\eta = \xi + 1$ is a successor ordinal, then $C_\delta := \{\omega \cdot \xi + n : n < \omega\}$
+is a club of $\delta$ on which $h(\omega \cdot \xi + n) = n$ is strictly increasing; if $\eta \in \Lim$
+(necessarily of countable cofinality, as $\cf(\eta) = \cf(\delta) = \omega$ by \lemref{cofinality-basics}(b)),
+choose a strictly increasing sequence $\langle \xi_n : n < \omega \rangle$ converging to $\eta$, and
+set $C_\delta := \{\omega \cdot \xi_n + n : n < \omega\}$, which has no accumulation points below
+$\delta$, is cofinal in $\delta$ (hence a club of $\delta$), and satisfies
+$h(\omega \cdot \xi_n + n) = n$. Because $S^\lambda_{\aleph_0}$ nevertheless reflects at every
+$\theta \in S^\lambda_{\aleph_1}$, calling this ``strong non-reflection'' at $\kappa = \aleph_0$
+would be vacuous; restricting \defref{snr} to $\kappa > \aleph_0$ aligns it with Fodor's lemma below.
+\end{remark}
+
+\begin{proposition}[Three Equivalent Characterizations of Local $\SNR$]
+\proplab{snr-fodor-equiv}
+Let $\delta$ be a limit ordinal with $\kappa := \cf(\delta) > \aleph_0$, and let
+$h \colon \dom(h) \to \kappa$ be a function with $\delta \subseteq \dom(h)$. The following three
+conditions are equivalent:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item $h$ is one-to-one on some club of $\delta$;
+  \item $h$ is strictly increasing on some club of $\delta$;
+  \item $h[T]$ is unbounded in $\kappa$ for every stationary subset $T \subseteq \delta$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The implication (b)~$\implies$~(a) is immediate.
+
+To prove (a)~$\implies$~(c), suppose $h$ is one-to-one on a club $C \subseteq \delta$, and let
+$T \subseteq \delta$ be any stationary subset of $\delta$. Fix a strictly increasing continuous
+map $e \colon \kappa \to \delta$ onto a club $E \subseteq \delta$ (\lemref{continuous-clubs}(a),(b)).
+Since $C \cap E$ is a club of $\delta$ (\lemref{club-intersections}(a)), $T \cap C \cap E$ is
+stationary in $\delta$, so its preimage $U := \{\xi < \kappa : e(\xi) \in T \cap C \cap E\}$ is
+stationary in $\kappa$ by \lemref{continuous-clubs}(b). In particular, $U$ is unbounded in $\kappa$,
+so $|U| = \kappa$ (as $\kappa$ is a regular cardinal). Because $e$ is injective and $h \rest C$ is
+injective, $|h[T]| \geq |h[T \cap C \cap E]| = |U| = \kappa$. Since $h[T] \subseteq \kappa$ and
+every bounded subset of the cardinal $\kappa$ has cardinality $< \kappa$, $h[T]$ must be unbounded
+in $\kappa$.
+
+To prove (c)~$\implies$~(b), assume (c) holds, and again fix a strictly increasing continuous map
+$e \colon \kappa \to \delta$ onto a club $E \subseteq \delta$. Define $\tilde{h} \colon \kappa \to \kappa$
+by $\tilde{h}(\xi) := h(e(\xi))$. For each $\gamma < \kappa$, consider
+$B_\gamma := \{\xi < \kappa : \tilde{h}(\xi) \leq \gamma\}$. If $B_\gamma$ were stationary in
+$\kappa$, then $T := e[B_\gamma]$ would be stationary in $\delta$ by \lemref{continuous-clubs}(b),
+yet $h[T] = \tilde{h}[B_\gamma] \subseteq \gamma + 1$ would be bounded below $\kappa$, contradicting~(c).
+Hence $B_\gamma$ is non-stationary in $\kappa$ for every $\gamma < \kappa$, so we may choose a club
+$D_\gamma \subseteq \kappa \setminus B_\gamma$ (meaning $\zeta \in D_\gamma \implies \tilde{h}(\zeta) > \gamma$).
+By \thmref{fodor}(a) and \lemref{club-intersections}(a),(b)(ii), the intersection
+\[
+  D^* := C_{\tilde{h}} \cap \bigtriangleup_{\gamma < \kappa} D_\gamma,
+  \qquad\text{where}\quad
+  C_{\tilde{h}} = \{\zeta \in \Lim \cap \kappa : \forall \xi < \zeta,\; \tilde{h}(\xi) < \zeta\},
+\]
+is a club of $\kappa$. For any $\xi < \zeta$ in $D^*$, $\zeta \in C_{\tilde{h}}$ gives
+$\gamma := \tilde{h}(\xi) < \zeta$, and $\zeta \in \bigtriangleup_{\eta < \kappa} D_\eta$ with
+$\gamma < \zeta$ gives $\zeta \in D_\gamma$, which means $\tilde{h}(\zeta) > \gamma = \tilde{h}(\xi)$.
+Thus $\tilde{h}$ is strictly increasing on $D^*$. By \lemref{continuous-clubs}(b),
+$C := e[D^*]$ is a club of $\delta$, and since $e$ is strictly increasing, $h$ is strictly
+increasing on $C$.
+\end{proof}
+
+\begin{remark}[Why ``Strong Non-Reflection'' Earns Its Name]
+\remlab{snr-blocks-reflection}
+Let $(h, E)$ be a witness to $\SNR(\lambda, S^\lambda_\kappa, \kappa)$ where $\aleph_0 < \kappa < \lambda$.
+Every stationary subset $T \subseteq \lambda$ can be written as $T = \bigcup_{\gamma < \kappa} T_\gamma$
+where $T_\gamma := \{\alpha \in T : h(\alpha) = \gamma\}$; by $\lambda$-completeness of $\cD_\lambda$
+(\lemref{filter-basics}(a)), at least one fiber $T_{\gamma_*}$ is still stationary in $\lambda$.
+Yet for \emph{every} $\delta \in S^\lambda_\kappa \cap E$, $h$ is one-to-one on some club
+$C_\delta \subseteq \delta$, whence $|T_{\gamma_*} \cap C_\delta| \leq 1$, which implies
+$T_{\gamma_*} \cap \delta$ misses a tail club of $\delta$ and is non-stationary in $\delta$! Thus $\SNR(\lambda, \kappa)$ forces every stationary subset of $\lambda$ to contain a
+stationary subset that \emph{fails to reflect} at any point of $S^\lambda_\kappa \cap E$.
+\end{remark}
+
+We next examine which normalizations of the club $E$ in \defref{snr} are valid in $\ZFC$, and prove
+downward monotonicity of $\SNR(\lambda, \kappa)$ with respect to $\lambda$.
+
+\begin{proposition}[Club Normalization and Downward Monotonicity on $S^\lambda_\kappa$]
+\proplab{snr-normalization}
+Let $\aleph_0 < \kappa < \lambda$ be regular uncountable cardinals.
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em]
+  \item For any club $E \subseteq \lambda$, the set $E_0 := \{\beta + 1 : \beta \in E\} \cup \acc(E)$
+    is a club of $\lambda$ such that every $\alpha \in \nacc(E_0)$ is a successor ordinal and
+    $S \cap E_0 = S \cap \acc(E) \subseteq S \cap E$ for every $S \subseteq S^\lambda_\kappa$.
+  \item \textbf{(Full-stratum normalization and downward monotonicity)} If $\SNR(\lambda, S^\lambda_\kappa, \kappa)$
+    holds, then there exists a function $\tilde{h} \colon \lambda \to \kappa$ witnessing
+    $\SNR(\lambda, S^\lambda_\kappa, \kappa)$ with club $\tilde{E} = \lambda$. Consequently, for
+    every regular cardinal $\mu$ with $\kappa < \mu < \lambda$, $\tilde{h} \rest \mu$ witnesses
+    $\SNR(\mu, S^\mu_\kappa, \kappa)$ (with club $\mu$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Since $\acc(E)$ is a club of $\lambda$ (\lemref{club-intersections}(b)(iii)), $E_0 \supseteq \acc(E)$
+is unbounded in $\lambda$. Let $\delta < \lambda$ be a limit ordinal with $E_0 \cap \delta$ unbounded
+in $\delta$. Given any $\gamma < \delta$, pick $\alpha \in E_0 \cap (\gamma + 1, \delta)$: either
+$\alpha \in \acc(E) \subseteq E$ (so $\gamma < \alpha \in E \cap \delta$), or $\alpha = \beta + 1$
+with $\beta \in E$ (so $\gamma + 1 < \beta + 1 \implies \gamma < \beta \in E \cap \delta$). Hence
+$E \cap \delta$ is unbounded in $\delta$, placing $\delta \in \acc(E) \subseteq E_0$, so $E_0$ is
+closed in $\lambda$. Conversely, every $\delta \in \acc(E)$ satisfies
+$\delta = \sup\{\beta + 1 : \beta \in E \cap \delta\}$ (as $\delta \in \Lim$), so $\delta \in \acc(E_0)$.
+Thus $\acc(E_0) = \acc(E)$ and $\nacc(E_0) = \{\beta + 1 : \beta \in E\}$ consists solely of
+successor ordinals. Since $S \subseteq S^\lambda_\kappa \subseteq \Lim$, $S$ contains no successor
+ordinals, giving $S \cap E_0 = S \cap \acc(E) \subseteq S \cap E$.
+
+(b) Let $(h, E)$ witness $\SNR(\lambda, S^\lambda_\kappa, \kappa)$, and let $\langle e_\xi : \xi < \lambda \rangle$
+be the strictly increasing continuous enumeration of $E$ (\lemref{continuous-clubs}(a); note
+$\otp(E) = \lambda$ since $\lambda$ is regular). Define $\tilde{h} \colon \lambda \to \kappa$ by
+$\tilde{h}(\xi) := h(e_\xi)$. Let $\delta \in S^\lambda_\kappa$ be arbitrary. Because $\delta \in \Lim$
+and $\xi \mapsto e_\xi$ is strictly increasing and continuous, $e[\delta] = \{e_\xi : \xi < \delta\}$
+is unbounded in $e_\delta$, so \lemref{cofinality-basics}(b) and \lemref{continuous-clubs}(b) show
+that $\cf(e_\delta) = \cf(\delta) = \kappa$ and $e[\delta]$ is a club of $e_\delta$. Since
+$e_\delta \in S^\lambda_\kappa \cap E$, there is a club $C \subseteq e_\delta$ on which $h$ is
+strictly increasing. By \lemref{continuous-clubs}(b), $\tilde{C} := \{\xi < \delta : e_\xi \in C \cap e[\delta]\}$
+is a club of $\delta$, and for $\xi_1 < \xi_2$ in $\tilde{C}$, $e_{\xi_1} < e_{\xi_2}$ in $C$ gives
+$\tilde{h}(\xi_1) = h(e_{\xi_1}) < h(e_{\xi_2}) = \tilde{h}(\xi_2)$. Thus $(\tilde{h}, \lambda)$
+witnesses $\SNR(\lambda, S^\lambda_\kappa, \kappa)$. For any regular $\mu \in (\kappa, \lambda)$,
+$S^\mu_\kappa = S^\lambda_\kappa \cap \mu$, so $(\tilde{h} \rest \mu, \mu)$ immediately witnesses
+$\SNR(\mu, S^\mu_\kappa, \kappa)$.
+\end{proof}
+
+Because $\kappa$-$\SNR$ propagates \emph{downward} across all regular cardinals $\mu \in (\kappa, \lambda)$,
+its failure propagates \emph{upward}, motivating the following threshold invariant (repaired from~\cite[Definition~2.8]{Shelah2010Diamonds}
+by adding the omitted requirement $\lambda > \kappa$, since $\kappa$-$\SNR$ is defined only above $\kappa$).
+
+\begin{definition}[First Weak-Reflection Threshold $\lambda^*_\kappa$]
+\deflab{lambda-star-kappa}
+For each regular uncountable cardinal $\kappa$, let
+\[
+  \lambda^*_\kappa := \min\bigl\{\lambda \in \Reg : \lambda > \kappa \text{ and }
+                      \SNR(\lambda, S^\lambda_\kappa, \kappa) \text{ fails}\bigr\},
+\]
+setting $\lambda^*_\kappa := \infty$ if $\SNR(\lambda, S^\lambda_\kappa, \kappa)$ holds for every
+regular cardinal $\lambda > \kappa$. By \propref{snr-normalization}(b), $\SNR(\lambda, S^\lambda_\kappa, \kappa)$
+fails for \emph{every} regular $\lambda \geq \lambda^*_\kappa$ and holds for every regular
+$\lambda \in (\kappa, \lambda^*_\kappa)$.
+\end{definition}
+
+\begin{remark}[Substantive Erratum~1: Failure of $E = \lambda$ Normalization and Downward Monotonicity for Proper Subsets $S \subsetneq S^\lambda_\kappa$]
+\remlab{snr-subset-erratum}
+In the parenthetical note of~\cite[Definition~2.1]{Shelah2010Diamonds}, after stating
+\defref{snr} for an \emph{arbitrary} subset $S \subseteq S^\lambda_\kappa$, it is claimed that
+``without loss of generality $E = \lambda$, so $\mu \in \Reg \cap \lambda \setminus \kappa^+ \implies
+\SNR(\mu, S \cap \mu, \kappa)$'' (note that in ordinal set difference, $\lambda \setminus \kappa^+ = [\kappa^+, \lambda)$).
+While \propref{snr-normalization}(b) confirms this when $S = S^\lambda_\kappa$, \textbf{both assertions
+are false for general subsets $S \subsetneq S^\lambda_\kappa$}: the order-isomorphism $\xi \mapsto e_\xi$
+onto $E$ maps $S^\lambda_\kappa$ into $S^\lambda_\kappa \cap E$, but need not map $S$ into $S \cap E$.
+
+\emph{Explicit Counterexamples:} Work in any model $V_0$ of $\ZFC$ in which
+$\SNR(\omega_2, S^{\omega_2}_{\omega_1}, \omega_1)$ fails (such models exist relative to a weakly
+compact cardinal by Harrington--Shelah / Baumgartner; note that item~(1) below is purely
+combinatorial over any black-box $V_0 \models \neg\SNR(\omega_2, \omega_1)$, while item~(2) uses
+standard forcing extensions).
+\begin{enumerate}[label=(\arabic*),leftmargin=2em]
+  \item Since \defref{snr} does not require $S$ to be stationary in $\lambda$, take $\kappa = \omega_1$,
+    $\mu = \omega_2$, $\lambda = \omega_3$, and $S := S^{\omega_2}_{\omega_1} \subseteq S^{\omega_3}_{\omega_1}$.
+    Taking $E := [\omega_2, \omega_3)$ (a club of $\omega_3$) gives $S \cap E = \emptyset$, so
+    \emph{any} function $h \colon \omega_3 \to \omega_1$ witnesses $\SNR(\omega_3, S, \omega_1)$
+    with club $E$. Yet $S \cap \omega_2 = S^{\omega_2}_{\omega_1}$, so $\SNR(\omega_2, S \cap \omega_2, \omega_1)$
+    fails, and consequently \emph{no} function $\tilde{h} \colon \omega_3 \to \omega_1$ can witness
+    $\SNR(\omega_3, S, \omega_1)$ with club $\tilde{E} = \omega_3$ (else $\tilde{h} \rest \omega_2$
+    would witness $\SNR(\omega_2, S^{\omega_2}_{\omega_1}, \omega_1)$).
+  \item Even if one adds the requirement that both $S \subseteq \omega_3$ and $S \cap \omega_2 \subseteq \omega_2$
+    be \emph{stationary}: force over $V_0$ with the poset of pairs $p = (h_p, s_p)$ where
+    $\gamma_p < \omega_3$, $h_p \colon \gamma_p \to \omega_1$, and
+    $s_p \subseteq \gamma_p \cap S^{\omega_3}_{\omega_1} \cap (\omega_2, \omega_3)$ is such that
+    every $\delta \in s_p$ already admits a club of $\delta$ on which $h_p$ is strictly increasing,
+    ordered by end-extension ($h_q \rest \gamma_p = h_p$ and $s_q \cap \gamma_p = s_p$). Because
+    a union of fewer than $\omega_3$ end-extending conditions $(\bigcup_\xi h_{p_\xi}, \bigcup_\xi s_{p_\xi})$
+    remains a valid condition without placing $\sup_\xi \gamma_{p_\xi}$ into $s$, this poset is
+    \emph{$(<\omega_3)$-closed}, so it adds no new subsets of $\omega_2$ (preserving
+    $\neg\SNR(\omega_2, S^{\omega_2}_{\omega_1}, \omega_1)$) while density arguments of length
+    $\omega_1$ (climbing $h(c_\xi) = \xi$ along any club name and placing $\sup_{\xi < \omega_1} c_\xi$
+    into $s$) add a stationary set $S_1 \subseteq S^{\omega_3}_{\omega_1} \cap (\omega_2, \omega_3)$
+    and $h_1 \colon \omega_3 \to \omega_1$ witnessing $\SNR(\omega_3, S_1, \omega_1)$. Setting
+    $S := S^{\omega_2}_{\omega_1} \cup S_1 \subseteq S^{\omega_3}_{\omega_1}$ makes $S$ stationary
+    in $\omega_3$, $S \cap \omega_2 = S^{\omega_2}_{\omega_1}$ stationary in $\omega_2$, and
+    $\SNR(\omega_3, S, \omega_1)$ true via $(h_1, [\omega_2 + 1, \omega_3))$, while both $E = \omega_3$
+    normalization and $\SNR(\omega_2, S \cap \omega_2, \omega_1)$ fail.
+\end{enumerate}
+\end{remark}
+
+\subsection{The Critical-Cofinality Dichotomy}
+\subseclab{critical-dichotomy}
+
+We now state and prove the repaired general-filter dichotomy at the critical cofinality
+$\kappa = \cf(\chi) > \aleph_0$, deduce Shelah's second main theorem on stationary subsets
+$S \subseteq S^\lambda_\kappa$, and document why the original general-filter statement fails when
+$D \supsetneq \cD_\lambda + S$.
+
+\begin{theorem}[Filter Dichotomy at the Critical Cofinality]
+\thmlab{filter-critical-dichotomy}
+Assume $\chi$ is a singular cardinal of uncountable cofinality $\kappa = \cf(\chi) > \aleph_0$,
+$\lambda = \chi^+ = 2^\chi$, $S \subseteq S^\lambda_\kappa$ is stationary in $\lambda$, and $D$ is
+a $\lambda$-complete filter on $\lambda$ extending the club filter $\cD_\lambda$ such that $S \in D$.
+If $\diamondsuit_D$ fails, then there exist a function $h \colon \lambda \to \kappa$ and a filter
+set $E^* \in D$ with $E^* \subseteq S$ such that for every $\delta \in E^*$, $h$ is strictly
+increasing on some club of $\delta$ (in other words, $\SNR(\lambda, E^*, \kappa)$ holds with club $\lambda$).
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{figs/critical_dichotomy.pdf}
+\caption{Illustration of the proof of \thmref{filter-critical-dichotomy}: along a club
+$C_\delta \subseteq \delta$ of order type $\kappa = \cf(\chi)$, accumulation points $\zeta$ satisfy
+$\cf(\zeta) < \kappa$; local reflection at some scale $\chi_\gamma$ feeds \thmref{bootstrapping-engine}
+(Case~1), whereas failure at all scales forces $h$ to climb strictly on a club of $\delta$ (Case~2).}
+\figlab{critical-dichotomy}
+\end{figure}
+
+\begin{proof}
+As in the proof of \thmref{filter-off-critical}, since $\lambda = \chi^+ = 2^\chi$, \lemref{local-gch-power}
+and \lemref{bounding-coding} yield an enumeration $\bar{f} = \langle f_\beta : \beta < \lambda \rangle$
+of all of ${}^{<\lambda} \lambda$, minimal-code functions $h_g(\alpha) := \min\{\beta < \lambda : g \rest \alpha = f_\beta\}$
+for $g \in {}^\lambda \lambda$, continuous $\subseteq$-increasing filtrations
+$\langle U_{\alpha, \varepsilon} : \varepsilon < \chi \rangle$ of each $\alpha < \lambda$ with
+$\bigcup_{\varepsilon < \chi} U_{\alpha, \varepsilon} = \alpha$ and $|U_{\alpha, \varepsilon}| \leq |\varepsilon| < \chi$,
+and a bounding coding bijection $\enc \colon {}^\chi \lambda \xrightarrow{\;\sim\;} \lambda$ with
+coordinate projections $\dec_\varepsilon \colon \lambda \to \lambda$ ($\varepsilon < \chi$).
+
+Because $\kappa = \cf(\chi) < \chi$, there exists an unbounded subset of $\chi$ of order type $\kappa$;
+replacing each term $\alpha_\gamma$ ($\gamma < \kappa$) recursively by the cardinal
+$\chi_\gamma := \max\bigl(\kappa,\, |\alpha_\gamma|^+,\, \sup_{\zeta < \gamma} \chi_\zeta^+\bigr) < \chi$
+(which is strictly less than $\chi$ because $\chi$ is a limit cardinal by \lemref{cofinality-basics}(c)
+of cofinality $\kappa > |\gamma|$) produces a strictly increasing sequence of \emph{infinite cardinals}
+\[
+  \kappa \leq \chi_0 < \chi_1 < \dots < \chi_\gamma < \dots < \chi \qquad (\gamma < \kappa)
+\]
+with $\sup_{\gamma < \kappa} \chi_\gamma = \chi$. In particular, for every $\gamma < \kappa$, we
+have $\gamma < \kappa \leq \chi_\gamma < \chi$ and $\chi_\gamma \cdot \chi_\gamma = \chi_\gamma$.
+
+For each $\gamma < \kappa$ and each $g \in {}^\lambda \lambda$, define the set of intermediate
+ordinals of cofinality $< \kappa$ that are locally captured at scale $\chi_\gamma$:
+\[
+  \begin{aligned}
+    S_\gamma[g] := \Bigl\{\zeta < \lambda :\;
+      &\aleph_0 \leq \cf(\zeta) < \kappa,\quad \sup(U_{\zeta, \chi_\gamma}) = \zeta,\text{ and} \\
+      &\zeta = \sup\bigl\{\alpha \in U_{\zeta, \chi_\gamma} :
+       \exists \beta \in U_{\zeta, \chi_\gamma},\; \exists \varepsilon < \chi_\gamma,\;
+       g \rest \alpha = \dec_\varepsilon \circ f_\beta\bigr\}\Bigr\}
+  \end{aligned}
+\]
+(notice that $g \rest \alpha = \dec_\varepsilon \circ f_\beta$ automatically forces
+$\dom(f_\beta) = \dom(\dec_\varepsilon \circ f_\beta) = \alpha$). For each $\gamma < \kappa$, ask:
+
+\begin{quote}
+\textbf{The $\gamma$-Question:} \emph{Is it true that for every $g \in {}^\lambda \lambda$, the
+reflection set
+\[
+  R_\gamma[g] := \{\delta \in S : S_\gamma[g] \cap \delta \text{ is stationary in } \delta\}
+\]
+is $D$-positive ($R_\gamma[g] \in D^+$)?}
+\end{quote}
+There are two complementary cases (see \figref{critical-dichotomy}).
+
+\medskip
+\noindent\textbf{Case 1: For some $\gamma < \kappa$, the answer to the $\gamma$-Question is YES.}
+We show that in this case $\diamondsuit_D$ \emph{holds}, contradicting our hypothesis that
+$\diamondsuit_D$ fails!
+
+Fix such a $\gamma < \kappa$. By \lemref{club-intersections}(b)(i), the set
+$E_{\mathrm{div}}(\chi) = \{\chi \cdot \eta : 0 < \eta < \lambda\}$ of nonzero multiples of $\chi$
+is a club of $\lambda$, so $E_{\mathrm{div}}(\chi) \in \cD_\lambda \subseteq D$. Since $S \in D$,
+$S_1 := S \cap E_{\mathrm{div}}(\chi) \in D \subseteq D^+$. For each $\delta \in S_1$, because
+$\delta \in S \subseteq S^\lambda_\kappa$ has $\cf(\delta) = \kappa$, \lemref{continuous-clubs}(a)
+lets us fix a club $C_\delta \subseteq \delta$ of order type $\otp(C_\delta) = \kappa$. Define
+\[
+  U_\delta := \bigcup_{\zeta \in C_\delta} U_{\zeta, \chi_\gamma} \subseteq \delta.
+\]
+Since $|C_\delta| = \kappa \leq \chi_\gamma$ and $|U_{\zeta, \chi_\gamma}| \leq \chi_\gamma$ for
+every $\zeta \in C_\delta$, we have $|U_\delta| \leq \kappa \cdot \chi_\gamma = \chi_\gamma < \chi$.
+
+Next, enlarge $U_\delta$ slightly to absorb the coordinate index $\varepsilon < \chi_\gamma$ via
+ordinal division (\lemref{ordinal-division}). Because every $\delta \in S_1$ satisfies
+$\delta = \chi \cdot \eta > 0$ and $\aleph_0 < \kappa \leq \chi_\gamma < \chi$ are infinite cardinals,
+\lemref{ordinal-division}(b) ensures that $\chi_\gamma \cdot \delta = \delta$ and that
+$\chi_\gamma \cdot \beta + \varepsilon < \delta$ whenever $\beta < \delta$ and $\varepsilon < \chi_\gamma$.
+Accordingly, for each $\delta \in S_1$, set
+\[
+  U'_\delta := U_\delta \cup \bigl\{\chi_\gamma \cdot \beta + \varepsilon :
+               \beta \in U_\delta,\; \varepsilon < \chi_\gamma\bigr\} \subseteq \delta,
+\]
+which satisfies $|U'_\delta| \leq \chi_\gamma + \chi_\gamma \cdot \chi_\gamma = \chi_\gamma < \chi$.
+By \lemref{ordinal-division}(a), every ordinal $\xi < \lambda$ has a unique representation
+$\xi = \chi_\gamma \cdot \beta + \varepsilon$ with $\beta < \lambda$ and $\varepsilon < \chi_\gamma$
+(note $\beta \leq \xi < \lambda$); define $f'_\xi := \dec_\varepsilon \circ f_\beta \in {}^{<\lambda} \lambda$.
+
+We verify the cofinal local guessing hypothesis~(e) of \thmref{bootstrapping-engine} for
+$(\bar{f}', S_1, \bar{U}')$. Let $g \in {}^\lambda \lambda$ be arbitrary. Because the answer to the
+$\gamma$-Question is YES, $R_\gamma[g] \in D^+$; since $E_{\mathrm{div}}(\chi) \in D$, the intersection
+$R'_\gamma[g] := R_\gamma[g] \cap E_{\mathrm{div}}(\chi) \subseteq S_1$ also belongs to $D^+$.
+Take any $\delta \in R'_\gamma[g]$. Then $S_\gamma[g] \cap \delta$ is stationary in $\delta$, and
+$C_\delta$ is a club of $\delta$ (with $\cf(\delta) = \kappa > \aleph_0$), so
+$B_\delta := S_\gamma[g] \cap C_\delta$ is stationary---and in particular \emph{unbounded}---in $\delta$.
+For every $\zeta \in B_\delta$:
+\begin{itemize}[leftmargin=1.5em]
+  \item since $\zeta \in C_\delta$, we have $U_{\zeta, \chi_\gamma} \subseteq U_\delta \subseteq U'_\delta$;
+  \item since $\zeta \in S_\gamma[g]$, $\zeta$ is the supremum of ordinals
+    $\alpha \in U_{\zeta, \chi_\gamma} \subseteq U'_\delta$ for which there exist
+    $\beta \in U_{\zeta, \chi_\gamma} \subseteq U_\delta$ and $\varepsilon < \chi_\gamma$ satisfying
+    $g \rest \alpha = \dec_\varepsilon \circ f_\beta = f'_{\chi_\gamma \cdot \beta + \varepsilon}$,
+    where $\xi := \chi_\gamma \cdot \beta + \varepsilon \in U'_\delta$ by definition of $U'_\delta$!
+\end{itemize}
+Because $\sup B_\delta = \delta$ and each $\zeta \in B_\delta$ is approximated from below by such
+ordinals $\alpha \in U'_\delta$, we obtain
+\[
+  \delta = \sup\bigl\{\alpha \in U'_\delta : \exists \xi \in U'_\delta,\; g \rest \alpha = f'_\xi\bigr\}
+  \qquad\text{for every } \delta \in R'_\gamma[g] \in D^+.
+\]
+Now let $\mu := \chi_\gamma^+$. Since $\chi_\gamma < \chi$, we have $\mu \leq \chi < \lambda$ and
+$\mu^+ \leq \chi^+ = \lambda$, so $D$ is $\mu^+$-complete and $|U'_\delta| \leq \chi_\gamma < \mu$
+for all $\delta \in S_1$. Applying \thmref{bootstrapping-engine} to
+$(\lambda, \mu, D, \bar{f}', S_1, \bar{U}')$ yields $\diamondsuit_D$, contradicting our assumption
+that $\diamondsuit_D$ fails!
+
+\medskip
+\noindent\textbf{Case 2: For every $\gamma < \kappa$, the answer to the $\gamma$-Question is NO.}
+Then for each $\gamma < \kappa$, there exist a function $g_\gamma \in {}^\lambda \lambda$ such that
+$R_\gamma[g_\gamma] \notin D^+$, and a filter set $E_\gamma := \lambda \setminus R_\gamma[g_\gamma] \in D$
+disjoint from $R_\gamma[g_\gamma]$.
+
+Pack the $\kappa$ functions $\langle g_\gamma : \gamma < \kappa \rangle$ into a single master
+function $g \in {}^\lambda \lambda$ by padding coordinates $\varepsilon \in [\kappa, \chi)$ with zeros:
+\[
+  g(\eta) := \enc(\bar{\tau}_\eta), \qquad\text{where}\quad
+  \bar{\tau}_\eta(\varepsilon) :=
+  \begin{cases}
+    g_\varepsilon(\eta) & \text{if } \varepsilon < \kappa, \\
+    0                   & \text{if } \kappa \leq \varepsilon < \chi.
+  \end{cases}
+\]
+Thus $\dec_\gamma(g(\eta)) = g_\gamma(\eta)$ for every $\gamma < \kappa$ and every $\eta < \lambda$.
+
+Consider the $h_g$-closure club (\lemref{club-intersections}(b)(ii)):
+\[
+  E_g := \{\beta \in \Lim \cap \lambda : \forall \alpha < \beta,\; h_g(\alpha) < \beta\}.
+\]
+We define a function $h \colon \lambda \to \kappa$ as follows. For each $\beta < \lambda$:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+  \item if $\beta \notin E_g$ or $\cf(\beta) \notin [\aleph_0, \kappa)$, set $h(\beta) := 0$;
+  \item if $\beta \in E_g$ and $\aleph_0 \leq \cf(\beta) < \kappa$, set
+    \begin{equation}
+      \eqlab{repaired-h-def}
+      h(\beta) := \min\Bigl\{\gamma < \kappa : \beta = \sup\bigl\{\alpha_1 \in U_{\beta, \chi_\gamma} :
+                  \exists \alpha_2 \in U_{\beta, \chi_\gamma},\; g \rest \alpha_1 = f_{\alpha_2}\bigr\}\Bigr\}.
+    \end{equation}
+\end{enumerate}
+
+Let us verify two claims: first that $h \colon \lambda \to \kappa$ is well-defined, and second that
+$h$ is strictly increasing on a club of every $\delta \in S \cap \acc(E_g) \cap \bigcap_{\gamma < \kappa} E_\gamma$.
+
+\begin{claim}[$h$ Is Well-Defined]
+\clmlab{h-well-defined}
+For every $\beta \in E_g$ with $\aleph_0 \leq \cf(\beta) < \kappa$, the set of $\gamma < \kappa$ in
+\equref{repaired-h-def} is nonempty, so $h(\beta) < \kappa$ is well-defined.
+\end{claim}
+
+\begin{proof}[Proof of \clmref{h-well-defined}]
+Fix $\beta \in E_g$ with $\theta := \cf(\beta) \in [\aleph_0, \kappa)$, and choose an unbounded
+subset $\{\alpha_i : i < \theta\} \subseteq \beta$. For each $i < \theta$, set
+$\beta_i := h_g(\alpha_i)$; since $\beta \in E_g$ and $\alpha_i < \beta$, we have $\beta_i < \beta$
+and $g \rest \alpha_i = f_{\beta_i}$. Because $\bigcup_{\zeta < \kappa} U_{\beta, \chi_\zeta} = \beta$
+and $\langle U_{\beta, \chi_\zeta} : \zeta < \kappa \rangle$ is $\subseteq$-increasing, for each
+$i < \theta$ there exists $\zeta_i < \kappa$ such that $\{\alpha_i, \beta_i\} \subseteq U_{\beta, \chi_{\zeta_i}}$.
+Since $\theta = \cf(\beta) < \kappa$ and $\kappa$ is regular, $\gamma := \sup_{i < \theta} \zeta_i < \kappa$.
+Then for every $i < \theta$, $\zeta_i \leq \gamma$ gives $\{\alpha_i, \beta_i\} \subseteq U_{\beta, \chi_\gamma}$
+with $g \rest \alpha_i = f_{\beta_i}$; taking suprema over $i < \theta$ shows that $\gamma$ belongs
+to the set in \equref{repaired-h-def}.
+\end{proof}
+
+Now define
+\[
+  E^* := S \cap \acc(E_g) \cap \bigcap_{\gamma < \kappa} E_\gamma.
+\]
+By \lemref{club-intersections}(b)(iii), $\acc(E_g) \in \cD_\lambda \subseteq D$; since $S \in D$,
+$E_\gamma \in D$ for all $\gamma < \kappa$, and $D$ is $\lambda$-complete with $\kappa < \chi < \lambda$,
+we have $E^* \in D$ and $E^* \subseteq S$.
+
+\begin{claim}[$h$ Climbs Strictly on Clubs Along $E^*$]
+\clmlab{h-climbs-on-clubs}
+For every $\delta \in E^*$, there exists a club $C \subseteq \delta$ on which $h \rest C$ is
+strictly increasing.
+\end{claim}
+
+\begin{proof}[Proof of \clmref{h-climbs-on-clubs}]
+Fix $\delta \in E^*$. Since $\delta \in S \subseteq S^\lambda_\kappa$, we have
+$\cf(\delta) = \kappa > \aleph_0$. Suppose toward a contradiction that $h$ is not strictly
+increasing on any club of $\delta$. By \propref{snr-fodor-equiv} ((b)~$\iff$~(c)), there exists a
+stationary subset $T_0 \subseteq \delta$ such that $h[T_0] \subseteq \kappa$ is bounded strictly
+below $\kappa$: say $h[T_0] \subseteq \gamma_* + 1$ for some $\gamma_* < \kappa$.
+
+Choose a club $C_\delta \subseteq \delta$ of order type $\otp(C_\delta) = \kappa$ (\lemref{continuous-clubs}(a)).
+By \lemref{club-intersections}(b)(iii) (applied on $\delta$, or directly to the continuous
+enumeration of $C_\delta$), $\acc(C_\delta)$ is a club of $\delta$, and every $\beta \in \acc(C_\delta)$
+satisfies $\aleph_0 \leq \cf(\beta) < \kappa$ (\lemref{continuous-clubs}(a)). Moreover, because
+$\delta \in E^* \subseteq \acc(E_g)$, $E_g \cap \delta$ is also a club of $\delta$
+(\lemref{club-intersections}(b)(iii)). Since $\cf(\delta) = \kappa > \aleph_0$, intersecting the
+stationary set $T_0 \subseteq \delta$ with the two clubs $\acc(C_\delta)$ and $E_g \cap \delta$
+yields a stationary subset
+\[
+  T := T_0 \cap \acc(C_\delta) \cap (E_g \cap \delta) \subseteq \delta.
+\]
+
+We check that $T \subseteq S_{\gamma_*}[g_{\gamma_*}] \cap \delta$. Let $\beta \in T$ be arbitrary.
+First, $\beta \in \acc(C_\delta)$ gives $\aleph_0 \leq \cf(\beta) < \kappa$, and $\beta \in E_g \cap \delta$
+puts $\beta$ in clause~(ii) of the definition of $h$. Second, $\beta \in T_0$ gives
+$\gamma_0 := h(\beta) \leq \gamma_*$. By \equref{repaired-h-def}, the set
+\[
+  A_\beta := \bigl\{\alpha_1 \in U_{\beta, \chi_{\gamma_0}} : \exists \alpha_2 \in U_{\beta, \chi_{\gamma_0}},\;
+             g \rest \alpha_1 = f_{\alpha_2}\bigr\}
+\]
+satisfies $\sup A_\beta = \beta$. Because $\gamma_0 \leq \gamma_*$, we have
+$\chi_{\gamma_0} \leq \chi_{\gamma_*}$ and hence $U_{\beta, \chi_{\gamma_0}} \subseteq U_{\beta, \chi_{\gamma_*}} \subseteq \beta$.
+In particular, $\sup(U_{\beta, \chi_{\gamma_*}}) \geq \sup A_\beta = \beta$, so
+$\sup(U_{\beta, \chi_{\gamma_*}}) = \beta$. Furthermore, for every $\alpha_1 \in A_\beta$ and
+witness $\alpha_2 \in U_{\beta, \chi_{\gamma_0}} \subseteq U_{\beta, \chi_{\gamma_*}}$ with
+$g \rest \alpha_1 = f_{\alpha_2}$, setting $\varepsilon := \gamma_*$ satisfies
+$\varepsilon = \gamma_* < \kappa \leq \chi_{\gamma_*}$ and, for every $\eta < \alpha_1$,
+\[
+  (\dec_{\gamma_*} \circ f_{\alpha_2})(\eta) = \dec_{\gamma_*}\bigl(g(\eta)\bigr) = g_{\gamma_*}(\eta),
+\]
+so $g_{\gamma_*} \rest \alpha_1 = \dec_{\gamma_*} \circ f_{\alpha_2}$. Thus $\beta \in S_{\gamma_*}[g_{\gamma_*}] \cap \delta$.
+
+Since $T \subseteq S_{\gamma_*}[g_{\gamma_*}] \cap \delta$ and $T$ is stationary in $\delta$,
+$S_{\gamma_*}[g_{\gamma_*}] \cap \delta$ is stationary in $\delta$, which places
+$\delta \in R_{\gamma_*}[g_{\gamma_*}]$. Yet $\delta \in E^* \subseteq E_{\gamma_*} = \lambda \setminus R_{\gamma_*}[g_{\gamma_*}]$,
+a contradiction!
+\end{proof}
+
+\clmref{h-climbs-on-clubs} establishes $\SNR(\lambda, E^*, \kappa)$ with club $\lambda$, completing
+the proof of \thmref{filter-critical-dichotomy}.
+\end{proof}
+
+Specializing \thmref{filter-critical-dichotomy} to the restricted club filter $D = \cD_\lambda + S$
+immediately establishes Shelah's second main theorem.
+
+\begin{theorem}[Shelah's Main Theorem at the Critical Cofinality]
+\thmlab{main-critical-snr}
+Assume $\chi$ is a singular cardinal of uncountable cofinality $\kappa = \cf(\chi) > \aleph_0$, and
+$\lambda = \chi^+ = 2^\chi$. If $S \subseteq S^\lambda_\kappa$ is stationary in $\lambda$ and
+$\diamondsuit_S$ fails, then $\SNR(\lambda, S, \kappa)$ holds (and in particular, if
+$\diamondsuit_{S^\lambda_\kappa}$ fails, then $\SNR(\lambda, \kappa)$ holds).
+\end{theorem}
+
+\begin{proof}
+Let $D := \cD_\lambda + S$. By \lemref{filter-basics}(a),(b), $D$ is a $\lambda$-complete filter on
+$\lambda$ extending $\cD_\lambda$ with $S \in D$, and by \propref{set-func-equiv}(b),
+$\diamondsuit_D \iff \diamondsuit_{\cD_\lambda + S} \iff \diamondsuit_S$. Since $\diamondsuit_S$
+fails, $\diamondsuit_D$ fails, so \thmref{filter-critical-dichotomy} produces a function
+$h \colon \lambda \to \kappa$ and a set $E^* \in \cD_\lambda + S$ ($E^* \subseteq S$) such that for
+every $\delta \in E^*$, $h$ is strictly increasing on some club of $\delta$. By definition of
+$\cD_\lambda + S$ (\defref{filters}(4)), $E^* \cup (\lambda \setminus S) \in \cD_\lambda$, so there
+exists a genuine club $\tilde{E} \subseteq E^* \cup (\lambda \setminus S)$ of $\lambda$. Then
+$S \cap \tilde{E} \subseteq E^*$, so $(h, \tilde{E})$ witnesses $\SNR(\lambda, S, \kappa)$
+(in particular, for $S = S^\lambda_\kappa$, if $\lambda \geq \lambda^*_\kappa$ in \defref{lambda-star-kappa},
+then $\diamondsuit_{S^\lambda_\kappa}$ must hold).
+\end{proof}
+
+\begin{remark}[Substantive Erratum~2: Failure of~\cite{Shelah2010Diamonds}, Claim~2.5(3) for General Filters and Internal Case~2 Repairs]
+\remlab{filter-snr-erratum}
+While \thmref{main-critical-snr} (corresponding to~\cite[Claim~2.3(2)]{Shelah2010Diamonds}) holds
+without change,~\cite[Claim~2.5(3)]{Shelah2010Diamonds} asserted the stronger conclusion
+$\SNR(\lambda, S, \kappa)$---requiring a \emph{club} of $\lambda$ covering $S$---for an
+\emph{arbitrary} $\lambda$-complete filter $D \supseteq \cD_\lambda$ containing $S$ whenever
+$\diamondsuit_D$ fails.
+
+\emph{1. Structural Breakdown for General Filters $D \supsetneq \cD_\lambda + S$:}
+Let $S := S^\lambda_\kappa$, let $S_1 \subsetneq S^\lambda_\kappa$ be \emph{any} stationary subset,
+and consider the $\lambda$-complete filter $D := \cD_\lambda + S_1$. Observe that:
+\begin{itemize}[leftmargin=1.5em]
+  \item $D$ extends $\cD_\lambda$, and $S \in D$ because $S_1 \subseteq S$;
+  \item by \propref{set-func-equiv}(b), $\diamondsuit_D \iff \diamondsuit_{\cD_\lambda + S_1} \iff \diamondsuit_{S_1}$;
+  \item hence~\cite[Claim~2.5(3)]{Shelah2010Diamonds} as written asserts the global upgrade
+    $\neg\diamondsuit_{S_1} \implies \SNR(\lambda, S^\lambda_\kappa, \kappa)$ for \emph{every} thin
+    stationary subset $S_1 \subsetneq S^\lambda_\kappa$!
+\end{itemize}
+By contrast, the proof of \thmref{filter-critical-dichotomy} produces only $E^* \in D = \cD_\lambda + S_1$,
+which covers $S_1$ on a club of $\lambda$ (yielding $\SNR(\lambda, S_1, \kappa)$) and gives
+\emph{zero} control over $S^\lambda_\kappa \setminus S_1$. Indeed, $\neg\SNR(\lambda, S^\lambda_\kappa, \kappa)$
+is consistent with $\lambda = \chi^+ = 2^\chi$ modulo large cardinals
+(D{\v z}amonja--Shelah~\cite{DzamonjaShelah2003WeakReflection}), and $\neg\diamondsuit_{S_1}$ on a
+thin non-reflecting stationary $S_1 \subsetneq S^\lambda_\kappa$ is likewise consistent with $\GCH$
+(Shelah~\cite{Shelah1984DiamondsUniformization,Shelah2003SuccessorSingulars}); any model combining
+both immediately refutes~\cite[Claim~2.5(3)]{Shelah2010Diamonds} as written (note that verifying
+explicitly that the iteration of~\cite{Shelah2003SuccessorSingulars} over~\cite{DzamonjaShelah2003WeakReflection}
+preserves $\neg\SNR(\lambda, S^\lambda_\kappa, \kappa)$ is an unverified joint-consistency step not
+established in those papers and is left open here).
+
+\emph{2. Summary of Internal Repairs in Case~2:}
+In addition to the filter/club distinction, Case~2 of the proof in~\cite[pp.~2156--2157]{Shelah2010Diamonds}
+contained three technical breakdowns that had to be repaired above:
+(i)~the definition of $E_g$ quantified over ``$\alpha < \lambda$'' rather than ``$\alpha < \beta$'',
+rendering $E_g = \emptyset$ and $h \equiv 0$;
+(ii)~$\boxplus_5(b)$ defined $h(\beta)$ using ``$\exists \varepsilon < \chi_\gamma,\; g \rest \alpha_1 = \dec_\varepsilon \circ f_{\alpha_2}$''
+in place of ``$g \rest \alpha_1 = f_{\alpha_2}$'', which neither followed from $\beta \in E_g$ (breaking
+well-definedness in $\boxplus_6$) nor transferred from $g$ to $g_{\gamma_*}$ (breaking $\boxplus_7$:
+if e.g.\ $g_0 \equiv 0$, $g_1(\xi) = \xi + 1$, and $U_{\beta, \chi_0}$ omits all indices with zero
+decoded values while containing indices encoding constant tuples $\langle g_1(\xi) : \zeta < \chi \rangle$,
+the original formula gives $h(\beta) = 0$ via $\varepsilon = 1$ even though $\beta \notin S_0[g_0]$); and
+(iii)~$\boxplus_7$ omitted intersecting $E^*$ with $\acc(E_g)$ (without which $h$ is identically $0$
+on a tail of any $\delta \notin \acc(E_g)$) and applied Fodor's lemma to $\delta \cap S$, which is
+never stationary in $\delta \in S^\lambda_\kappa$ since $\delta \cap S$ is disjoint from the club
+$\acc(C_\delta)$ of points of cofinality $< \kappa$.
+\end{remark}
+
+\subsection{Non-Reflecting Partitions of Lower Cofinality Strata}
+\subseclab{snr-partition}
+
+We conclude \secref{snr} by proving a structural consequence of $\SNR$ stated without proof (and
+with a garbled hypothesis) in~\cite[Observation~2.6]{Shelah2010Diamonds}: if $\lambda$ satisfies
+$\kappa$-$\SNR$ for \emph{every} regular uncountable $\kappa < \kappa_*$, then the entire lower
+cofinality region $S^\lambda_{<\kappa_*}$ (and in particular $S^\lambda_{\aleph_0}$) can be
+partitioned into few pieces, none of which reflects anywhere in $S^\lambda_{<\kappa_*}$.
+
+\begin{theorem}[Non-Reflecting Partition from Uniform $\SNR$]
+\thmlab{snr-partition}
+Let $\aleph_0 < \kappa_* < \lambda$ be regular uncountable cardinals, and let
+$\mathcal{R} := (\Reg \cap \kappa_*) \setminus \{\aleph_0\}$ be the set of regular uncountable
+cardinals strictly below $\kappa_*$. Assume that $\lambda$ has $\kappa$-$\SNR$ (that is,
+$\SNR(\lambda, S^\lambda_\kappa, \kappa)$ holds, or equivalently $\lambda < \lambda^*_\kappa$ in
+\defref{lambda-star-kappa}) for every $\kappa \in \mathcal{R}$. Then
+$S^\lambda_{<\kappa_*} = \{\alpha < \lambda : \aleph_0 \leq \cf(\alpha) < \kappa_*\}$---and in
+particular $S^\lambda_{\aleph_0}$---can be partitioned into at most
+\[
+  \mu_* := \left|\prod_{\kappa \in \mathcal{R}} \kappa\right| \leq \prod(\Reg \cap \kappa_*)
+\]
+pairwise disjoint subsets, none of which reflects at any ordinal $\delta \in S^\lambda_{<\kappa_*}$
+(this partition is non-trivial whenever $\kappa_* \geq \aleph_2$ and $\prod(\Reg \cap \kappa_*) < \lambda$,
+since $\lambda$-completeness of $\cD_\lambda$ then guarantees that at least one piece of
+$S^\lambda_{\aleph_0}$ is stationary in $\lambda$ yet fails to reflect anywhere in $S^\lambda_{<\kappa_*}$).
+\end{theorem}
+
+\begin{proof}
+For each $\kappa \in \mathcal{R}$, since $\SNR(\lambda, S^\lambda_\kappa, \kappa)$ holds,
+\propref{snr-normalization}(b) furnishes a normalized witness $h_\kappa \colon \lambda \to \kappa$
+with club $\lambda$: for \emph{every} $\delta \in S^\lambda_\kappa$, there exists a club
+$C_{\delta, \kappa} \subseteq \delta$ on which $h_\kappa$ is strictly increasing (and hence one-to-one).
+
+Define the combined product map
+\[
+  \vec{h} \colon \lambda \longrightarrow \prod_{\kappa \in \mathcal{R}} \kappa,
+  \qquad \vec{h}(\alpha) := \langle h_\kappa(\alpha) : \kappa \in \mathcal{R} \rangle,
+\]
+and partition $S^\lambda_{<\kappa_*}$ (or $S^\lambda_{\aleph_0} \subseteq S^\lambda_{<\kappa_*}$)
+into the fibers of $\vec{h}$:
+\[
+  T_{\vec{\gamma}} := \bigl\{\alpha \in S^\lambda_{<\kappa_*} : \vec{h}(\alpha) = \vec{\gamma}\bigr\}
+  \qquad \Bigl(\vec{\gamma} \in \prod_{\kappa \in \mathcal{R}} \kappa\Bigr).
+\]
+Clearly there are at most $\left|\prod_{\kappa \in \mathcal{R}} \kappa\right|$ nonempty fibers
+(note that if $\kappa_* = \aleph_1$, then $\mathcal{R} = \emptyset$, the empty product has size $1$,
+and $S^\lambda_{<\aleph_1} = S^\lambda_{\aleph_0}$ already cannot reflect at any $\delta \in S^\lambda_{<\aleph_1}$
+because reflection requires $\cf(\delta) > \aleph_0$ by \defref{clubs-stationary}(5)).
+
+Now fix any tuple $\vec{\gamma} = \langle \gamma_\kappa : \kappa \in \mathcal{R} \rangle$ and any
+ordinal $\delta \in S^\lambda_{<\kappa_*}$. To show that $T_{\vec{\gamma}}$ does not reflect at
+$\delta$, we may assume $\cf(\delta) > \aleph_0$ (\defref{clubs-stationary}(5)). Then
+$\kappa := \cf(\delta)$ is a regular uncountable cardinal (\lemref{cofinality-basics}(a)) with
+$\aleph_0 < \kappa < \kappa_*$, so $\kappa \in \mathcal{R}$ and $\delta \in S^\lambda_\kappa$. By
+choice of $h_\kappa$, there is a club $C_{\delta, \kappa} \subseteq \delta$ on which $h_\kappa$ is
+one-to-one. Because every $\alpha \in T_{\vec{\gamma}}$ satisfies $h_\kappa(\alpha) = \gamma_\kappa$,
+$h_\kappa$ is constant on $T_{\vec{\gamma}}$, so
+\[
+  \bigl|(T_{\vec{\gamma}} \cap \delta) \cap C_{\delta, \kappa}\bigr| \leq 1.
+\]
+If this intersection is empty, $C_{\delta, \kappa}$ is already a club of $\delta$ disjoint from
+$T_{\vec{\gamma}} \cap \delta$; if it equals $\{\beta_0\}$ for a single ordinal $\beta_0 < \delta$,
+then $C_{\delta, \kappa} \cap (\beta_0, \delta)$ is still closed and unbounded in $\delta$ (as
+$\delta \in \Lim$) and is disjoint from $T_{\vec{\gamma}} \cap \delta$. In either case,
+$T_{\vec{\gamma}} \cap \delta$ is non-stationary in $\delta$.
+\end{proof}
+
+\begin{remark}[Repair of the Hypothesis in~\cite{Shelah2010Diamonds}, Observation~2.6]
+\remlab{obs-26-repair}
+In~\cite[Observation~2.6]{Shelah2010Diamonds}, the hypothesis of \thmref{snr-partition} was printed
+as ``$S^\lambda_{\kappa_*}$ strongly does not reflect in $\lambda$ for every $\kappa \in \Reg \cap \kappa_*$.''
+Under \defref{snr}, $\SNR(\lambda, S, \kappa)$ requires $S \subseteq S^\lambda_\kappa$, whereas
+$S^\lambda_{\kappa_*} \cap S^\lambda_\kappa = \emptyset$ for $\kappa < \kappa_*$; moreover, if read
+instead as $\SNR(\lambda, S^\lambda_{\kappa_*}, \kappa_*)$, the claim is false: at $\kappa_* = \aleph_2,
+\lambda = \aleph_3$, forcing an $\SNR(\aleph_3, S^{\aleph_3}_{\aleph_2}, \aleph_2)$ witness
+$h \colon \aleph_3 \to \aleph_2$ by bounded approximations $h_p \colon \gamma_p \to \aleph_2$
+($\gamma_p < \aleph_3$) over a model where every stationary subset of $S^{\aleph_2}_{\aleph_0}$
+reflects in $S^{\aleph_2}_{\aleph_1}$ is $(\aleph_2 + 1)$-strategically closed (meaning Player~II
+has a winning strategy in the $(\omega_2 + 1)$-length descending-chain game---since at limit stages
+$\eta < \omega_2$ the supremum of domains has cofinality $\cf(\eta) < \omega_2$, avoiding
+$S^{\aleph_3}_{\aleph_2}$!---which prevents adding new $\leq \aleph_2$-sequences of ordinals and
+therefore preserves reflection in $\aleph_2$). Since $\prod(\Reg \cap \aleph_2) = \aleph_1 < \aleph_3$,
+in any $\aleph_1$-partition of $S^{\aleph_3}_{\aleph_0}$ at least one piece is stationary in
+$\aleph_2$ and hence reflects in $S^{\aleph_2}_{\aleph_1} \subseteq S^{\aleph_3}_{<\aleph_2}$.
+Replacing the misprinted subscript $\kappa_*$ by $\kappa$ ($\SNR(\lambda, S^\lambda_\kappa, \kappa)$
+for all uncountable $\kappa \in \Reg \cap \kappa_*$) restores the intended theorem proved above.
+\end{remark}

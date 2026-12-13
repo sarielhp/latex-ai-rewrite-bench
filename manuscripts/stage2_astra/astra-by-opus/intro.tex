@@ -1,0 +1,105 @@
+\section{Introduction}\seclab{intro}
+
+\subsection{The guessing problem}
+Imagine an adversary who chooses a set $X\subseteq\omega_1$ and reveals it
+one countable ordinal at a time. At each stage $\delta<\omega_1$ we have
+seen $X\cap\delta$, and we are asked to have \emph{predicted} it in
+advance: before the game starts we write down a guess $Y_\delta\subseteq
+\delta$ for every $\delta$. Of course we cannot be right at every stage,
+but can we be right ``often'', whatever $X$ is? Jensen's \emph{diamond
+principle} $\Dia_{\omega_1}$ says that one fixed list of guesses is right
+on a \emph{stationary} set of stages for every $X$, where stationary sets
+are the natural notion of ``large'' subsets of $\omega_1$ (they meet
+every closed unbounded set). Diamond holds in Gödel's constructible
+universe and has many combinatorial consequences.
+
+Diamond at $\omega_1$ implies CH, $2^{\aleph_0}=\aleph_1$, because every
+real is among the countably many-at-each-stage guesses. Conversely CH does
+not imply diamond (Jensen). One level up the picture changes completely.
+The main theorem of Shelah's paper \cite{922} is:
+
+\begin{quote}
+\emph{If $\chi$ is an uncountable cardinal and $2^\chi=\chi^+$, then
+diamond holds on every stationary subset of $\chi^+$ consisting of ordinals
+whose cofinality differs from $\cf\chi$.}
+\end{quote}
+
+For example $2^{\aleph_1}=\aleph_2$ implies diamond on the stages
+$\delta<\omega_2$ of countable cofinality, whatever $2^{\aleph_0}$ is.
+In particular, for every uncountable $\chi$, diamond at $\chi^+$ is
+\emph{equivalent} to the instance $2^\chi=\chi^+$ of GCH.
+
+\subsection{Main results of this exposition}
+We prove the following results (pointers indicate where; nothing in the
+proofs refers forward).
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Extraction} (\secref{extract}). Lists of short ``fragments''
+ that contain arbitrarily long correct pieces at many stages can be
+ converted into a single diamond sequence, relative to any sufficiently
+ complete filter.
+\item \textbf{The successor theorem} (\secref{successor}, Shelah). The
+ statement above, in a filter-relative form.
+\item \textbf{The exceptional cofinality} (\secref{rank}, Shelah). If
+ $\omega<\cf\chi<\chi$ and diamond fails on a stationary set of points of
+ cofinality $\cf\chi$, then a strong non-reflection principle holds. We
+ show by a consistency argument that the filter-relative version cannot
+ be strengthened (\secref{filtercounter}).
+\item \textbf{The exception is real} (\secref{ladders}--\secref{reals}).
+ It is consistent that $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$, diamond holds
+ on $\slice{\omega_2}{\omega}$, and fails on $\slice{\omega_2}{\omega_1}$.
+ This answers Shelah's Question 3.1. We include a complete proof of the
+ needed uniformization theorem.
+\item \textbf{Cohen subsets and the starred principles}
+ (\secref{cohen}--\secref{mitchell}). After adding $\lambda^+$ Cohen subsets
+ of $\lambda$, the starred principles $\Star_S$ and $\DlStar_S$ hold exactly
+ when certain path families $\Paths_\delta$ are small on $S$
+ (\thmref{criterion} in \secref{cohen}). As a consequence Shelah's
+ Observation 3.4(f), as printed, is false; its corrected form (with
+ $\DlStar_S$) is proved at every successor cardinal, using a preparatory
+ club-adding forcing which, relative to a Mahlo cardinal, cannot be
+ omitted.
+\end{enumerate}
+
+\subsection{Corrections}
+Beyond expanding proofs, this exposition makes the following
+substantive corrections to the source; \apxref{audit} lists all changes.
+\begin{itemize}
+\item Observation 3.4(f) of \cite{922} concludes $\neg\Dl_S$; this is
+ refuted by \exref{readings}, and the correct conclusion is
+ $\neg\DlStar_S$ (\corref{prepsucc}). The same example refutes the
+ equivalence $\DlStar_S\iff\Dia_S$ printed in \cite[Claim 1.15(4)]{898}.
+\item Claim 2.5(3) of \cite{922}, for a general $\lambda$-complete filter,
+ holds only in the localized form of \thmref{rank}; the general form is
+ refuted, relative to weak reflection and GCH, by \thmref{filtercounter}.
+\item The proposed proof of Observation 3.4(e),(f) by Cohen forcing
+ alone fails, relative to a Mahlo cardinal (\thmref{miss}); a preparation
+ is needed (\thmref{prepare}).
+\item In the extraction argument (Claim 2.5(2)), the loss of a fragment
+ after a failed trial occurs only on the large set chosen after the
+ failure (\exref{loss}); the trial guesses must be defined everywhere;
+ and the size bound is a supremum over the stationary set.
+\item The definition of strong non-reflection allows removing the outer
+ club only for full slices (\exref{outer}); Observation 2.6 needs
+ witnesses on each full slice (\propref{partition}); the assertion that
+ $\Star$ holds everywhere in $\mathrm L$ fails at ineffable cardinals
+ (\propref{ineffable}).
+\end{itemize}
+
+\subsection{How to read this paper}
+\figref{roadmap} shows the logical dependencies. Sections
+\ref{sec:prelims}--\ref{sec:rank} are pure ZFC combinatorics and need no
+forcing. \secref{forcing} is a primer that states exactly which facts
+about forcing are used; the remaining sections are consistency results.
+Each major section and long proof opens with an \emph{Idea} paragraph.
+
+\diagram[.9]{roadmap}{Logical dependencies between the sections. Blue:
+ZFC results; red: consistency results, all of which also use the forcing
+primer.}
+
+\topic{Conventions}
+$\lambda$ always denotes a regular uncountable cardinal, $\chi$ the
+predecessor when $\lambda=\chi^+$, $\kappa$ a regular cardinal used as a
+cofinality, and $S$ a stationary subset of $\lambda$. Targets are subsets
+$X\subseteq\lambda$ or functions $g:\lambda\to\lambda$; guesses at stage
+$\delta$ are $Y_\delta\subseteq\delta$ or $d_\delta:\delta\to\delta$;
+$G$ always denotes a generic filter.

@@ -1,0 +1,45 @@
+\documentclass[11pt]{amsart}
+\input{prefix}
+
+\begin{document}
+
+\title[Diamonds at successor cardinals]{Diamonds at successor cardinals:\\
+  a self-contained exposition of Shelah's ``Diamonds''}
+\author{Expository rewrite of \cite{Sh922}}
+\date{\today}
+
+\begin{abstract}
+  We give a complete, self-contained, and verified account of Shelah's
+  theorem \cite{Sh922}: \emph{if $\lambda=\chi^+=2^\chi$ and $S\subseteq\lambda$ is a
+  stationary set of ordinals whose cofinality differs from $\cf(\chi)$, then
+  $\dia_S$ holds.}  In particular $2^\chi=\chi^+$ implies $\dia_{\chi^+}$ for every
+  uncountable cardinal~$\chi$.  We also present Shelah's companion results: a
+  dichotomy showing that a failure of diamond on the remaining cofinality
+  $\cf(\chi)$ forces a strong non-reflection property, and two consistency
+  results showing that the hypotheses cannot be weakened in the obvious ways.
+  All background is developed from first principles, except for a clearly
+  delimited list of standard facts about forcing.  Along the way we
+  record the errata found in the original: several misprints, several omitted
+  arguments (all supplied here), one overstated theorem (we prove a corrected
+  version), and one false clause in an observation (we give a counterexample).
+  Appendix~\ref{app:audit} compares the original and the rewrite item by item.
+\end{abstract}
+
+\maketitle
+\tableofcontents
+
+\input{sec_intro}
+\input{sec_prelim}
+\input{sec_engine}
+\input{sec_main}
+\input{sec_snr}
+\input{sec_forcing}
+\clearpage
+\input{sec_open}
+
+\appendix
+\input{app_audit}
+
+\printbibliography
+
+\end{document}

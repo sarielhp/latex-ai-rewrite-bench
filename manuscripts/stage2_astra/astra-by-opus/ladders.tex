@@ -1,0 +1,84 @@
+\section{Ladder systems and an obstruction to diamond}\seclab{ladders}
+
+\begin{overview}
+By \thmref{successor}, $2^{\aleph_1}=\aleph_2$ gives diamond on
+$\slice{\omega_2}{\omega}$. Shelah asked whether the same holds at
+the exceptional cofinality $\omega_1$ (Question 3.1 of \cite{922}). The
+answer is no, and the obstruction is a ``uniformization'' property of a
+ladder system: one global function that beats any family of local
+prescriptions along ladders. A diamond sequence would predict that global
+function at some stage and use the prediction to build a local
+prescription that beats it. The crucial advantage of this obstruction is
+that it survives adding many reals, so it is compatible with
+$2^{\aleph_0}=2^{\aleph_1}$.
+\end{overview}
+
+\subsection{Ladders, uniformization and domination}
+Throughout this section $\rho$ is an uncountable regular cardinal,
+$\Lambda=\rho^+$, and $S=\slice\Lambda\rho$.
+
+\begin{definition}\deflab{ladder}
+A \emphi{ladder system} on $S$ is a sequence $\seq{A_\delta:\delta\in S}$
+where each $A_\delta$ is a cofinal subset of $\delta$ of order type $\rho$.
+A \emphi{coloring} of it is a sequence $\bar c=\seq{c_\delta:\delta\in S}$
+of functions $c_\delta:A_\delta\to\rho$. A function $f:\Lambda\to\rho$
+\begin{itemize}
+\item \emphi{uniformizes} $\bar c$ if for every $\delta\in S$ we have
+ $f(x)=c_\delta(x)$ for all but boundedly many $x\in A_\delta$;
+\item \emphi{dominates} $\bar c$ if for every $\delta\in S$ we have
+ $f(x)>c_\delta(x)$ for all but boundedly many $x\in A_\delta$.
+\end{itemize}
+The ladder system has the \emphi{uniformization property} (for $\rho$
+colors) if every coloring has a uniformizing function, and the
+\emphi{domination property} if every coloring has a dominating function.
+\end{definition}
+
+``All but boundedly many $x\in A_\delta$'' means: for all $x\in A_\delta$
+above some bound $b<\delta$. The difficulty of uniformization is that the
+ladders overlap: $A_\delta\cap A_{\delta'}$ may be nonempty, and the
+local prescriptions $c_\delta$, $c_{\delta'}$ may disagree there.
+
+\begin{lemma}\lemlab{unifdom}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item The uniformization property implies the domination property.
+\item If some ladder system on $S$ has the domination property, then
+ $\Dia_S$ fails.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Uniformize the coloring $c_\delta(x)+1$; note $c_\delta(x)+1<\rho$.
+
+(b) Suppose $d_\delta:\delta\to\delta$ ($\delta\in S$) witness the
+functional form of $\Dia_S$. Define a coloring by $c_\delta(x)=d_\delta(x)$
+if $d_\delta(x)<\rho$, and $c_\delta(x)=0$ otherwise. Let $f:\Lambda\to\rho$
+dominate it. Since $f$ maps into $\rho\subseteq\Lambda$, diamond gives some
+$\delta\in S$ with $d_\delta=f\rest\delta$. Then for every $x\in A_\delta$,
+$d_\delta(x)=f(x)<\rho$, so $c_\delta(x)=f(x)$, contradicting
+$f(x)>c_\delta(x)$ for all large $x\in A_\delta$.
+\end{proof}
+
+\subsection{Domination survives small forcing}
+\begin{lemma}\lemlab{dompreserve}
+Suppose a ladder system $\bar A$ on $S$ has the domination property, and
+let $\PP$ be a forcing notion with the $\rho$-c.c.\ that preserves the
+cardinals $\rho$, $\Lambda$ and the cofinality of every $\delta\in S$.
+Then $\bar A$ has the domination property in $V[G]$.
+\end{lemma}
+\begin{proof}
+In $V[G]$, $S$ is still $\slice\Lambda\rho$ (cofinalities $\rho$ are
+preserved and no ordinal of another cofinality can acquire cofinality
+$\rho$ under a $\rho$-c.c.\ forcing, by \lemref{preserve}(b)), and each
+$A_\delta$ is still cofinal of order type $\rho$. Let $p$ force that
+$\dot{\bar c}$ is a coloring. For each $\delta\in S$ and $x\in A_\delta$,
+\lemref{preserve}(a) gives a set $W_{\delta,x}\subseteq\rho$ in $V$ of size
+$<\rho$ with $p\forces\dot c_\delta(\check x)\in\check W_{\delta,x}$. As
+$\rho$ is regular, $v_\delta(x)=\sup W_{\delta,x}<\rho$. In $V$ choose $f$
+dominating the coloring $\seq{v_\delta:\delta\in S}$. Then $p$ forces that
+$f(x)>v_\delta(x)\ge\dot c_\delta(x)$ for all but boundedly many
+$x\in A_\delta$, for every $\delta$.
+\end{proof}
+
+Uncountability of $\rho$ is essential here: for $\rho=\omega$ a ccc
+forcing can produce colorings whose values are not bounded by any
+function in $V$ (Cohen reals are unbounded over $V$).

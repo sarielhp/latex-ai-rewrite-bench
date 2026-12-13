@@ -1,0 +1,259 @@
+%======================================================================
+\section{The engine: from weak guessing to diamond}
+\seclab{engine}
+%======================================================================
+
+This section proves the bootstrapping theorem on which both
+Theorem~\ref{mainthm:A} and Theorem~\ref{mainthm:B} rest.  It is part
+(2) of Claim~2.5 of the original paper, where it is proved \emph{after}
+being used.
+
+\subsection{Statement}
+
+\begin{definition}
+  \deflab{approx}
+  Let $\lambda$ be a regular uncountable cardinal, let
+  $\bar f=\seq{f_\beta:\beta<\lambda}$ be a sequence of members of
+  $\fs{<\lambda}{\lambda}$, and let $u\subseteq\delta<\lambda$.  For
+  $g\in\fs{\lambda}{\lambda}$ we say that \emph{$u$ approximates $g$ at
+  $\delta$ (via $\bar f$)} if
+  \[
+     \sup\set{\alpha\in u : f_\beta=g\rest\alpha \text{ for some }
+       \beta\in u}=\delta .
+  \]
+\end{definition}
+
+In words: unboundedly many initial segments $g\rest\alpha$ of
+$g\rest\delta$ appear in the list $\bar f$ with an index $\beta$ such
+that both the length $\alpha$ and the index $\beta$ lie in~$u$.  Note
+that $f_\beta=g\rest\alpha$ includes the requirement
+$\dom(f_\beta)=\alpha$.
+
+\begin{example}
+  \exmlab{approx}
+  Suppose $\bar f$ enumerates all of $\fs{<\lambda}{\lambda}$, and for
+  $g\in\fs{\lambda}{\lambda}$ let $\ind_g(\alpha)$ be the least $\beta$
+  with $f_\beta=g\rest\alpha$.  If $\delta$ is a closure point of the
+  function $\ind_g$, then the set $u=\delta$ approximates $g$ at
+  $\delta$: \emph{every} $\alpha<\delta$ qualifies, with
+  $\beta=\ind_g(\alpha)<\delta$.  So approximation by large sets is
+  automatic on a club.  The engine is about approximation by sets
+  $u_\delta$ that are \emph{small}, of cardinality less than a fixed
+  $\chi<\lambda$.  A small set $u_\delta$ cannot determine
+  $g\rest\delta$: it only offers fewer than $\chi$ \emph{candidates}
+  $f_\beta$ ($\beta\in u_\delta$), most of which may have nothing to do
+  with~$g$.  The theorem says that this is nevertheless enough.
+\end{example}
+
+\begin{theorem}[The engine; {\orig{2.5(2)}}]
+  \thmlab{engine}
+  Let $\lambda$ be a regular uncountable cardinal and $\chi<\lambda$ an
+  infinite cardinal with $\lambda^\chi=\lambda$.  Let $D$ be a
+  $\chi^+$-complete filter on $\lambda$ extending the club filter, and
+  let $S\in D^+$.  Suppose that
+  \begin{enumerate}[label=\textup{(\roman*)},nosep]
+  \item $\bar f=\seq{f_\beta:\beta<\lambda}$ is a sequence of members of
+    $\fs{<\lambda}{\lambda}$;
+  \item $\bar u=\seq{u_\delta:\delta\in S}$, where
+    $u_\delta\subseteq\delta$ and $\card{u_\delta}<\chi$ for every
+    $\delta\in S$;
+  \item\itemlab{engine:hyp} for every $g\in\fs{\lambda}{\lambda}$ the
+    set
+    $S_g=\set{\delta\in S : u_\delta \text{ approximates } g \text{ at }
+      \delta \text{ via } \bar f}$
+    is $D$-positive.
+  \end{enumerate}
+  Then $\Dia_{D+S}$ holds, and hence so does $\Dia_D$.
+\end{theorem}
+
+\subsection{Idea of the proof}
+
+Fix a coding for $\chi$ and $\lambda$ (\defref{coding}).  At each
+$\delta\in S$ the set $u_\delta$ provides a set $P_\delta$ of fewer than
+$\chi$ candidate pairs $(\alpha,\beta)$, each proposing ``$g\rest\alpha$
+is~$f_\beta$''.  We look for a diamond sequence coordinate by
+coordinate.  First we try to guess $g\rest\delta$ by gluing together the
+$0$-th coordinates $\dec{f_\beta}{0}$ of all candidates.  If this fails
+for some function $g_0$, we discard the candidates that are wrong
+for~$g_0$ in coordinate~$0$ and try coordinate~$1$ with the remaining
+ones, obtaining a counterexample $g_1$, and so on for $\chi$ steps.  The
+key point (\clmref{engine:step}) is that at each step, at each relevant
+$\delta$, either the guess is right, or a candidate is discarded, or the
+surviving candidates are bounded below~$\delta$.  If all $\chi$ attempts
+failed, the join $g=\bigoplus_\eps g_\eps$ would, at a suitable
+$\delta\in S_g$, have unboundedly many candidates that are never
+discarded, so a candidate would have to be discarded at every one of the
+$\chi$ steps.  That is impossible, because there are fewer than $\chi$
+candidates (\figref{engine}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{engine}
+  \caption{The engine at a fixed $\delta$.  The candidate pairs that
+    are correct for $g=\bigoplus_\eps g_\eps$ (blue) survive all tests;
+    every failed test $g_\eps$ removes at least one other pair (red),
+    and there are fewer than $\chi$ pairs.}
+  \figlab{engine}
+\end{figure}
+
+\subsection{Proof of \thmref{engine}}
+
+Fix a coding $\cd\colon\fs{\chi}{\lambda}\to\lambda$, and recall the
+notation $\dec{f}{\eps}=\cd_\eps\circ f$ and $\bigoplus_\eps g_\eps$
+from \defref{coding}.
+
+\paragraph{Candidates and survivors.}
+For $\delta\in S$ let
+\[
+   P_\delta=\set{(\alpha,\beta)\in u_\delta\times u_\delta :
+       \dom(f_\beta)=\alpha},
+\]
+so $\card{P_\delta}<\chi$.  A \emph{test sequence} is a sequence
+$\bar g=\seq{g_\zeta:\zeta<\eps}$ of members of
+$\fs{\lambda}{\lambda}$ of some length $\eps\le\chi$.  For such
+$\bar g$ and $\delta\in S$ let
+\[
+   V_\delta(\bar g)=\set{(\alpha,\beta)\in P_\delta :
+     \dec{f_\beta}{\zeta}=g_\zeta\rest\alpha \text{ for all }
+     \zeta<\eps}
+\]
+be the set of candidate pairs that \emph{survive} $\bar g$.  Clearly
+$V_\delta(\seq{})=P_\delta$, and
+$V_\delta(\bar g)\subseteq V_\delta(\bar g\rest\zeta)$ for
+$\zeta\le\eps$.
+
+\paragraph{The guess at stage $\eps$.}
+Let $\bar g$ be a test sequence of length $\eps<\chi$ and
+$\delta\in S$.  Consider the family of functions
+\[
+   \cF_\delta(\bar g)=\set{\dec{f_\beta}{\eps} :
+       (\alpha,\beta)\in V_\delta(\bar g)} .
+\]
+If the members of $\cF_\delta(\bar g)$ are pairwise compatible and
+their union has domain $\delta$, we let
+$c_\delta(\bar g)=\bigcup\cF_\delta(\bar g)$, a function from $\delta$
+to $\lambda$; otherwise $c_\delta(\bar g)$ is undefined.  We say that
+$\bar g$ is \emph{successful} if for every
+$g\in\fs{\lambda}{\lambda}$
+\begin{equation}
+  \eqlab{engine:success}
+  \set{\delta\in S : c_\delta(\bar g) \text{ is defined and }
+     c_\delta(\bar g)=g\rest\delta}\in D^+ .
+\end{equation}
+
+\begin{claim}
+  \clmlab{engine:step}
+  Let $\bar g=\seq{g_\zeta:\zeta<\eps}$ be a test sequence of length
+  $\eps<\chi$, let $g_\eps\in\fs{\lambda}{\lambda}$, and let
+  $\bar g'=\seq{g_\zeta:\zeta\le\eps}$.  Let $\delta\in S$.  Then at
+  least one of the following holds:
+  \begin{enumerate}[label=\textup{(\arabic*)},nosep]
+  \item $c_\delta(\bar g)$ is defined and equals $g_\eps\rest\delta$;
+  \item $V_\delta(\bar g')\subsetneq V_\delta(\bar g)$;
+  \item $\sup\set{\alpha : (\alpha,\beta)\in V_\delta(\bar g')
+      \text{ for some } \beta}<\delta$.
+  \end{enumerate}
+\end{claim}
+
+\begin{proof}
+  Assume that (2) and (3) fail.  As (2) fails,
+  $V_\delta(\bar g)=V_\delta(\bar g')$, so every
+  $(\alpha,\beta)\in V_\delta(\bar g)$ satisfies
+  $\dec{f_\beta}{\eps}=g_\eps\rest\alpha$.  Thus every member of
+  $\cF_\delta(\bar g)$ is of the form $g_\eps\rest\alpha$ with
+  $(\alpha,\beta)\in V_\delta(\bar g)$ for some $\beta$; in particular
+  the members of $\cF_\delta(\bar g)$ are pairwise compatible, and
+  their union is $g_\eps\rest\alpha^*$, where $\alpha^*$ is the
+  supremum of the ordinals $\alpha$ occurring.  As (3) fails,
+  $\alpha^*=\delta$.  So $c_\delta(\bar g)$ is defined and equals
+  $g_\eps\rest\delta$.
+\end{proof}
+
+\begin{claim}
+  \clmlab{engine:success}
+  There is a successful test sequence of some length $\eps<\chi$.
+\end{claim}
+
+\begin{proof}
+  Suppose not.  Then we can choose, by recursion on $\eps<\chi$,
+  functions $g_\eps\in\fs{\lambda}{\lambda}$ and sets $E_\eps\in D$ as
+  follows.  Suppose $\bar g_\eps=\seq{g_\zeta:\zeta<\eps}$ has been
+  chosen.  It is not successful, so there is a function, which we call
+  $g_\eps$, for which the set in \Eqref{engine:success} (with $\bar g_\eps$
+  and $g_\eps$ in place of $\bar g$ and $g$) is not $D$-positive; that
+  is, there is $E_\eps\in D$ such that
+  \begin{equation}
+    \eqlab{engine:E}
+    \text{for no } \delta\in S\cap E_\eps \text{ is } c_\delta(\bar g_\eps)
+    \text{ defined and equal to } g_\eps\rest\delta .
+  \end{equation}
+  This defines $\bar g_\eps=\seq{g_\zeta:\zeta<\eps}$ for all
+  $\eps\le\chi$.  Let
+  \[
+     g=\bigoplus_{\eps<\chi}g_\eps
+     \qquad\text{and}\qquad E=\bigcap_{\eps<\chi}E_\eps .
+  \]
+  Then $E\in D$ because $D$ is $\chi^+$-complete.  By hypothesis
+  \itemref{engine:hyp} the set $S_g$ is $D$-positive, so we can fix
+  $\delta\in S_g\cap E$.  Let
+  \[
+     B=\set{\alpha\in u_\delta : f_\beta=g\rest\alpha \text{ for some }
+        \beta\in u_\delta};
+  \]
+  thus $\sup B=\delta$ by the definition of $S_g$.
+
+  We show that the pairs witnessing $\alpha\in B$ survive every test.
+  Let $\alpha\in B$ and choose $\beta\in u_\delta$ with
+  $f_\beta=g\rest\alpha$.  Then $(\alpha,\beta)\in P_\delta$, and by
+  \lemref{coding}\itemref{coding:join} we have
+  $\dec{f_\beta}{\zeta}=g_\zeta\rest\alpha$ for every $\zeta<\chi$.
+  Hence $(\alpha,\beta)\in V_\delta(\bar g_\eps)$ for every
+  $\eps\le\chi$.  Consequently, for every $\eps<\chi$,
+  \[
+     \sup\set{\alpha : (\alpha,\beta)\in V_\delta(\bar g_{\eps+1})
+       \text{ for some } \beta}\ \ge\ \sup B=\delta ,
+  \]
+  so alternative (3) of \clmref{engine:step} fails for
+  $\bar g_\eps,g_\eps$ and~$\delta$.  Alternative (1) fails by
+  \Eqref{engine:E}, since $\delta\in S\cap E_\eps$.  Therefore
+  alternative (2) holds:
+  \[
+     V_\delta(\bar g_{\eps+1})\subsetneq V_\delta(\bar g_\eps)
+     \qquad\text{for every } \eps<\chi .
+  \]
+  Choose $p_\eps\in V_\delta(\bar g_\eps)\setminus
+  V_\delta(\bar g_{\eps+1})$.  If $\eps<\eps'<\chi$ then
+  $p_{\eps'}\in V_\delta(\bar g_{\eps'})\subseteq
+  V_\delta(\bar g_{\eps+1})$, so $p_{\eps'}\ne p_\eps$.  Thus
+  $\set{p_\eps:\eps<\chi}$ is a subset of $P_\delta$ of cardinality
+  $\chi$, contradicting $\card{P_\delta}<\chi$.
+\end{proof}
+
+\begin{proof}[Proof of \thmref{engine}]
+  Let $\bar g$ be a successful test sequence, given by
+  \clmref{engine:success}, and let
+  $S'=\set{\delta\in S:c_\delta(\bar g)\text{ is defined}}$.  For every
+  $g\in\fs{\lambda}{\lambda}$ the set
+  $X_g=\set{\delta\in S':c_\delta(\bar g)=g\rest\delta}$ is
+  $D$-positive and included in~$S$, hence it is $(D+S)$-positive by
+  \lemref{filters}\itemref{filters:plus}.  The filter $D+S$ extends the
+  club filter.  By \lemref{dia:basic}\itemref{dia:relax}, applied to
+  $D+S$ and $\seq{c_\delta(\bar g):\delta\in S'}$, the principle
+  $\Dia_{D+S}$ holds, and $\Dia_D$ follows by
+  \lemref{dia:basic}\itemref{dia:mono}.
+\end{proof}
+
+\begin{remark}
+  \remlab{engine:hyp}
+  The original statement \orig{2.5(2)} assumes in addition that
+  $\lambda=\lambda^{<\lambda}$, that $\bar f$ enumerates all of
+  $\fs{<\lambda}{\lambda}$, and it takes $\chi$ to be
+  $\sup\set{\card{u_\delta}^+:\delta\in S}$.  The proof shows that only
+  $\lambda^\chi=\lambda$ is needed, that $\bar f$ may be an arbitrary
+  sequence, and that $\chi$ may be any cardinal bounding the
+  $\card{u_\delta}$ strictly for which $D$ is $\chi^+$-complete.  The
+  original proof also arranges $\ran(c_\delta)\subseteq\delta$ by means
+  of a coding with $\cd(\bar\alpha)\ge\sup_\eps\alpha_\eps$ and a club
+  that is never actually imposed on $\delta$; we avoid the issue by the
+  relaxation lemma.
+\end{remark}

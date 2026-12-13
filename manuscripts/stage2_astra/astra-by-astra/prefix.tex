@@ -1,0 +1,82 @@
+\usepackage[letterpaper,textwidth=6.05in,textheight=9in,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\else\usepackage{fontspec}\setmainfont{Latin Modern Roman}\fi
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage{xcolor,graphicx,booktabs,tabularx,longtable,ragged2e,enumitem}
+\usepackage{xspace,fancyhdr,caption,titlesec}
+\usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,maxbibnames=6]{biblatex}
+\addbibresource{references.bib}
+\definecolor{ink}{HTML}{1B3953}
+\definecolor{link}{HTML}{075A75}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Diamond at successor cardinals}]{hyperref}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\captionsetup{font=small,labelfont={bf,color=ink},hypcap=false,labelsep=period}
+\clubpenalty=7000
+\widowpenalty=7000
+\setlength{\bibitemsep}{.58\baselineskip}
+\newcommand{\bibfontstyle}{\small\RaggedRight}
+\renewcommand*{\bibfont}{\bibfontstyle}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\typedref}[3]{\hyperref[#1:#3]{\mbox{#2~\ref*{#1:#3}}}}
+\newcommand{\seclab}[1]{\label{sec:#1}}
+\newcommand{\secref}[1]{\typedref{sec}{Section}{#1}}
+\newcommand{\thmlab}[1]{\label{thm:#1}}
+\newcommand{\thmref}[1]{\typedref{thm}{Theorem}{#1}}
+\newcommand{\lemlab}[1]{\label{lem:#1}}
+\newcommand{\lemref}[1]{\typedref{lem}{Lemma}{#1}}
+\newcommand{\deflab}[1]{\label{def:#1}}
+\newcommand{\defref}[1]{\typedref{def}{Definition}{#1}}
+\newcommand{\figlab}[1]{\label{fig:#1}}
+\newcommand{\figref}[1]{\typedref{fig}{Figure}{#1}}
+\newcommand{\etal}{\textit{et~al.}\xspace}
+\newcommand{\emphi}[1]{\emph{#1}}
+\newcommand{\Set}[2]{\{#1\mid #2\}}
+\newcommand{\cardin}[1]{\lvert#1\rvert}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Dia}{\diamondsuit}
+\newcommand{\Star}{\diamondsuit^{*}}
+\newcommand{\Dl}{(\mathsf{D}\ell)}
+\newcommand{\DlStar}{\Dl^{*}}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\Add}{\operatorname{Add}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SNR}{\operatorname{SNR}}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\acc}{acc}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\fn}[2]{{}^{#1}#2}
+\newcommand{\slice}[2]{E^{#1}_{#2}}
+\newcommand{\CH}[1]{2^{#1}=#1^+}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\corlab}[1]{\label{cor:#1}}
+\newcommand{\corref}[1]{\typedref{cor}{Corollary}{#1}}
+\newcommand{\condlab}[1]{\label{eq:#1}}
+\newcommand{\condref}[1]{\eqref{eq:#1}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\diagram}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering\includegraphics[width=.89\linewidth]{figs/#1.pdf}
+\captionof{figure}{#2}\figlab{#1}\end{minipage}\par\medskip}
+\newcommand{\stage}[1]{\subsubsection*{#1}}
+\setcounter{secnumdepth}{2}

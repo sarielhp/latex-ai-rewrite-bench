@@ -1,0 +1,473 @@
+\section{One system on the whole slice}\seclab{uniform}
+Put $\mu=\omega_1$, $\kappa=\omega_2$, $\tau=\omega_3$ and
+$S=\slice\kappa\mu$. We want to choose the ladders once and then
+handle every coloring, even colorings added during the construction.
+Steinhorn and King \cite{sk} present Shelah's consistency result.
+Shelah \cite{abstracts} describes the iteration parameters. The proof
+here follows the separate construction in \texttt{astra/}.
+Uniformizing every system on a stationary part with stationary
+remainder is a different demand, discussed by Shelah \cite{587}
+and Rinot \cite{rinot}.
+
+\subsection{Preparing the smaller diamond}
+Consider a chain of partial uniformizers with lengths increasing to
+$\delta$ of cofinality $\mu$. Its union fixes every value below
+$\delta$. If we now choose a ladder at $\delta$, its prescribed
+colors may depend on that very choice. We have no room left to
+change the union.
+
+Our remedy is to prepare many candidate strings. After choosing
+the ladder we read its colors, select a chain of candidates, and
+take only that union. To have enough candidates we first arrange
+diamond at the smaller cardinal $\mu$.
+
+\begin{lemma}\lemlab{small}
+Assume $2^\omega=\mu$, $2^\mu=\kappa$, $2^\kappa=\tau$.
+A countably closed forcing of size $\mu$ gives $\Dia_\mu$ and
+preserves these equations, cardinals and cofinalities.
+\end{lemma}
+\begin{proof}
+Use strings of length $<\mu$ whose $i$th entry is $d_i\subseteq i$,
+ordered by extension. They form a countably closed order by union,
+of size $\mu$ since there are $\mu$ lengths, each admitting at least
+one string and at most $2^\omega=\mu$ countable arrays of bits. Padding shows the generic sequence is total.
+Given a named subset and club of $\mu$, force a club point above
+the current length, extend past it and decide the subset through that
+point by countable closure. Repeat $\omega$ times. The supremum $i$
+of the lengths is also the supremum of the club points. At the union
+append the decided subset below $i$ as $d_i$, forcing a hit.
+Use \lemref{names} with closure and the $\kappa$-chain condition.
+There are no new reals, and nice names for subsets of $\nu=\mu,\kappa$
+are coded by subsets of $\nu\times\mu$, preserving both higher powers.
+\end{proof}
+
+\subsection{The orders and their initial segments}
+Use the extension of \lemref{small} as the \emph{ground} of the iteration.
+From now on \emph{old} means belonging to this model. By \lemref{graph}
+choose diamond in functional form, with guesses $d_i:i\to i$ for $i<\mu$.
+Write $P_\alpha$ for an iteration of the stages $\xi<\alpha$,
+$\alpha\le\tau$. The empty iteration is trivial.
+\begin{itemize}
+\item Stage zero specifies ladder segments of length $\gamma<\kappa$,
+giving a ladder $A_\beta$ for each $\beta\in S$ with $\beta<\gamma$.
+Record the length even if no ladder has yet been specified.
+Extend by increasing the length and adding the missing ladders,
+possible by \lemref{cofinal}. Thus the generic gives a whole system.
+\item At $\xi>0$ fix any $P_\xi$-name for a coloring family
+$u^\xi_\beta:A_\beta\to\mu$ of the generic ladders.
+Conditions are strings $s:\gamma\to\mu$, $\gamma<\kappa$, ordered
+by extension, satisfying
+\[
+ \beta\in S,\quad\beta\le\gamma\quad\Longrightarrow\quad
+ s(x)=u^\xi_\beta(x)\text{ eventually on }A_\beta.
+\]
+The difference between $<$ at zero and $\le$ here matters.
+A ladder segment of length $\beta$ still leaves $A_\beta$ open.
+A string of length $\beta$ has already assigned every value on it.
+\end{itemize}
+
+\topic{Supports}
+A condition $p$ uses at most $\mu$ coordinates, its support.
+An entry $p(\xi)$ is a $P_\xi$-name valid under $p\rest\xi$.
+Omitted entries are empty. Subset and graph names can be given by
+relations recording positive decisions, so only a set of names is
+needed. Use
+\[
+ q\le p\iff
+ \forall\xi<\alpha\quad q\rest\xi\Vdash q(\xi)\le p(\xi).
+\]
+A stronger prefix lifts by retaining the remaining names. Induction
+on coordinates verifies the comparisons and validity. Thus restriction
+gives an earlier generic, and at a successor the generic meets each
+named dense open set there by extending the entry into it.
+
+\topic{Which decisions pass to a prefix?}
+If an assertion about $P_\gamma$-names has the same truth value
+in the prefix extension and every further extension, a condition
+forcing it has a restriction to $\gamma$ already forcing it. Otherwise
+lift a contrary prefix decision. This applies to equality of strings,
+ordinal values and agreement on fixed rectangles. It does not apply
+to arbitrary formulas with old parameters.
+For example, the assertion that an old uncountable ordinal $\beta$ is
+countable can become true. Finite partial maps $\omega\to\beta$
+ordered by extension force a surjection by density at each argument
+and at each desired value.
+
+\begin{lemma}\lemlab{local}
+In a prefix extension preserving the cardinals and regularity of
+$\mu,\kappa$, a string at a positive stage
+extends to any longer length below $\kappa$ with any countable
+prescription in the new interval. All iterations whose proper
+prefixes preserve these cardinals and regularities are countably closed.
+\end{lemma}
+\begin{proof}
+For an extension from length $\gamma$ to $\gamma'$ the new endpoints
+are $S\cap(\gamma,\gamma']$. Since $\gamma'<\mu^+$, we can list
+their ladders in order type at most $\mu$ (in any such order).
+Two ladders meet in a bounded part of each. The higher ladder has
+only countably many points below the lower endpoint, and the lower
+endpoint has uncountable cofinality. On each new ladder remove an
+initial segment covering the old domain's intersection, all prescribed
+points on it and its intersections with the countably many earlier
+ladders in the list. Each removal is bounded, so a tail remains.
+Copy the colors on these disjoint tails, honor prescriptions and fill
+the rest with zeros.
+
+A countable increasing union of strings is valid since an unattained
+new endpoint has countable cofinality. Ladder segments unite without
+an endpoint test. For a chain of iteration conditions unite the
+supports. At each coordinate the prefix built so far forces that the
+entries are nested, so use a name for their union.
+\end{proof}
+
+\subsection{Predicting the rows that have appeared}
+There are three indices to keep apart. A coordinate $\xi>0$ asks for
+one uniformizer. A column $k$ corresponds to the $k$th point of a new
+ladder. At step $i<\mu$ we attempt to predict columns $k<i$ on a
+countable set $F_i$ of active coordinates. Both the set of rows and
+the guesses can depend on earlier steps.
+
+\begin{lemma}\lemlab{rectangle}
+Fix a ground set of possible rows. Suppose its countable subsets
+$F_i$ increase with $i<\mu$, with
+$F_i=\bigcup_{j<i}F_j$ at limits. Write $F=\bigcup_{i<\mu}F_i$.
+There is a rule producing $b_i:F_i\times i\to\mu$ using only
+$F_j$ for $j\le i$ and fixed ground data. For every ground matrix
+$B:F\times\mu\to\mu$ it satisfies
+\begin{equation}\condlab{guess}
+ b_i=B\rest(F_i\times i)\qquad\text{for stationarily many }i<\mu.
+\end{equation}
+Here the entire construction of the $F_i$ takes place in the ground.
+\end{lemma}
+\begin{proof}
+Give each new row a permanent distinct label $\ell(\eta)<\mu$ as it
+enters. At every step only countably many labels have been spent.
+Process each batch in a fixed well-order, using the least unused
+label each time. Fix a bijection
+$e:\mu\times\mu\to\mu$. Use
+\[
+ b_i(\eta,k)=d_i(e(\ell(\eta),k))
+\]
+when the argument is below $i$, and zero otherwise.
+
+Once the rows are known, encode $B$ by $g:\mu\to\mu$ with
+$g(e(\ell(\eta),k))=B(\eta,k)$, using zero on unused arguments.
+By \lemref{close} take the club of limits $i$ closed under $e$ and
+$j\mapsto\sup\Set{\ell(\eta)+1}{\eta\in F_j}$. Continuity puts every
+label of $F_i$ below $i$. Thus every diamond hit for $g$ on this club
+gives the entire required rectangle. The argument uses no knowledge
+of the eventual $F$ when making a prediction.
+\end{proof}
+
+\subsection{What one round decides}
+Fix $0<\alpha\le\tau$. Assume for now that no $P_\xi$ with
+$\xi<\alpha$ adds a sequence of $\mu$ ordinals. Padding handles
+shorter sequences, so these prefixes preserve cardinals and
+cofinalities through $\kappa$. In particular \lemref{local} applies.
+Every string at coordinate $\xi$ in the $P_\xi$-extension is old.
+Indeed its domain is an ordinal below $\kappa$, which admits a
+ground enumeration of length at most $\mu$.
+
+Start with $p\in P_\alpha$ and a list of $\mu$ ordinal names.
+An input from $P_\gamma$ means a name already written as a
+$P_\gamma$-name, interpreted by restricting the generic. We keep
+track of the prefix to which each input belongs.
+
+\begin{lemma}\lemlab{round}
+Under these assumptions there are $q\le p$, a set $F$ of at most
+$\mu$ positive coordinates containing all positive coordinates used by $q$,
+and an endpoint $\delta\in S$ whose ladder $q(0)$ specifies.
+For $\xi\in F$ call the following $P_\xi$-name the \emphi{row} at $\xi$,
+writing $A_\delta(k)$ for the $k$th point in increasing order.
+\[
+ \dot B_\xi=\seq{u^\xi_\delta(A_\delta(k)):k<\mu}.
+\]
+For every $t\le q$ and $\gamma\le\alpha$, if $t\rest\gamma$ decides
+the rows with $\xi\in F\cap\gamma$, then $t\rest\gamma$ decides
+\begin{enumerate}[label=(\alph*)]
+\item every input from $P_\gamma$, and
+\item the strings $q(\eta)$ at all positive $\eta<\gamma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We build a record $r_i\le p$ and a point $x_i<\kappa$ at each
+$i<\mu$. The record decides the first $i$ inputs. We cannot require
+the records to form a single chain. Instead we require extension
+up to the coordinates where their predictions agree.
+
+\stage{Step 1. Activate coordinates}
+Enumerate the positive support of $p$ and, as each $r_j$ is built,
+its positive support, each in length at most $\mu$. At step $i$ let
+$F_i$ be the union of the first $i$ entries of the lists for $p$ and
+for $r_j$ with $j<i$, stopping at list ends. Each $F_i$ is countable
+and the sets increase continuously. Indeed, at a limit every earlier
+list and every position used in it have already appeared together at
+some smaller step. Every coordinate ever used, apart from zero,
+eventually stays active. Apply the rule in \lemref{rectangle} to obtain
+$b_i$ now, and put $F=\bigcup_{i<\mu}F_i$ at the end.
+
+\stage{Step 2. Decide what each record must extend}
+For $j<i$, say that $j$ agrees with $i$ through $\xi$ if
+\[
+      b_j(\eta,k)=b_i(\eta,k)
+      \quad(\eta\in F_j,\ \eta\le\xi,\ k<j).
+\]
+Agreement through zero is automatic. If two earlier steps agree
+with $i$ through $\xi$, they agree with each other on the earlier
+rectangle since both copy $b_i$ there. We construct $r_i\le p$ deciding the first
+$i$ entries of the input list, and then choose $x_i<\kappa$.
+We impose three requirements.
+\begin{enumerate}[label=(\roman*)]
+\item At coordinate $\xi$, under $r_i\rest\xi$, extend $r_j(\xi)$
+for every $j<i$ agreeing through $\xi$.
+\item The ladder segment at zero and all strings at $\xi\in F_i$
+have lengths above every earlier $x_k$ and below $x_i$. At active
+coordinates $r_i\rest\xi$ decides the entire string, denoted $s_{i,\xi}$.
+Choose the $x_i$ strictly increasing.
+\item For $\xi\in F_i$ and $k<i$, prescribe
+$s_{i,\xi}(x_k)=b_i(\xi,k)$ whenever some $j\le k$ agrees with
+$i$ through $\xi$ and has $\xi\in F_j$.
+\end{enumerate}
+
+Why does (iii) ask for an earlier witness? At the first active step
+$j$ the string may already cover some $x_k$ with $k<j$. We cannot
+prescribe new values there. But $x_j$ is chosen beyond this string,
+so a later record agreeing with $j$ can start copying colors at $x_j$.
+
+\stage{Step 3. Build a record}
+Process the union of the earlier supports, the support of $p$,
+$F_i$ and $\{0\}$ in coordinate order. At $\xi$ the prefix already
+extends all required prefixes since agreement through $\xi$ implies
+every earlier agreement. The required entries are a countable chain
+over $p(\xi)$ by (i) and the comparison in Step 2. Start with their
+union, or $p(\xi)$ if there are none.
+
+For a prescription at $x_k$ let $j\le k$ witness (iii). No required
+record through step $j$ can cover $x_k$, since all extend into
+the string at $j$ which stops before $x_j$. From $j$ through $k$
+activity persists, so (ii) again prevents coverage. A required
+later record $r_l$ with $l>k$ agrees with $j$ on the required earlier
+rectangle. It therefore already put $b_l(\xi,k)=b_i(\xi,k)$ at $x_k$
+by (iii). This also protects the old entry of $p$.
+Use \lemref{local} for the remaining countably many prescriptions,
+taking lengths at zero and active coordinates above all earlier points.
+
+\topic{Decide the strings as well as the inputs}
+Use countable closure to strengthen the result to $v_0$ deciding the
+first $i$ input names. For $n<\omega$ choose $v_{n+1}\le v_n$ deciding
+each $v_n(\xi)$ for $\xi\in F_i$. This uses countable closure and the
+fact that each string is old. A decision about $v_n(\xi)$ need not
+decide the longer string $v_{n+1}(\xi)$.
+
+Take $r_i$ to be the coordinatewise union of the $v_n$. For
+$\xi\in F_i$, the prefix $v_{n+1}\rest\xi$ forces the decided value
+of $v_n(\xi)$ by the prefix rule. Hence $r_i\rest\xi$ forces
+$r_i(\xi)$ to be the union of these particular ground strings.
+All earlier requirements persist under strengthening. Choose $x_i$
+above the decided lengths, the length at zero and all earlier points.
+Regularity keeps $x_i$ below $\kappa$.
+
+\stage{Step 4. Choose the common ladder}
+At zero all records extend one another. Their lengths are cofinal in
+$\delta=\sup_{i<\mu}x_i<\kappa$, and $\cf\delta=\mu$. Unite them
+and append $A_\delta=\Set{x_i}{i<\mu}$ as the ladder at $\delta$.
+This gives $q(0)$ of length $\delta+1$.
+
+\stage{Step 5. Select different chains at different coordinates}
+Build $q$ on $\{0\}\cup F$ in increasing order. At $\xi\in F$,
+under $q\rest\xi$, read the actual colors
+\[
+ b(\eta,k)=u^\eta_\delta(x_k)\qquad(\eta\in F,\ \eta\le\xi,\ k<\mu).
+\]
+Here $b(\eta,k)$ is the value of $\dot B_\eta(k)$ in the prefix
+extension. Even row $\xi$ is available since the coloring is named
+before its uniformizer. Fill rows above $\xi$ with zeros. The resulting
+matrix is old by the assumption on $P_\xi$, since $\cardin{F\times\mu}
+\le\mu$ in the ground.
+
+\topic{Matching}
+We use \emph{agreement} to compare two predictions and a
+\emph{match} to compare a prediction with the actual colors. Precisely,
+$i$ matches through $\xi$ when $b_i(\eta,k)=b(\eta,k)$ for every
+$\eta\in F_i$ with $\eta\le\xi$ and every $k<i$. By \condref{guess}
+unboundedly many $i$ match, since unboundedness of an old set of
+indices persists. Choose as $q(\xi)$ the name
+\begin{equation}\condlab{chain}
+ \bigcup\Set{s_{i,\xi}}{\xi\in F_i,\ i\text{ matches through }\xi},
+\end{equation}
+with empty default outside the specified prefix.
+
+\topic{Why matching records can be used}
+Our induction on $\xi$ verifies validity, extension of $p$, and
+the following assertion for \emph{every} $i$, even before activation.
+If $v\le q\rest\xi$ forces a match of $i$ through $\xi$, then
+\begin{equation}\condlab{match}
+ v\le r_i\rest\xi
+ \qquad\text{and}\qquad
+ v\Vdash q(\xi)\le r_i(\xi).
+\end{equation}
+First prove the left assertion for all $i$. At zero every record
+was extended. At each earlier $\eta\in F$, $v\rest\eta$ forces the
+weaker match through $\eta$ by the prefix rule. By induction it
+therefore forces $v(\eta)\le q(\eta)\le r_i(\eta)$. At positive coordinates outside $F$ the record
+$r_i$ has the empty entry. This verifies the prefix comparison, including
+at limits.
+
+Now work in any prefix generic through $q\rest\xi$. For each match
+$i$, the truth lemma and directedness give such a $v$ in the generic.
+The left assertion puts $r_i\rest\xi$ there too. Thus the records'
+entries are valid and the active ones are exactly the decided strings.
+Two matches agree on the earlier rectangle, so (i) makes the entries
+nested. A later active match extends the entry even of an inactive
+match. Hence the union extends all matching entries and $p(\xi)$.
+
+\topic{Check the endpoint}
+The union has length $\delta$ by (ii), since active matches are
+unbounded. Each required ladder below $\delta$ was handled in some
+string. For the new ladder fix one active match $j$. For every
+$k\ge j$ take a match $i>k$. By (iii) with witness $j$ the string
+$s_{i,\xi}$ already gives $u^\xi_\delta(x_k)$ at $x_k$. This proves
+validity and finishes the right assertion of \condref{match}.
+
+\stage{Step 6. Verify both decisions}
+Suppose $t\rest\gamma$ decides the rows indexed by $F\cap\gamma$.
+Extend the decided rows by zero to a ground matrix. For any input
+from $P_\gamma$ choose, by \condref{guess}, a correct prediction $i$
+above its index. For every $\eta\in F\cap\gamma$, $t\rest\eta$
+forces a match through $\eta$ by the prefix rule. Thus
+\condref{match} and the construction at zero give
+$t\rest\gamma\le r_i\rest\gamma$. The latter decides the input by
+the prefix rule. The same $t$ works for every input although $i$
+may vary. For (b), the decided rows determine exactly which strings
+occur in \condref{chain} at each $\eta\in F\cap\gamma$. The other
+positive coordinates are empty.
+\end{proof}
+
+\subsection{Deciding all the rows}
+To use the conclusion of one round we must decide its rows.
+Give their entries to a new round as inputs. This helps because
+each entry of row $\xi$ is an ordinal input from $P_\xi$.
+By \lemref{round} it only needs the new rows \emph{strictly below}
+$\xi$.
+
+\begin{lemma}\lemlab{long}
+For any choices of coloring names, each $P_\alpha$, $\alpha\le\tau$,
+adds no ordinal sequences of length $\mu$. Conditions with literal
+ground strings at every positive coordinate are dense. This
+presentation has size at most $\kappa$ for $\alpha<\tau$ and at most
+$\tau$ for $\alpha=\tau$.
+\end{lemma}
+\begin{proof}
+Induct on $\alpha$. The empty iteration is trivial. At $\alpha>0$
+the induction hypothesis supplies exactly the assumption about
+shorter iterations used in \lemref{round}. Given $p$ forcing a
+sequence of $\mu$ ordinals, take names for its entries, with defaults
+outside $p$, as the input for round zero.
+
+\topic{One list per round}
+Write $q_n,F^n,\delta_n$ for the output of round $n$.
+Starting at $q_n$, give round $n+1$ the inputs
+\[
+ u^\xi_{\delta_n}(A_{\delta_n}(k))
+       \qquad(\xi\in F^n,\ k<\mu).
+\]
+These are the entries of the rows of round $n$. Keep them as
+$P_\xi$-names, padding the list with zeros if necessary.
+By \lemref{local} take the coordinatewise union $t$ of the descending
+$q_n$ after $\omega$ rounds.
+
+\topic{Induct on coordinates, simultaneously for all rounds}
+Fix $\xi\in F^n$. By induction, for each $\eta\in F^{n+1}$ below
+$\xi$, the restriction $t\rest\eta$ decides row $\eta$ of round
+$n+1$. Hence $t\rest\xi$ decides all these rows. Use
+\lemref{round} (a) in round $n+1$ with $\gamma=\xi$.
+It follows that $t\rest\xi$ decides row $\xi$ of round $n$.
+When there are no earlier rows the hypothesis is empty.
+This works for every $n$ and requires no last round.
+\diagram{rounds}{Arrows point from a needed row to the row it helps
+decide. Tracing dependencies backwards strictly decreases $\xi$.}
+In \figref{rounds} row three requires two earlier rows, only one
+of which has a further dependency.
+
+Now take $\gamma=\alpha$ in round zero. Part (a) shows that $t$
+decides the original list. As $p$ was arbitrary, such decisions are dense.
+
+\topic{Count the dense presentation}
+Part (b) with $\gamma=\alpha$ in every round shows that $t$ decides
+all the $q_n(\xi)$ at positive coordinates. Each decision passes to
+$t\rest\xi$, which therefore decides their union $t(\xi)$. Replacing
+names by these literal strings gives an equivalent condition, by
+induction on coordinates. We use canonical names for literal strings
+and omit empty entries.
+
+A ladder segment has at most $\mu$ ladders each of size $\mu$,
+so is coded by at most $\mu$ ordinals below $\kappa$, as is each
+string. There are at most $\kappa^\mu=(2^\mu)^\mu=\kappa$
+possibilities per coordinate. For $\alpha<\tau$ the same bound
+counts the supports and assignments on them. At $\tau$ each support
+is bounded by regularity, so taking the union over the bounds gives
+at most $\tau$ conditions. This completes the induction.
+\end{proof}
+
+\subsection{Preservation and scheduling}
+\begin{theorem}\thmlab{uniform}
+Assume $2^\omega=\mu$, $2^\mu=\kappa$ and $2^\kappa=\tau$ for
+$\mu=\omega_1,\kappa=\omega_2,\tau=\omega_3$. A countably closed
+forcing of size $\tau$ preserves cardinals, cofinalities and all three
+equalities and adds a system on $\slice\kappa\mu$ uniformizing
+$\mu$ colors.
+\end{theorem}
+\begin{proof}
+First use \lemref{small}. For the iteration, \lemref{long} supplies
+a dense order with all strings decided. Ordinary ground strings at
+positive coordinates must still satisfy the forced compatibility
+tests under their prefixes.
+
+\stage{Count the possible names}
+Apply \lemref{merge} with $\sigma=\tau$ and $\zeta=\kappa$.
+A restriction to $\gamma<\tau$ has at most $\kappa$ possibilities
+by \lemref{long}. A common prefix with disjoint remaining supports
+allows union. Indeed the union prefix extends both old prefixes by
+induction, and at each new coordinate only one entry needs validation.
+Hence we have the $\tau$-chain condition. Together with the decision
+argument this preserves all cardinals and cofinalities. No subsets
+of $\mu$ or $\omega$ are added. For subsets of $\kappa$, nice names
+use at most $\kappa$ conditions, giving at most
+$\tau^\kappa=(2^\kappa)^\kappa=\tau$ codes.
+
+\stage{Schedule every family}
+In advance assign each pair $(\gamma,i)$ with $0<\gamma<\tau$ and
+$i<\tau$ a distinct stage $\xi>\gamma$. Enumerate the pairs in
+order type $\tau$ and at each step take an unused later stage.
+As soon as $P_\gamma$ is constructed, list nice names over its dense
+order for subsets of $\kappa$ in $\tau$ slots. This suffices because
+the order has size at most $\kappa$, so there are at most
+$2^\kappa=\tau$ relations. Interpret subsets as coloring graphs by
+coding triples below $\kappa$ using \lemref{count}. Use zero colorings
+for invalid codes or spare stages. At the stage assigned to
+$(\gamma,i)$ use slot $i$ from this list. There is no circularity
+since \lemref{long} used no restrictions on the choice of colorings.
+
+A final family has a nice code supported on at most $\kappa$ many
+conditions, hence on a bounded set of coordinates. It already occurs
+at some $\gamma>0$ containing the ladder stage. Validity of the
+graph on these ladders is absolute. At the assigned stage the union
+is total by \lemref{local}, and a string reaching each endpoint
+already witnesses the required tail agreement. This remains true
+in the final model.
+
+\stage{Recover size and closure before the preliminary forcing}
+In the first forcing name an enumeration of the second dense order
+of length $\tau$. This order has at least $\tau$ conditions by
+singleton supports with nonempty strings of length one.
+Include all $\tau$ names from this enumeration among the allowed
+second entries. Pairs using an indexed name form a dense presentation because a
+first condition can decide an index for any requested second entry.
+With a bijective enumeration there are $\mu\cdot\tau=\tau$ such pairs.
+For a descending countable chain take a first-coordinate lower bound.
+It forces the listed second entries to be descending. In the intermediate model, extension of two literal strings is
+ordinary inclusion. Thus at every coordinate we can take their
+literal union. The proof of \lemref{local} verifies validity under
+the union prefix, so this lower bound is still in the dense order. Strengthen the first lower bound to decide
+an index for this union. The resulting pair is a common extension.
+\end{proof}

@@ -1,0 +1,225 @@
+\section{Extracting a prediction from short fragments}\seclab{extract}
+At a stage $\delta$ imagine having guesses for lengths
+$\alpha_0<\alpha_1<\cdots$ tending to $\delta$. If the guesses agree,
+their union is a candidate. If they disagree, even knowing that some
+cofinal subcollection is correct leaves a choice. For example at
+$\omega$ offer both constant strings of each positive finite length,
+one all zeros and one all ones. Either target has arbitrarily long
+correct fragments. No rule for that envelope alone can serve both.
+
+The way out is to work at all stages simultaneously. A target that
+defeats a proposed rule helps at many stages by disqualifying fragments.
+We specify precisely which sets of stages suffice.
+
+\subsection{Large sets and positive sets}
+\begin{definition}\deflab{filter}
+A \emphi{filter} $D$ on $I$ contains $I$, excludes $\varnothing$, is
+closed upwards under inclusion in $I$, and is closed under finite
+intersections. Its members are \emphi{large}. It is $\tau$-\emphi{complete}
+if intersections of fewer than $\tau$ members are large. Write
+\[
+ D^+=\Set{S\subseteq I}{I\setminus S\notin D},\qquad
+ D+S=\Set{B\subseteq I}{B\cup(I\setminus S)\in D}\quad(S\in D^+).
+\]
+Members of $D^+$ are \emphi{positive}.
+\end{definition}
+
+Large sets are requirements we can impose together. Positive sets are
+sets of opportunities. In fact $S$ is positive exactly when it meets
+every large set, by upward closure applied to its complement. If $B$
+is large then $S\cap B$ is still positive, since $B$ can be intersected
+with any further large set. For $S$ positive the filter $D+S$ makes
+$S$ large. It excludes the empty set by positivity and inherits
+completeness because union with $I\setminus S$ distributes over
+intersections. Taking complements gives
+\[
+ X\in(D+S)^+\iff X\cap S\in D^+.
+\]
+The \emphi{club filter} $\Cl_\lambda$ consists of the sets containing
+a club. It is $\lambda$-complete by \lemref{clubs}. Positive means
+stationary in this example.
+
+\begin{definition}\deflab{fd}
+For $D$ extending $\Cl_\lambda$, write $\Dia_D$ for functional guessing
+on $\lambda$ with a $D$-positive success set for every target.
+Guesses on a positive domain suffice, by filling in defaults.
+Thus $\Dia_{D+S}$ requires positive success inside $S$, and
+$\Dia_{\Cl_\lambda+S}$ is $\Dia_S$.
+\end{definition}
+
+\subsection{Putting several targets in one function}
+For infinite cardinals $\rho,\sigma$ write
+$\rho^{<\sigma}=\sup_{\nu<\sigma}\rho^\nu$, taking cardinal exponents.
+If $\lambda^{<\lambda}=\lambda$, then for each infinite cardinal
+$\theta<\lambda$ we can fix an injection $e:\fn\theta\lambda\to\lambda$.
+For $i<\theta$ define a reader $\pi_i:\lambda\to\lambda$ by
+$\pi_i(e(z))=z(i)$, with value zero off the image.
+Given $g_i:\lambda\to\lambda$ for $i<\theta$, put
+\[
+ G(x)=e(\seq{g_i(x):i<\theta})\qquad(x<\lambda).
+\]
+Then $\pi_i\circ(G\rest\alpha)=g_i\rest\alpha$ for every $i<\theta$
+and every $\alpha\le\lambda$.
+Neither the encoder nor the readers need respect order.
+In particular a fragment can take values outside its stage.
+
+\begin{lemma}\lemlab{extract}
+Suppose $\theta<\lambda$ is an infinite cardinal,
+$D\supseteq\Cl_\lambda$ is $\theta^+$-complete and $S\in D^+$.
+For each nonzero limit $\delta\in S$ let $\Fam_\delta$ have size
+$<\theta$ and consist of functions from ordinals $<\delta$ into $\lambda$.
+Suppose for each $G:\lambda\to\lambda$ the set
+\[
+ \Set{\delta\in S\text{ a nonzero limit}}
+ {\sup\Set{\alpha<\delta}{G\rest\alpha\in\Fam_\delta}=\delta}
+\]
+is $D$-positive. Then $\Dia_{D+S}$ holds.
+\end{lemma}
+\begin{proof}
+\topic{The fragments supply the code}
+The union of the families contains at most $\lambda$ fragments
+by \lemref{count}. Fix $\alpha<\lambda$ and any $p:\alpha\to\lambda$.
+Extend $p$ by zeros to a target $G$. Its positive set meets the club
+of stages above $\alpha$. At such a stage a correct fragment of
+length greater than $\alpha$ restricts to $p$. Thus for each fixed
+length there are at most $\lambda$ strings. Length one already gives
+$\lambda$, so $\lambda^{<\lambda}=\lambda$ and the readers $\pi_i$
+are available.
+
+\topic{One trial per reader}
+We use Shelah's elimination argument \cite{922}. At every limit
+$\delta\in S$ keep a set of surviving fragments, initially
+$V_0(\delta)=\Fam_\delta$. At trial $i<\theta$ use as the guess the union
+of the graphs $\pi_i\circ p$ for $p\in V_i(\delta)$ if this union
+is a function from $\delta$ to $\delta$. Use zero for any conflict,
+missing argument or out-of-range value, and at other stages.
+
+\topic{What failure buys}
+Stop on success. Otherwise there are $g_i:\lambda\to\lambda$ and
+$B_i\in D$ such that the trial misses $g_i$ throughout $S\cap B_i$.
+Shrink $B_i$ by the closure club of $g_i$. At every relevant limit put
+\[
+ V_{i+1}(\delta)=\Set{p\in V_i(\delta)}
+                 {\pi_i\circ p=g_i\rest\dom p}.
+\]
+Take intersections at limit trials. If $\delta\in S\cap B_i$ and
+the surviving lengths are cofinal, then at least one fragment was lost.
+Indeed without a loss the trial union would already be precisely
+$g_i\rest\delta$, a legal guess by closure. The conclusion uses
+the set $B_i$ chosen \emph{after} the trial.
+\diagram{pruning}{The dashed fragment $p$ disagrees on coordinate $i$.
+The solid fragments keep their original lengths.}
+The loss in \figref{pruning} need only occur on the restricted set.
+
+\topic{Why the losses accumulate at one stage}
+If all trials fail, encode their targets into $G$ as above.
+Intersect its positive set from the hypothesis with
+$\bigcap_{i<\theta}B_i$, large by $\theta^+$-completeness.
+At a resulting $\delta$, every correct $G$-fragment passes every
+test. Thus lengths stay cofinal and every trial removes a fragment.
+Choosing one per trial injects $\theta$ into $\Fam_\delta$, impossible.
+This counts distinct losses even for singular $\theta$.
+\end{proof}
+
+\topic{Lists of indices}
+In Shelah's indexed formulation take $u_\delta\subseteq\delta$ and
+functions $(f_\beta)_{\beta<\lambda}$ into $\lambda$ of ordinal lengths, and put
+\[
+ \Fam_\delta=\Set{f_\beta}{\beta\in u_\delta,\ \dom f_\beta\in u_\delta}.
+\]
+The strict bound $\theta=\sup_{\delta\in S}(\cardin{u_\delta})^+$
+works when below $\lambda$ and infinite, with the stated completeness.
+If $\theta\le\omega$ all the sets are finite, so cofinal lengths at
+limits are impossible. Any larger strict bound below $\lambda$ works
+with corresponding completeness. Exhaustiveness of the list plays
+no role here.
+
+\section{Diamond away from the critical cofinality}\seclab{successor}
+The extraction lemma demands a small family at each stage. We first
+number all possible fragments globally, then reveal the indices below
+each stage a few at a time. The question is whether enough correct
+indices appear before a single cutoff.
+
+\subsection{Two numberings}
+Assume $\lambda=\chi^+=2^\chi$ for infinite $\chi$.
+Then $\lambda^\chi=(2^\chi)^\chi=\lambda$, hence
+$\lambda^{<\lambda}=\lambda$. By \lemref{count} we can list all
+functions of length $<\lambda$ into $\lambda$ as $(f_\beta)_{\beta<\lambda}$.
+The \emphi{critical cofinality} is $\cf\chi$. We use two numberings,
+only the first of which refers to a target $G:\lambda\to\lambda$.
+\begin{itemize}
+\item The global index $r_G(\alpha)=\min\Set{\beta}{f_\beta=G\rest\alpha}$
+lies below $\delta$ for every $\alpha<\delta$ on a club of stages.
+This follows from \lemref{close}.
+\item A local injection $j_\delta:\delta\to\chi$ exists because
+$\cardin\delta\le\chi$. By time $t<\chi$ release the indices
+$U_{\delta,t}=\Set{\beta<\delta}{j_\delta(\beta)<t}$. There are
+at most $\cardin t$ of them. Fix these injections independently of $G$. The sets increase continuously and
+exhaust $\delta$.
+\end{itemize}
+
+\begin{lemma}\lemlab{times}
+If $\delta$ is a limit, $\cf\delta\ne\cf\chi$, and $s:\delta\to\chi$,
+then for some $t<\chi$, $\Set{\alpha<\delta}{s(\alpha)<t}$ is unbounded.
+\end{lemma}
+\begin{proof}
+If $\cf\delta<\cf\chi$, restrict to a cofinal sequence of length
+$\cf\delta$. Its times have a strict upper bound below $\chi$.
+If $\cf\chi<\cf\delta$, take a cofinal sequence of times of length
+$\cf\chi$. The corresponding sets cover $\delta$. Were they all bounded,
+their bounds would have a common bound below $\delta$.
+\end{proof}
+For instance, at $\chi=\omega_1$ a countable cofinal sequence
+uses only countably many release times. Their supremum plus one
+is still countable. At equality the lemma can fail. For
+$\delta=\chi$ take $s(\alpha)=\alpha$.
+
+\begin{theorem}\thmlab{successor}
+Suppose $\lambda=\chi^+=2^\chi$, $D$ is a $\lambda$-complete filter
+extending $\Cl_\lambda$, and $S\in D^+$ with $\cf\delta\ne\cf\chi$ throughout
+$S$. Then $\Dia_{D+S}$ holds.
+\end{theorem}
+\begin{proof}
+When $\chi=\omega$ the required $S$ misses the club of limits, which
+precludes positivity. Otherwise use $\chi$ readers. Fix a cutoff $t$
+temporarily. Offer the fragments
+\[
+ \Fam_{\delta,t}=\Set{\pi_t\circ f_\beta}
+       {\beta\in U_{\delta,t},\ \dom f_\beta<\delta}
+\]
+at limit ordinals in $S$. The cutoff also selects the reader.
+
+\topic{One cutoff for all targets}
+Suppose every $t$ fails the positivity hypothesis of \lemref{extract}.
+Choose $g_t$ and $B_t\in D$ witnessing this failure, so on $S\cap B_t$
+no limit has cofinally long correct fragments for $g_t$ at cutoff $t$.
+Encode all $g_t$ into $G$. Completeness and positivity supply a limit
+$\delta\in S\cap\bigcap_{t<\chi}B_t$ closed under $r_G$.
+Apply \lemref{times} to $\alpha\mapsto j_\delta(r_G(\alpha))$.
+For the resulting $t$ and unboundedly many $\alpha<\delta$ we have
+\[
+ r_G(\alpha)\in U_{\delta,t},\qquad
+ \pi_t\circ f_{r_G(\alpha)}=g_t\rest\alpha.
+\]
+This contradicts $\delta\in B_t$.
+
+For this one cutoff $t$, every family has size at most
+$\cardin t<\chi$. Apply \lemref{extract} with $\theta=\chi$.
+It uses the same readers and needs exactly the assumed
+$\chi^+$-completeness, even when $\chi$ is singular.
+\end{proof}
+
+\begin{corollary}\corlab{whole}
+For uncountable $\chi$, $\Dia_{\chi^+}$ is equivalent to $\CH{\chi}$.
+Under this equality every stationary subset of $\chi^+$ avoiding
+$\slice{\chi^+}{\cf\chi}$ carries diamond.
+\end{corollary}
+\begin{proof}
+Use $D=\Cl_\lambda$ in \thmref{successor} for the assertion about
+stationary subsets. For the whole cardinal choose the stationary slice
+of cofinality $\omega$ if $\cf\chi>\omega$, and $\omega_1$ otherwise
+(in the second case $\chi>\omega_1$). Extend guesses upwards. The reverse
+implication is \lemref{graph}.
+\end{proof}
+In particular $2^{\aleph_1}=\aleph_2$ suffices at cofinality $\omega$
+on $\omega_2$, whatever the value of $2^\omega$.

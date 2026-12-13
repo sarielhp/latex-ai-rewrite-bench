@@ -1,0 +1,146 @@
+\usepackage[letterpaper,textwidth=6.1in,textheight=9in,headheight=15pt]{geometry}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\else\usepackage{fontspec}\setmainfont{Latin Modern Roman}\fi
+\usepackage{amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage{xcolor,graphicx,booktabs,tabularx,longtable,ragged2e,enumitem}
+\usepackage{xspace,fancyhdr,caption,titlesec,array}
+\usepackage[backend=biber,style=numeric,sorting=nyt,giveninits=true,maxbibnames=6]{biblatex}
+\addbibresource{references.bib}
+\definecolor{ink}{HTML}{1B3953}
+\definecolor{link}{HTML}{075A75}
+\definecolor{boxbg}{HTML}{EEF3F7}
+\usepackage[colorlinks,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Guessing initial segments at successor cardinals}]{hyperref}
+\titleformat{\section}{\Large\bfseries\color{ink}}{\thesection}{.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{ink}}{\thesubsubsection}{.6em}{}
+\captionsetup{font=small,labelfont={bf,color=ink},labelsep=period}
+\clubpenalty=8000
+\widowpenalty=8000
+\setlength{\bibitemsep}{.5\baselineskip}
+\renewcommand*{\bibfont}{\small\RaggedRight}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2.5em}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=*}
+\pagestyle{fancy}\fancyhf{}
+% Running head: the section in force at the top of the page (the kernel's
+% top mark), falling back to the first mark on the page when there is none.
+\makeatletter
+\newcommand{\runninghead}{%
+  \protected@edef\@tempa{\TopMark{2e-left}}%
+  \ifx\@tempa\@empty\FirstMark{2e-left}\else\TopMark{2e-left}\fi}
+\makeatother
+\fancyhead[L]{\small\color{ink}\nouppercase{\runninghead}}
+% Issue the new section's mark just before its heading as well, so that a
+% page break at the heading leaves the mark on the previous page and the
+% next page's top mark names the new section.
+\newcommand{\premarksection}[1]{%
+  \stepcounter{section}\markboth{\thesection\quad #1}{}%
+  \addtocounter{section}{-1}}
+\AtBeginDocument{%
+  \NewCommandCopy\origsection\section
+  \RenewDocumentCommand\section{s o m}{%
+    \IfBooleanTF{#1}{\origsection*{#3}}{%
+      \premarksection{#3}%
+      \IfValueTF{#2}{\origsection[#2]{#3}}{\origsection{#3}}}}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\raggedbottom
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+
+%% ---------------------------------------------------------------- theorems
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{fact}[theorem]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{erratum}[theorem]{Erratum}
+
+%% ---------------------------------------------------------- typed labels
+\newcommand{\typedref}[3]{\hyperref[#1:#3]{#2~\ref*{#1:#3}}}
+\newcommand{\seclab}[1]{\label{sec:#1}}
+\newcommand{\secref}[1]{\typedref{sec}{Section}{#1}}
+\newcommand{\apxref}[1]{\typedref{sec}{Appendix}{#1}}
+\newcommand{\thmlab}[1]{\label{thm:#1}}
+\newcommand{\thmref}[1]{\typedref{thm}{Theorem}{#1}}
+\newcommand{\lemlab}[1]{\label{lem:#1}}
+\newcommand{\lemref}[1]{\typedref{lem}{Lemma}{#1}}
+\newcommand{\corlab}[1]{\label{cor:#1}}
+\newcommand{\corref}[1]{\typedref{cor}{Corollary}{#1}}
+\newcommand{\proplab}[1]{\label{prop:#1}}
+\newcommand{\propref}[1]{\typedref{prop}{Proposition}{#1}}
+\newcommand{\clmlab}[1]{\label{clm:#1}}
+\newcommand{\clmref}[1]{\typedref{clm}{Claim}{#1}}
+\newcommand{\factlab}[1]{\label{fact:#1}}
+\newcommand{\factref}[1]{\typedref{fact}{Fact}{#1}}
+\newcommand{\deflab}[1]{\label{def:#1}}
+\newcommand{\defref}[1]{\typedref{def}{Definition}{#1}}
+\newcommand{\exlab}[1]{\label{ex:#1}}
+\newcommand{\exref}[1]{\typedref{ex}{Example}{#1}}
+\newcommand{\remlab}[1]{\label{rem:#1}}
+\newcommand{\remref}[1]{\typedref{rem}{Remark}{#1}}
+\newcommand{\errlab}[1]{\label{err:#1}}
+\newcommand{\errref}[1]{\typedref{err}{Erratum}{#1}}
+\newcommand{\qlab}[1]{\label{q:#1}}
+\newcommand{\qref}[1]{\typedref{q}{Question}{#1}}
+\newcommand{\figlab}[1]{\label{fig:#1}}
+\newcommand{\figref}[1]{\typedref{fig}{Figure}{#1}}
+\newcommand{\tablab}[1]{\label{tab:#1}}
+\newcommand{\tabref}[1]{\typedref{tab}{Table}{#1}}
+\newcommand{\eqlab}[1]{\label{eq:#1}}
+\newcommand{\eqrefx}[1]{\hyperref[eq:#1]{(\ref*{eq:#1})}}
+
+%% --------------------------------------------------------------- notation
+\newcommand{\etal}{\textit{et~al.}\xspace}
+\newcommand{\emphi}[1]{\emph{#1}}
+\newcommand{\Set}[2]{\{#1\mid #2\}}
+\newcommand{\cardin}[1]{\lvert#1\rvert}
+\newcommand{\rest}{\mathbin{\upharpoonright}}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\Dia}{\diamondsuit}
+\newcommand{\Star}{\diamondsuit^{*}}
+\newcommand{\Dl}{(\mathsf{D}\ell)}
+\newcommand{\DlStar}{(\mathsf{D}\ell)^{*}}
+\newcommand{\Cl}{\mathcal C}
+\newcommand{\Fam}{\mathcal F}
+\newcommand{\Paths}{\mathcal L}
+\newcommand{\Add}{\operatorname{Add}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SNR}{\operatorname{SNR}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\lh}{\operatorname{lh}}
+\newcommand{\supp}{\operatorname{supp}}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\acc}{acc}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\fn}[2]{{}^{#1}#2}
+\newcommand{\slice}[2]{E^{#1}_{#2}}
+\newcommand{\CH}[1]{2^{#1}=#1^+}
+\newcommand{\forces}{\Vdash}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb B}
+\newcommand{\AAA}{\mathbb A}
+\newcommand{\SSS}{\mathbb S}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\MM}{\mathbb M}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\concat}{^\frown}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand{\topic}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\diagram}[3][.86]{\begin{figure}[htbp]\centering
+ \includegraphics[width=#1\linewidth]{figs/#2.pdf}
+ \caption{#3}\figlab{#2}\end{figure}}
+\newenvironment{overview}{\begin{quote}\small\noindent\textbf{\color{ink}Idea.}\enspace}{\end{quote}}

@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\input{prefix}
+
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{link}\sffamily\bfseries SET THEORY\quad /\quad SELF-CONTAINED EXPOSITION AND VERIFICATION}
+\par\vspace{1.4em}
+\noindent{\Huge\bfseries\color{ink}Guessing Initial Segments\\[4pt]at Successor Cardinals\par}
+\vspace{0.9em}
+\noindent{\large A Self-Contained, Modular Exposition of Shelah's \emph{Diamonds} and Related Forcing Constructions\par}
+\vspace{1em}
+{\color{rulecol}\hrule height 0.8pt}
+\vspace{1.2em}
+
+\noindent
+Suppose that for every countable ordinal $\delta < \omega_1$ we write down a single
+guess $A_\delta \subseteq \delta$. Can this single list of guesses anticipate
+\emph{every} subset $X \subseteq \omega_1$, in the sense that $A_\delta = X \cap \delta$
+for ``many'' stages $\delta$ (technically, stationarily many)? This is Jensen's
+\emph{diamond principle} $\Dia_{\omega_1}$. Even assuming the Continuum Hypothesis
+$2^{\aleph_0} = \aleph_1$, the axioms of ZFC leave $\Dia_{\omega_1}$ undecided.
+
+\medskip
+At every higher successor cardinal $\lambda = \chi^+$ (where $\chi$ is uncountable),
+the situation transforms dramatically. In a landmark 2010 theorem, Saharon Shelah
+proved that the single cardinal-arithmetic equality $2^\chi = \chi^+$ \emph{implies}
+$\Dia_{\chi^+}$—in fact, it implies $\Dia_S$ on every stationary subset
+$S \subseteq \chi^+$ that avoids the single critical cofinality $\cf\chi$.
+At $\omega_2$, for instance, $2^{\aleph_1} = \aleph_2$ alone implies
+$\Dia_{\slice{\omega_2}{\omega}}$, regardless of the value of the continuum $2^{\aleph_0}$.
+
+\medskip
+This monograph develops the complete theory from the ground up for a mathematically
+mature undergraduate. Every result is proved in strict logical order without forward
+references, using clean, non-colliding notation. Alongside Shelah's fragment-pruning
+engine and his non-reflection analysis at the critical cofinality, we present full,
+modular proofs of four major forcing constructions:
+\begin{enumerate}[label=\arabic*.]
+  \item A counterexample separating general $\lambda$-complete filters from strong
+        non-reflection (relative to weak reflection).
+  \item A self-contained $\omega_3$-length iteration building a ladder system on
+        $\slice{\omega_2}{\omega_1}$ with uniformization for $\omega_1$ colors,
+        followed by $\aleph_2$ Cohen reals to realize
+        $2^\omega = 2^{\aleph_1} = \aleph_2$ with $\Dia_{\slice{\omega_2}{\omega}}$
+        and $\neg\Dia_{\slice{\omega_2}{\omega_1}}$.
+  \item An exact characterization of $\Star_S$ and $\DlStar_S$ after adding
+        $\lambda^+$ Cohen subsets of $\lambda$, a concrete counterexample refuting
+        the unstarred reading of Shelah's Observation~3.4(f), and a preliminary
+        club-shooting preparation that destroys both starred principles on arbitrary
+        stationary sets.
+  \item A Mitchell-style forcing from a Mahlo cardinal showing that $\Add(\omega_2,\omega_3)$
+        alone can leave $\Star_S$ and $\DlStar_S$ intact on a stationary
+        $S \subseteq \slice{\omega_2}{\omega_1}$ even when $\tr(\aleph_1,\omega_1)=\aleph_2$.
+\end{enumerate}
+
+\vfill
+\noindent\small
+Based on the exposition and audit of Saharon Shelah's \emph{Diamonds}~\cite{922}
+in the source manuscript \texttt{astra/}. All definitions, proofs, external forcing
+inputs, and repairs are cataloged in \appref{audit}.
+\normalsize
+\clearpage
+{\small\tableofcontents}
+\clearpage
+
+\input{sec01_preliminaries}
+\input{sec02_successor}
+\input{sec03_reflection}
+\input{sec04_forcing_primer}
+\input{sec05_ladders}
+\input{sec06_cohen_trees}
+\input{sec07_mitchell}
+\input{sec08_history}
+
+\appendix
+\input{secA_audit}
+
+\medskip
+\markboth{References}{}
+\printbibliography[heading=bibintoc]
+\end{document}

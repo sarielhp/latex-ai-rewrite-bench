@@ -1,0 +1,170 @@
+\section{What a failure at equal cofinality implies}\seclab{reflection}
+When the two cofinalities agree, the times of arrival of the fragments
+can increase all the way to the top. At uncountable cofinality, this
+obstruction itself produces a function with a strong order property.
+
+\subsection{Increasing along clubs}
+\begin{definition}\deflab{snr}
+Let $\omega\le\kappa<\lambda$ be regular and $S\subseteq\slice\lambda\kappa$.
+\emphi{Strong non-reflection}, written $\SNR(\lambda,S,\kappa)$, means
+there exist $h:\lambda\to\kappa$ and a club $E\subseteq\lambda$ such that
+for every $\delta\in S\cap E$, some club of $\delta$ carries a strictly
+increasing restriction of $h$. Omit $S$ for the full slice.
+\end{definition}
+
+\begin{lemma}\lemlab{increase}
+Let $\cf\delta=\kappa>\omega$ and $h:\delta\to\kappa$. The following are
+equivalent.
+\begin{enumerate}[label=(\roman*)]
+\item $h$ is injective on a club.
+\item $h$ is strictly increasing on a club.
+\item $h[T]$ is unbounded for every stationary $T\subseteq\delta$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(ii) implies (i), which gives (iii) since a stationary set meets the
+club in at least $\kappa$ points. For (iii) fix a continuous increasing
+cofinal $c:\kappa\to\delta$ and let $v(i)=h(c(i))$. For each $j<\kappa$
+choose a club of $\delta$ on which $h>v(j)$, since the complementary
+set cannot be stationary. Its preimage under $c$ is club by continuity
+and \lemref{clubs} applied to the range. On the diagonal intersection
+of these preimages $v$ increases strictly. The image of this club under
+$c$ is club, by continuity and cofinality.
+\end{proof}
+
+\topic{Full slices and smaller cardinals}
+For a full slice the outer club $E$ can be removed by reindexing.
+Enumerate it continuously in increasing order by $c:\lambda\to E$
+(the order type is $\lambda$ by regularity). For $\cf\delta=\kappa$,
+$c(\delta)$ has cofinality $\kappa$. Pull back the good club there
+along $c\rest\delta$ to get one for $h\circ c$ if $\kappa>\omega$.
+At $\kappa=\omega$ the intersection argument need not work. In that
+case an everywhere witness exists directly. Write an ordinal as a limit
+or zero followed by $n<\omega$ successor steps, and assign $n$.
+The decomposition exists since ordinals admit no infinite descent.
+Below a limit of countable cofinality one can climb cofinally in
+$\omega$ steps with increasing finite tails by taking sufficiently many
+successors at each step. The range has no internal limit point.
+
+Restrict an everywhere witness to any regular $\lambda'$ between
+$\kappa$ and $\lambda$. Thus the first regular $\lambda>\kappa$ failing
+full strong non-reflection, denoted $\lambda^*_\kappa$ (or $\infty$ if
+none), separates success below it from failure at and above it.
+For arbitrary $S$, reindexing changes the domain of the requirement to
+$c^{-1}[S]$. In fact if full strong non-reflection fails at $\lambda'$
+then $S=\slice{\lambda'}{\kappa}$ viewed inside any larger regular
+$\lambda$ satisfies the outer-club definition vacuously but cannot have
+an everywhere witness. Džamonja and Shelah \cite{691} give a relative
+consistency result for such first failures.
+
+\subsection{A rank at smaller cofinalities}
+Assume $\lambda=\chi^+=2^\chi$ and $\omega<\kappa=\cf\chi<\chi$.
+Keep $U_{\beta,t},f_\xi,r_G$ from \secref{successor}. Choose increasing
+infinite cardinals $\kappa\le\mu_i<\chi$ cofinal in $\chi$ for $i<\kappa$.
+This is possible since $\chi$ is a singular limit cardinal. Use a code
+for $\kappa$ coordinates. For $\omega\le\cf\beta<\kappa$ define
+\[
+ P_i(\beta)=\Set{f_\xi}{\xi\in U_{\beta,\mu_i},\ \dom f_\xi<\beta},
+ \qquad
+ Q_i(\beta)=\Set{\pi_i\circ p}{p\in P_i(\beta)}.
+\]
+For $g:\lambda\to\lambda$ let $T_i(g)$ consist of those $\beta$ of the
+indicated cofinalities at which $Q_i(\beta)$ contains $g\rest\alpha$
+for unboundedly many $\alpha<\beta$. The distinction is important.
+The families $P_i$ increase with $i$, whereas the reader in $Q_i$
+changes.
+
+\begin{lemma}\lemlab{reflect}
+Let $D\supseteq\Cl_\lambda$ be $\lambda$-complete and
+$S\subseteq\slice\lambda\kappa$ positive. If for some $i<\kappa$
+and every $g$ the set of $\delta\in S$ at which $T_i(g)$ reflects
+is $D$-positive, then $\Dia_{D+S}$ holds.
+\end{lemma}
+\begin{proof}
+Choose once for each $\delta\in S$ a club $C_\delta$ of order type
+$\kappa$, using a continuous cofinal sequence. Take the union of the
+$Q_i(\beta)$ over $\beta\in C_\delta$ of the indicated smaller
+cofinalities. This union has size at most $\kappa\cdot\mu_i=\mu_i$.
+If $T_i(g)$ reflects at $\delta$, then $C_\delta\cap T_i(g)$ is
+unbounded. Given any bound below $\delta$, choose such a $\beta$ above
+the bound and then a correct fragment longer than the bound below
+$\beta$. Apply \lemref{extract} with $\theta=\mu_i^+$.
+\end{proof}
+
+\begin{theorem}\thmlab{rank}
+Let $\lambda=\chi^+=2^\chi$, $\omega<\kappa=\cf\chi<\chi$,
+$D\supseteq\Cl_\lambda$ a $\lambda$-complete filter and
+$S\subseteq\slice\lambda\kappa$ positive. If $\Dia_{D+S}$ fails,
+there are $B\in D$ and $h:\lambda\to\kappa$ such
+that for every $\delta\in S\cap B$, $h$ increases strictly on some club
+of $\delta$. In particular if $S$ is stationary and $\Dia_S$ fails,
+then $\SNR(\lambda,S,\kappa)$ holds.
+\end{theorem}
+\begin{proof}
+By \lemref{reflect}, for each $i<\kappa$ pick $g_i$ and $B_i\in D$
+such that $T_i(g_i)$ does not reflect at any $\delta\in S\cap B_i$.
+Code the targets into $G(x)=e(\seq{g_i(x):i<\kappa})$.
+Let $H$ be the club of nonzero limits closed under $r_G$.
+
+\topic{Rank the original fragments}
+For $\beta\in H$ of cofinality in $[\omega,\kappa)$ set
+\[
+ h(\beta)=\min\Set{i<\kappa}
+ {\sup\Set{\alpha<\beta}{G\rest\alpha\in P_i(\beta)}=\beta}.
+\]
+Set $h=0$ elsewhere. To see that the minimum exists, take a cofinal
+sequence in $\beta$ of length $<\kappa$. The indices $r_G(\alpha)$ along
+it lie below $\beta$, so their $j_\beta$-values are bounded below $\chi$.
+One $\mu_i$ exceeds all these values. By nesting and decoding,
+\[
+ \beta\in H,\quad \omega\le\cf\beta<\kappa,\quad h(\beta)\le i
+ \quad\Longrightarrow\quad \beta\in T_i(g_i).
+\]
+Here the rank tests $G$ itself before applying any reader.
+
+\topic{Pass to a club below each point}
+Set $B=\acc(H)\cap\bigcap_{i<\kappa} B_i\in D$.
+For $\delta\in S\cap B$, $H\cap\delta$ is club. Intersect it with
+the image of the nonzero limit indices of a continuous increasing
+cofinal $c:\kappa\to\delta$. These indices form a club since
+$\kappa>\omega$, and their images have cofinality below $\kappa$
+by continuity. If $h$ were increasing on no club, \lemref{increase}
+would give a stationary set with $h$ bounded by some $i<\kappa$.
+Intersecting with the two clubs would show reflection of $T_i(g_i)$
+at $\delta$, contradicting $\delta\in B_i$.
+
+For the last assertion take $D=\Cl_\lambda$, so $B$ contains a club.
+For a general filter the same conclusion follows whenever
+$S\setminus B$ is nonstationary.
+\end{proof}
+
+\topic{Why the filter matters}
+If $S\in D$, then $D+S=D$ by intersecting with $S$. But $B\in D$
+need not cover $S$ modulo a nonstationary set. For an explicit example
+split $\slice\lambda\kappa$ into two stationary pieces at the successor
+$\lambda=\chi^+$. To see that this is possible, choose injections
+$j_\delta:\delta\to\chi$ as before. For each $\xi<\lambda$, on a
+stationary subset of the slice above $\max(\xi,\chi)$ the value
+$j_\delta(\xi)$ is constant by Fodor's lemma. Two distinct $\xi$ have
+the same constant by counting. Their stationary subsets are disjoint
+by injectivity. Take one as $B$ and the rest of the slice as the other
+piece. Then $D=\Cl_\lambda+B$ contains the full slice and $B$, yet
+misses a stationary part of the slice in this restriction. This refutes
+the inference about filters alone. To refute the conclusion about $h$
+one must also defeat diamond on the selected part while preventing
+strong non-reflection on the full slice.
+
+\subsection{Partition by a vector of values}
+A single coordinate of a vector can prevent reflection at one cofinality.
+Let $\omega<\kappa_*<\lambda$ be regular, $R$ the infinite regulars
+below $\kappa_*$, and $X=\bigcup_{\rho\in R}\slice\lambda\rho$.
+Suppose $\SNR(\lambda,\rho)$ holds for each $\rho\in R$.
+Use everywhere witnesses $h_\rho$ and partition $X$ by the value
+$\seq{h_\rho(x):\rho\in R}$. There are at most $\prod_{\rho\in R}\rho$
+classes, fewer than $\lambda$ if the displayed product is below $\lambda$.
+At any $\delta\in X$ the coordinate $\rho=\cf\delta$ is injective on
+a club there. Each class meets that club at most once, so a tail of it
+misses the class. Restricting the partition to $\slice\lambda\omega$
+gives the second assertion of the source's Observation 2.6, with the
+same explicit hypothesis. The product bound is only needed for the
+numerical conclusion.

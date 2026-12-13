@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\input{prefix}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\color{link}\sffamily\bfseries SET THEORY\quad / \quad A READING OF SHELAH'S \emph{DIAMONDS}}
+\par\vspace{1.5em}
+\noindent{\Huge\bfseries\color{ink}Guessing initial segments\\[3pt]at successor cardinals\par}
+\vspace{1em}
+\noindent{\large An independent exposition and mathematical audit\par}
+\vspace{1em}\hrule\vspace{1.4em}
+\noindent
+Imagine writing down one binary string of each countable ordinal length.
+Could every binary string of length $\omega_1$ agree with the corresponding
+guess at many of its initial segments? The answer depends on what we assume
+about sets. Even knowing the number of real numbers can leave the question
+undecided.
+
+\medskip
+At the next cardinal the picture changes. If there are exactly $\aleph_2$
+subsets of $\omega_1$, such prediction at $\omega_2$ is possible, even if
+we make guesses only at limits approachable in countably many steps.
+Shelah's theorem gives a general rule. At the successor of an uncountable
+cardinal with the smallest possible power set, the only cofinality that
+can cause trouble is the cofinality of the predecessor.
+
+\medskip
+The proof starts with fragments of possible answers. A failed prediction
+eliminates some fragments. Coding all failures into one string reveals
+a stage where each failure would have to eliminate a different fragment.
+There are too few fragments for every prediction to fail.
+
+\tableofcontents
+\vfill
+\noindent\small Based on Saharon Shelah's manuscript of 7 October 2009,
+publication 922, published as \emph{Diamonds} \cite{922}. The reorganized
+proofs, corrections and qualifications are editorial. The forcing discussion
+states its external inputs separately.
+\normalsize
+\clearpage
+\input{foundations}
+\input{extraction}
+\input{reflection}
+\input{forcing}
+\input{trees}
+\input{mitchell}
+\input{history}
+\appendix
+\input{audit}
+\medskip
+\markboth{References}{}
+\printbibliography[heading=bibintoc]
+\end{document}

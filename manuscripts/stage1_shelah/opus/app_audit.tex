@@ -1,0 +1,70 @@
+% ====================================================================
+\section{Audit of the original paper}\label{app:audit}
+
+Each item of \cite{Sh922}, numbered as in the audited source, is mapped to its
+counterpart here.  The issues found are classified as
+\textbf{C1}: misprint or notation clash;
+\textbf{C2}: omitted verification or missing side hypothesis, supplied here;
+\textbf{C3}: substantive gap or false claim.
+``OK'' means that the item was checked line by line and found correct, apart
+from presentation.
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}@{}}
+\toprule
+Original & Rewrite & Status and changes\\
+\midrule
+\endfirsthead
+\toprule
+Original & Rewrite & Status and changes\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1.1 ($\dia_S$, sets) & \defref{diamond}(3) & OK.  Equivalence with the functional version, which the original assumes, is proved in \lemref{set-functional} (C2).\\
+1.2 ($\dia^*_S$) & \defref{diamond}(4), \remref{kunen} & OK.  Kunen's $\dia^*\Rightarrow\dia$ is cited, not used.\\
+1.3 ($\dia_S$, functions) & \defref{diamond}(2) & OK.  Sequences are indexed by $\lambda$ instead of $S$, which is harmless.\\
+Intro: Gregory, Sh:108, Sh:460, Sh:829 & \secref{history}, \tabref{history} & Statements checked against \cite{Rin11}.  Sh:898 is listed as a preprint; it appeared in Forum Math.\ 25 (2013) (C1).\\
+1.4 (Problem) and $(*)$ & \probref{singular} & $(*)$ attributes ``$\square_\chi\Rightarrow\dia_S$ for reflecting $S$'' to \cite[\S3]{Sh186}, which assumes $\chi$ strong limit.  The version without ``strong limit'' is due to Zeman \cite{Zem10} (C1, citation).  Status of the problem updated.\\
+1.5 (Question) & \probref{inaccessible} & Status updated with later work.\\
+1.6 (Notation) & \S\ref{sec:prelim-ord}, \defref{filter} & OK.\\
+2.1 ($\SNR$) & \defref{snr} & OK.  The parenthetical ``w.l.o.g.\ $E=\lambda$, so $\SNR(\mu,S\cap\mu,\kappa)$'' is proved for $S=S^\lambda_\kappa$ (\lemref{snr-wlog}, \corref{snr-down}); for general $S$ it is unproved and not used (C2/C3, \remref{snr-general-S}).\\
+2.2 (Remark, ``by Fodor'') & \lemref{incr-club} & No proof given (C2); proved via diagonal intersections.  Clause (c) reuses the letter $S$ (C1).\\
+2.3(1) & \thmref{main} & OK, via 2.5(1).\\
+2.3(2) & \corref{dichotomy-club} & OK for $D=\Cl_\lambda+S$, via the corrected 2.5(3).\\
+2.4(1),(2) (filters, $\dia_D$) & \defref{filter}, \defref{diamond}(1), \lemref{filter} & ``stationary subsets of $X$'' should be ``of $\lambda$'' (C1).  Facts on $D+A$ proved (C2).\\
+2.5(1), $\circledast_0$--$\circledast_6$ & \thmref{main-filter}, Steps 0--1 & $\circledast_{2,\alpha}$: the bound $|u_{\alpha,\varepsilon}|\le\aleph_0+|\varepsilon|$ needs an enumeration with repetitions (C2, \lemref{filtration}).  The property $\cd(\bar\alpha)\ge\sup\bar\alpha$ in $\circledast_4$ is never needed (dropped).\\
+2.5(1), $\circledast_7$ & \clmref{good-level} & $\varepsilon(*)$ is used both as the claimed object and as the bound variable of the proof by contradiction (C1).  The step ``$\cf(\delta_*)\neq\cf(\chi)$, so some $\varepsilon(*)$ has $B$ unbounded'' is unproved (C2, \lemref{cof-pigeonhole}).\\
+2.5(1), final step & Step 2 & 2.5(2) is applied with $\chi_*^+$, while 2.5(2)(e) demands $\chi=\sup|u_\alpha|^+$ exactly (C1).  Resolved by allowing any $\theta$ in \lemref{engine}.\\
+2.5(2), hypotheses & \lemref{engine}, \remref{engine-vs-original} & Hypothesis (b) (listing all bounded functions) and $\lambda^{<\lambda}=\lambda$ are stronger than needed.  The weakening is necessary for the application in 2.5(3), Case 1, where the list is not an enumeration of all of $\Fb_\lambda$.  (e) refers to $u_\alpha$ for all $\alpha<\lambda$, but $u$ is defined on $S$ only (C1).\\
+2.5(2), $\boxtimes_4$, $\oplus_1$, $\oplus_2$ & \clmref{shrink}, \clmref{survive} & $\boxtimes_4(f)$ is required for $\delta\in E'_\varepsilon$, but the final step provides it only for $\delta\in E_\varepsilon$; as stated the induction cannot be continued (C2, \remref{engine-original-proof}).  References ``$\boxplus_4(e)$'' and ``as required in $\oplus_1$'' should be $\boxtimes_4$; $\delta$ and $\delta_*$ are mixed up; ``part (2) of Theorem 2.3'' should be ``Claim 2.5(2)'' (C1).  ``$B$ unbounded subset of $u_\delta$'' should be ``of $\delta$'' (C1).\\
+2.5(2), $\odot_1$--$\odot_4$ & candidate $c_\delta(\bar g)$ & $g^*_\delta\in{}^\delta\delta$ is asserted, but $S_*$ is never intersected with the closure club (C2).  Handled by \lemref{range}.  The auxiliary club $E_*$ is unnecessary.\\
+2.5(3), the $\gamma$-question & $R_\gamma(g)$, $\mathrm{Refl}_\gamma(g)$ & OK.  In Case 1, ``stationary subset of $\lambda$'' should be ``of $\delta$'' (C1).\\
+2.5(3), Case 1 ($\boxplus_2$--$\boxplus_4$) & \clmref{case1} & The bound in $\boxplus_4(b)$ should be $\kappa+\chi_\gamma$ (C1).  The proof of $\boxplus_3$ uses an unnecessary club $E'_g$.  The ordinal-arithmetic translation $\beta=\chi_\gamma\alpha+\varepsilon$ is correct; we use a pairing function instead.  ``we can prove $\dia_S$'' should be $\dia_D$ (C1).\\
+2.5(3), Case 2 ($\boxplus_5$--$\boxplus_7$) & \clmref{h-defined}, \clmref{h-increasing} & $\boxplus_5(b)$ must read $g\rest\alpha_1=f_{\alpha_2}$; with the printed $f^1_{\alpha_2,\varepsilon}$ the argument fails (C2).  In $E_g$, ``$\alpha<\lambda$'' should be ``$\alpha<\delta$''; in $\boxplus_6$, ``$h(\alpha)=0$'' should be ``$h(\beta)=0$'' (C1).  $\boxplus_7$ needs $\delta\in S\cap E\cap\acc(E_g)$ and $\gamma<\chi_\gamma$; the stationary set must be $\{\zeta<\delta:h(\zeta)\le\gamma\}$; the default points must be removed (C2, \remref{dichotomy-repairs}).\\
+2.5(3), conclusion & \thmref{dichotomy}, \errref{dichotomy} & \textbf{C3.} The conclusion $\SNR(\lambda,S,\kappa)$ is claimed for arbitrary $\lambda$-complete $D$, but $E=\bigcap_\gamma E_\gamma$ is only in $D$, not a club.  Proved: $\SNR$ on $S\cap E\in D$; the original statement for $D=\Cl_\lambda+S$.  The general case is open (\probref{audit}).\\
+2.6 (Observation) & \propref{partition} & Hypothesis garbled; no proof (C2).  Intended version stated and proved.\\
+2.7(1) & \corref{snr-down} & OK; proof supplied (C2).\\
+2.7(2), 2.8 & \defref{lambda-star} & OK.\\
+3.1 (Question) & \thmref{s21-fails}, \thmref{main} & Answered as in the original.\\
+3.2 (Claim) & \thmref{s21-fails} & ``$2^{\aleph_\ell}=\aleph_\ell$'' should be $\aleph_{\ell+1}$; ``counterexample to $(*)$'' should be $(**)$; a stray brace (C1).  $(**)\Rightarrow\neg\dia_S$, footnote $\oplus\Rightarrow(**)$, and clause (c) are not proved (C2; \lemref{dom-nodiamond}, \lemref{unif-dom}, proof of (2)).  The citation of \cite{Sh587} for $\mathbb{P}$ appears inaccurate (C3, citation; \remref{uniformization-cite}); only the bare consistency of $\GCH$ plus a uniformizable ladder system is cited (\factref{uniformization}).  Clause (a) (a forcing of size $\aleph_3$) and the weaker ground-model hypothesis $2^{\aleph_\ell}=\aleph_{\ell+1}$ ($\ell\le2$) are not reproduced.\\
+3.3 (Remark) & after \thmref{s21-fails} & Not pursued.\\
+before 3.4 & \propref{tree-sharp}(1) & ``otherwise $\dia^*_S$ holds'': stated without proof (C2); proved.\\
+3.4(a)--(d) & \thmref{no-diamond-star}(1)--(3) & OK (standard facts, cited).\\
+3.4(e) & \thmref{no-diamond-star}(5) & ``The proof is straight'' (C2).  Proved, in a stronger form allowing families of size $<|\alpha|^\kappa$, for $\kappa$ with $\nu^{<\kappa}<\lambda$ for all $\nu<\lambda$, in particular $\kappa=\aleph_0$.  Also proved, without that hypothesis, when $S$ has a stationary approachable subset of points with $|\alpha|<\alpha$ (\thmref{approachable}); for uncountable $\kappa$ such subsets of $S^\lambda_\kappa$ exist (\lemref{approachable-stationary}).  \textbf{Unverified} for $S$ without such a subset when $\nu^{<\kappa}=\lambda$ for some $\nu<\lambda$ (\remref{e-status}).\\
+3.4(f) & \propref{f-false} & \textbf{C3: false.}  Counterexample: $\CH$, $\lambda=\aleph_1$, $S=S^{\aleph_1}_{\aleph_0}$; Cohen subsets add $\dia_S$ (\lemref{cohen-diamond}).  What survives is the failure of a club version with families of size $<|\delta|^\kappa$ (\corref{f-corrected}).\\
+3.5(1) & \defref{tree-power}(1) & ``$=\{|\mathcal{T}|:\ldots\}$'' should be a supremum (C1).\\
+3.5(2) & \defref{tree-power}(2) & OK.  The inaccessible case is immediate; the successor case is proved (\propref{dl-diamond}, C2).\\
+3.6 (Remark) & \propref{tree-sharp}, \remref{e-status} & Verified: the tree hypotheses of (e) and (f) are necessary.  We found no tree-power statement in \cite{Sh829}; the (D$\ell$) part is Claim~1.15(1) of the arXiv version of \cite{Sh898}, whose proof refers to \cite{Sh829} (C3, citation).\\
+\end{longtable}
+}
+
+\noindent\textbf{Summary.}  The main theorem of \cite{Sh922} (\orig{2.3(1)},
+\orig{2.5(1)}) is correct.  Its proof contains several misprints and omitted
+verifications, all repaired here, and no substantive gap.  The dichotomy
+\orig{2.5(3)} is correct for the club filter, which is what \orig{2.3(2)}
+needs, but is overstated for general filters.  Among the side results,
+Observation \orig{3.4}(f) is false, \orig{3.4}(e) is verified except for
+stationary sets with no stationary subset of approachable points, and the citations behind
+\orig{3.2} and \orig{3.6} need correction.

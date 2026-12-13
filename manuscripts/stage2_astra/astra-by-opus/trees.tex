@@ -1,0 +1,184 @@
+\section{When tree power destroys the starred principles}\seclab{trees}
+
+\begin{overview}
+\thmref{criterion} reduces the starred principles after adding Cohen
+subsets to the size of the path families $\Paths_\delta$. By
+\lemref{paths}, small tree power keeps $\Paths_\delta$ small. Conversely,
+a tree with many branches can be \emph{embedded} into the old strings,
+by coding each node as a binary string with a single $1$ in a fresh
+block; then all branches become paths at one limit stage. The catch is
+the choice of that stage: when we build the embedding we can steer it
+into any given club, but not into an arbitrary given stationary set.
+This section gives the two embeddings, shows what they prove, and
+exhibits a model separating $\Dl_S$ from $\DlStar_S$, which shows that
+Shelah's Observation 3.4(f), as printed, is false.
+\end{overview}
+
+Throughout, $\lambda$ is regular uncountable with $\lambda^{<\lambda}=\lambda$,
+$\seq{s_\xi:\xi<\lambda}$ and $\operatorname{ix}$ are as in
+\secref{cohen}, and $V[G]$ is the extension by $\AAA=\Add(\lambda,\lambda^+)$.
+
+\subsection{Embedding a tree at a stage of our choice}
+\begin{lemma}\lemlab{whole}
+Let $\kappa\le\mu<\lambda$ with $\kappa$ infinite regular, and suppose some tree
+$T\subseteq\fn{<\kappa}\mu$ with $\cardin T\le\mu$ has at least $\lambda$
+branches. Then in $V[G]$ (indeed in any model with the same strings of
+length $<\lambda$ and the same branches of $T$), the set
+$\Set{\delta\in\slice\lambda\kappa}{\cardin{\Paths_\delta}=\lambda}$ is
+stationary, and therefore $\Star_{\slice\lambda\kappa}$ and
+$\DlStar_{\slice\lambda\kappa}$ both fail in $V[G]$.
+\end{lemma}
+\begin{proof}
+Fix a club $C$ in $V[G]$. Let $C'$ be the club of limits $\delta$ closed under the
+prefix-index map $(\xi,\alpha)\mapsto\operatorname{ix}(s_\xi\rest\alpha)$
+(defined as $0$ when $\alpha>\lh(s_\xi)$). We define ordinals
+$\ell_i<\lambda$ ($i<\kappa$), strictly increasing and continuous, and for
+each node $u\in T$ of length $i$ a binary string $w_u$ of length $\ell_i$,
+such that $w_u$ extends $w_{u\rest i'}$ for $i'<i$; see \figref{blocks}.
+
+\begin{itemize}
+\item $\ell_0=0$ and $w_\varnothing=\varnothing$.
+\item At a limit $i$: $\ell_i=\sup_{i'<i}\ell_{i'}$ and
+ $w_u=\bigcup_{i'<i}w_{u\rest i'}$.
+\item At a successor $i+1$: for a node $u$ of length $i+1$ let $w^-_u$ be
+ $w_{u\rest i}$ followed by a \emph{block} of $\mu$ bits containing a
+ single $1$, at position $u(i)$ of the block. There are at most $\mu$
+ such strings. Choose $\ell_{i+1}\in C\cap C'$ larger than
+ $\ell_i+\mu$ and than all indices $\operatorname{ix}(w^-_u)$; this is
+ possible since $\mu<\lambda$. Let $w_u$ be $w^-_u$ padded with zeros to
+ length $\ell_{i+1}$.
+\end{itemize}
+Let $\delta=\sup_{i<\kappa}\ell_i$. Then $\cf\delta=\kappa$ and
+$\delta\in C\cap C'$, as a limit of points of these clubs.
+
+For a branch $b$ of $T$ let $z_b=\bigcup_{i<\kappa}w_{b\rest i}$, a
+string of length $\delta$. Every proper initial segment $z_b\rest\alpha$
+is an initial segment of some $w^-_{b\rest(i+1)}$ (each padded string
+$w_{b\rest(i+1)}$ is an initial segment of $w^-_{b\rest(i+2)}$), whose
+index is below $\ell_{i+1}<\delta$; since $\delta\in C'$, also
+$\operatorname{ix}(z_b\rest\alpha)<\delta$. So $z_b\in\Paths_\delta$.
+Distinct branches first differ at some level $i$ and then put their
+single $1$ at different places of the same block, so $z_b\ne z_{b'}$.
+Hence $\cardin{\Paths_\delta}\ge\lambda$, and also
+$\cardin{\Paths_\delta}\le2^{\cardin\delta}\le\lambda$.
+
+Since $C$ was arbitrary, the set in question meets every club. Apply
+\thmref{criterion} with $S=\slice\lambda\kappa$ (note
+$\cardin{\Paths_\delta}=\lambda>\cardin\delta$).
+\end{proof}
+
+\diagram[.84]{blocks}{Coding a tree into old strings. The children $u\concat a$ and
+$u\concat b$ of a node $u$ of length $i$ extend $w_u$ by a block of $\mu$
+bits (shaded) with a single $1$ at position $a$, resp.\ $b$, followed by
+zero padding (dashed) up to length $\ell_{i+1}$.}
+
+\begin{corollary}\corlab{successorslice}
+Let $\lambda=\chi^+$ with $2^\chi=\chi^+$, and let $\kappa\le\chi$ be
+infinite regular. In $V[G]$, $\Star_{\slice\lambda\kappa}$ (equivalently
+$\DlStar_{\slice\lambda\kappa}$) holds if and only if $\tr(\chi,\kappa)=\chi$.
+\end{corollary}
+\begin{proof}
+The two principles are equivalent at successors (\lemref{implications}(b)).
+All tree powers here are at most $\chi^\kappa\le\lambda$. If
+$\tr(\chi,\kappa)>\chi$, some tree on $\chi$ with $\le\chi$ nodes has more
+than $\chi$, hence at least $\lambda=\chi^+$, branches, and \lemref{whole}
+applies. If $\tr(\chi,\kappa)=\chi$, then $\cardin{\Paths_\delta}\le\chi
+=\cardin\delta$ for all $\delta\in\slice\lambda\kappa$ above $\chi$ by
+\lemref{paths}, and \thmref{criterion} gives $\Star_{\slice\lambda\kappa}$.
+\end{proof}
+
+\subsection{Embedding at every stage of a club}
+With an extra cardinal-arithmetic assumption we can embed many paths at
+\emph{every} stage of cofinality $\kappa$ in some club.
+
+\begin{proposition}\proplab{blockarg}
+Let $\lambda=\chi^+$ with $2^\chi=\chi^+$, and let $\kappa\le\chi$ be
+infinite regular with $\chi^{<\kappa}=\chi$. There is a club $C$ of $\lambda$ such
+that $\cardin{\Paths_\delta}\ge\chi^\kappa$ for every
+$\delta\in C\cap\slice\lambda\kappa$. Consequently, if $\chi^\kappa>\chi$,
+then in $V[G]$ both $\Star_S$ and $\DlStar_S$ fail for \emph{every}
+stationary $S\subseteq\slice\lambda\kappa$.
+\end{proposition}
+\begin{proof}
+For $\eta<\lambda$ there are at most $\cardin\eta^{<\kappa}\le\chi^{<\kappa}=\chi$
+subsets of $\eta$ of size $<\kappa$. Let $F(\eta)<\lambda$ be above the
+indices of the characteristic strings (of length $\eta$) of all of them.
+Let $C$ be the club of limits $\delta>\chi$ closed under $F$ and under
+$\eta\mapsto\eta+\chi$.
+
+Let $\delta\in C$ with $\cf\delta=\kappa$, and fix a strictly increasing
+cofinal sequence $\seq{\beta_i:i<\kappa}$ in $\delta$. Choose recursively
+ordinals $\eta_i<\delta$ above $\beta_i$ and above all $\eta_{i'}+\chi$,
+$i'<i$ (fewer than $\kappa=\cf\delta$ ordinals below $\delta$, so they are
+bounded below $\delta$). The \emph{blocks} $[\eta_i,\eta_i+\chi)$ are
+pairwise disjoint and lie below $\delta$ (closure under $\eta\mapsto\eta+\chi$).
+For $f:\kappa\to\chi$ let $z_f$ be the characteristic string, of length
+$\delta$, of $\Set{\eta_i+f(i)}{i<\kappa}$. For $\alpha<\delta$, the
+string $z_f\rest\alpha$ is the characteristic string of a subset of
+$\alpha$ meeting only the blocks with $\eta_i<\alpha$, which are fewer than
+$\kappa$; so its index is below $F(\alpha)<\delta$. Thus
+$z_f\in\Paths_\delta$, and distinct $f$ give distinct $z_f$. Hence
+$\cardin{\Paths_\delta}\ge\chi^\kappa$.
+
+If $\chi^\kappa>\chi$, then $\chi^\kappa\ge\lambda$, so
+$\cardin{\Paths_\delta}=\lambda$ on $C\cap\slice\lambda\kappa$; every
+stationary $S\subseteq\slice\lambda\kappa$ meets $C$ in a stationary set,
+and \thmref{criterion} applies.
+\end{proof}
+
+\topic{The limitation}
+\lemref{whole} chooses the stage $\delta$ itself, inside a prescribed
+club. A given stationary $S\subseteq\slice\lambda\kappa$ might avoid all
+the stages so produced, and then the Cohen forcing alone need not destroy
+$\Star_S$ (see \secref{mitchell}).
+\propref{blockarg} works at prescribed stages, but uses
+$\chi^{<\kappa}=\chi$.
+
+\subsection{Observation 3.4(f) as printed is false}\seclab{readings}
+Shelah's Observation 3.4(f) \cite{922} asserts that for $\lambda=\lambda^{<\lambda}$
+and $S\subseteq\slice\lambda\kappa$, some forcing with the listed
+preservation properties (size and chain condition $\lambda^+$, no
+cardinals collapsed, no cofinalities changed, no new sequences of
+ordinals of length $<\lambda$) makes $\Dl_S$ fail whenever
+$\tr(\cardin\alpha,\cf\alpha)=\lambda$ for all $\alpha\in S$, and the
+proof uses $\AAA$. The next example shows that the conclusion cannot be
+$\neg\Dl_S$, and that in this instance it holds in the form
+$\neg\DlStar_S$.
+
+\begin{example}\exlab{readings}
+Start with GCH and add $\aleph_2$ Cohen reals. By the computation in the
+proof of \thmref{reals} (without any ladder system), the resulting model
+satisfies $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ and $2^{\aleph_2}=\aleph_3$.
+Let $\lambda=\omega_2$, $\kappa=\omega$, and
+$S=\slice{\omega_2}{\omega}\setminus(\omega_1+1)$, which is stationary.
+Then $\lambda^{<\lambda}=\aleph_2^{\aleph_1}=2^{\aleph_1}=\lambda$, and for every
+$\delta\in S$ we have $\cardin\delta=\aleph_1$ and
+\[
+ \tr(\aleph_1,\omega)=\aleph_1^{\aleph_0}=2^{\aleph_0}=\aleph_2=\lambda
+\]
+(\exref{trpow}). So the hypothesis of the printed Observation 3.4(f)
+holds at every point of $S$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{$\Dl_S$ holds after any forcing with the listed properties.}
+ Such a forcing preserves cardinals and cofinalities and adds no subsets
+ of $\omega_1$, so in the extension $2^{\aleph_1}=\aleph_2$ still holds,
+ $\tr(\aleph_1,\omega)=\aleph_2$ still holds (no new countable
+ sequences), and $S$ is still the cofinality-$\omega$ slice minus a
+ bounded set, hence stationary (\lemref{slices}). By \thmref{successor}
+ (with $\chi=\aleph_1$), $\Dia_S$ and hence $\Dl_S$ hold there. So no
+ forcing with the listed properties can make $\Dl_S$ fail.
+\item \emph{$\DlStar_S$ fails after $\AAA$.} By \propref{blockarg} with
+ $\chi=\aleph_1$ and $\kappa=\omega$: indeed $\aleph_1^{<\omega}=\aleph_1$
+ and $\aleph_1^{\aleph_0}=\aleph_2>\aleph_1$.
+\end{enumerate}
+In particular, in the extension of this model by $\AAA$ we have both
+$\Dl_S$ (by \thmref{fresh}) and $\neg\DlStar_S$, under exactly the
+hypotheses of the printed observation. The printed conclusion is
+therefore false, and the starred conclusion is true here.
+\end{example}
+
+The extension of the same model by $\AAA$ refutes the equivalence ``$\DlStar_S\iff\Dia_S$ for
+$\lambda=\chi^+$'' printed in Shelah's Claim 1.15(4) of \cite{898}: in it
+$\Dia_S$ holds and $\DlStar_S$ fails at the successor $\omega_2$. The
+correct successor equivalences are $\Dl_S\iff\Dia_S$ (\lemref{kunen}) and
+$\DlStar_S\iff\Star_S$ (\lemref{implications}(b)).

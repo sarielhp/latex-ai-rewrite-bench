@@ -1,0 +1,150 @@
+\section{Preparing a club of useful limits}\seclab{prepare}
+The full-slice proof chose its endpoint. To reach arbitrary stationary
+sets we first force a club of endpoints. The club forcing itself must
+preserve all short sequences. The trick in \texttt{astra/} is to
+anticipate each limit of a sequence of decisions and build the required
+paths while making those decisions.
+
+\begin{theorem}\thmlab{prepare}
+Let $\lambda$ be regular uncountable with $\lambda^{<\lambda}=\lambda$.
+Let $\mathcal K$ consist of the infinite regular $\kappa<\lambda$ for which
+some tree of height $\kappa$ with fewer than $\lambda$ nodes has
+$\lambda$ branches, in the sense of \defref{tree}.
+There is one forcing of size $\lambda^+$ with the $\lambda^+$-chain
+condition preserving cardinals and cofinalities and adding no sequences
+of ordinals of length $<\lambda$ such that in the extension
+\[
+  \neg\DlStar_S\quad\text{and}\quad\neg\Star_S
+  \qquad\text{for every stationary }
+  S\subseteq\bigcup_{\kappa\in \mathcal K}\slice\lambda\kappa .
+\]
+In particular this proves Observation 3.4(e) and the proposed
+correction of (f) at every successor $\lambda$, including for new
+stationary sets. A ground set may lose stationarity in the first step.
+\end{theorem}
+\begin{proof}
+\stage{The first order}
+Keep the original enumeration of strings and set
+\[
+ G=\Set{\delta<\lambda}{\cf\delta\notin \mathcal K
+       \text{ or }\cardin{L_\delta}=\lambda}.
+\]
+Only test the second clause at limits. Conditions in $Q$ are nonempty
+closed bounded subsets of $G$, with stronger conditions agreeing through
+the previous maximum (\emphi{end extension}). Such a maximum exists
+by closure. There are $\lambda$ conditions by $\lambda^{<\lambda}=\lambda$
+and the singleton successors. Appending a larger successor is always
+legal. The generic union is unbounded by density and closed because
+each bounded part eventually stops changing.
+
+\stage{One task per limit}
+To decide a named sequence of ordinals it suffices to handle an
+infinite cardinal length $\nu<\lambda$. Reindex other infinite lengths
+and decide finite lists directly. Start below any condition forcing
+the type. For each limit $j\le\nu$ with $\kappa_j=\cf j\in \mathcal K$, choose
+a strictly increasing cofinal $c_j:\kappa_j\to j$ and a witnessing
+tree $T_j$ with at most $\mu_j<\lambda$ nodes on the infinite alphabet
+$\mu_j$. Task $j$ is to put $\lambda$ paths at the supremum of the
+maxima selected before step $j$. We will run the block construction
+of \lemref{whole} once for each task. This supremum is unknown when the
+recursion starts. For this one task write $i_t=c_j(t)$ and act only
+at those steps. For example, if $j=\omega$ we may act at every finite
+step. No point of the eventual club beyond these steps is needed
+to certify the limit at $\omega$.
+
+\stage{Saving bounds}
+At step $i<\nu$ extend the current condition to decide entry $i$,
+then append a successor maximum $x_i$ above all previously saved
+bounds. For each task acting now, say $i=i_t$, and each node $u$
+at level $t+1$ of its tree, record the string of length $x_i+\mu_j$
+whose ones are exactly at
+\[
+ x_{i_r}+u(r)\qquad(r\le t).
+\]
+Save the endpoint and the indices of this string and every prefix.
+There are fewer than $\lambda$ tasks, nodes per task and indices per
+node. Regularity bounds all the records of all the steps so far.
+Each new block starts beyond the previous endpoints for its task.
+\diagram{blocks}{For one task, a blue tick marks a one in each block.
+Extending $u$ preserves the entire earlier string.}
+Different tasks may reuse the positions in \figref{blocks}.
+
+\stage{Taking limits, including the last one}
+At a limit $j\le\nu$ unite the preceding conditions and add
+$\delta=\sup_{i<j}x_i$. The union is already closed below $\delta$
+by end extension. By \lemref{cofinal}, $\cf\delta=\cf j$.
+If this cofinality belongs to $\mathcal K$, the starts
+$(x_{c_j(t)})_{t<\kappa_j}$ are cofinal in $\delta$ and each exceeds
+all bounds saved at earlier starts. The branch argument in
+\lemref{whole} therefore gives $\lambda$ distinct paths in $L_\delta$.
+In particular, every saved prefix index is below the next start
+for this task, which still occurs before $j$.
+Hence $\delta\in G$. For other cofinalities membership is automatic.
+This justifies the recursion, including the lower bound at $\nu$.
+We have densely decided the entire sequence.
+
+\stage{The second order}
+Size gives $Q$ the $\lambda^+$-chain condition, and the decision
+argument preserves cardinals and cofinalities through $\lambda$.
+The enumeration, $L_\delta$ and $\lambda^{<\lambda}=\lambda$ persist.
+Follow $Q$ by $P=\Add(\lambda,\lambda^+)$. Its individual conditions
+are unchanged. Thus $Q\times P$ is a dense presentation of size
+$\lambda^+$ with the $\lambda^+$-chain condition. Indeed in any
+$\lambda^+$ pairs fix a common first entry on $\lambda^+$ of them
+and use \lemref{support} for the second entries.
+Both factors preserve all required sizes and short sequences.
+The new club in $G$ remains club. Every stationary $S$ as stated,
+even a new one, meets it stationarily often. At these points both
+capacities are exceeded, so apply \thmref{criterion} in the second step.
+
+\stage{Why this settles successors}
+At $\lambda=\chi^+$ discard stages below $\chi$. The remaining
+tail is stationary. Failure on this tail implies failure on the
+original set because starred lists restrict.
+If $\tr(\chi,\cf\delta)>\chi$, some individual tree must have more
+than $\chi$ branches and thus $\lambda$ branches by the power bound.
+The same reasoning handles $\tr(\mu,\kappa)=\lambda$ for any
+allowed $\mu<\lambda$. A tree with $<\lambda$ nodes can be coded
+by listing their lengths and entries in $<\lambda$ ordinals by
+regularity. A branch is individually short too. Thus the trees and
+their branch sets are unchanged and cardinal preservation keeps the
+tests unchanged. This argument does not require a short enumeration
+of the entire branch set.
+\end{proof}
+
+\subsection{What remains at a regular limit cardinal}
+Fix an infinite regular $\kappa<\lambda$ outside $\mathcal K$.
+In every extension with the stated preservation, $\DlStar_S$ holds
+for every stationary $S\subseteq\slice\lambda\kappa$ in that extension.
+Indeed \lemref{paths} supplies an individual tree at each stage, so
+$\cardin{L_\delta}<\lambda$ there. The lists guess on a club even
+after forcing, by closing under prefix indices. In particular if
+$\tr(\mu,\kappa)=\lambda$ is an unattained supremum and no smaller-than-$\lambda$
+alphabet gives attainment at height $\kappa$, the proposed (f) fails
+on the slice above $\mu$. Indeed, enlarging the alphabet and the node
+bound preserves each witness, so for $\delta>\mu$ on the slice
+we have $\lambda=\tr(\mu,\kappa)\le\tr(\cardin\delta,\kappa)\le\lambda$.
+The last inequality follows from $\lambda^{<\lambda}=\lambda$.
+
+\topic{A necessary condition for nonattainment}
+In this configuration $\mu^\kappa=\lambda$, since it bounds the tree
+power from above and is itself at most $\lambda^{<\lambda}=\lambda$.
+If $\mu^{<\kappa}<\lambda$, the full tree $\fn{<\kappa}\mu$ has
+at most $\kappa\cdot\mu^{<\kappa}<\lambda$ nodes and $\lambda$ branches.
+Enlarging the alphabet to the node bound puts $\kappa$ in $\mathcal K$,
+a contradiction. Thus $\mu^{<\kappa}=\lambda$ is necessary, ruling
+out $\kappa=\omega$ since $\mu^{<\omega}=\mu$. We do not know here
+whether the remaining configuration is consistent.
+
+\topic{The strong limit case}
+At a strongly inaccessible $\lambda$, bounded ranges and the strong
+limit property give $\lambda^{<\lambda}=\lambda$. For each
+$\alpha<\lambda$ there are $<\lambda$ binary strings of length $\alpha$.
+Close $\delta$ under the map taking $\alpha$ above all their indices.
+Every binary string of length $\delta$ then belongs to $L_\delta$.
+Cantor's inequality and \thmref{criterion} give failure of $\Star$
+on every stationary set after $P$ alone. The premise of (f) is
+impossible since $\mu^\kappa\le 2^\mu<\lambda$ for
+$\kappa\le\mu<\lambda$ infinite. Clause (e) remains unverified here
+at weakly inaccessible cardinals that are not strong limits for
+cofinalities outside $\mathcal K$.

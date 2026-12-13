@@ -1,0 +1,474 @@
+%======================================================================
+\section{The cofinality of \texorpdfstring{$\chi$}{chi}: strong non-reflection}
+\seclab{snr}
+%======================================================================
+
+Throughout this section $\kappa<\lambda$ are regular cardinals and
+$\kappa$ is uncountable.  The main theorem says nothing about
+stationary subsets of $S^\lambda_\kappa$ when $\kappa=\cf(\chi)$.  For
+singular $\chi$ of uncountable cofinality, we show that the failure of
+diamond on such a set has a strong structural consequence.
+
+\subsection{Strong non-reflection}
+
+\begin{definition}
+  \deflab{reflect}
+  Let $T\subseteq\lambda$ and let $\delta<\lambda$ be a limit ordinal
+  with $\cf(\delta)>\aleph_0$.  We say that $T$ \emph{reflects at
+  $\delta$} if $T\cap\delta$ is stationary in~$\delta$.
+\end{definition}
+
+\begin{definition}[{\orig{2.1}}]
+  \deflab{snr}
+  Let $S\subseteq S^\lambda_\kappa$.  We say that \emph{$\lambda$ has
+  strong non-reflection for $S$ in $\kappa$}, in symbols
+  $\SNR(\lambda,S,\kappa)$, if there are a function
+  $h\colon\lambda\to\kappa$ and a club $E$ of $\lambda$ such that for
+  every $\delta\in S\cap E$ there is a club $C$ of $\delta$ on which
+  $h$ is strictly increasing.  The pair $(h,E)$ is then called a
+  \emph{witness}.  We write $\SNR(\lambda,\kappa)$ for
+  $\SNR(\lambda,S^\lambda_\kappa,\kappa)$ and say that \emph{$\lambda$
+  has $\kappa$-$\SNR$}.
+\end{definition}
+
+So $h$ colours the ordinals below $\lambda$ by $\kappa$ colours, and
+along a suitable club of each relevant $\delta$ the colours increase
+(\figref{snr}, right).  The following lemma gives equivalent forms of
+the condition on $\delta$, and the corollary after it explains the
+name.
+
+\begin{lemma}[{\orig{2.2}}]
+  \lemlab{snr:equiv}
+  Let $\delta$ be an ordinal with $\cf(\delta)=\kappa$ and let $h$ be a
+  function with $\delta\subseteq\dom(h)$ and $h[\delta]\subseteq\kappa$.
+  The following are equivalent:
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item $h$ is one-to-one on some club of $\delta$;
+  \item $h$ is strictly increasing on some club of $\delta$;
+  \item $h[T]$ is unbounded in $\kappa$ for every stationary
+    $T\subseteq\delta$;
+  \item for every $\gamma<\kappa$ the set
+    $\set{\alpha<\delta:h(\alpha)\le\gamma}$ is not stationary
+    in~$\delta$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  (b)$\Rightarrow$(a) is trivial.
+
+  (a)$\Rightarrow$(c): let $h$ be one-to-one on the club $C$ and let
+  $T$ be stationary.  By \lemref{clubs}\itemref{clubs:stat}, $T\cap C$
+  is stationary and has cardinality at least $\kappa$, so
+  $h[T\cap C]$ is a subset of $\kappa$ of cardinality $\kappa$, hence
+  unbounded (\factref{basic}\itemref{basic:bdd}).
+
+  (c)$\Rightarrow$(d): if $T=\set{\alpha<\delta:h(\alpha)\le\gamma}$
+  were stationary, then $h[T]\subseteq\gamma+1$ would be bounded.
+
+  (d)$\Rightarrow$(b): fix a normal cofinal map
+  $c\colon\kappa\to\delta$ and let $k=h\circ c\colon\kappa\to\kappa$.
+  For $\gamma<\kappa$ the set $\set{i<\kappa:k(i)\le\gamma}$ is not
+  stationary in $\kappa$; otherwise its image under $c$ would be a
+  stationary subset of $\delta$ (\lemref{clubs}\itemref{clubs:normal})
+  on which $h\le\gamma$, contradicting~(d).  So there is a club
+  $C_\gamma$ of $\kappa$ with $k(i)>\gamma$ for all $i\in C_\gamma$.
+  Let $\Delta$ be the diagonal intersection of
+  $\seq{C_\gamma:\gamma<\kappa}$ and let $C_k$ be the club of closure
+  points of~$k$ (\lemref{clubs:reg}).  For $i\in\Delta$ we have
+  $k(i)>\gamma$ for all $\gamma<i$, that is, $k(i)\ge i$.  Hence, if
+  $i<i'$ are in $C'=\Delta\cap C_k$, then $k(i)<i'\le k(i')$.  So $k$ is
+  strictly increasing on the club $C'$ of $\kappa$, and $h$ is strictly
+  increasing on $c[C']$, which is a club of~$\delta$.
+\end{proof}
+
+\begin{corollary}
+  \corlab{snr:name}
+  Let $(h,E)$ witness $\SNR(\lambda,S,\kappa)$.  Then none of the
+  $\kappa$ sets $h^{-1}[\set{i}]$ ($i<\kappa$), whose union is
+  $\lambda$, reflects at any $\delta\in S\cap E$.
+\end{corollary}
+
+\begin{proof}
+  By \lemref{snr:equiv}, (b)$\Rightarrow$(d), the set
+  $h^{-1}[\set{i}]\cap\delta\subseteq\set{\alpha<\delta:h(\alpha)\le i}$
+  is not stationary in~$\delta$.
+\end{proof}
+
+For example, if $\SNR(\lambda,\kappa)$ holds, then the stationary set
+$S^\lambda_{\aleph_0}$ is the union of $\kappa$ sets none of which
+reflects at any ordinal in $S^\lambda_\kappa\cap E$, and at least one
+of these sets is stationary (\lemref{clubs:reg}\itemref{clubs:ideal}).
+
+\subsection{The dichotomy}
+
+\begin{theorem}[{\orig{2.5(3)}, corrected}]
+  \thmlab{snr:dichotomy}
+  Assume $\lambda=\chi^+=2^\chi$, where $\chi$ is a singular cardinal
+  with $\kappa=\cf(\chi)>\aleph_0$.  Let $D$ be a $\lambda$-complete
+  filter on $\lambda$ extending the club filter and let $S\in D^+$ with
+  $S\subseteq S^\lambda_\kappa$.  Then at least one of the following
+  holds:
+  \begin{enumerate}[label=\textup{(\Alph*)},nosep]
+  \item $\Dia_{D+S}$;
+  \item there are a function $h\colon\lambda\to\kappa$ and a set
+    $E\in D$ such that for every $\delta\in S\cap E$ the function $h$
+    is strictly increasing on some club of~$\delta$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{corollary}[{\orig{2.3(2)}}]
+  \corlab{snr:main}
+  Assume $\lambda=\chi^+=2^\chi$ and $\aleph_0<\kappa=\cf(\chi)<\chi$,
+  and let $S\subseteq S^\lambda_\kappa$ be stationary.  If\/ $\Dia_S$
+  fails, then $\SNR(\lambda,S,\kappa)$ holds.
+\end{corollary}
+
+\begin{proof}
+  Apply \thmref{snr:dichotomy} with $D=\cD_\lambda$.  Alternative (A)
+  is $\Dia_S$, so (B) holds; the set $E\in\cD_\lambda$ includes a club
+  $E'$, and $(h,E')$ witnesses $\SNR(\lambda,S,\kappa)$.
+\end{proof}
+
+\paragraph{Idea of the proof.}
+For $\delta\in S$ the catching lemma is not available, but it is
+available at the ordinals $\zeta<\delta$ of cofinality less than
+$\kappa$, and club many $\zeta<\delta$ are of this kind.  Each such
+$\zeta$ (if it is a closure point of $\ind_g$) is approximated at some
+level $h(\zeta)<\kappa$ of its filtration.  Now there are two
+possibilities (\figref{snr}).  If, for stationarily many
+$\zeta<\delta$, the level stays below a fixed $\gamma$, then the union
+of the corresponding small sets along a club of $\delta$ of order type
+$\kappa$ is a small set that approximates $g$ at $\delta$, and the
+engine gives a diamond.  Otherwise the levels $h(\zeta)$ tend to
+$\kappa$ along a club of~$\delta$, and this is strong non-reflection.
+As in the main theorem, coding is used to make the choices uniform.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics{snr}
+  \caption{The dichotomy at $\delta\in S$.  Left: stationarily many
+    $\zeta<\delta$ are approximated at a level $\le\gamma$ (Case~1,
+    diamond).  Right: the level $h(\zeta)$ increases to $\kappa$ along
+    a club of $\delta$ (Case~2, strong non-reflection).}
+  \figlab{snr}
+\end{figure}
+
+\begin{proof}[Proof of \thmref{snr:dichotomy}]
+  \emph{Setup.}  Fix the following objects.
+  \begin{enumerate}[label=\textup{(T\arabic*)},nosep]
+  \item An enumeration $\bar f=\seq{f_\beta:\beta<\lambda}$ of
+    $\fs{<\lambda}{\lambda}$, with
+    $\ind_g(\alpha)=\min\set{\beta:f_\beta=g\rest\alpha}$, and a coding
+    $\cd$ for $\chi$ and $\lambda$, as in the proof of
+    \thmref{main:filter}; again
+    $\dec{\bar f}{\gamma}=\seq{\dec{f_\beta}{\gamma}:\beta<\lambda}$.
+  \item A strictly increasing sequence $\seq{\chi_\gamma:\gamma<\kappa}$
+    of infinite cardinals with supremum~$\chi$.
+  \item For every $\zeta<\lambda$ sets $w_{\zeta,\gamma}\subseteq\zeta$
+    ($\gamma<\kappa$), increasing with $\gamma$, with
+    $\bigcup_{\gamma<\kappa}w_{\zeta,\gamma}=\zeta$ and
+    $\card{w_{\zeta,\gamma}}\le\chi_\gamma$.  (If $\zeta\ne0$, let
+    $\pi\colon\chi\to\zeta$ be a surjection and
+    $w_{\zeta,\gamma}=\pi[\chi_\gamma]$.)
+  \item For every $\delta\in S$ a club $C_\delta$ of $\delta$ of
+    cardinality $\kappa$, all of whose members are limit ordinals of
+    cofinality less than $\kappa$
+    (\lemref{clubs}\itemref{clubs:normal}).
+  \end{enumerate}
+  For $g\in\fs{\lambda}{\lambda}$ and $\gamma<\kappa$ define
+  \begin{align*}
+    A_\gamma(g) &= \set{\zeta<\lambda : \zeta \text{ is a limit ordinal,
+        } \cf(\zeta)<\kappa, \text{ and } w_{\zeta,\gamma}
+        \text{ approximates } g \text{ at } \zeta \text{ via }
+        \dec{\bar f}{\gamma}},\\
+    R_\gamma(g) &= \set{\delta\in S : A_\gamma(g)\cap\delta
+        \text{ is stationary in } \delta}.
+  \end{align*}
+  (Approximation was defined in \defref{approx}; note that the same
+  index $\gamma$ is used for the level of the filtration and for the
+  coordinate.)
+
+  \medskip\noindent
+  \emph{Case 1: there is $\gamma<\kappa$ such that $R_\gamma(g)\in D^+$
+  for every $g\in\fs{\lambda}{\lambda}$.}  We show~(A).  For
+  $\delta\in S$ let
+  \[
+     u_\delta=\bigcup\set{w_{\zeta,\gamma}:\zeta\in C_\delta}.
+  \]
+  Then $u_\delta\subseteq\delta$ and
+  $\card{u_\delta}\le\kappa\cdot\chi_\gamma<\chi$.  We claim that for
+  every $g$ and every $\delta\in R_\gamma(g)$ the set $u_\delta$
+  approximates $g$ at $\delta$ via $\dec{\bar f}{\gamma}$.  Indeed,
+  $A_\gamma(g)\cap\delta$ is stationary in $\delta$ and $C_\delta$ is a
+  club of $\delta$, so $A_\gamma(g)\cap C_\delta$ is unbounded
+  in~$\delta$.  For $\zeta$ in this set,
+  $w_{\zeta,\gamma}\subseteq u_\delta$ and
+  \[
+    \zeta=\sup\set{\alpha\in w_{\zeta,\gamma} :
+      \dec{f_\beta}{\gamma}=g\rest\alpha \text{ for some }
+      \beta\in w_{\zeta,\gamma}}
+    \le\sup\set{\alpha\in u_\delta :
+      \dec{f_\beta}{\gamma}=g\rest\alpha \text{ for some }
+      \beta\in u_\delta}.
+  \]
+  As such $\zeta$ are unbounded in $\delta$, the right-hand side
+  is~$\delta$.  This proves the claim.  Hence hypothesis
+  \itemref{engine:hyp} of the engine (\thmref{engine}) holds for
+  $\dec{\bar f}{\gamma}$ and $\seq{u_\delta:\delta\in S}$: the set of
+  $\delta\in S$ at which $u_\delta$ approximates $g$ includes
+  $R_\gamma(g)\in D^+$.  The other hypotheses hold as in the proof of
+  \thmref{main:filter}, and the engine yields $\Dia_{D+S}$.
+
+  \medskip\noindent
+  \emph{Case 2: for every $\gamma<\kappa$ there is a function
+  $g_\gamma\in\fs{\lambda}{\lambda}$ with $R_\gamma(g_\gamma)\notin D^+$.}
+  We show~(B).  Choose $E_\gamma\in D$ disjoint from
+  $R_\gamma(g_\gamma)$.  Let
+  \[
+     g=\bigoplus_{\gamma<\kappa}g_\gamma
+  \]
+  (a join of $\kappa\le\chi$ functions, \defref{coding}), let $C$ be the
+  club of closure points of $\ind_g$, and let
+  \[
+     E=\acc(C)\cap\bigcap_{\gamma<\kappa}E_\gamma ,
+  \]
+  which belongs to $D$ since $D$ is $\lambda$-complete and extends the
+  club filter.  Define $h\colon\lambda\to\kappa$ as follows.  If
+  $\zeta\in C$ and $\cf(\zeta)<\kappa$, let
+  \[
+     h(\zeta)=\min\set{\gamma<\kappa : w_{\zeta,\gamma}
+       \text{ approximates } g \text{ at } \zeta \text{ via } \bar f};
+  \]
+  otherwise let $h(\zeta)=0$.
+
+  \smallskip\noindent
+  \emph{$h$ is well defined.}  Let $\zeta\in C$ with
+  $\theta=\cf(\zeta)<\kappa$; recall that members of $C$ are limit
+  ordinals.  Fix an increasing sequence $\seq{\alpha_i:i<\theta}$ with
+  supremum~$\zeta$.  As $\zeta\in C$, $\ind_g(\alpha_i)<\zeta$, so there
+  is $\gamma_i<\kappa$ with
+  $\set{\alpha_i,\ind_g(\alpha_i)}\subseteq w_{\zeta,\gamma_i}$.  Since
+  $\theta<\kappa$ and $\kappa$ is regular,
+  $\gamma^*=\sup_{i<\theta}\gamma_i<\kappa$, and
+  $w_{\zeta,\gamma^*}$ contains all $\alpha_i$ and all
+  $\ind_g(\alpha_i)$.  As $f_{\ind_g(\alpha_i)}=g\rest\alpha_i$, the
+  set $w_{\zeta,\gamma^*}$ approximates $g$ at $\zeta$ via~$\bar f$.
+
+  \smallskip\noindent
+  \emph{$h$ is strictly increasing on a club of every
+  $\delta\in S\cap E$.}  Let $\delta\in S\cap E$.  By
+  \lemref{snr:equiv}, (d)$\Rightarrow$(b), it suffices to show that for
+  every $\gamma<\kappa$ the set
+  $T_\gamma=\set{\zeta<\delta:h(\zeta)\le\gamma}$ is not stationary
+  in~$\delta$.  Suppose that $T_\gamma$ is stationary in $\delta$.
+  Since $\delta\in\acc(C)$, the set $C\cap\delta$ is a club of $\delta$,
+  and so is $C_\delta$; hence $T'=T_\gamma\cap C\cap C_\delta$ is
+  stationary in~$\delta$.  Let $\zeta\in T'$.  Then $\zeta\in C$ and
+  $\cf(\zeta)<\kappa$, so $w_{\zeta,h(\zeta)}$ approximates $g$ at
+  $\zeta$ via $\bar f$, and so does the larger set $w_{\zeta,\gamma}$.
+  Whenever $f_\beta=g\rest\alpha$, we have
+  $\dec{f_\beta}{\gamma}=g_\gamma\rest\alpha$ by
+  \lemref{coding}\itemref{coding:join}.  Therefore $w_{\zeta,\gamma}$
+  approximates $g_\gamma$ at $\zeta$ via $\dec{\bar f}{\gamma}$, that
+  is, $\zeta\in A_\gamma(g_\gamma)$.  We have shown
+  $T'\subseteq A_\gamma(g_\gamma)\cap\delta$, so this set is stationary
+  in $\delta$ and $\delta\in R_\gamma(g_\gamma)$.  This contradicts
+  $\delta\in E\subseteq E_\gamma$.
+
+  \smallskip
+  Thus $h$ and $E$ are as required in~(B).
+\end{proof}
+
+\begin{remark}[On the original formulation]
+  \remlab{snr:original}
+  The original statement \orig{2.5(3)} reads: \emph{if $S\in D$ and
+  $\Dia_D$ fails, then $\SNR(\lambda,S,\kappa)$.}  For $S\in D$ we have
+  $D+S=D$, and \thmref{snr:dichotomy} gives a set $E\in D$ and
+  $\SNR(\lambda,S\cap E,\kappa)$.  This is $\SNR(\lambda,S,\kappa)$ when
+  $D=\cD_\lambda+S$, which is the only case used
+  (\corref{snr:main}), because then $E\supseteq S\cap E'$ for a
+  club~$E'$.  For a general filter $D$ the set $E$ need not include a
+  club relative to $S$, and the original proof (whose sets $E_\gamma$
+  are likewise only members of $D$) does not give more.
+
+  We believe that the original statement is in fact not provable.  Take
+  $D=\cD_\lambda+S_0$ for a stationary $S_0\subseteq S^\lambda_\kappa$
+  and $S=S^\lambda_\kappa\in D$; the statement then says that the
+  failure of $\Dia_{S_0}$ implies the full $\SNR(\lambda,\kappa)$,
+  hence $\SNR(\kappa^+,\kappa)$ by \lemref{snr:down} below.  The
+  following \emph{sketch}, which relies on three results that we quote
+  without having verified their proofs, indicates a model where this
+  fails.  Start with the model of Harrington and Shelah~\cite{HS85}, a
+  forcing extension of $\bfL$ satisfying GCH in which every stationary
+  subset of $S^{\aleph_2}_{\aleph_0}$ reflects.  There
+  $\SNR(\aleph_2,\aleph_1)$ fails: if $(h,E)$ were a witness, then by
+  \corref{snr:name} some set
+  $h^{-1}[\set{i}]\cap S^{\aleph_2}_{\aleph_0}\cap E$ would be stationary
+  and would not reflect at any point of $S^{\aleph_2}_{\aleph_1}\cap E$,
+  while every point at which a subset of $E$ reflects lies in~$E$.  Let $\chi=\aleph_{\omega_1}$
+  and $\kappa=\aleph_1$.  The square sequence for $\chi$ of $\bfL$
+  survives, and yields a non-reflecting stationary
+  $S_0\subseteq S^{\chi^+}_{\aleph_1}$.  By \cite{Sh:186} (see
+  \cite[Theorem~1.12]{Rin11}) there is a forcing that adds no subsets
+  of $\chi$, preserves cardinals, and makes $\Dia_{S_0}$ fail.  It adds
+  no subsets of $\aleph_2$, so $\SNR(\aleph_2,\aleph_1)$ still fails.
+  We therefore regard \orig{2.5(3)} for general $D$ as
+  \emph{unverified and probably false}; the version stated in
+  \thmref{snr:dichotomy} is what the argument proves.
+\end{remark}
+
+\subsection{More on strong non-reflection}
+
+The original paper asserts, inside the definition of $\SNR$ and in two
+remarks, that the club $E$ may be taken to be $\lambda$ and that
+$\SNR$ is inherited by smaller regular cardinals.  For the full set
+$S^\lambda_\kappa$ this is true, and we prove it; for general $S$ it is
+not (\remref{snr:wlog}).
+
+\begin{lemma}[{\orig{2.1, 2.7(1)}}]
+  \lemlab{snr:down}
+  Assume $\SNR(\lambda,\kappa)$.  Then:
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item\itemlab{snr:down:mu} for every regular $\mu$ with
+    $\kappa<\mu<\lambda$ there is $k\colon\mu\to\kappa$ such that
+    $(k,\mu)$ witnesses $\SNR(\mu,\kappa)$;
+  \item\itemlab{snr:down:E} there is $h'\colon\lambda\to\kappa$ such
+    that $(h',\lambda)$ witnesses $\SNR(\lambda,\kappa)$.
+  \end{enumerate}
+\end{lemma}
+
+\begin{proof}
+  Let $(h,E)$ witness $\SNR(\lambda,\kappa)$.
+
+  \itemref{snr:down:mu} As $S^\lambda_\mu$ is stationary and $\acc(E)$
+  is a club, there is $\delta\in\acc(E)$ with $\cf(\delta)=\mu$.  Then
+  $E\cap\delta$ is a club of $\delta$, and intersecting it with the
+  range of a normal cofinal map from $\mu$ to $\delta$ we obtain a club
+  of $\delta$ of order type $\mu$ included in $E$; let
+  $c\colon\mu\to\delta$ be its increasing enumeration, a normal cofinal
+  map with $\ran(c)\subseteq E$.  Let $k=h\circ c$.  Let $i<\mu$ with
+  $\cf(i)=\kappa$.  Then $c(i)=\sup_{j<i}c(j)$ has cofinality $\kappa$
+  and belongs to $E$, so there is a club $C$ of $c(i)$ on which $h$ is
+  strictly increasing.  By continuity of $c$, the set $c[i]$ is a club
+  of $c(i)$, hence so is $C\cap c[i]$, and $c^{-1}[C\cap c[i]]$ is a
+  club of $i$ on which $k$ is strictly increasing.
+
+  \itemref{snr:down:E} For regular $\mu$ with $\kappa<\mu<\lambda$ let
+  $k_\mu$ be as in~\itemref{snr:down:mu}.  Call a function $e$ from an
+  interval $I$ of ordinals to $\kappa$ \emph{good} if for every
+  $\delta$ with $\cf(\delta)=\kappa$ that is either in $I$ or equal to
+  $\sup I$, and such that $I\cap\delta$ is unbounded in $\delta$, the
+  function $e$ is strictly increasing on a club of~$\delta$.  We first
+  show, by induction on $\xi<\lambda$:
+  \begin{equation}
+    \eqlab{snr:P}
+    \text{there is a good function } e_\xi\colon\xi\to\kappa .
+  \end{equation}
+  Since a translation $\alpha\mapsto\eta+\alpha$ preserves cofinalities
+  of limit ordinals, \Eqref{snr:P} for $\xi$ gives a good function on
+  every interval of order type~$\xi$.
+
+  For $\xi=0$ there is nothing to prove, and if $\xi=\eta+1$ we let
+  $e_\xi=e_\eta\cup\set{(\eta,0)}$.  Let $\xi$ be a limit ordinal,
+  $\mu=\cf(\xi)$, and let $c\colon\mu\to\xi$ be a normal cofinal map
+  with $c(0)=0$.  For $i<\mu$ the interval $I_i=[c(i),c(i+1))$ has
+  order type less than $\xi$, so by the induction hypothesis there is a
+  good $e^i\colon I_i\to\kappa$.  Let $e^\circ=\bigcup_{i<\mu}e^i$.  If
+  $\delta\le\xi$ has cofinality $\kappa$ and $c(i)<\delta\le c(i+1)$
+  for some $i$, then $e^\circ$ is strictly increasing on a club of
+  $\delta$ included in $I_i$, because $e^i$ is good.  The remaining
+  ordinals $\delta\le\xi$ of cofinality $\kappa$ are the $c(i)$ with
+  $i<\mu$ a limit ordinal of cofinality $\kappa$, and $\xi$ itself if
+  $\mu=\kappa$.  We modify $e^\circ$ at the points $c(i)$, $i$ limit,
+  only; this does not affect the ordinals $\delta$ already treated,
+  since a club of $\delta$ included in the open interval
+  $(c(i),\delta)$ contains no point of the form~$c(i')$.
+  \begin{itemize}[nosep]
+  \item If $\mu<\kappa$, no ordinals remain, and $e_\xi=e^\circ$.
+  \item If $\mu=\kappa$, only $\delta=\xi$ remains.  Let
+    $e_\xi(c(i))=i$ for limit $i<\kappa$ and $e_\xi=e^\circ$
+    elsewhere; then $e_\xi$ is strictly increasing on the club
+    $\set{c(i):i<\kappa\text{ limit}}$ of~$\xi$.
+  \item If $\mu>\kappa$, then $\mu<\lambda$ is regular.  Let
+    $e_\xi(c(i))=k_\mu(i)$ for limit $i<\mu$ and $e_\xi=e^\circ$
+    elsewhere.  If $i<\mu$ has cofinality $\kappa$, then $k_\mu$ is
+    strictly increasing on a club $C_i$ of $i$ consisting of limit
+    ordinals, and $e_\xi$ is strictly increasing on the club $c[C_i]$
+    of~$c(i)$.
+  \end{itemize}
+  This proves \Eqref{snr:P}.  Now let $\seq{\eta_i:i<\lambda}$ be the
+  increasing enumeration of $\acc(E)\cup\set{0}$.  Define $h'$ to be
+  $h$ on $\acc(E)$, and on each open interval $(\eta_i,\eta_{i+1})$ let
+  $h'$ be a good function.  Let $\delta<\lambda$ have cofinality
+  $\kappa$.  If $\delta$ is a limit of points of $\acc(E)$, then
+  $\delta\in E$, so $h$ is strictly increasing on a club $C$ of
+  $\delta$, and $h'=h$ on the club $C\cap\acc(E)$ of~$\delta$.
+  Otherwise $\eta_i<\delta\le\eta_{i+1}$ for some $i$ and
+  $(\eta_i,\eta_{i+1})\cap\delta$ is unbounded in $\delta$, so $h'$ is
+  strictly increasing on a club of $\delta$ by goodness.
+\end{proof}
+
+\begin{remark}[The club cannot be dropped for general $S$]
+  \remlab{snr:wlog}
+  The original definition \orig{2.1} states that ``without loss of
+  generality $E=\lambda$'', and concludes $\SNR(\mu,S\cap\mu,\kappa)$
+  for regular $\mu\in(\kappa^+,\lambda)$.  For $S=S^\lambda_\kappa$
+  this is \lemref{snr:down}.  For arbitrary $S$ it is false as stated.
+  Let $\lambda=\kappa^{++}$ and $S=S^{\kappa^+}_\kappa$, regarded as a
+  subset of $S^\lambda_\kappa$.  Then $\SNR(\lambda,S,\kappa)$ holds
+  trivially, witnessed by any $h$ and the club
+  $E=\lambda\setminus(\kappa^++1)$, which is disjoint from~$S$.  But a
+  witness with $E=\lambda$ would witness $\SNR(\kappa^+,\kappa)$, and
+  for $\kappa=\aleph_1$ this fails in the model of~\cite{HS85}
+  mentioned in \remref{snr:original}.  The example uses a
+  non-stationary $S$; for stationary $S$ we do not know.  Nothing in
+  the paper depends on this.
+\end{remark}
+
+\begin{proposition}[{\orig{2.6}}, reconstructed]
+  \prolab{snr:partition}
+  Let $\kappa_*<\lambda$ be regular, and assume $\SNR(\lambda,\kappa)$
+  for every regular uncountable $\kappa<\kappa_*$.  Let $\Pi$ be the
+  cardinality of the product $\prod\set{\kappa : \kappa\in\Reg,\
+  \aleph_0<\kappa<\kappa_*}$.  Then $\lambda$ can be partitioned into at
+  most $\Pi$ sets, none of which reflects at any $\delta<\lambda$ with
+  $\aleph_0<\cf(\delta)<\kappa_*$.  Consequently each of
+  \begin{enumerate}[label=\textup{(\alph*)},nosep]
+  \item $S^\lambda_{<\kappa_*}=\set{\delta<\lambda:\cf(\delta)<\kappa_*}$
+    and
+  \item $S^\lambda_{\aleph_0}$
+  \end{enumerate}
+  is the union of at most $\Pi$ such sets; and if $\Pi<\lambda$, at
+  least one of the parts of $S^\lambda_{\aleph_0}$ is stationary.
+\end{proposition}
+
+\begin{proof}
+  For each regular uncountable $\kappa<\kappa_*$ choose, by
+  \lemref{snr:down}\itemref{snr:down:E}, a function
+  $h_\kappa\colon\lambda\to\kappa$ such that $(h_\kappa,\lambda)$
+  witnesses $\SNR(\lambda,\kappa)$.  For $\alpha<\lambda$ let
+  $H(\alpha)=\seq{h_\kappa(\alpha):\kappa}$, an element of the product,
+  and partition $\lambda$ into the non-empty fibres of~$H$.  Let
+  $\delta<\lambda$ with $\cf(\delta)=\kappa$, $\aleph_0<\kappa<\kappa_*$.
+  Then $h_\kappa$ is one-to-one on a club $C$ of $\delta$, so a fibre
+  $T$ of $H$ meets $C$ in at most one point $\alpha$, and
+  $T\cap\delta$ is disjoint from the club $C\setminus(\alpha+1)$; thus
+  $T$ does not reflect at~$\delta$.  The statements (a) and (b) follow
+  by intersecting the parts with the respective set, and the last
+  statement follows from
+  \lemref{clubs:reg}\itemref{clubs:cof},\itemref{clubs:ideal}.
+\end{proof}
+
+\begin{definition}[{\orig{2.8}}]
+  \deflab{snr:least}
+  For a regular uncountable $\kappa$ let $\lambda^*_\kappa$ be the
+  least regular $\lambda>\kappa$ that fails to have $\kappa$-$\SNR$, and
+  $\lambda^*_\kappa=\infty$ if there is none.
+\end{definition}
+
+By \lemref{snr:down}\itemref{snr:down:mu}, a regular $\lambda>\kappa$
+has $\kappa$-$\SNR$ if and only if $\lambda<\lambda^*_\kappa$.  In this
+notation \corref{snr:main} says: if $\lambda=\chi^+=2^\chi$,
+$\aleph_0<\kappa=\cf(\chi)<\chi$ and $\lambda\ge\lambda^*_\kappa$, then
+$\Dia_{S^\lambda_\kappa}$ holds.  This is what \orig{2.7(2)} alludes
+to.

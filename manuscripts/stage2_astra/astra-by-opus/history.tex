@@ -1,0 +1,239 @@
+\section{History, comparison and open problems}\seclab{history}
+
+\begin{overview}
+Two distinctions organize the history of diamond at successor cardinals.
+First, a list required to succeed on a club (the starred principles) is
+much more demanding than a list required to succeed stationarily often.
+Second, guessing on a \emph{given} stationary set can be harder than
+guessing somewhere in its cofinality class. This section surveys the
+results, compares them with the theorems proved above
+(\tabref{comparison}), proves the two classical ``star'' results from
+\lemref{paths}, and collects the open problems.
+\end{overview}
+
+\subsection{From constructibility to cardinal arithmetic}
+Jensen introduced $\Dia$ and $\Star$ in his analysis of G\"odel's
+constructible universe $\mathrm L$, where $\Star_\lambda$ (hence $\Dia_S$
+for every stationary $S$) holds at every successor cardinal $\lambda$;
+see Rinot's survey \cite{rinot} for the history. Kunen proved that
+$\Star_S\Rightarrow\Dia_T$ for stationary $T\subseteq S$ \cite{kunenbook}
+(this is the argument of \lemref{kunen}). At $\omega_1$ diamond is not a
+consequence of arithmetic: Jensen showed that CH is consistent with
+$\neg\Dia_{\omega_1}$ (see \cite[Theorem~1.4]{rinot}). At higher successors
+the picture changes.
+
+\begin{itemize}
+\item Gregory \cite{gregory}: if $2^\chi=\chi^+$ and $\chi^\sigma=\chi$ for an
+ infinite $\sigma<\chi$, then $\Star_{\slice{\chi^+}{\sigma}}$ \cite[Theorem 1.5]{rinot}.
+\item Shelah \cite{108}: if $\chi$ is singular, $2^\chi=\chi^+$,
+ $\sigma\ne\cf\chi$ is infinite and $\sup_{\mu<\chi}\mu^\sigma=\chi$, then
+ $\Star_{\slice{\chi^+}{\sigma}}$ \cite[Theorem 1.6]{rinot}.
+\item Shelah \cite{460}: for every $\chi\ge\beth_\omega$, $2^\chi=\chi^+$
+ implies $\Dia_{\chi^+}$, and indeed $\Star_{\slice{\chi^+}{\sigma}}$ for all
+ but boundedly many regular $\sigma<\beth_\omega$ \cite[Theorem 1.7]{rinot}.
+ (Here $\beth_0=\omega$, $\beth_{n+1}=2^{\beth_n}$, $\beth_\omega=\sup_n\beth_n$.)
+\item Shelah \cite{922}, the subject of this paper: for every uncountable
+ $\chi$, $2^\chi=\chi^+$ implies $\Dia_S$ for every stationary
+ $S\subseteq\chi^+$ disjoint from $\slice{\chi^+}{\cf\chi}$
+ (\thmref{successor}; \cite[Theorem 1.8]{rinot}).
+\end{itemize}
+
+\subsection{The two star results from tree power}
+The sufficiency half of \thmref{criterion} did not use forcing. We
+record it as a ZFC statement and derive the first two items above.
+
+\begin{proposition}\proplab{zfcstar}
+Let $\lambda^{<\lambda}=\lambda$ and let $S\subseteq\lambda$ be stationary.
+If there is a club $C$ such that $\tr(\cardin\delta,\cf\delta)\le\cardin\delta$
+for every infinite limit $\delta\in S\cap C$, then $\Star_S$ holds; if
+$\tr(\cardin\delta,\cf\delta)<\lambda$ there, then $\DlStar_S$ holds.
+\end{proposition}
+\begin{proof}
+By \lemref{paths}, the lists $\Paths_\delta$ (as families of sets) satisfy
+the size bounds on $S\cap C$, and they guess every $X\subseteq\lambda$ on
+the club of limits closed under $\alpha\mapsto\operatorname{ix}(\mathbf 1_X\rest\alpha)$.
+\end{proof}
+
+\begin{corollary}\corlab{gregory}
+Let $\lambda=\chi^+=2^\chi$ and let $\sigma<\chi$ be infinite regular.
+\begin{enumerate}[label=(\alph*)]
+\item \textup{(Gregory)} If $\chi^\sigma=\chi$, then $\Star_{\slice\lambda\sigma}$.
+\item \textup{(Shelah)} If $\chi$ is singular, $\sigma\ne\cf\chi$ and
+ $\mu^\sigma\le\chi$ for all cardinals $\mu<\chi$, then $\Star_{\slice\lambda\sigma}$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+By \propref{zfcstar} it suffices to show $\tr(\chi,\sigma)\le\chi$, since
+$\cardin\delta=\chi$ for $\delta\ge\chi$. (a) $\tr(\chi,\sigma)\le\chi^\sigma=\chi$.
+(b) If $\sigma<\cf\chi$, every function $\sigma\to\chi$ is bounded, so
+$\chi^\sigma=\sup_{\mu<\chi}\mu^\sigma\cdot\chi\le\chi$, and (a) applies.
+Let $\cf\chi<\sigma$ and let $T$ be a tree on $\chi$ of height $\sigma$
+with at most $\chi$ nodes. Write $T=\bigcup_{\varepsilon<\cf\chi}N_\varepsilon$
+with $N_\varepsilon$ increasing and $\cardin{N_\varepsilon}<\chi$. For a branch $b$,
+the $\sigma$ nodes $b\rest i$ are distributed among fewer than $\sigma$ sets
+$N_\varepsilon$, so by regularity of $\sigma$ some $N_\varepsilon$ contains
+$b\rest i$ for unboundedly many $i$. Record $b$ by $\varepsilon$ and the
+function $r_b:\sigma\to N_\varepsilon\cup\{\ast\}$ with $r_b(i)=b\rest i$ if
+$b\rest i\in N_\varepsilon$ and $\ast$ otherwise; $b$ is the union of the
+values of $r_b$. For fixed $\varepsilon$ there are at most
+$(\cardin{N_\varepsilon}+1)^\sigma\le\chi$ records, so
+$\cardin{[T]}\le\cf\chi\cdot\chi=\chi$.
+\end{proof}
+
+Under GCH the hypothesis of (a) holds for $\sigma<\cf\chi$ and that of (b)
+for all $\sigma\ne\cf\chi$ when $\chi$ is singular; so under GCH,
+$\Star_{\slice{\chi^+}{\sigma}}$ holds for all regular $\sigma\ne\cf\chi$.
+\thmref{successor} removes all size assumptions for \emph{ordinary}
+diamond, but it cannot be improved to star: in the model of
+\exref{readings}, $2^{\aleph_1}=\aleph_2$ holds while
+$\Star_{\slice{\omega_2}{\omega}}$ fails.
+
+\subsection{The exceptional cofinality}
+Shelah \cite{186} proved that if $\chi$ is a singular strong limit,
+$2^\chi=\chi^+$ and weak square $\square^*_\chi$ holds, then $\Dia_S$ holds
+for every $S\subseteq\slice{\chi^+}{\cf\chi}$ that reflects stationarily
+often \cite[Theorem 1.10]{rinot}. Zeman \cite{zeman} removed the strong
+limit assumption: for singular $\chi$, $2^\chi=\chi^+$ and $\square^*_\chi$
+imply $\Dia_T$ for every stationary $T\subseteq\slice{\chi^+}{\cf\chi}$ with
+stationarily many reflection points. (Weak square $\square^*_\chi$
+provides, for each limit $\delta<\chi^+$, a nonempty family of at most
+$\chi$ clubs of $\delta$ of order type at most $\chi$, coherent under
+initial segments.) The full slice $\slice{\chi^+}{\cf\chi}$ reflects at
+every $\delta<\chi^+$ of cofinality $(\cf\chi)^+$, and these $\delta$ form a
+stationary set; so under weak square the full slice carries diamond.
+
+On the negative side, Shelah \cite{186} showed that diamond can fail on a
+non-reflecting stationary subset of the critical slice (\factref{sh186}),
+and Gitik and Rinot \cite{gitik} obtained, from large cardinals and with
+GCH, failure of diamond on a subset of $\slice{\chi^+}{\cf\chi}$ that
+reflects stationarily often; Du \cite{du} brought such failures down to
+$\aleph_{\omega^2}$. All these concern proper subsets of the slice, leaving
+room for correct guesses elsewhere on it. In an unrefereed note, Rinot
+\cite{note} gives a positive answer for the full slice when $\chi$ is a
+strong limit of uncountable cofinality and $\Set{\mu<\chi}{\square^*_\mu}$
+is stationary in $\chi$.
+
+\thmref{rank} shows what a counterexample on the full slice would have to
+look like: if $\omega<\cf\chi<\chi$ and $\Dia_{\slice{\chi^+}{\cf\chi}}$
+fails, then $\SNR(\chi^+,\cf\chi)$ holds. Failure of strong non-reflection
+is \emph{weak reflection}; Džamonja and Shelah \cite{545} relate it to
+saturation of filters, and Cummings, Džamonja and Shelah \cite{571} and
+Džamonja and Shelah \cite{691} study its consistency. \thmref{filtercounter}
+shows that the localized form of \thmref{rank} for general filters is
+optimal.
+
+\subsection{The inaccessible boundary}
+At a limit cardinal the list bounds $\le\cardin\delta$ and $<\lambda$ differ
+at every infinite $\delta$, and the four principles of \tabref{principles}
+separate. Shelah's Question 1.5 \cite{922} asks for ZFC consequences at
+strongly inaccessible cardinals.
+
+\topic{Ordinary diamond can fail}
+\emph{Weak diamond} $\Phi_\lambda$ asserts that for every
+$F:\fn{<\lambda}2\to2$ there is $w:\lambda\to2$ such that for every
+$f:\lambda\to2$ the set $\Set{\delta}{F(f\rest\delta)=w(\delta)}$ is
+stationary; $\Dia_\lambda$ implies it (let $w(\delta)=F(\text{the guess at }\delta)$).
+Ben-Neria, Garti and Hayut \cite{weak} proved, from a large-cardinal
+hypothesis (a suitable measure sequence, e.g.\ from a $\kappa^+$-supercompact
+embedding with $2^\kappa=2^{\kappa^+}$), the consistency of a strongly
+inaccessible $\lambda$ with $\neg\Phi_\lambda$; Golshani \cite{golshani}
+obtained this at the least inaccessible. So there is no ZFC theorem
+giving ordinary diamond at inaccessibles.
+
+\topic{Diamond-star at ineffable cardinals}
+A regular uncountable $\lambda$ is \emph{ineffable} if for every sequence
+$\seq{X_\delta:\delta<\lambda}$ with $X_\delta\subseteq\delta$ there is
+$X\subseteq\lambda$ with $X\cap\delta=X_\delta$ for stationarily many $\delta$.
+
+\begin{proposition}\proplab{ineffable}
+If $\lambda$ is ineffable then $\Star_\lambda$ fails.
+\end{proposition}
+\begin{proof}
+Given lists $\mathcal Y_\delta$ with $\cardin{\mathcal Y_\delta}\le\cardin\delta$,
+choose $X_\delta\subseteq\delta$ outside $\mathcal Y_\delta$ for infinite
+$\delta$ (Cantor). The set $X$ given by ineffability has
+$X\cap\delta\notin\mathcal Y_\delta$ for stationarily many $\delta$, so its
+success set contains no club.
+\end{proof}
+
+Jensen and Kunen proved that in $\mathrm L$, $\Star_\lambda$ holds exactly at
+the regular uncountable cardinals that are not ineffable (as reported by
+Hellsten \cite[\S3.3]{hellsten}). Thus an assertion that $\Star_S$ holds in
+$\mathrm L$ for every stationary $S$ at every regular uncountable cardinal
+is false if $\mathrm L$ has an ineffable cardinal.
+
+\topic{A positive result}
+\propref{zfcstar} gives a positive result at weakly inaccessible $\lambda$
+with $\lambda^{<\lambda}=\lambda$: $\DlStar_S$ holds whenever
+$\tr(\cardin\delta,\cf\delta)<\lambda$ on $S\cap C$ for a club $C$. This is
+Shelah's Claim 1.15(1) of \cite{898}, which cites \cite{829}. Shelah
+\cite{775,898} studies related predictions on selected domains.
+
+\subsection{Comparison}
+\tabref{comparison} lists the results discussed, with their exact
+hypotheses. In the rows marked ``this paper'' the proofs are given above.
+
+\begingroup\small
+\renewcommand{\arraystretch}{1.2}
+\begin{longtable}{@{}L{.2\linewidth}L{.39\linewidth}L{.35\linewidth}@{}}
+\caption{Diamond-type principles at $\lambda=\chi^+$ and related results.}\tablab{comparison}\\
+\toprule
+Source & Hypotheses & Conclusion\\\midrule\endfirsthead
+\toprule Source & Hypotheses & Conclusion\\\midrule\endhead
+\bottomrule\endfoot
+Jensen ($\mathrm L$) & $V=\mathrm L$, $\chi$ infinite & $\Star_{\chi^+}$\\
+Jensen & --- & Con(CH $+\neg\Dia_{\omega_1}$)\\
+Kunen & $\Star_S$ & $\Dia_T$, $T\subseteq S$ stationary\\
+Gregory \cite{gregory} & $2^\chi=\chi^+$, $\chi^\sigma=\chi$ & $\Star_{\slice{\chi^+}\sigma}$\\
+Shelah \cite{108} & $\chi$ singular, $2^\chi=\chi^+$, $\sigma\ne\cf\chi$, $\sup_{\mu<\chi}\mu^\sigma=\chi$ & $\Star_{\slice{\chi^+}\sigma}$\\
+Shelah \cite{460} & $\chi\ge\beth_\omega$, $2^\chi=\chi^+$ & $\Star_{\slice{\chi^+}\sigma}$ for all but boundedly many regular $\sigma<\beth_\omega$\\
+Shelah \cite{186} & $\chi$ singular strong limit, $2^\chi=\chi^+$, $\square^*_\chi$, $S\subseteq\slice{\chi^+}{\cf\chi}$ reflects stationarily often & $\Dia_S$\\
+Zeman \cite{zeman} & as above without strong limit & $\Dia_S$\\
+Shelah \cite{186} & $\chi$ singular strong limit, $2^\chi=\chi^+$, $T\subseteq\slice{\chi^+}{\cf\chi}$ stationary non-reflecting & a forcing kills $\Dia_T$ (\factref{sh186})\\
+Gitik--Rinot \cite{gitik} & large cardinals & Con(GCH $+\neg\Dia_T$), $T$ reflects stationarily often\\
+\midrule
+This paper, \thmref{successor} (Shelah \cite{922}) & $2^\chi=\chi^+$, $S$ stationary, $S\cap\slice{\chi^+}{\cf\chi}=\varnothing$; also for $\lambda$-complete filters & $\Dia_S$ ($\Dia_{D+S}$)\\
+This paper, \thmref{rank} (Shelah \cite{922}) & $2^\chi=\chi^+$, $\omega<\cf\chi<\chi$, $\neg\Dia_S$, $S\subseteq\slice{\chi^+}{\cf\chi}$ & $\SNR(\chi^+,S,\cf\chi)$\\
+This paper, \thmref{filtercounter} & GCH, weak reflection at some $\mu>\cf\chi$ & filter version of \thmref{rank} is optimal\\
+This paper, \corref{q31} (Shelah \cite{922}, \cite{sk}) & $2^{\aleph_n}=\aleph_{n+1}$, $n\le2$ & Con($2^{\aleph_0}=2^{\aleph_1}=\aleph_2+\neg\Dia_{\slice{\omega_2}{\omega_1}}$)\\
+This paper, \thmref{criterion} & $\lambda^{<\lambda}=\lambda$, after $\Add(\lambda,\lambda^+)$ & exact test for $\Star_S$, $\DlStar_S$ via $\cardin{\Paths_\delta}$\\
+This paper, \exref{readings} & $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$, after $\Add(\omega_2,\omega_3)$ & $\Dl_S\wedge\neg\DlStar_S$; printed 3.4(f) false\\
+This paper, \thmref{prepare} & $\lambda^{<\lambda}=\lambda$ & Con($\neg\Star_S\wedge\neg\DlStar_S$ for all stationary $S$ in attained cofinalities)\\
+This paper, \thmref{miss} & Mahlo cardinal & $\Add(\omega_2,\omega_3)$ alone can fail to destroy $\Star_S$\\
+\end{longtable}
+\endgroup
+
+\subsection{Open problems}
+\begin{question}[Shelah]\qlab{main}
+Let $\chi$ be singular with $2^\chi=\chi^+$. Must $\Dia_{\slice{\chi^+}{\cf\chi}}$
+hold? What if GCH holds?
+\end{question}
+This is Problem 1.4 of \cite{922}; Rinot's survey \cite{rinot} calls it a
+longstanding open problem, and we found no resolution in the literature
+up to 2026. By \thmref{rank}, if $\cf\chi>\omega$, a negative answer
+requires $\SNR(\chi^+,\cf\chi)$, and by Zeman's theorem it requires the
+failure of $\square^*_\chi$.
+
+\begin{question}\qlab{countable}
+For singular $\chi$ of countable cofinality with $2^\chi=\chi^+$, is there
+an analogue of \thmref{rank}, i.e.\ a combinatorial consequence of
+$\neg\Dia_{\slice{\chi^+}{\omega}}$? (\propref{fullslice}(a) shows that
+$\SNR$ is trivial at $\kappa=\omega$.)
+\end{question}
+
+\begin{question}\qlab{inacc}
+Let $\lambda$ be weakly inaccessible with $\lambda^{<\lambda}=\lambda$, and
+$\kappa<\lambda$ regular. Is it consistent that $\tr(\mu,\kappa)=\lambda$
+for some $\mu<\lambda$ while no tree of height $\kappa$ with fewer than
+$\lambda$ nodes has $\lambda$ branches? (By \secref{prepare}, this is exactly
+the case where the corrected Observation 3.4(f) fails.) Similarly, what is
+the status of Observation 3.4(e) at weakly inaccessible, non-strong-limit
+$\lambda$ for cofinalities outside $\mathcal K$?
+\end{question}
+
+\begin{question}\qlab{starsucc}
+At a successor $\lambda=\chi^+=2^\chi$, for which stationary
+$S\subseteq\slice\lambda\kappa$ (with $\kappa\ne\cf\chi$) does $\Star_S$
+follow from cardinal arithmetic? \corref{gregory} and \exref{readings}
+show that the answer depends on $\tr(\chi,\kappa)$ for full slices.
+\end{question}

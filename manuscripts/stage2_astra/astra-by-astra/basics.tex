@@ -1,0 +1,193 @@
+\section{Which stages count?}\seclab{clubs}
+A set of stages may go arbitrarily far and still miss every limit
+stage. We need a test that can insist on limits, and even on limits
+where several computations stay below the stage. First we describe
+the indices on which these tests operate.
+
+\subsection{Ordinals count positions, cardinals count objects}
+We work in ZFC, including the axiom of choice in its equivalent
+well-ordering form. In a well-order every nonempty subset has a least
+member. Two well-orders have the same \emphi{order type} if an increasing
+bijection matches them. We identify each type with its \emphi{ordinal},
+the set of all smaller ordinals. In particular
+\[
+ \xi<\delta\ \Longleftrightarrow\ \xi\in\delta,\qquad
+ \xi+1=\xi\cup\{\xi\},\qquad \sup X=\bigcup X
+\]
+for a set $X$ of ordinals, even $X=\varnothing$. A nonzero ordinal
+other than a successor is a \emphi{limit}. Ordinal addition concatenates
+orders. Thus $\omega$, the order of the natural numbers starting at
+zero, satisfies $1+\omega=\omega<\omega+1$. Write $[x,y)$ for the
+ordinals from $x$ inclusive to $y$ exclusive.
+
+\topic{Working through a well-order}
+To prove something by induction, rule out a least failure. In a
+recursion the rule for each value can use the whole sequence so far.
+Two partial solutions on initial segments agree on their overlap by
+the least-disagreement argument. At a limit take their union, then
+apply the rule to the resulting history. Induction gives a solution
+on every prescribed ordinal (replacement collects the earlier solutions
+into a set). For rules allowing choices fix a well-order of the options.
+
+\topic{Sizes}
+A cardinal is the least ordinal of its size. Write $\cardin X$ for the
+cardinality of $X$ and $\mu^+$ for the next cardinal. Starting with
+$\omega_0=\omega$, take successors at successor indices and suprema at
+limit indices to obtain the infinite cardinals $\omega_i=\aleph_i$.
+Thus $\omega_1$ consists of the countable ordinals. Every infinite
+cardinal is a limit ordinal. Indeed, for infinite $\xi$ a bijection
+from $\xi+1$ to $\xi$ sends $\xi$ to zero, shifts each natural
+number up by one and fixes the remaining points.
+Use $\fn X Y$ for the functions $X\to Y$, $\dom f$ for the domain
+and $f\rest U$ for restriction to $U$. In particular $f\rest\delta$
+stops \emph{before} $\delta$. For cardinals, $\mu^\nu$ counts maps
+$\nu\to\mu$, and multiplication counts pairs.
+
+\begin{lemma}\lemlab{count}
+If $\mu$ is infinite then $\mu\cdot\mu=\mu$. A union of at most $\mu$
+sets of size at most $\mu$ has size at most $\mu$.
+\end{lemma}
+\begin{proof}
+Induct on infinite cardinals. Sort pairs by their larger coordinate and
+break ties lexicographically. All predecessors of a pair with maximum
+$\gamma$ belong to $(\gamma+1)\times(\gamma+1)$. This square is finite
+or has size $\cardin{\gamma+1}<\mu$ by induction. Hence the position
+of the pair is below the initial ordinal $\mu$. Conversely the diagonal
+has size $\mu$. For the union choose injections of the sets into $\mu$
+and code each element by the first set containing it and its image there.
+\end{proof}
+
+The power set $\Pow(X)$ corresponds to the binary strings on $X$ by
+marking membership with $1$. Its size $2^{\cardin X}$ exceeds $\cardin X$
+because $\Set{x\in X}{x\notin f(x)}$ defeats any purported enumeration
+$f:X\to\Pow(X)$. For infinite $\mu$ the smallest cardinal allowed by this bound is
+$\mu^+$. Equality for all infinite $\mu$ is the \emphi{generalized
+continuum hypothesis} (GCH), and equality at $\omega$ is CH. We often
+use $(2^\mu)^\nu=2^{\mu\cdot\nu}$ by reading a binary array row by row.
+
+\subsection{How many steps reach a limit?}
+\begin{definition}\deflab{cf}
+A subset of a limit $\delta$ is \emphi{cofinal} or \emphi{unbounded}
+if its supremum is $\delta$. Its least possible size is the
+\emphi{cofinality} $\cf\delta$. Set $\cf0=0$ and $\cf(\xi+1)=1$.
+An infinite cardinal $\lambda$ is \emphi{regular} if $\cf\lambda=\lambda$
+and \emphi{singular} otherwise. A cofinality \emphi{slice} is
+\[
+ \slice\lambda\kappa=\Set{\delta<\lambda}{\cf\delta=\kappa}.
+\]
+\end{definition}
+
+\begin{lemma}\lemlab{cofinal}
+For a limit $\delta$, $\kappa=\cf\delta$ is infinite regular. There
+is a strictly increasing cofinal $c:\kappa\to\delta$ continuous at
+limits, meaning $c(i)=\sup_{j<i}c(j)$ for limit $i$.
+Any strictly increasing cofinal sequence of limit length $\eta$
+gives $\cf\delta=\cf\eta$.
+\end{lemma}
+\begin{proof}
+A finite subset has a largest element if nonempty, so cannot be cofinal. Enumerate a
+cofinal set as $(z_i)_{i<\kappa}$. Start at zero, take
+$c(i+1)=\max(c(i),z_i)+1$, and take suprema at limits. Before $\kappa$
+the supremum is still below $\delta$ by minimality. For any increasing
+cofinal sequence, a cofinal set of indices gives cofinal values.
+Conversely, for each point of a cofinal subset of $\delta$ choose
+an index whose value exceeds it. The indices must be cofinal, proving
+equality. Apply this to $c$ to get regularity.
+\end{proof}
+
+Every successor of an infinite cardinal $\chi$ is regular. Otherwise
+$\chi^+$ would be the union of at most $\chi$ ordinals of size at
+most $\chi$. By contrast $\aleph_\omega$ has cofinality $\omega$.
+At regular $\lambda$, fewer than $\lambda$ sets of sizes below $\lambda$
+have union of size below $\lambda$. Bound all sizes first by regularity
+and use \lemref{count} (finite unions for $\lambda=\omega$).
+
+\begin{definition}\deflab{inacc}
+A \emphi{limit cardinal} is an infinite cardinal other than a successor
+cardinal. A \emphi{strong limit} $\chi$ is infinite with $2^\nu<\chi$
+for every cardinal $\nu<\chi$. An uncountable regular limit cardinal is
+\emphi{weakly inaccessible}. If also a strong limit it is
+\emphi{strongly inaccessible}.
+\end{definition}
+
+\subsection{Closed unbounded sets}
+\begin{definition}\deflab{club}
+In a limit $\delta$, put
+$\acc(C)=\Set{\beta<\delta}{\beta\text{ is a limit and }\sup(C\cap\beta)=\beta}$.
+A set $C\subseteq\delta$ is \emphi{closed} if $\acc(C)\subseteq C$,
+and \emphi{club} if also unbounded. A set is \emphi{stationary} in
+$\delta$ if it meets every club there. A set $S$ \emphi{reflects}
+at $\delta$ if $\cf\delta>\omega$ and $S\cap\delta$ is stationary in
+$\delta$.
+\end{definition}
+Every stationary set is unbounded because it meets all final intervals.
+Even and odd natural numbers are disjoint clubs in $\omega$. The next
+lemma explains the frequent uncountability requirement.
+
+\begin{lemma}\lemlab{clubs}
+If $\cf\delta=\kappa>\omega$, intersections of fewer than $\kappa$
+clubs are club, $\acc(X)$ is club for unbounded $X\subseteq\delta$,
+and intersecting a stationary set with a club preserves stationarity.
+\end{lemma}
+\begin{proof}
+Intersections preserve closure. Above an arbitrary bound choose a
+point from each club and move the bound strictly past all choices.
+Repeat for $\omega$ steps. Cofinality keeps every bound and their
+supremum below $\delta$. The supremum belongs to every club by closure.
+For an empty family use all of $\delta$. With $X$ alone the same climb
+gives limit points, and a limit of limit points again has $X$ cofinal
+below it. For the last assertion intersect the two clubs before
+testing stationarity.
+\end{proof}
+
+\begin{lemma}\lemlab{transfer}
+Let $\eta,\delta$ be limit ordinals and $c:\eta\to\delta$ strictly
+increasing, continuous and cofinal. Images of clubs are club.
+If $\cf\delta>\omega$, preimages of clubs are club too.
+\end{lemma}
+\begin{proof}
+At a limit point of the image of a club the indices of the points
+strictly below it have no last element. They are bounded by any index
+mapping above it. Their supremum belongs to the club and maps to the
+limit point by continuity. Unboundedness follows from cofinality.
+For preimages, continuity gives closure and \lemref{clubs} gives
+unbounded intersection with the range, which is club by the first
+part applied to all of $\eta$. No regularity of $\eta$ is needed.
+\end{proof}
+
+From now on $\lambda$ denotes a regular uncountable cardinal.
+For infinite regular $\kappa<\lambda$, any club in $\lambda$ contains
+the supremum of $\kappa$ strictly increasing members. Regularity keeps
+it below $\lambda$ and \lemref{cofinal} gives cofinality $\kappa$.
+Hence $\slice\lambda\kappa$ is stationary. In $\omega_1$ the slice
+of cofinality $\omega$ consists of all limits and is itself club.
+
+\subsection{Making many requirements hold at once}
+\begin{lemma}\lemlab{close}
+For fewer than $\lambda$ functions of finite arity from $\lambda$
+to $\lambda$, the limits $\delta<\lambda$ closed under them form
+a club. Closure means that arguments below $\delta$ yield values
+below $\delta$. For clubs $C_i$ of $\lambda$ the diagonal intersection
+$\Set{\delta<\lambda}{\forall i<\delta\ (\delta\in C_i)}$ is club.
+\end{lemma}
+\begin{proof}
+From any bound repeatedly jump above the bound and every output on
+tuples below it. There are fewer than $\lambda$ outputs by regularity
+and \lemref{count}. At the supremum of the resulting $\omega$-sequence every finite tuple was
+handled at some step. The same observation gives closure at limit
+points. For the diagonal, from $x$ jump to a larger member of
+$\bigcap_{i\le x}C_i$. Each required club contains a tail of the resulting
+$\omega$-sequence, hence its supremum. At a limit point
+of the diagonal, each required club likewise contains cofinally many
+points below the limit.
+\end{proof}
+
+\begin{lemma}\lemlab{press}
+If $f$ on a stationary subset of $\lambda$ satisfies $f(\delta)<\delta$,
+it is constant on a stationary subset (Fodor's lemma).
+\end{lemma}
+\begin{proof}
+Otherwise choose a club $C_i$ avoiding each fiber $f^{-1}[\{i\}]$.
+Meet the diagonal intersection in the domain at $\delta$. The club
+$C_{f(\delta)}$ must both contain and omit $\delta$.
+\end{proof}

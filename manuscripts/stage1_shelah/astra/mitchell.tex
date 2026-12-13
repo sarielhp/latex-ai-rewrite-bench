@@ -1,0 +1,240 @@
+\subsection{Why Cohen subsets alone can miss a stationary set}\seclab{miss}
+The preparation in \thmref{prepare} may remove the stationarity of
+an old set. This matters even at $\omega_2$. We give a relative
+counterexample to the proposed \emph{proof} by Cohen subsets alone.
+This construction is an additional argument, independent of the
+successor theorem. It uses a variant of Mitchell's forcing \cite{mitchell}.
+
+\begin{theorem}\thmlab{miss}
+Suppose $K$ is Mahlo, meaning here that it is strongly inaccessible
+and the strongly inaccessible cardinals below it form a stationary set.
+There is a model with
+\[
+ \lambda=\omega_2=2^\omega=2^{\omega_1},\qquad
+ \tr(\aleph_1,\omega_1)=\aleph_2
+\]
+and a stationary $S\subseteq E^{\omega_2}_{\omega_1}$ above $\omega_1$
+on which both starred principles hold even after $\Add(\lambda,\lambda^+)$.
+\end{theorem}
+
+The strategy is to keep a small tree with many branches, yet have few
+subsets of certain ordinals $\nu$ whose every bounded part appeared
+early. These two counts concern different trees.
+
+\topic{Two facts about new subsets}
+A subset of $\nu$ is \emphi{fresh} over a model if it is new but all
+its proper initial segments belong to that model. Two successive
+extensions adding no fresh subset of $\nu$ together add none. Indeed
+all the segments belong also to the intermediate model, so the subset
+itself belongs there, and then to the first model.
+
+First, if $\cf\nu=\theta$ is uncountable and $R\times R$ has the
+$\theta$-chain condition, $R$ adds no fresh subset of $\nu$.
+Suppose a condition forces freshness. Below it choose a condition
+deciding an old prefix of any prescribed length $\alpha<\nu$.
+Split that condition into two extensions deciding different prefixes
+of some common length $\beta$ with $\alpha<\beta<\nu$. Otherwise
+the bits would all be determined, yielding an old set. Repeat
+$\theta$ times starting each time below the original condition,
+choosing $\alpha$ above all previous lengths. The resulting pairs
+are incompatible in the product. Each later pair agrees where the
+earlier pair splits.
+
+Second, we use Hamkins's Key Lemma \cite[Lemma 1.1]{hamkins} in the
+following form. Adding one Cohen real and then forcing with an order
+closed under decreasing countable chains in the real extension adds
+no fresh subset of any ordinal of initially uncountable cofinality.
+It matters here that the real comes first.
+
+\topic{Projections}
+We detail the forcing calculations to specify precisely where the two
+facts apply. A projection from one forcing to another preserves order
+and the top condition, and any strengthening of the image can be
+lifted to a strengthening upstairs with image below the requested one.
+Thus a generic upstairs generates a generic downstairs by taking
+weaker conditions, since dense open sets pull back to dense sets.
+Conversely one may first take the downstairs generic and then force
+with the conditions whose images belong to it, called the quotient.
+Indeed, let $p$ be upstairs and $D$ dense open there. Below each
+strengthening of the image of $p$ there is the image of some $q\le p$
+in $D$, by lifting and then extending into $D$. If the downstairs
+generic contains the image of $p$, it therefore contains such an
+image of $q$. This gives density in the quotient. The lifting
+property also allows each member of the
+downstairs generic to be reached or strengthened. Thus properties
+such as adding no fresh subset pass from a projecting order to its
+image by further extending the generic.
+
+\begin{proof}[Proof of \thmref{miss}]
+Write $C_I$ for finite partial binary maps on $I\times\omega$.
+For ordinals use $C_\eta$ for $I=\eta$. Independently force with the
+following two orders in the initial universe $V$.
+\begin{enumerate}
+\item $H$ consists of countable partial binary maps on
+$K\times\omega_1$. It is countably closed.
+\item For $\eta=K$ use the order $M_\eta$ defined as follows.
+A condition is $(p,q)$ with $p\in C_\eta$. For each successor
+$\alpha<\eta$, $q(\alpha)$ is a $C_\alpha$-name for a countable
+partial function from $\omega_1$ to $\alpha$. Only countably many
+coordinates may be nonempty. Use names forced to be valid by the
+top condition, with the empty function as default. Then
+$(p',q')$ strengthens $(p,q)$ if $p'$ extends $p$ and at each
+coordinate $p'$ restricted to rows below $\alpha$ forces $q'(\alpha)$
+to extend $q(\alpha)$.
+\end{enumerate}
+We identify equivalent conditions when necessary. All these names can
+be coded by countable sequences of ordinals. Enumerate the graph in
+countably many slots, allowing blanks, and use countable deciding
+antichains for the slots by the ccc proof of \thmref{reals}.
+Use only such names. The same presentation therefore works after
+forcing with $H$, since countable codes are unchanged. Validity and
+extension of the coded maps can be checked using the deciding
+antichains. For example, for each forced pair, the conditions forcing
+it into the larger map must be dense below that decision.
+
+\topic{Closure and collapses}
+Let $U=V[H]$, using the forcing symbol also for its generic.
+For the $q$ part alone order by extension forced by the empty stem
+at each coordinate. This order of names is countably closed, by taking
+names for unions and recoding. Its product with $C_\eta$ projects to
+$M_\eta$ by pairing. To lift a strengthening $(p',q')$, use $p'$ and
+at each $\alpha$ take the name equal to $q'(\alpha)$ if the restricted
+$p'$ belongs to the Cohen generic, and to the previous name otherwise.
+This always extends the previous name and agrees with the requested
+one under $p'$.
+
+Consequently $M_\eta$ preserves $\omega_1$ and adds no countable
+sequences of ordinals beyond those in the extension by its Cohen
+part. To see this, force with the closed factor first in the product.
+The subsequent Cohen names for countable sequences have countable
+codes, hence codes already in $U$. Restriction to the Cohen part is
+itself a projection, so the intermediate model contains these values.
+This argument also works with one extra independent Cohen row.
+At each successor $\alpha<\eta$, restriction to the first $\alpha$
+Cohen rows and the name at $\alpha$ projects onto the iteration
+of $C_\alpha$ followed by countable partial maps $\omega_1\to\alpha$.
+One lifts by extending the rows and replacing that coordinate,
+using the same conditional choice of name. The generic map is onto
+by density. Thus $M_K$ collapses every ordinal between $\omega_1$
+and $K$ to size $\aleph_1$.
+
+\topic{Chain conditions in the original universe}
+For every strongly inaccessible $\eta\le K$, $M_\eta$ together with
+any fixed finite number of copies of $H$ has the $\eta$-chain condition
+in $V$. In a family indexed by $\eta$, relabel the rows used in
+each $H$ factor by ordinals below $\eta$, since their union has size
+at most $\eta$. Use as supports these row labels, the finite Cohen
+rows and the nontrivial coordinates of $q$. On a club of indices $j$
+all earlier supports lie below $j$. At indices of cofinality $\omega_1$
+the countable support below $j$ has a strict bound below $j$.
+Press down as in \lemref{support}. Below a common bound there are
+fewer than $\eta$ restrictions by the strong limit property, since
+the names there use only earlier rows. Two conditions agreeing there
+have a common extension by union. The same proof allows restrictions
+of $H$ to any sets of rows.
+
+In particular $K$ remains regular and becomes $\omega_2$.
+The whole order has size $K$ by counting countable codes.
+A name for a subset of $\omega_1$ uses fewer than $K$ conditions by
+the chain condition and regularity, so there are at most $K$ nice
+names since $K^{<K}=K$ in $V$. This equality follows by bounding
+ranges and using the strong limit property. The Cohen rows yield
+$K$ distinct reals, proving the power equalities. The tree of all
+binary strings of countable ordinal length from $V$ has size $<K$
+in $V$, hence size $\aleph_1$ now. The $K$ distinct rows of $H$
+are branches because $H$ alone adds no countable sequences. This
+proves the tree-power equality.
+
+\topic{An early model}
+For an old strongly inaccessible $\nu<K$ put
+\[
+ V_\nu'=V[H\rest\nu,M_\nu],\qquad W=V[H,M_\nu].
+\]
+Here restriction on $H$ is to the first $\nu$ rows. Restricting
+$M_K$ to $M_\nu$ is a projection since prefix extensions can be
+combined with the unchanged tail. The cardinal $\nu$ remains regular
+in both models by the preceding chain conditions. The remaining rows
+of $H$ over $V_\nu'$ add no fresh subset of $\nu$. Indeed their
+ground-model order has square with the $\nu$-chain condition there,
+by the product calculation in $V$. If a prefix condition forced an
+antichain of length $\nu$ in that square, deciding one member at a
+time below it would give an antichain of pairs of deciding conditions
+and decided members in the ground product.
+
+\topic{The rest of the collapse}
+We show that the quotient from $W$ to the final model also adds
+no fresh subset of $\nu$. There is no name coordinate at the limit
+$\nu$. Thus restriction to $M_\nu$ and the Cohen row at $\nu$
+is a projection onto their product. Call this extra real $c$ and put
+$B=U[C_{\nu+1}]$, using the corresponding Cohen rows. By the closure
+calculation, $B$ and $W[c]$ have the same countable sequences of
+ordinals.
+
+Over $W[c]$ the remaining quotient projects onto the following order,
+with equivalent forcing. Use the finite Cohen rows in $[\nu+1,K)$
+and countably many names at successor $\alpha>\nu$ as before, now
+names over the rows in $[\nu+1,\alpha)$ taken in $B$. The order is
+the same restricted-stem test. Here are the details of equivalence.
+\begin{itemize}
+\item Interpret the initial Cohen rows in every old name and discard
+the generic prefix. This preserves extension. Given a requested tail
+strengthening, its countable code in $B$ has a $C_{\nu+1}$-name in
+$U$. Its support lies inside a countable set in $U$ by the ccc,
+using the possible values in a named enumeration. Replace missing
+entries by empty maps. Combining each prefix name with the remaining
+Cohen name gives a $C_\alpha$-name in $U$, by the product decomposition.
+\item A single finite prefix stem in the generic forces validity and
+all required comparisons under the requested tail stem, by the truth
+lemma applied to their conjunction in $B$. Off this prefix stem use
+the previous names, so validity holds everywhere. Strengthen the
+generic prefix in $M_\nu$ and the extra row to include this stem
+and the previous prefix. This lifts the request. Moreover two
+conditions with compatible images are compatible in the quotient.
+Lift a common tail extension in the same way, requiring both sets of
+comparisons and taking a common generic prefix. A generic for the
+image therefore determines the quotient generic, since each condition
+is either in the latter or incompatible with one of its members.
+\end{itemize}
+The product projection by conditional names applies again to this
+tail order. Its order of names is still countably closed in $W[c]$.
+Indeed countable sequences of its codes already belong to $B$, where
+unions work. Thus over $W$ we may realize the final model inside an
+extension by one Cohen real, then a countably closed order, then the
+remaining finite Cohen maps. The first two steps add no fresh subset
+of $\nu$ by Hamkins's lemma. Its cofinality is still uncountable,
+since the real preserves regularity and the closed order adds no
+countable cofinal sequence. The last order has ccc square by the
+finite-domain argument, so adds no fresh subset either. Combining
+the steps gives no fresh subset of $\nu$ over $V_\nu'$.
+
+\topic{Count the paths}
+Choose a name for the enumeration $(s_\xi)_{\xi<K}$ in the final
+model. For each $\xi$ the length and bits can be read using boundedly
+many rows and name coordinates below $K$. Indeed the possible lengths
+are bounded by the chain condition, and all their bit decisions use
+fewer than $K$ conditions. Close $\nu$ under these support bounds.
+For such an inaccessible $\nu$, every $s_\xi$ for $\xi<\nu$ belongs
+to $V_\nu'$. Thus every member of $L_\nu$ has all its proper prefixes
+in $V_\nu'$ and hence belongs to $V_\nu'$ itself. The early forcing
+has size $\nu$ in $V$, so there are at most $(2^\nu)^V<K$ nice
+names there for subsets of $\nu$. This leaves at most $\aleph_1$
+paths at $\nu$ in the final model.
+
+The old inaccessibles satisfying the closure requirement form a
+stationary set $S$. Indeed the $K$-chain condition preserves stationarity.
+For any club name take the ground club of limits closed under bounds
+on the possible next club points above each index. Such bounds exist
+by the chain condition and this club is forced into the named one.
+Each $\nu\in S$ now has cofinality $\omega_1$ by the collapse and
+the countable-sequence calculation, since the Cohen part alone over
+$U$ preserves uncountable cofinality. Finally $<\lambda$-closed forcing
+preserves stationarity in $\lambda$. Recursively force points of a
+named club above each index, taking lower bounds at limits below
+$\lambda$. At a limit in $S$ closed under the chosen points the
+lower bound forces a hit. Hence $S$ survives the last Cohen forcing,
+and \thmref{criterion} gives both starred principles there.
+\end{proof}
+
+Thus the existence assertion at successors and the suggested Cohen
+proof have different outcomes. In this model the preparation of
+\thmref{prepare} necessarily makes this particular $S$ nonstationary.

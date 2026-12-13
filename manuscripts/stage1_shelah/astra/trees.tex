@@ -1,0 +1,419 @@
+\section{Cohen subsets and the two starred principles}\seclab{trees}
+A new Cohen subset can escape old lists at a single limit by following
+one of many incompatible paths. A fresh coordinate can also
+write a correct guess at a limit after the entire target below it has
+been decided. The difference between success on a club and stationary
+success is crucial to reading Shelah's Observation 3.4 \cite{922}.
+
+\subsection{The forcing and its coordinates}
+Assume $\lambda$ is regular uncountable and $\lambda^{<\lambda}=\lambda$.
+Use
+\[
+ P=\Add(\lambda,\lambda^+)=
+ \Set{p}{p:\lambda^+\times\lambda\rightharpoonup 2,\
+              \cardin{\dom p}<\lambda},
+\]
+ordered by extension, where the arrow permits partial functions.
+The \emphi{support} is the set of first coordinates occurring in
+$\dom p$. Unions prove $<\lambda$-closure. For $0<\nu<\lambda$, every
+map $\nu\to\lambda^+$ has bounded range, so there are at most
+$\lambda^+\cdot\lambda^\nu=\lambda^+$ such maps. Hence
+$\cardin P=\lambda^+$ by counting domains and values, with singleton
+domains giving the lower bound.
+
+\begin{lemma}\lemlab{support}
+$P$ has the $\lambda^+$-chain condition and preserves all cardinals and
+cofinalities. Any subset of $\lambda$, or any sequence of $\lambda$
+lists of at most $\lambda$ subsets of $\lambda$, belongs to an extension
+by the coordinates below some $\gamma<\lambda^+$.
+\end{lemma}
+\begin{proof}
+For $(p_i)_{i<\lambda^+}$, there is a club of $j$ such that all earlier
+supports lie below $j$, by closure under the function sending $i$ above
+its support. On the stationary part of cofinality $\lambda$ the part
+of the support of $p_j$ below $j$ is bounded strictly below $j$.
+Press down these strict bounds by Fodor's lemma to one bound $\gamma$.
+There are at most $\lambda^{<\lambda}=\lambda$ restrictions below
+$\gamma$, so two indices $i<j$ in that stationary part agree there.
+Their supports can intersect only below $\gamma$, so union works.
+Now apply \lemref{names} above and below the cutoff.
+
+Use choice and pairing to encode the indicated data as a subset of
+$\lambda$, allowing extra bits for which entries exist. A nice name
+uses at most $\lambda$ conditions, whose combined supports are bounded
+in $\lambda^+$. Splitting the coordinates is an actual product because
+the union of two domains of size $<\lambda$ still has size $<\lambda$.
+\end{proof}
+
+Call the extension through these bounded coordinates $M$. The remaining
+forcing over $M$ has the same small conditions, by closure of the first
+factor. It is still $<\lambda$-closed. A stationary set in the final
+extension which belongs to $M$ was stationary in $M$, since a disjoint
+club in $M$ would stay club. A fresh binary coordinate may be viewed as
+a function $F:\lambda\to\lambda$. Indeed initial binary strings are dense,
+and among them concatenations of blocks of $\xi$ ones followed by a
+zero, $\xi<\lambda$, are dense by appending a zero. These strings
+ordered by extension are isomorphic to sequences of ordinals below
+$\lambda$ of length $<\lambda$ (including the empty string).
+Regularity bounds the concatenated lengths. We use this dense presentation
+together with the other coordinates.
+
+\subsection{What the forcing adds}
+\begin{theorem}\thmlab{fresh}
+In the extension by $P$, $\Dia_S$ and hence $\Dl_S$ hold for
+\emph{every} stationary $S\subseteq\lambda$.
+\end{theorem}
+\begin{proof}
+This is the fresh-coordinate argument associated with Devlin's
+successor construction, described by Rinot \cite{rinot}. Work over
+$M$ containing $S$ as in \lemref{support}. For each $\delta<\lambda$
+choose in $M$ a surjection $b_\delta:\lambda\to\Pow(\delta)$, possible
+by the arithmetic hypothesis and closure. Use the guesses
+$b_\delta(F(\delta))$ from a fresh coordinate.
+
+Given names for $X\subseteq\lambda$ and a club $C$, start below any
+condition forcing these types. Build a decreasing chain $(p_i)_{i<\lambda}$
+in the remaining forcing. From $p_i$ decide membership of $i$ in $X$,
+force some particular $y_i>i$ into $C$, and extend the fresh string to
+length at least $i+1$. Take unions at limits. Choose a limit $\delta\in S$
+closed under $i\mapsto y_i$ and $i\mapsto\operatorname{length}(p_{i+1}
+\text{ on the fresh coordinate})$. This uses stationarity in $M$.
+Then $p_\delta$ forces $\delta\in C$, decides $X\cap\delta$, and has
+fresh length exactly $\delta$. Append a code for the decided subset.
+Every proposed club of failures therefore leads to a contradiction,
+even when $X$ and $C$ depend on all remaining coordinates.
+\end{proof}
+
+\subsection{Counting possible paths}
+\begin{definition}\deflab{tree}
+For infinite $\mu\ge\kappa=\cf\kappa$, define the \emphi{tree power}
+\[
+ \tr(\mu,\kappa)=
+ \sup\Set{\cardin{[T]}}{T\subseteq\fn{<\kappa}\mu
+     \text{ closed under restrictions},\ \cardin T\le\mu}.
+\]
+Here $\fn{<\kappa}\mu=\bigcup_{i<\kappa}\fn i\mu$.
+A node is a sequence, and $[T]$ consists of functions $\kappa\to\mu$
+whose every proper initial segment is a node. These are the branches.
+\end{definition}
+Constant branches give a lower bound $\mu$, and all functions give
+an upper bound $\mu^\kappa$. Counting the nodes together with the
+branches gives the same supremum. A supremum need not, just by its
+definition, be attained.
+
+\topic{Observation 3.4(f), proposed correction}
+We read the conclusion as failure of $\DlStar_S$. Both the supplied
+manuscript and the published text of Shelah \cite{922} print $\Dl_S$.
+The added star is an editorial conjecture. With this change, the
+proposed statement about the extension by $P$ reads as follows.
+\begin{quote}
+For every infinite regular $\kappa<\lambda$ and every stationary
+$S\subseteq\slice\lambda\kappa$, if
+$\tr(\cardin\delta,\kappa)=\lambda$ for all $\delta\in S$, then
+$\DlStar_S$ fails.
+\end{quote}
+The two thresholds now have a common explanation. In part (e), more
+than $\cardin\delta$ possibilities exceed the allowance for $\Star_S$.
+In part (f), it takes $\lambda$ possibilities to exceed every list of
+size $<\lambda$. Both arguments require paths that can be realized at
+the same $\delta$. We distinguish that precise condition from the
+tree-power hypothesis in the proposed correction.
+
+\topic{The relevant paths at a stage}
+In the ground model choose a bijective enumeration
+$(s_\xi)_{\xi<\lambda}$ of all binary strings of length $<\lambda$.
+There are $\lambda$ strings since there are $\lambda$ lengths.
+For infinite limits $\delta<\lambda$ set
+\[
+ L_\delta=\Set{z\in\fn\delta 2}
+ {\forall\alpha<\delta\ \exists\xi<\delta\ (z\rest\alpha=s_\xi)}.
+\]
+These families are unchanged by the forcing, which adds no bounded
+strings. They always guess on a club with no size restriction, by closing
+under the index map for the prefixes of any target in the extension.
+
+\begin{lemma}\lemlab{paths}
+$\cardin{L_\delta}\le\tr(\cardin\delta,\cf\delta)$.
+\end{lemma}
+\begin{proof}
+Fix a strictly increasing cofinal $c:\kappa\to\delta$, $\kappa=\cf\delta$.
+Send $z$ to the list of indices of $z\rest c(i)$ for $i<\kappa$,
+relabeling $\delta$ by its cardinal. The list determines $z$ by union.
+Its first $i$ entries are determined by $i$ and the index at $i$, by
+restriction. Thus there are at most $\cardin\delta$ proper initial
+lists in all. They form the required tree.
+\end{proof}
+
+\begin{theorem}\thmlab{criterion}
+In the extension by $P$, let $S\subseteq\lambda$ be stationary and
+let $S'$ consist of the infinite limits in $S$. Then
+\begin{align*}
+ \Star_S &\iff
+ \Set{\delta\in S'}{\cardin{L_\delta}>\cardin\delta}
+ \text{ is nonstationary},\\
+ \DlStar_S &\iff
+ \Set{\delta\in S'}{\cardin{L_\delta}=\lambda}
+ \text{ is nonstationary}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Use the subset formulation of \defref{starlist} for the second case.
+Since $\cardin{L_\delta}\le 2^{\cardin\delta}\le\lambda$, the displayed
+sets are exactly the places where the respective list bound is exceeded.
+For sufficiency use the small $L_\delta$ as lists of subsets via
+characteristic functions, and empty lists elsewhere. Intersect the club
+of index closure with the club avoiding oversized lists and the club of
+infinite limits.
+
+For necessity suppose there are witnessing lists and a stationary set $T$ of
+the indicated oversized points. Put $T$ and the lists in $M$ by
+\lemref{support}. Work with the fresh function $F$ and all other
+remaining coordinates. Use the subset given by the parity of $F$,
+where parity means the parity of the finite successor tail. If a
+condition $p$ forces that a club $\dot C$ witnesses success, build
+conditions $p_s$ below $p$ for all binary strings $s$ of length
+$<\lambda$ as follows.
+\begin{itemize}
+\item Start at $p_\varnothing=p$. At $s$ of length $\alpha$ let $m_s$
+be the current fresh length. For each bit $k$ append $k$ at $m_s$,
+then strengthen to force a particular $y_{s^\frown k}>\alpha$ into
+$\dot C$. The resulting condition is $p_{s^\frown k}$.
+\item At a nonzero limit length take the union along that path.
+All lengths remain below $\lambda$ by regularity.
+\end{itemize}
+Here $s^\frown k$ appends a single bit, as illustrated in \figref{split}.
+\diagram{split}{The two extensions of $p_s$ disagree at $m_s$.
+Further decisions about the club preserve this bit.}
+
+Choose $\delta\in T$ closed under the maps sending $\xi$ to
+$m_{s_\xi}$ and to $y_{s_\xi}$ (use zero if undefined).
+For each $z\in L_\delta$, all proper nodes on its path have indices
+below $\delta$. Their union condition forces $\delta\in\dot C$ because
+the $y$'s are cofinal there. It decides the fresh string below $\delta$
+because the lengths increase at each step. Distinct paths give distinct
+subsets of $\delta$, since their first split changes parity at a position
+$m_s<\delta$. Each of these subsets must be in the same old list at
+$\delta$. That list would have size at least $\cardin{L_\delta}$,
+contrary to the applicable bound at $\delta\in T$.
+\end{proof}
+
+\subsection{When tree power suffices}
+By \lemref{paths} small tree power on a club relative to $S$ already
+gives star before forcing. Here are two converses. The first allows us
+to choose the limit while building the paths. The second works at
+prescribed limits.
+
+\begin{lemma}\lemlab{whole}
+If a tree $T\subseteq\fn{<\kappa}\mu$ as in \defref{tree} has
+$\lambda$ branches, where $\kappa\le\mu<\lambda$, then after forcing
+both $\DlStar_{\slice\lambda\kappa}$ and $\Star_{\slice\lambda\kappa}$
+fail. In particular, for $\lambda=\chi^+$ and $\kappa\le\chi$, each
+starred principle on the full slice holds in the extension exactly
+when $\tr(\chi,\kappa)=\chi$.
+\end{lemma}
+\begin{proof}
+In the extension fix any club $C\subseteq\lambda$. We construct a
+common sequence of lengths $\ell_i<\lambda$ for $i<\kappa$ and code
+each node at level $i$ by a binary string of length $\ell_i$.
+Start at length zero and take unions along paths at limit levels.
+At a successor step append to each parent a block of $\mu$ bits
+with a single one at the position given by the child's last entry.
+There are at most $\mu$ resulting strings. Choose $\ell_{i+1}\in C$
+above their common length, above $\ell_i$, and above all their indices
+in $(s_\xi)$. Extend to that length by zeros.
+
+For the index bound on \emph{every} prefix, also require
+$\delta=\sup_{i<\kappa}\ell_i$ to be closed under taking prefix
+indices. This is achieved by choosing the successor lengths in the
+intersection of $C$ with the closure club for the function sending
+$(\xi,\alpha)$ to the index of $s_\xi\rest\alpha$ for
+$\alpha\le\dom s_\xi$, and to zero otherwise. Now
+$\delta\in C\cap\slice\lambda\kappa$. Along a branch the strings just
+before padding have cofinal lengths and indices below $\delta$.
+Closure puts all their prefix indices below $\delta$. Branch unions
+therefore belong to $L_\delta$, and distinct branches differ in a
+block. Thus $\cardin{L_\delta}\ge\lambda>\cardin\delta$ on a stationary
+set. Apply \thmref{criterion}.
+
+At a successor the two principles coincide by \defref{starlist}
+and the discussion following it. All tree powers in question are at most
+$\lambda^{<\lambda}=\lambda$. If $\tr(\chi,\kappa)>\chi$, some tree
+has more than $\chi$ branches, hence $\lambda$ branches. If equality
+with $\chi$ holds, \lemref{paths} applies above $\chi$.
+\end{proof}
+
+\topic{Every stationary part of a slice}
+Take $\lambda=\chi^+$,
+$\kappa\le\chi$ infinite regular and $\chi^{<\kappa}=\chi$.
+There is a club $C\subseteq\lambda$ such that for every
+$\delta\in C\cap\slice\lambda\kappa$ we have
+$\cardin{L_\delta}\ge\chi^\kappa$. Here are the coding details.
+
+For each $\eta<\lambda$, at most $\chi$ subsets of $\eta$ have size
+$<\kappa$, by the power bound. Close $\delta$ under the map sending
+$\eta$ above the indices of their characteristic strings of length
+$\eta$. At any such $\delta$ of cofinality $\kappa$, choose an increasing
+cofinal sequence of $\kappa$ bounds. Above each bound choose a block of
+$\chi$ positions below $\delta$, disjoint from the other blocks. To
+justify this choice also require closure under $\eta\mapsto\eta+\chi+1$
+(ordinal addition means concatenating orders). At each step start above
+the current bound and all earlier block endpoints, possible by cofinality.
+Choose one position in each block. Each bounded prefix contains fewer
+than $\kappa$ chosen positions and hence has index below $\delta$.
+The $\chi^\kappa$ choices give distinct members of $L_\delta$.
+Consequently if $\chi^\kappa>\chi$, then $\chi^\kappa=\lambda$ by
+$\lambda^{<\lambda}=\lambda$. Thus \thmref{criterion} gives failure
+of both starred principles on every stationary part of this slice.
+
+\topic{The limitation}
+The construction on the full slice chooses its own limit. A given
+stationary subset might miss all the limits so constructed. The block
+argument works at prescribed limits but uses an extra power bound.
+This distinction concerns the particular forcing $P$. The observation
+asks for the existence of \emph{some} forcing.
+
+\subsection{An example that separates the two readings}\seclab{readings}
+Consider a model with $2^\omega=2^{\aleph_1}=\aleph_2$, obtainable,
+for instance, just by adding $\aleph_2$ Cohen reals over GCH using the
+count in \thmref{reals}. Take $\lambda=\omega_2$, $\kappa=\omega$, and
+$S=\slice{\omega_2}{\omega}\setminus(\omega_1+1)$. This is stationary,
+$\lambda^{<\lambda}=\lambda$, and at every $\delta\in S$
+\[
+ \tr(\cardin\delta,\omega)=\aleph_1^{\aleph_0}=\aleph_2=\lambda .
+\]
+Indeed all finite sequences on $\omega_1$ form a tree of size $\aleph_1$,
+and the count of branches lies between $2^\omega$ and
+$(2^\omega)^\omega$. Nevertheless any forcing preserving cardinals and
+cofinalities and adding no sequences of ordinals of length $<\lambda$
+keeps both powers unchanged. The slice with its bounded part removed
+remains stationary by its definition. By \thmref{successor} it still
+carries diamond, hence $\Dl_S$. Thus even a different forcing satisfying
+the preservation clauses cannot give the printed 3.4(f) in general.
+For the proposed Cohen forcing, $\aleph_1^{<\omega}=\aleph_1$ by
+finite tuple counting. The block argument therefore applies and gives
+the corrected conclusion. In this very same extension we have
+\[
+ \Dl_S\qquad\text{and}\qquad\neg\DlStar_S .
+\]
+Thus the example refutes the printed reading and verifies the proposed
+one under identical hypotheses.
+
+\subsection{A preparation for arbitrary stationary sets}\seclab{prepare}
+Here is an alternative proof for successors. We first add a club of
+limits at which the required paths are available. The difficulty is
+keeping short sequences unchanged. While deciding a short sequence we
+build paths for every limit stage of that decision process at once.
+
+\begin{theorem}\thmlab{prepare}
+Let $\lambda$ be regular uncountable with $\lambda^{<\lambda}=\lambda$.
+Let $K$ consist of the infinite regular $\kappa<\lambda$ for which
+some tree of height $\kappa$ with fewer than $\lambda$ nodes has
+$\lambda$ branches, in the sense of \defref{tree}.
+There is one forcing of size $\lambda^+$ with the $\lambda^+$-chain
+condition preserving cardinals and cofinalities and adding no sequences
+of ordinals of length $<\lambda$ such that in the extension
+\[
+  \neg\DlStar_S\quad\text{and}\quad\neg\Star_S
+  \qquad\text{for every stationary }
+  S\subseteq\bigcup_{\kappa\in K}\slice\lambda\kappa .
+\]
+In particular this proves Observation 3.4(e) and the proposed
+correction of (f) at every successor $\lambda$, including for new
+stationary sets.
+\end{theorem}
+\begin{proof}
+Use the original enumeration of strings. Put
+\[
+ G=\Set{\delta<\lambda}{\cf\delta\notin K
+       \ \text{or}\ \cardin{L_\delta}=\lambda},
+\]
+where the second test is needed only at infinite limits.
+Force with nonempty closed bounded subsets of $G$, ordered by
+\emph{end extension}. A stronger condition keeps everything through
+the old maximum. This order $Q$ has size $\lambda$ by the power
+hypothesis and the singleton successors. Appending a successor can
+raise the maximum above any prescribed bound. The generic union is
+therefore unbounded, and closed since every bounded part eventually
+agrees with a condition.
+
+\topic{Arrange the simultaneous tasks}
+Fix a name for a sequence of ordinals of infinite cardinal length
+$\nu<\lambda$ and start below any condition forcing this type.
+Other lengths reduce to cardinals by reindexing, with finite lengths
+immediate. For each nonzero limit $j\le\nu$ with $\kappa_j=\cf j\in K$,
+choose an increasing cofinal sequence $a_j:\kappa_j\to j$.
+Choose a witnessing tree $T_j$ on an infinite alphabet $\mu_j<\lambda$
+with at most $\mu_j$ nodes. For this task we will use a block at
+exactly the stages $a_j(t)$, $t<\kappa_j$.
+
+\topic{Decide and record}
+At stage $i<\nu$ extend to decide entry $i$, then append a successor
+maximum $x_i$ above the bounds saved at all earlier stages.
+For each task with $i=a_j(t)$ and each node $u\in T_j$ of length
+$t+1$, form the binary string of length $x_i+\mu_j$ with ones exactly at
+\[
+           x_{a_j(r)}+u(r)\qquad(r\le t).
+\]
+Save the endpoint $x_i+\mu_j$ and the indices of this string and
+all its prefixes as bounds for future maxima. There are fewer than
+$\lambda$ tasks, each requiring fewer than $\lambda$ bounds.
+Regularity keeps their union bounded, including over all earlier
+stages. Within a task the blocks are disjoint.
+
+\topic{Justify every limit step}
+At a limit $j\le\nu$ take the union of earlier conditions and add
+$\delta=\sup_{i<j}x_i$. Only this last point needs checking, since
+the earlier maxima stabilize all shorter parts. Its cofinality is
+$\cf j$ by strict increase. If $\cf j\in K$, follow any branch of
+$T_j$. The strings recorded along it agree by disjointness of the
+blocks, and their lengths are cofinal in $\delta$. Each prefix index
+is below $\delta$ since a later stage before $j$ exceeded its saved
+bound. Distinct branches have distinct unions in $L_\delta$. This
+puts $\delta$ in $G$. If $\cf j\notin K$ membership is automatic.
+The recursion thus works through $j=\nu$, giving a condition deciding
+the entire sequence. Such conditions are dense.
+
+\topic{Finish with Cohen subsets}
+The decision argument preserves cardinals and cofinalities through
+$\lambda$ and the size of $Q$ gives the $\lambda^+$-chain condition.
+All short strings, the families $L_\delta$, and the arithmetic
+$\lambda^{<\lambda}=\lambda$ survive. Follow $Q$ by $P$.
+Its conditions are unchanged, so the product is a dense presentation.
+It has size $\lambda^+$ and the required chain condition by fixing
+the first coordinate on $\lambda^+$ many pairs and using
+\lemref{support}. Both steps have the stated preservation properties.
+The new club in $G$ stays club. Every stationary $S$ in the statement
+therefore meets it stationarily often. Apply \thmref{criterion} over
+the intermediate model.
+
+Finally let $\lambda=\chi^+$. Above $\chi$ every $\delta<\lambda$
+has size $\chi$. If $\tr(\chi,\cf\delta)>\chi$, some tree has
+$\lambda$ branches. The same follows from $\tr(\mu,\kappa)=\lambda$
+for any $\mu<\lambda$ at the specified cofinality. All these trees
+and their branches can be coded individually by short sequences,
+so the tests are unchanged. Discarding a bounded initial segment
+does not affect club guessing.
+\end{proof}
+
+\topic{What is exact at a limit cardinal}
+For a fixed $\kappa$ the attainment condition in \thmref{prepare}
+is also necessary to destroy $\DlStar$ on even one stationary part
+of the slice under the preservation requirements. Indeed the proof
+of \lemref{paths} constructs a \emph{single} tree for each $\delta$.
+If $\kappa\notin K$, all its branch sets have size $<\lambda$ and
+the $L_\delta$ already witness $\DlStar$ there. This argument works
+after any such forcing, since no new small tree or individual branch
+can appear. Thus if a supremum equals $\lambda$ but no tree at that
+height on any smaller alphabet attains it, the proposed (f) fails on
+the full slice above the witnessing alphabet. We do not assert that
+this arithmetic situation is consistent.
+
+At a strongly inaccessible $\lambda$ even the original Cohen argument
+settles (e). For each $\alpha<\lambda$ there are fewer than $\lambda$
+binary strings of length $\alpha$. Close $\delta$ under the map sending
+$\alpha$ above all their indices. Then $L_\delta$ contains \emph{every}
+binary string of length $\delta$, so its size exceeds $\cardin\delta$.
+Apply \thmref{criterion}. Here the premise of (f) never holds since
+$\mu^\kappa\le 2^\mu<\lambda$ for infinite $\kappa\le\mu<\lambda$.
+The remaining case of (e) concerns weakly inaccessible cardinals
+that are not strong limits, at cofinalities outside $K$.

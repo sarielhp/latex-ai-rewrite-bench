@@ -1,0 +1,160 @@
+% Shared preamble for the self-contained exposition of Shelah's "Diamonds" (Sh:922)
+\usepackage{iftex}
+\iftutex
+  \usepackage[no-math]{fontspec}
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{microtype}
+\usepackage[margin=1.1in]{geometry}
+\calclayout
+\emergencystretch=1em
+
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{mathrsfs}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\definecolor{linkblue}{RGB}{0,55,145}
+\definecolor{citegreen}{RGB}{0,105,55}
+
+\usepackage[
+  backend=biber,
+  style=alphabetic,
+  maxbibnames=99,
+  maxalphanames=4,
+  sorting=nyt,
+  giveninits=true,
+  doi=true,
+  isbn=false,
+  url=false,
+  safeinputenc=true
+]{biblatex}
+\addbibresource{references.bib}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=citegreen,
+  urlcolor=linkblue,
+  bookmarksnumbered=true
+]{hyperref}
+
+% Theorem environments (numbered within section)
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Typed label and reference macros
+\newcommand{\seclab}[1]{\label{sec:#1}}
+\newcommand{\secref}[1]{Section~\ref{sec:#1}}
+
+\newcommand{\subseclab}[1]{\label{subsec:#1}}
+\newcommand{\subsecref}[1]{Section~\ref{subsec:#1}}
+
+\newcommand{\applab}[1]{\label{app:#1}}
+\newcommand{\appref}[1]{Appendix~\ref{app:#1}}
+
+\newcommand{\thmlab}[1]{\label{thm:#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{thm:#1}}
+
+\newcommand{\lemlab}[1]{\label{lem:#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{lem:#1}}
+
+\newcommand{\proplab}[1]{\label{prop:#1}}
+\newcommand{\propref}[1]{Proposition~\ref{prop:#1}}
+
+\newcommand{\corlab}[1]{\label{cor:#1}}
+\newcommand{\corref}[1]{Corollary~\ref{cor:#1}}
+
+\newcommand{\clmlab}[1]{\label{clm:#1}}
+\newcommand{\clmref}[1]{Claim~\ref{clm:#1}}
+
+\newcommand{\deflab}[1]{\label{def:#1}}
+\newcommand{\defref}[1]{Definition~\ref{def:#1}}
+
+\newcommand{\remlab}[1]{\label{rem:#1}}
+\newcommand{\remref}[1]{Remark~\ref{rem:#1}}
+
+\newcommand{\exlab}[1]{\label{ex:#1}}
+\newcommand{\exref}[1]{Example~\ref{ex:#1}}
+
+\newcommand{\problab}[1]{\label{prob:#1}}
+\newcommand{\probref}[1]{Problem~\ref{prob:#1}}
+
+\newcommand{\queslab}[1]{\label{ques:#1}}
+\newcommand{\quesref}[1]{Question~\ref{ques:#1}}
+
+\newcommand{\figlab}[1]{\label{fig:#1}}
+\newcommand{\figref}[1]{Figure~\ref{fig:#1}}
+
+\newcommand{\tablab}[1]{\label{tab:#1}}
+\newcommand{\tabref}[1]{Table~\ref{tab:#1}}
+
+\newcommand{\eqlab}[1]{\label{eq:#1}}
+\newcommand{\equref}[1]{\eqref{eq:#1}}
+
+% Set-theoretic operators and notation
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\rng}{rng}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\acc}{acc}
+\DeclareMathOperator{\nacc}{nacc}
+\DeclareMathOperator{\enc}{enc}
+\DeclareMathOperator{\dec}{dec}
+\DeclareMathOperator{\SNR}{SNR}
+\DeclareMathOperator{\Add}{Add}
+
+\newcommand{\rest}{\upharpoonright}
+\newcommand{\Lim}{\mathrm{Lim}}
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\Card}{\mathrm{Card}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\MA}{\mathsf{MA}}
+\newcommand{\Vuniv}{\mathbf{V}}
+\newcommand{\Luniv}{\mathbf{L}}
+
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cT}{\mathcal{T}}
+
+\newcommand{\bbP}{\mathbb{P}}
+\newcommand{\bbQ}{\mathbb{Q}}
+
+\newcommand{\Dl}{(\mathrm{Dl})}
+\newcommand{\Dls}{(\mathrm{Dl})^*}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nforces}{\nVdash}

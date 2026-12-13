@@ -1,0 +1,75 @@
+\section{Adding reals without losing domination}\seclab{reals}
+To increase the continuum we add many infinite binary rows. The
+conditions are finite, so a name for a color has only countably many
+possible values on a deciding antichain. This is why we retained
+domination after constructing uniformizers.
+
+\begin{lemma}\lemlab{finite}
+For any index set $I$, finite partial binary maps on $I\times\omega$
+ordered by extension have ccc, as does their square. The generic
+rows are total and pairwise distinct.
+\end{lemma}
+\begin{proof}
+Suppose we have an uncountable antichain. Thin it to an uncountable
+family whose domains have the same finite size. We claim that an
+uncountable subfamily has a fixed pairwise intersection (a
+\emphi{delta system}). To prove this, induct on
+the size. If a point recurs uncountably often, restrict to those members,
+remove the point, apply induction and restore the point. Otherwise
+choose $\omega_1$ disjoint members recursively, since the earlier points
+exclude only countably many members at each step. The size-zero case
+is immediate, allowing indexed repetitions.
+
+On the fixed intersection there are only finitely many assignments
+of bits. Two conditions agree there, so their union is a common
+extension, contradicting the antichain.
+
+The square uses two disjoint copies of $I$, so the same proof applies.
+Filling each place is dense. For any two rows we can force a
+disagreement in a fresh column.
+\end{proof}
+
+\begin{theorem}\thmlab{reals}
+Suppose a model has a ladder system with strict domination on
+$S=\slice{\omega_2}{\omega_1}$ and
+$2^{\aleph_1}=\aleph_2$, $2^{\aleph_2}=\aleph_3$.
+There is a ccc forcing of size $\aleph_2$ that preserves cardinals and cofinalities
+and yields
+\[
+ 2^\omega=2^{\aleph_1}=\aleph_2,\qquad 2^{\aleph_2}=\aleph_3,\qquad
+ \Dia_{\slice{\omega_2}{\omega}},\qquad \neg\Dia_S .
+\]
+The same ladders witness domination. In particular, starting from
+the three equalities of \thmref{uniform}, a forcing of size $\aleph_3$
+preserving cardinals and cofinalities gives this pattern and domination.
+\end{theorem}
+\begin{proof}
+Use \lemref{finite} with $I=\omega_2$. Counting finite tuples gives
+size $\aleph_2$ and the rows give the same lower bound on the continuum.
+For infinite $\nu\le\aleph_2$ a nice name uses at most countably many
+conditions per position, giving the upper bound
+\[
+ (\aleph_2^{\aleph_0})^\nu
+   =\aleph_2^\nu=(2^{\aleph_1})^\nu=2^{\aleph_1\cdot\nu}
+\]
+in the ground model. This is $\aleph_2$ through $\aleph_1$ and
+$\aleph_3$ at $\aleph_2$, where old subsets give the lower bound.
+Apply \lemref{preserve} and \lemref{dominate} at cofinality $\omega_1$,
+and \thmref{successor} at cofinality $\omega$.
+
+Starting one model earlier use \thmref{uniform} and then
+\lemref{dominate}. The two-step forcing has a dense product presentation
+of size $\aleph_3$. Indeed finite maps of ordinals are unchanged,
+so the second forcing is fixed and its condition can be decided by
+strengthening the first.
+\end{proof}
+
+\topic{The general second step}
+For regular $\rho>\omega$, take $\Lambda=\rho^+$ rows if domination
+on $\slice\Lambda\rho$ and $2^\rho=\Lambda$, $2^\Lambda=\Lambda^+$
+hold initially. The ccc implies the $\rho$-chain condition. Now
+$\Lambda^\nu=2^{\rho\cdot\nu}$ gives $\Lambda$ for
+$\omega\le\nu\le\rho$ and $\Lambda^+$ at $\nu=\Lambda$.
+Domination persists, diamond fails on the critical slice and holds
+on stationary sets off it. With only $\omega$ colors a countable
+set of possibilities need not be bounded.

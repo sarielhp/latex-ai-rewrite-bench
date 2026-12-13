@@ -1,0 +1,304 @@
+\section{Adding Cohen subsets: the starred principles}\seclab{cohen}
+
+\begin{overview}
+We now turn to the starred principles $\Star_S$ and $\DlStar_S$, where
+lists must succeed on all of $S$ outside a nonstationary set. Shelah's
+Observation 3.4 \cite{922} proposes to destroy them by adding $\lambda^+$
+Cohen subsets of $\lambda$. This section analyzes that forcing exactly.
+Two phenomena compete. On one hand, a \emph{fresh} Cohen coordinate can
+be steered to write a correct guess at a stage $\delta$ after the whole
+target below $\delta$ has been decided; this gives ordinary diamond
+everywhere. On the other hand, a fresh coordinate can \emph{branch}
+into many incompatible paths, and at a limit $\delta$ all these paths
+must appear on the old list. Whether this defeats the list depends on
+how many paths through the old binary strings are available at $\delta$;
+we isolate this quantity as the family $\Paths_\delta$ and prove an exact
+criterion (\thmref{criterion}).
+\end{overview}
+
+Throughout this section $\lambda$ is a regular uncountable cardinal with
+$\lambda^{<\lambda}=\lambda$.
+
+\subsection{The forcing and its coordinates}
+\begin{definition}\deflab{addlambda}
+Let $\AAA=\Add(\lambda,\lambda^+)$ be the set of functions $p$ with
+$\dom p\subseteq\lambda^+\times\lambda$, $\cardin{\dom p}<\lambda$ and values
+in $2$, ordered by reverse inclusion. The \emphi{support} of $p$ is the set
+of first coordinates of $\dom p$; for $I\subseteq\lambda^+$ write
+$\AAA\rest I$ for the conditions with support in $I$ and $p\rest I$ for
+the restriction of $p$ to $I\times\lambda$. Throughout, $G$ is
+$\AAA$-generic over $V$.
+\end{definition}
+
+\begin{lemma}\lemlab{addbasic}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item $\AAA$ is $<\lambda$-closed and $\cardin\AAA=\lambda^+$.
+\item $\AAA$ has the $\lambda^+$-c.c.
+\item $\AAA$ preserves all cardinals and cofinalities, adds no new
+ sequences of ordinals of length $<\lambda$, preserves
+ $\lambda^{<\lambda}=\lambda$, and preserves the stationarity of every
+ stationary subset of $\lambda$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The union of fewer than $\lambda$ conditions in a chain has domain of
+size $<\lambda$ by regularity. A domain of size $<\lambda$ is contained in
+$\gamma\times\lambda$ for some $\gamma<\lambda^+$ (\lemref{cof}(e)), and
+for each such $\gamma$ there are at most $\lambda^{<\lambda}=\lambda$
+subsets of size $<\lambda$ and $2^{<\lambda}\le\lambda$ functions on each.
+So $\cardin\AAA\le\lambda^+\cdot\lambda=\lambda^+$; singletons give
+equality.
+
+(b) Let $\seq{p_i:i<\lambda^+}$ be conditions. Let $F(i)$ be an ordinal
+above all members of $\supp p_i$. The set $C$ of $j<\lambda^+$ closed
+under $F$ is a club of $\lambda^+$ (\lemref{close}(a)). For
+$j\in C\cap\slice{\lambda^+}{\lambda}$, the set $\supp p_j\cap j$ has size
+$<\lambda=\cf j$, so it is bounded by some $b(j)<j$. By Fodor's lemma
+(\lemref{fodor}, applied in $\lambda^+$ to the stationary set
+$C\cap\slice{\lambda^+}{\lambda}$, \lemref{slices}) $b$ is constant, say
+$\gamma$, on a stationary $Z$. There are at most $\lambda^{<\lambda}=\lambda$
+possible restrictions $p_j\rest\gamma$, so two indices $i<j$ in $Z$ have
+$p_i\rest\gamma=p_j\rest\gamma$. As $j\in C$, $\supp p_i\subseteq j$;
+and $\supp p_j\cap j\subseteq\gamma$. So the domains of $p_i,p_j$ overlap
+only inside $\gamma\times\lambda$, where they agree, and $p_i\cup p_j$ is a
+common extension.
+
+(c) By (a), (b) and \lemref{preserve}. The equality
+$\lambda^{<\lambda}=\lambda$ survives because no new subsets of any
+$\alpha<\lambda$ are added. Stationarity is \lemref{statpres}(b).
+\end{proof}
+
+\begin{lemma}[localization]\lemlab{localize}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item For every $\gamma<\lambda^+$ the map $p\mapsto(p\rest\gamma,
+ p\rest[\gamma,\lambda^+))$ is an isomorphism of $\AAA$ onto
+ $\AAA\rest\gamma\times\AAA\rest[\gamma,\lambda^+)$.
+\item Every subset of $\lambda$ in $V[G]$ belongs to
+ $N_\gamma=V[G\cap\AAA\rest\gamma]$ for some $\gamma<\lambda^+$. The same
+ holds for every object coded by a subset of $\lambda$, e.g.\ a sequence of
+ $\lambda$ families of at most $\lambda$ subsets of $\lambda$.
+\item The forcing $\AAA\rest[\gamma,\lambda^+)$, as computed in $N_\gamma$,
+ is the same partial order as in $V$, it is $<\lambda$-closed in
+ $N_\gamma$, and $V[G]=N_\gamma[G\cap\AAA\rest[\gamma,\lambda^+)]$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The union of two functions of size $<\lambda$ with disjoint domains
+is a condition. (b) A nice name for a subset of $\lambda$ consists of
+$\lambda$ antichains, each of size $\le\lambda$ by (b) of
+\lemref{addbasic}; the supports of these $\lambda$ conditions are bounded
+by some $\gamma<\lambda^+$, so the name is an $\AAA\rest\gamma$-name. Coding
+the listed objects by subsets of $\lambda$ uses the pairing function.
+(c) $\AAA\rest\gamma$ is $<\lambda$-closed, so it adds no new sets of
+ordinals of size $<\lambda$ and no new sequences of conditions of length
+$<\lambda$; hence the tail order and its closure are unchanged. The last
+equation is \factref{product}.
+\end{proof}
+
+\topic{A fresh coordinate as a function into $\lambda$}
+Fix a coordinate $\zeta<\lambda^+$. A \emphi{block string} is a binary
+string obtained by concatenating fewer than $\lambda$ blocks of the form
+$1^\xi0$ ($\xi$ ones followed by one zero, $\xi<\lambda$). Every binary
+string of successor length ending in $0$ is a block string (the blocks
+end at the zeros), and the total length of fewer than $\lambda$ blocks is
+below $\lambda$ by regularity. Hence the conditions $p$ such that
+$p\rest\{\zeta\}$ is a block string (viewed as a function on an initial
+segment of $\{\zeta\}\times\lambda$) are dense: extend the row to an
+initial segment by zeros and append a zero. For such $p$ let $\nu_\zeta(p)$
+be the number of blocks. The generic row at $\zeta$ then splits into
+$\lambda$ blocks, and we let
+\[
+ F_\zeta(i)=\text{the number of ones in the $i$-th block}\qquad(i<\lambda).
+\]
+A condition with $\nu_\zeta(p)=\nu$ decides $F_\zeta\rest\nu$ and leaves
+$F_\zeta(\nu)$ free: appending the block $1^\xi0$ forces $F_\zeta(\nu)=\xi$.
+The union of a chain of fewer than $\lambda$ such conditions is again
+such a condition, with $\nu_\zeta$ the supremum.
+
+\subsection{Diamond everywhere}
+\begin{theorem}\thmlab{fresh}
+In $V[G]$, $\Dia_S$ (hence $\Dl_S$) holds for every stationary
+$S\subseteq\lambda$.
+\end{theorem}
+\begin{proof}
+\emph{Idea:} a fresh coordinate waits until the target below $\delta$
+has been decided, and then writes a code for it.
+
+By \lemref{localize} choose $\gamma$ with $S\in N_\gamma$; $S$ is
+stationary in $N_\gamma$ (\lemref{statpres}(a)). In $N_\gamma$ we have
+$\cardin{\Pow(\delta)}\le\lambda^{<\lambda}=\lambda$ for $\delta<\lambda$,
+so we may choose surjections $\psi_\delta:\lambda\to\Pow(\delta)$; since
+no new bounded subsets of $\lambda$ are added later, $\psi_\delta$ is still
+onto $\Pow(\delta)$ in $V[G]$. Let $\zeta=\gamma$ and define
+$Y_\delta=\psi_\delta(F_\zeta(\delta))$ for $\delta\in S$.
+
+Work in $N_\gamma$ with the tail forcing $\RR=\AAA\rest[\gamma,\lambda^+)$.
+Let $\dot X,\dot C$ be $\RR$-names and $p\in\RR$ force that $\dot X\subseteq
+\lambda$ and $\dot C$ is a club. We find $q\le p$ and $\delta\in S$ with
+$q\forces$ ``$\check\delta\in\dot C$ and $\dot X\cap\check\delta=\dot
+Y_\delta$''; this proves that the guesses succeed stationarily often.
+
+Build a decreasing sequence $\seq{p_i:i<\lambda}$ of conditions whose
+$\zeta$-rows are block strings: $p_0\le p$; $p_{i+1}\le p_i$ decides
+whether $i\in\dot X$, forces some ordinal $y_i>i$ into $\dot C$, and has
+$\nu_\zeta(p_{i+1})>i$; at limits take unions (closure). The set of limits
+$\delta$ closed under $i\mapsto y_i$ and $i\mapsto\nu_\zeta(p_{i+1})$ is a club
+in $N_\gamma$, so it contains some $\delta\in S$. Then $p_\delta=\bigcup_{i<\delta}p_i$
+decides $\dot X\cap\delta$ to be some $X_\delta\in N_\gamma$, forces
+$\delta\in\dot C$ (the $y_i$, $i<\delta$, are cofinal in $\delta$), and has
+$\nu_\zeta(p_\delta)=\delta$. Choose $\xi$ with $\psi_\delta(\xi)=X_\delta$
+and append the block $1^\xi0$ to the $\zeta$-row of $p_\delta$. The
+resulting $q$ forces $F_\zeta(\delta)=\xi$, hence $Y_\delta=X_\delta=\dot X\cap\delta$.
+\end{proof}
+
+\subsection{Paths through the old strings}
+\begin{definition}[tree power]\deflab{tree}
+Let $\kappa\le\mu$ be infinite cardinals with $\kappa$ regular. Write
+$\fn{<\kappa}\mu=\bigcup_{i<\kappa}\fn i\mu$. A \emphi{tree} on $\mu$ of
+height $\kappa$ is a set $T\subseteq\fn{<\kappa}\mu$ closed under
+restriction (initial segments); its elements are \emphi{nodes}, and its
+\emphi{branches} are the functions $b:\kappa\to\mu$ with $b\rest i\in T$
+for all $i<\kappa$. Write $[T]$ for the set of branches. The
+\emphi{tree power} is
+\[
+ \tr(\mu,\kappa)=\sup\Set{\cardin{[T]}}{T\subseteq\fn{<\kappa}\mu\text{ a tree with }\cardin T\le\mu}.
+\]
+\end{definition}
+
+Always $\mu\le\tr(\mu,\kappa)\le\mu^\kappa$: constant functions give $\mu$
+branches of the full tree $\fn{<\kappa}\mu$ restricted to constant
+sequences, and every branch is a function $\kappa\to\mu$. The supremum need
+not obviously be attained (it is if its cofinality is $\le\mu$: put $\le\mu$
+trees side by side under a common root). But a supremum equal to a
+successor cardinal
+$\chi^+$ is attained: if every tree had at most $\chi$ branches, the
+supremum would be at most $\chi$.
+
+\begin{example}\exlab{trpow}
+$\tr(\aleph_1,\omega)=\aleph_1^{\aleph_0}=2^{\aleph_0}\cdot\aleph_1$: the
+tree $\fn{<\omega}\omega_1$ of all finite sequences has $\aleph_1$ nodes
+and all $\aleph_1^{\aleph_0}$ functions $\omega\to\omega_1$ as branches.
+More generally $\tr(\mu,\kappa)=\mu^\kappa$ whenever $\mu^{<\kappa}=\mu$.
+\end{example}
+
+Fix in $V$ a bijective enumeration $\seq{s_\xi:\xi<\lambda}$ of all binary
+strings of length $<\lambda$ (there are $\lambda^{<\lambda}=\lambda$).
+For a binary string $s$ of length $<\lambda$ let $\operatorname{ix}(s)$
+denote its index.
+
+\begin{definition}\deflab{paths}
+For a limit $\delta<\lambda$ let
+\[
+ \Paths_\delta=\Set{z\in\fn\delta2}{\operatorname{ix}(z\rest\alpha)<\delta\ \text{for every }\alpha<\delta},
+\]
+the binary strings of length $\delta$ all of whose proper initial segments
+have index below $\delta$.
+\end{definition}
+
+The families $\Paths_\delta$ are the same in $V$ and in $V[G]$, because
+$\AAA$ adds no new strings of length $<\lambda$. They guess everything on a
+club, with no bound on their size: for $X\subseteq\lambda$, at every limit
+$\delta$ closed under $\alpha\mapsto\operatorname{ix}(\mathbf 1_X\rest\alpha)$
+we have $\mathbf 1_X\rest\delta\in\Paths_\delta$. The question is only how
+large $\Paths_\delta$ is.
+
+\begin{lemma}\lemlab{paths}
+For every infinite limit $\delta<\lambda$,
+$\cardin{\Paths_\delta}\le\tr(\cardin\delta,\cf\delta)$.
+\end{lemma}
+\begin{proof}
+Let $\kappa=\cf\delta\le\cardin\delta=\mu$, fix a bijection $j:\delta\to\mu$
+and a strictly increasing cofinal $c:\kappa\to\delta$. Send
+$z\in\Paths_\delta$ to the function $b_z:\kappa\to\mu$,
+$b_z(i)=j(\operatorname{ix}(z\rest c(i)))$. The map $z\mapsto b_z$ is
+injective, since $z=\bigcup_i z\rest c(i)$. Let $T$ be the set of all
+$b_z\rest i$ ($z\in\Paths_\delta$, $i<\kappa$). It is closed under
+restriction, and each $b_z$ is a branch of $T$. A node $b_z\rest i$ is
+determined by $i$ and the string $z\rest c(i)$ (it lists the indices of
+the restrictions of that string to $c(i')$, $i'<i$), whose index is
+below $\delta$. So $\cardin T\le\kappa\cdot\cardin\delta=\mu$, and
+$\cardin{\Paths_\delta}\le\cardin{[T]}\le\tr(\mu,\kappa)$.
+\end{proof}
+
+\subsection{The exact criterion}
+\begin{theorem}\thmlab{criterion}
+In $V[G]$, let $S\subseteq\lambda$ be stationary and let $S'$ be the set of
+infinite limit ordinals in $S$. Then
+\begin{align*}
+ \Star_S &\iff \Set{\delta\in S'}{\cardin{\Paths_\delta}>\cardin\delta}\ \text{is nonstationary},\\
+ \DlStar_S &\iff \Set{\delta\in S'}{\cardin{\Paths_\delta}=\lambda}\ \text{is nonstationary}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+We use the set forms (\lemref{forms}). Since
+$\cardin{\Paths_\delta}\le2^{\cardin\delta}\le\lambda$, the two displayed sets
+are exactly the sets of $\delta\in S'$ where $\Paths_\delta$ exceeds the size
+bound of the respective principle ($\le\cardin\delta$, resp.\ $<\lambda$).
+
+\topic{Sufficiency}
+Suppose the displayed set is disjoint from a club $C$. Use the list
+$\mathcal Y_\delta=\Set{z^{-1}[\{1\}]}{z\in\Paths_\delta}$ at
+$\delta\in S'\cap C$ and the empty list elsewhere; these lists respect the
+size bound. For $X\subseteq\lambda$, intersect $C$ with the club of
+infinite limits closed under $\alpha\mapsto\operatorname{ix}(\mathbf 1_X\rest\alpha)$;
+on this club $X\cap\delta\in\mathcal Y_\delta$ for every $\delta\in S$.
+
+\topic{Necessity}
+Suppose lists $\mathcal Y_\delta$ ($\delta\in S$) witness the principle,
+but the corresponding displayed set $B$ is stationary. By
+\lemref{localize} choose $\gamma$ such that $S$, $B$ and the lists lie in
+$N_\gamma$; $B$ is stationary there. Let $\zeta=\gamma$ and work in
+$N_\gamma$ with the tail forcing $\RR=\AAA\rest[\gamma,\lambda^+)$. Consider the target
+\[
+ \dot X=\Set{i<\lambda}{F_\zeta(i)\text{ is odd}}
+\]
+(parity of the finite part, \secref{prelims}). Some $p\in\RR$ forces that
+a club $\dot C$ witnesses the success of the lists for $\dot X$:
+$\dot X\cap\delta\in\mathcal Y_\delta$ for all $\delta\in S\cap\dot C$.
+
+\emph{Splitting.} We build conditions $p_s\le p$ for all binary strings
+$s$ of length $<\lambda$, decreasing along extensions of $s$, with block
+strings in row $\zeta$; see \figref{split}. Let $p_\varnothing$ extend $p$.
+Given $p_s$ with $\lh(s)=\alpha$, let $m_s=\nu_\zeta(p_s)$. For $k\in\{0,1\}$
+append to row $\zeta$ the block $1^k0$, which forces $F_\zeta(m_s)=k$, and
+then extend further to force some ordinal $y_{s\concat k}>\alpha$ into
+$\dot C$, and then to a condition whose row $\zeta$ is again a block
+string; call the result $p_{s\concat k}$. If $\lh(s)$ is a limit, let
+$p_s=\bigcup_{\alpha<\lh(s)}p_{s\rest\alpha}$, a condition by closure. Note
+$m_{s\concat k}>m_s$, so $m_s\ge\lh(s)$.
+
+\diagram[.8]{split}{The two extensions of $p_s$ disagree at the block
+$m_s$ of the fresh coordinate. Further decisions about $\dot C$ never
+change this block.}
+
+\emph{A stage where all paths meet.} Let $\delta\in B$ be a limit closed
+under the maps $\xi\mapsto m_{s_\xi}$ and $\xi\mapsto y_{s_\xi}$ (with $y$
+set to $0$ where undefined); such $\delta$ exist since $B$ is stationary in
+$N_\gamma$. For $z\in\Paths_\delta$ let $p_z=\bigcup_{\alpha<\delta}p_{z\rest\alpha}$,
+a condition below $p$. All indices $\operatorname{ix}(z\rest\alpha)$ are
+below $\delta$, so the points $y_{z\rest(\alpha+1)}\in(\alpha,\delta)$ show
+that $p_z\forces\check\delta\in\dot C$, and the block counts
+$m_{z\rest\alpha}\in[\alpha,\delta)$ show that $\nu_\zeta(p_z)=\delta$. Thus
+$p_z$ decides $F_\zeta\rest\delta$ and therefore decides $\dot X\cap\delta$,
+say as $a_z\in N_\gamma$. As $\delta\in S$, $p_z$ forces
+$a_z\in\mathcal Y_\delta$, so $a_z\in\mathcal Y_\delta$.
+
+If $z\ne z'$ in $\Paths_\delta$ first differ at $\alpha$, and $s=z\rest\alpha$,
+then $p_z$ and $p_{z'}$ force $F_\zeta(m_s)=z(\alpha)$ and $z'(\alpha)$
+respectively, so $a_z$ and $a_{z'}$ differ at $m_s<\delta$. Hence
+$\mathcal Y_\delta$ has at least $\cardin{\Paths_\delta}$ members, more than
+its size bound allows at $\delta\in B$. This contradiction proves necessity.
+\end{proof}
+
+\begin{corollary}\corlab{smalltree}
+In $V[G]$: if $\tr(\cardin\delta,\cf\delta)\le\cardin\delta$ for all
+infinite limits $\delta$ in $S\cap C$ for some club $C$, then $\Star_S$
+holds; if $\tr(\cardin\delta,\cf\delta)<\lambda$ there, then $\DlStar_S$
+holds. (Tree powers are computed in $V$ or $V[G]$ alike, since trees of
+size $<\lambda$ and their branches of length $<\lambda$ are not changed.)
+\end{corollary}
+\begin{proof}
+\lemref{paths} and \thmref{criterion}.
+\end{proof}
